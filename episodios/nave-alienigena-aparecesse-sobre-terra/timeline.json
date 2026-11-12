@@ -1,0 +1,1531 @@
+{
+  "duration": 102.0,
+  "fps": 30,
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "A NAVE",
+      "t0": 0.0,
+      "t1": 11.8
+    },
+    {
+      "id": "s02",
+      "title": "O MESMO CÉU",
+      "t0": 11.8,
+      "t1": 21.8
+    },
+    {
+      "id": "s03",
+      "title": "TRÊS HIPÓTESES",
+      "t0": 21.8,
+      "t1": 27.8
+    },
+    {
+      "id": "s04",
+      "title": "ALERTA",
+      "t0": 27.8,
+      "t1": 35.8
+    },
+    {
+      "id": "s05",
+      "title": "O SILÊNCIO",
+      "t0": 35.8,
+      "t1": 46.8
+    },
+    {
+      "id": "s06",
+      "title": "CRISE",
+      "t0": 46.8,
+      "t1": 56.3
+    },
+    {
+      "id": "s07",
+      "title": "O SINAL",
+      "t0": 56.3,
+      "t1": 66.3
+    },
+    {
+      "id": "s08",
+      "title": "DECODIFICAÇÃO",
+      "t0": 66.3,
+      "t1": 74.8
+    },
+    {
+      "id": "s09",
+      "title": "O AVISO",
+      "t0": 74.8,
+      "t1": 90.3
+    },
+    {
+      "id": "s10",
+      "title": "A PERGUNTA",
+      "t0": 90.3,
+      "t1": 102.0
+    }
+  ],
+  "cues": [
+    {
+      "id": "S01A",
+      "scene": "s01",
+      "t0": 0.35,
+      "speech_end": 4.47,
+      "t1": 4.92,
+      "text": "E se, numa manhã qualquer, uma nave alienígena parasse sobre a Terra?",
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " numa",
+          "start": 0.0,
+          "end": 0.5
+        },
+        {
+          "word": " manhã",
+          "start": 0.5,
+          "end": 1.22
+        },
+        {
+          "word": " qualquer",
+          "start": 1.22,
+          "end": 1.54
+        },
+        {
+          "word": " uma",
+          "start": 1.54,
+          "end": 2.08
+        },
+        {
+          "word": " nave",
+          "start": 2.08,
+          "end": 2.4
+        },
+        {
+          "word": " alienígena",
+          "start": 2.4,
+          "end": 3.02
+        },
+        {
+          "word": " parasse",
+          "start": 3.02,
+          "end": 3.38
+        },
+        {
+          "word": " sobre",
+          "start": 3.38,
+          "end": 3.66
+        },
+        {
+          "word": " a",
+          "start": 3.66,
+          "end": 3.8
+        },
+        {
+          "word": " terra?",
+          "start": 3.8,
+          "end": 4.06
+        }
+      ]
+    },
+    {
+      "id": "S01B",
+      "scene": "s01",
+      "t0": 6.4,
+      "speech_end": 7.64,
+      "t1": 8.25,
+      "text": "Do tamanho do Brasil.",
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " do",
+          "start": 0.0,
+          "end": 0.18
+        },
+        {
+          "word": " tamanho",
+          "start": 0.18,
+          "end": 0.48
+        },
+        {
+          "word": " do",
+          "start": 0.48,
+          "end": 0.78
+        },
+        {
+          "word": " Brasil.",
+          "start": 0.78,
+          "end": 0.98
+        }
+      ]
+    },
+    {
+      "id": "S01C",
+      "scene": "s01",
+      "t0": 8.3,
+      "speech_end": 11.4,
+      "t1": 11.85,
+      "text": "A trinta e seis mil quilômetros, parada sobre o mesmo ponto.",
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " há",
+          "start": 0.0,
+          "end": 0.12
+        },
+        {
+          "word": " 36",
+          "start": 0.12,
+          "end": 0.48
+        },
+        {
+          "word": " mil",
+          "start": 0.48,
+          "end": 0.84
+        },
+        {
+          "word": " quilômetros,",
+          "start": 0.84,
+          "end": 1.4
+        },
+        {
+          "word": " parada",
+          "start": 1.74,
+          "end": 2.1
+        },
+        {
+          "word": " sobre",
+          "start": 2.1,
+          "end": 2.32
+        },
+        {
+          "word": " o",
+          "start": 2.32,
+          "end": 2.4
+        },
+        {
+          "word": " mesmo",
+          "start": 2.4,
+          "end": 2.66
+        },
+        {
+          "word": " ponto.",
+          "start": 2.66,
+          "end": 3.02
+        }
+      ]
+    },
+    {
+      "id": "S02A",
+      "scene": "s02",
+      "t0": 11.894106,
+      "speech_end": 15.324106,
+      "t1": 15.574756,
+      "text": "Em minutos, a imagem corre por seis bilhões de conectados.",
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " em",
+          "start": 0.0,
+          "end": 0.14
+        },
+        {
+          "word": " minutos,",
+          "start": 0.14,
+          "end": 0.48
+        },
+        {
+          "word": " a",
+          "start": 0.86,
+          "end": 0.94
+        },
+        {
+          "word": " imagem",
+          "start": 0.94,
+          "end": 1.24
+        },
+        {
+          "word": " corre",
+          "start": 1.24,
+          "end": 1.6
+        },
+        {
+          "word": " por",
+          "start": 1.6,
+          "end": 1.86
+        },
+        {
+          "word": " 6",
+          "start": 1.86,
+          "end": 2.1
+        },
+        {
+          "word": " bilhões",
+          "start": 2.1,
+          "end": 2.6
+        },
+        {
+          "word": " de",
+          "start": 2.6,
+          "end": 2.74
+        },
+        {
+          "word": " conectados.",
+          "start": 2.74,
+          "end": 3.34
+        }
+      ]
+    },
+    {
+      "id": "S02B",
+      "scene": "s02",
+      "t0": 15.614756,
+      "speech_end": 21.424756,
+      "t1": 21.874756,
+      "text": "De Lagos a São Paulo, o mesmo céu: mais de dez Luas enfileiradas. E nenhum som.",
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " de",
+          "start": 0.0,
+          "end": 0.18
+        },
+        {
+          "word": " Lagos",
+          "start": 0.18,
+          "end": 0.58
+        },
+        {
+          "word": " a",
+          "start": 0.58,
+          "end": 0.66
+        },
+        {
+          "word": " São",
+          "start": 0.66,
+          "end": 0.82
+        },
+        {
+          "word": " Paulo,",
+          "start": 0.82,
+          "end": 1.16
+        },
+        {
+          "word": " o",
+          "start": 1.4,
+          "end": 1.52
+        },
+        {
+          "word": " mesmo",
+          "start": 1.52,
+          "end": 1.72
+        },
+        {
+          "word": " céu,",
+          "start": 1.72,
+          "end": 2.1
+        },
+        {
+          "word": " mais",
+          "start": 2.4,
+          "end": 2.58
+        },
+        {
+          "word": " de",
+          "start": 2.58,
+          "end": 2.76
+        },
+        {
+          "word": " 10",
+          "start": 2.76,
+          "end": 2.96
+        },
+        {
+          "word": " luas",
+          "start": 2.96,
+          "end": 3.38
+        },
+        {
+          "word": " enfileiradas.",
+          "start": 3.38,
+          "end": 4.06
+        },
+        {
+          "word": " E",
+          "start": 4.92,
+          "end": 5.14
+        },
+        {
+          "word": " nenhum",
+          "start": 5.14,
+          "end": 5.4
+        },
+        {
+          "word": " som.",
+          "start": 5.4,
+          "end": 5.72
+        }
+      ]
+    },
+    {
+      "id": "S03A",
+      "scene": "s03",
+      "t0": 21.918862,
+      "speech_end": 24.198862,
+      "t1": 24.449512,
+      "text": "Especialistas arriscam três respostas.",
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " especialistas",
+          "start": 0.0,
+          "end": 0.78
+        },
+        {
+          "word": " arriscam",
+          "start": 0.78,
+          "end": 1.34
+        },
+        {
+          "word": " três",
+          "start": 1.34,
+          "end": 1.58
+        },
+        {
+          "word": " respostas.",
+          "start": 1.58,
+          "end": 2.24
+        }
+      ]
+    },
+    {
+      "id": "S03B",
+      "scene": "s03",
+      "t0": 24.489512,
+      "speech_end": 27.399512,
+      "t1": 27.849512,
+      "text": "Contato, invasão, ou só observação?",
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " contato,",
+          "start": 0.0,
+          "end": 0.62
+        },
+        {
+          "word": " invasão",
+          "start": 0.9,
+          "end": 1.44
+        },
+        {
+          "word": " ou",
+          "start": 1.44,
+          "end": 1.94
+        },
+        {
+          "word": " só",
+          "start": 1.94,
+          "end": 2.16
+        },
+        {
+          "word": " observação.",
+          "start": 2.16,
+          "end": 2.88
+        }
+      ]
+    },
+    {
+      "id": "S04A",
+      "scene": "s04",
+      "t0": 27.893618,
+      "speech_end": 30.363618,
+      "t1": 30.614268,
+      "text": "Governos e exércitos entram em alerta máximo.",
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " governos",
+          "start": 0.0,
+          "end": 0.6
+        },
+        {
+          "word": " e",
+          "start": 0.6,
+          "end": 0.68
+        },
+        {
+          "word": " exércitos",
+          "start": 0.68,
+          "end": 1.22
+        },
+        {
+          "word": " entram",
+          "start": 1.22,
+          "end": 1.54
+        },
+        {
+          "word": " em",
+          "start": 1.54,
+          "end": 1.68
+        },
+        {
+          "word": " alerta",
+          "start": 1.68,
+          "end": 2.08
+        },
+        {
+          "word": " máximo.",
+          "start": 2.08,
+          "end": 2.3
+        }
+      ]
+    },
+    {
+      "id": "S04B",
+      "scene": "s04",
+      "t0": 30.654268,
+      "speech_end": 35.824268,
+      "t1": 36.274268,
+      "text": "Existe um protocolo, mas é um acordo de cientistas, e fala em sinais, não em naves.",
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " existe",
+          "start": 0.0,
+          "end": 0.3
+        },
+        {
+          "word": " um",
+          "start": 0.3,
+          "end": 0.5
+        },
+        {
+          "word": " protocolo,",
+          "start": 0.5,
+          "end": 1.3
+        },
+        {
+          "word": " mas",
+          "start": 1.3,
+          "end": 1.5
+        },
+        {
+          "word": " é",
+          "start": 1.5,
+          "end": 1.64
+        },
+        {
+          "word": " um",
+          "start": 1.64,
+          "end": 1.72
+        },
+        {
+          "word": " acordo",
+          "start": 1.72,
+          "end": 2.04
+        },
+        {
+          "word": " de",
+          "start": 2.04,
+          "end": 2.22
+        },
+        {
+          "word": " cientistas,",
+          "start": 2.22,
+          "end": 2.88
+        },
+        {
+          "word": " e",
+          "start": 3.2,
+          "end": 3.28
+        },
+        {
+          "word": " falem",
+          "start": 3.28,
+          "end": 3.64
+        },
+        {
+          "word": " sinais,",
+          "start": 3.64,
+          "end": 4.14
+        },
+        {
+          "word": " não",
+          "start": 4.32,
+          "end": 4.56
+        },
+        {
+          "word": " em",
+          "start": 4.56,
+          "end": 4.74
+        },
+        {
+          "word": " naves.",
+          "start": 4.74,
+          "end": 5.04
+        }
+      ]
+    },
+    {
+      "id": "S05A",
+      "scene": "s05",
+      "t0": 36.318374,
+      "speech_end": 37.668374,
+      "t1": 38.168374,
+      "text": "E a nave não faz nada.",
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " a",
+          "start": 0.0,
+          "end": 0.16
+        },
+        {
+          "word": " nave",
+          "start": 0.16,
+          "end": 0.48
+        },
+        {
+          "word": " não",
+          "start": 0.48,
+          "end": 0.7
+        },
+        {
+          "word": " faz",
+          "start": 0.7,
+          "end": 0.96
+        },
+        {
+          "word": " nada.",
+          "start": 0.96,
+          "end": 1.2
+        }
+      ]
+    },
+    {
+      "id": "S05B",
+      "scene": "s05",
+      "t0": 38.218374,
+      "speech_end": 41.288374,
+      "t1": 41.738374,
+      "text": "Nenhum sinal. Nada muda nas marés.",
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " nenhum",
+          "start": 0.0,
+          "end": 0.34
+        },
+        {
+          "word": " sinal.",
+          "start": 0.34,
+          "end": 0.8
+        },
+        {
+          "word": " Nada",
+          "start": 1.72,
+          "end": 2.0
+        },
+        {
+          "word": " muda",
+          "start": 2.0,
+          "end": 2.46
+        },
+        {
+          "word": " nas",
+          "start": 2.46,
+          "end": 2.58
+        },
+        {
+          "word": " mares.",
+          "start": 2.58,
+          "end": 2.92
+        }
+      ]
+    },
+    {
+      "id": "S05C",
+      "scene": "s05",
+      "t0": 41.838374,
+      "speech_end": 43.958374,
+      "t1": 44.408374,
+      "text": "Dia um. Dia nove.",
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " dia",
+          "start": 0.0,
+          "end": 0.26
+        },
+        {
+          "word": " 1,",
+          "start": 0.26,
+          "end": 0.52
+        },
+        {
+          "word": " dia",
+          "start": 1.24,
+          "end": 1.68
+        },
+        {
+          "word": " 9.",
+          "start": 1.68,
+          "end": 1.98
+        }
+      ]
+    },
+    {
+      "id": "S05D",
+      "scene": "s05",
+      "t0": 44.508374,
+      "speech_end": 46.528374,
+      "t1": 46.978374,
+      "text": "O silêncio assusta mais que um ataque.",
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " o",
+          "start": 0.0,
+          "end": 0.1
+        },
+        {
+          "word": " silêncio",
+          "start": 0.1,
+          "end": 0.58
+        },
+        {
+          "word": " assusta",
+          "start": 0.58,
+          "end": 0.98
+        },
+        {
+          "word": " mais",
+          "start": 0.98,
+          "end": 1.26
+        },
+        {
+          "word": " que",
+          "start": 1.26,
+          "end": 1.44
+        },
+        {
+          "word": " um",
+          "start": 1.44,
+          "end": 1.58
+        },
+        {
+          "word": " ataque.",
+          "start": 1.58,
+          "end": 1.88
+        }
+      ]
+    },
+    {
+      "id": "S06A",
+      "scene": "s06",
+      "t0": 47.02248,
+      "speech_end": 49.65248,
+      "t1": 49.90313,
+      "text": "As bolsas despencam, e o pregão é suspenso.",
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " as",
+          "start": 0.0,
+          "end": 0.18
+        },
+        {
+          "word": " bolsas",
+          "start": 0.18,
+          "end": 0.58
+        },
+        {
+          "word": " despencam,",
+          "start": 0.58,
+          "end": 1.12
+        },
+        {
+          "word": " e",
+          "start": 1.46,
+          "end": 1.54
+        },
+        {
+          "word": " o",
+          "start": 1.54,
+          "end": 1.6
+        },
+        {
+          "word": " pregão",
+          "start": 1.6,
+          "end": 2.0
+        },
+        {
+          "word": " é",
+          "start": 2.0,
+          "end": 2.08
+        },
+        {
+          "word": " suspenso.",
+          "start": 2.08,
+          "end": 2.66
+        }
+      ]
+    },
+    {
+      "id": "S06B",
+      "scene": "s06",
+      "t0": 49.94313,
+      "speech_end": 52.18313,
+      "t1": 52.43378,
+      "text": "Mercados esvaziam, templos lotam.",
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " mercados",
+          "start": 0.0,
+          "end": 0.6
+        },
+        {
+          "word": " esvaziam,",
+          "start": 0.6,
+          "end": 1.2
+        },
+        {
+          "word": " templos",
+          "start": 1.46,
+          "end": 1.92
+        },
+        {
+          "word": " lotam.",
+          "start": 1.92,
+          "end": 2.26
+        }
+      ]
+    },
+    {
+      "id": "S06C",
+      "scene": "s06",
+      "t0": 52.47378,
+      "speech_end": 56.15378,
+      "t1": 56.60378,
+      "text": "Mas uma pesquisa sugere: a maioria dos fiéis não teme perder a fé.",
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " mais",
+          "start": 0.0,
+          "end": 0.2
+        },
+        {
+          "word": " uma",
+          "start": 0.2,
+          "end": 0.34
+        },
+        {
+          "word": " pesquisa",
+          "start": 0.34,
+          "end": 0.84
+        },
+        {
+          "word": " sugere,",
+          "start": 0.84,
+          "end": 1.32
+        },
+        {
+          "word": " a",
+          "start": 1.54,
+          "end": 1.64
+        },
+        {
+          "word": " maioria",
+          "start": 1.64,
+          "end": 1.88
+        },
+        {
+          "word": " dos",
+          "start": 1.88,
+          "end": 2.16
+        },
+        {
+          "word": " fiéis",
+          "start": 2.16,
+          "end": 2.54
+        },
+        {
+          "word": " não",
+          "start": 2.54,
+          "end": 2.66
+        },
+        {
+          "word": " temer",
+          "start": 2.66,
+          "end": 3.0
+        },
+        {
+          "word": " perder",
+          "start": 3.0,
+          "end": 3.28
+        },
+        {
+          "word": " a",
+          "start": 3.28,
+          "end": 3.46
+        },
+        {
+          "word": " fé.",
+          "start": 3.46,
+          "end": 3.64
+        }
+      ]
+    },
+    {
+      "id": "S07A",
+      "scene": "s07",
+      "t0": 56.647886,
+      "speech_end": 59.227886,
+      "t1": 59.478537,
+      "text": "No décimo primeiro dia, vem um pulso da nave.",
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " no",
+          "start": 0.0,
+          "end": 0.16
+        },
+        {
+          "word": " décimo",
+          "start": 0.16,
+          "end": 0.58
+        },
+        {
+          "word": " primeiro",
+          "start": 0.58,
+          "end": 0.86
+        },
+        {
+          "word": " dia,",
+          "start": 0.86,
+          "end": 1.24
+        },
+        {
+          "word": " vem",
+          "start": 1.52,
+          "end": 1.72
+        },
+        {
+          "word": " um",
+          "start": 1.72,
+          "end": 1.86
+        },
+        {
+          "word": " pulso",
+          "start": 1.86,
+          "end": 2.16
+        },
+        {
+          "word": " da",
+          "start": 2.16,
+          "end": 2.28
+        },
+        {
+          "word": " nave.",
+          "start": 2.28,
+          "end": 2.52
+        }
+      ]
+    },
+    {
+      "id": "S07B",
+      "scene": "s07",
+      "t0": 59.518537,
+      "speech_end": 62.828537,
+      "t1": 63.079187,
+      "text": "Dois, três, cinco, sete, onze.",
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " 2,",
+          "start": 0.0,
+          "end": 0.24
+        },
+        {
+          "word": " 3,",
+          "start": 0.58,
+          "end": 0.98
+        },
+        {
+          "word": " 5,",
+          "start": 1.36,
+          "end": 1.8
+        },
+        {
+          "word": " 7,",
+          "start": 2.08,
+          "end": 2.52
+        },
+        {
+          "word": " 11.",
+          "start": 2.9,
+          "end": 3.18
+        }
+      ]
+    },
+    {
+      "id": "S07C",
+      "scene": "s07",
+      "t0": 63.119187,
+      "speech_end": 66.099187,
+      "t1": 66.549187,
+      "text": "Números primos. Alguém está contando.",
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " números",
+          "start": 0.0,
+          "end": 0.4
+        },
+        {
+          "word": " primos.",
+          "start": 0.4,
+          "end": 1.1
+        },
+        {
+          "word": " Alguém",
+          "start": 1.78,
+          "end": 2.22
+        },
+        {
+          "word": " está",
+          "start": 2.22,
+          "end": 2.42
+        },
+        {
+          "word": " contando.",
+          "start": 2.42,
+          "end": 2.96
+        }
+      ]
+    },
+    {
+      "id": "S08A",
+      "scene": "s08",
+      "t0": 66.593293,
+      "speech_end": 68.903293,
+      "t1": 69.153943,
+      "text": "Os dados formam uma grade de números primos.",
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " os",
+          "start": 0.0,
+          "end": 0.16
+        },
+        {
+          "word": " dados",
+          "start": 0.16,
+          "end": 0.4
+        },
+        {
+          "word": " formam",
+          "start": 0.4,
+          "end": 0.86
+        },
+        {
+          "word": " uma",
+          "start": 0.86,
+          "end": 1.02
+        },
+        {
+          "word": " grade",
+          "start": 1.02,
+          "end": 1.28
+        },
+        {
+          "word": " de",
+          "start": 1.28,
+          "end": 1.48
+        },
+        {
+          "word": " números",
+          "start": 1.48,
+          "end": 1.78
+        },
+        {
+          "word": " primos.",
+          "start": 1.78,
+          "end": 2.3
+        }
+      ]
+    },
+    {
+      "id": "S08B",
+      "scene": "s08",
+      "t0": 69.193943,
+      "speech_end": 70.963943,
+      "t1": 71.214593,
+      "text": "Só doze por cento é traduzido.",
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " só",
+          "start": 0.0,
+          "end": 0.2
+        },
+        {
+          "word": " 12",
+          "start": 0.2,
+          "end": 0.54
+        },
+        {
+          "word": "%",
+          "start": 0.54,
+          "end": 0.96
+        },
+        {
+          "word": " é",
+          "start": 0.96,
+          "end": 1.24
+        },
+        {
+          "word": " traduzido.",
+          "start": 1.24,
+          "end": 1.76
+        }
+      ]
+    },
+    {
+      "id": "S08C",
+      "scene": "s08",
+      "t0": 71.254593,
+      "speech_end": 74.394593,
+      "t1": 74.844593,
+      "text": "Mas há um gráfico. E nós o conhecemos.",
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " mais",
+          "start": 0.0,
+          "end": 0.24
+        },
+        {
+          "word": " a",
+          "start": 0.24,
+          "end": 0.38
+        },
+        {
+          "word": " um",
+          "start": 0.38,
+          "end": 0.48
+        },
+        {
+          "word": " gráfico.",
+          "start": 0.48,
+          "end": 1.52
+        },
+        {
+          "word": " E",
+          "start": 1.76,
+          "end": 2.0
+        },
+        {
+          "word": " nós",
+          "start": 2.0,
+          "end": 2.24
+        },
+        {
+          "word": " o",
+          "start": 2.24,
+          "end": 2.4
+        },
+        {
+          "word": " conhecemos.",
+          "start": 2.4,
+          "end": 2.96
+        }
+      ]
+    },
+    {
+      "id": "S09A",
+      "scene": "s09",
+      "t0": 75.094593,
+      "speech_end": 78.914593,
+      "t1": 79.165244,
+      "text": "É o ar da Terra, lido de fora, como o Webb já lê outros mundos.",
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " é",
+          "start": 0.0,
+          "end": 0.1
+        },
+        {
+          "word": " o",
+          "start": 0.1,
+          "end": 0.22
+        },
+        {
+          "word": " ar",
+          "start": 0.22,
+          "end": 0.36
+        },
+        {
+          "word": " da",
+          "start": 0.36,
+          "end": 0.48
+        },
+        {
+          "word": " terra,",
+          "start": 0.48,
+          "end": 0.84
+        },
+        {
+          "word": " lido",
+          "start": 1.14,
+          "end": 1.36
+        },
+        {
+          "word": " de",
+          "start": 1.36,
+          "end": 1.46
+        },
+        {
+          "word": " fora,",
+          "start": 1.46,
+          "end": 1.78
+        },
+        {
+          "word": " como",
+          "start": 2.08,
+          "end": 2.34
+        },
+        {
+          "word": " o",
+          "start": 2.34,
+          "end": 2.5
+        },
+        {
+          "word": " Webb",
+          "start": 2.5,
+          "end": 2.68
+        },
+        {
+          "word": " já",
+          "start": 2.68,
+          "end": 2.88
+        },
+        {
+          "word": " leu",
+          "start": 2.88,
+          "end": 3.1
+        },
+        {
+          "word": " outros",
+          "start": 3.1,
+          "end": 3.36
+        },
+        {
+          "word": " mundos.",
+          "start": 3.36,
+          "end": 3.82
+        }
+      ]
+    },
+    {
+      "id": "S09B",
+      "scene": "s09",
+      "t0": 79.205244,
+      "speech_end": 83.215244,
+      "t1": 83.465894,
+      "text": "De cerca de duzentas e oitenta partes por milhão para quatrocentas e vinte e sete.",
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " de",
+          "start": 0.0,
+          "end": 0.18
+        },
+        {
+          "word": " cerca",
+          "start": 0.18,
+          "end": 0.46
+        },
+        {
+          "word": " de",
+          "start": 0.46,
+          "end": 0.66
+        },
+        {
+          "word": " 280",
+          "start": 0.66,
+          "end": 1.2
+        },
+        {
+          "word": " partes",
+          "start": 1.2,
+          "end": 1.82
+        },
+        {
+          "word": " por",
+          "start": 1.82,
+          "end": 2.1
+        },
+        {
+          "word": " milhão",
+          "start": 2.1,
+          "end": 2.46
+        },
+        {
+          "word": " para",
+          "start": 2.46,
+          "end": 2.6
+        },
+        {
+          "word": " 427.",
+          "start": 2.6,
+          "end": 3.54
+        }
+      ]
+    },
+    {
+      "id": "S09C",
+      "scene": "s09",
+      "t0": 83.505894,
+      "speech_end": 86.515894,
+      "t1": 86.965894,
+      "text": "Mas a curva continua, cruza uma linha, e acaba.",
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " mais",
+          "start": 0.0,
+          "end": 0.22
+        },
+        {
+          "word": " a",
+          "start": 0.22,
+          "end": 0.38
+        },
+        {
+          "word": " curva",
+          "start": 0.38,
+          "end": 0.66
+        },
+        {
+          "word": " continua,",
+          "start": 0.66,
+          "end": 1.14
+        },
+        {
+          "word": " cruza",
+          "start": 1.48,
+          "end": 1.78
+        },
+        {
+          "word": " uma",
+          "start": 1.78,
+          "end": 1.92
+        },
+        {
+          "word": " linha",
+          "start": 1.92,
+          "end": 2.22
+        },
+        {
+          "word": " e",
+          "start": 2.22,
+          "end": 2.58
+        },
+        {
+          "word": " acaba.",
+          "start": 2.58,
+          "end": 2.8
+        }
+      ]
+    },
+    {
+      "id": "S09D",
+      "scene": "s09",
+      "t0": 87.465894,
+      "speech_end": 90.315894,
+      "t1": 90.765894,
+      "text": "Não era um ataque. Era um aviso.",
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " não",
+          "start": 0.0,
+          "end": 0.22
+        },
+        {
+          "word": " era",
+          "start": 0.22,
+          "end": 0.52
+        },
+        {
+          "word": " um",
+          "start": 0.52,
+          "end": 0.64
+        },
+        {
+          "word": " ataque,",
+          "start": 0.64,
+          "end": 1.08
+        },
+        {
+          "word": " era",
+          "start": 1.72,
+          "end": 2.26
+        },
+        {
+          "word": " um",
+          "start": 2.26,
+          "end": 2.42
+        },
+        {
+          "word": " aviso.",
+          "start": 2.42,
+          "end": 2.82
+        }
+      ]
+    },
+    {
+      "id": "S10A",
+      "scene": "s10",
+      "t0": 90.81,
+      "speech_end": 94.05,
+      "t1": 94.5,
+      "text": "Eles cruzaram as estrelas para mostrar uma curva que já medimos.",
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " eles",
+          "start": 0.0,
+          "end": 0.16
+        },
+        {
+          "word": " cruzaram",
+          "start": 0.16,
+          "end": 0.7
+        },
+        {
+          "word": " as",
+          "start": 0.7,
+          "end": 0.84
+        },
+        {
+          "word": " estrelas",
+          "start": 0.84,
+          "end": 1.3
+        },
+        {
+          "word": " para",
+          "start": 1.3,
+          "end": 1.48
+        },
+        {
+          "word": " mostrar",
+          "start": 1.48,
+          "end": 1.8
+        },
+        {
+          "word": " uma",
+          "start": 1.8,
+          "end": 2.0
+        },
+        {
+          "word": " curva",
+          "start": 2.0,
+          "end": 2.42
+        },
+        {
+          "word": " que",
+          "start": 2.42,
+          "end": 2.54
+        },
+        {
+          "word": " já",
+          "start": 2.54,
+          "end": 2.7
+        },
+        {
+          "word": " medimos.",
+          "start": 2.7,
+          "end": 3.12
+        }
+      ]
+    },
+    {
+      "id": "S10B",
+      "scene": "s10",
+      "t0": 94.8,
+      "speech_end": 97.71,
+      "t1": 98.16,
+      "text": "Se o aviso viesse do céu, você escutaria?",
+      "display": "question",
+      "words": [
+        {
+          "word": " o",
+          "start": 0.0,
+          "end": 0.26
+        },
+        {
+          "word": " aviso",
+          "start": 0.26,
+          "end": 0.7
+        },
+        {
+          "word": " viesse",
+          "start": 0.7,
+          "end": 1.2
+        },
+        {
+          "word": " do",
+          "start": 1.2,
+          "end": 1.28
+        },
+        {
+          "word": " céu,",
+          "start": 1.28,
+          "end": 1.56
+        },
+        {
+          "word": " você",
+          "start": 1.96,
+          "end": 2.24
+        },
+        {
+          "word": " escutaria?",
+          "start": 2.24,
+          "end": 2.78
+        }
+      ]
+    }
+  ],
+  "outro": {
+    "enabled": true,
+    "duration": 3,
+    "t0": 99.0,
+    "question": "Se o aviso viesse do céu, você escutaria?"
+  },
+  "outro_plan": {
+    "enabled": true,
+    "total": 102,
+    "duration": 3,
+    "k": 1,
+    "t0": 99,
+    "shift": 0,
+    "shiftCap": 0.1500000000000002,
+    "narrativeEnd": 99,
+    "lock": 100,
+    "signatureAt": 99.35,
+    "popAt": 100.62,
+    "glintAt": 101.48,
+    "end": 102,
+    "warnings": []
+  },
+  "tempo": {
+    "bpm": 120,
+    "beat": 0.5,
+    "grid_zero": 6.3,
+    "sting_start": 4.8,
+    "sting_end": 6.3
+  },
+  "asr_words_present": true
+}

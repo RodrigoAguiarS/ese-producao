@@ -1,0 +1,42 @@
+A Última Chama de Eldoria — Capítulo 7: O Nome de Aurin
+Canal E SE...? · série original · estilo 16-bit Pixel RPG (pixel-rpg)
+
+Criado nesta produção, em código (src/, tools/):
+  - direção e roteiro;
+  - cenários: a colina das ruínas ao amanhecer com Vau-do-Ferro sem fumaça, o degrau do templo, a parede do friso, o interior do templo
+    visto de cima, a escada em corte lateral, a cripta, e a memória de mil anos (o Avesso de cabeça para baixo, as montanhas do norte, o pico);
+  - Aurin (desenho aprovado pelo usuário no storyboard), a estátua do monumento, a espada antes da brasa, a tabela desbotada da memória,
+    a linha da fronteira e a primeira Chama;
+  - interface: título, mensagem, caixas de Ignira e de Aurin;
+  - animação, partitura e efeitos sonoros.
+  Nenhum asset, personagem, interface, fonte, melodia ou efeito de jogo existente.
+Personagens, paleta, fonte de pixels e interface da série: referência criada nos Capítulos 1–6 (src/serie/px.js, font.js, ui.js, chars.js,
+  sheet.js, grupo.js, sheet2.js, ceu.js, sheet3.js, muralha.js, sheet4.js, avesso.js, sheet5.js, coroa.js, sheet6.js), usadas sem alteração.
+  Acréscimos deste capítulo em src/serie/aurin.js e src/serie/sheet7.js.
+Música e efeitos: síntese própria (pulso, triângulo de 4 bits, ruído LFSR, sino e caixa de música de tabela de onda, eco):
+  - tools/chip.py: primitivas da série;
+  - tools/make_audio.py: partitura deste capítulo. "A canção que vira uma nota", em fá dórico, sobre o Motivo da Chama da série (BÍBLIA §7).
+
+Vozes: Microsoft Edge TTS via edge-tts (serviço online). Uso sujeito aos termos do serviço Microsoft; ferramenta compartilhada
+  G:/ese-producao/tools/voz.py.
+  Narrador: pt-BR-AntonioNeural · Kael: en-US-BrianMultilingualNeural (lendo pt-BR) · Iros: it-IT-GiuseppeMultilingualNeural (lendo pt-BR)
+  · Nara: pt-BR-ThalitaMultilingualNeural · Thessa: pt-BR-FranciscaNeural · Ignira: pt-BR-FranciscaNeural (−15 %, −8 Hz).
+  Aurin não tem voz (falas só de texto).
+Reconhecimento de fala (verificação): faster-whisper, modelo "small" (MIT).
+
+Vinheta oficial E SE...?: componente do canal (core/branding/ese-outro), usado sem alteração.
+  Logotipo E SE...? — material do canal.
+  Barlow Condensed SemiBold — SIL Open Font License 1.1 (core/branding/ese-outro/fonts), usada pela vinheta para a pergunta final.
+  Assinatura sonora — síntese própria do canal (ese_outro_audio.py).
+
+Ferramentas: Lemo-Opuscar (core/render: servidor, still, events, readcheck, video, page; branding/ese-outro/tools/plan.mjs) usado somente
+  para leitura; Playwright/Chromium; FFmpeg; Python (numpy, scipy, soundfile, Pillow, edge-tts, faster-whisper); Node.
+
+Fatos científicos: nenhum (exceção do usuário para a série; ver FACTS.md). Eldoria, o Avesso, Aurin e a Chama são fictícios.
+Thumbnail: não gerado (o usuário adiciona thumbnail.png).
+
+Referências de direção (só gramática; nada copiado):
+  - a sequência da memória de Ellie em Up (Pixar, 2009): uma vida contada sem falas e o detalhe material que sobra;
+  - a caverna dos ancestrais em Moana (Disney, 2016): a verdade sobre a origem descoberta sob a terra, presente e passado no mesmo espaço.
+
+O responsável pela publicação responde pelos materiais usados no vídeo.

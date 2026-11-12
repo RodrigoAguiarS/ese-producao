@@ -1,0 +1,172 @@
+[
+  {
+    "id": "S01A",
+    "expected": "Em fevereiro de 2025, um asteroide do tamanho de um prédio chegou a ter 3% de chance de atingir a Terra em 2032.",
+    "heard": "Em fevereiro de 2025, um asteroide do tamanho de um prédio chegou a ter 3% de chance de atingir a terra em 2032.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "21ff283b4a4b25238aae0743dcb657a1a567720c6f621d5bdf7c6f40702527db"
+  },
+  {
+    "id": "S02A",
+    "expected": "Dias depois, novas medições descartaram o impacto. Mas e se não descartassem?",
+    "heard": "dias depois, novas medições descartaram o impacto. Mas e se não descartassem?",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "dbc73a9d48ff3d1c5e4166f7d2946208d51eb6d8a8de92720bbd8f39d3474ea5"
+  },
+  {
+    "id": "S03A",
+    "expected": "No cinema, a saída é explodir a rocha. Mas, sem tempo para se espalhar, os pedaços ainda podem atingir a Terra.",
+    "heard": "No cinema, a saída é explodir a rocha. Mas, sem tempo para se espalhar, os pedaços ainda podem atingir a terra.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "799a6827141a43bf38ceaf8f05b1cc539b6276a1c792c69fe3d425a5740f0ed2"
+  },
+  {
+    "id": "S04A",
+    "expected": "A estratégia preferida é outra: não destruir, desviar.",
+    "heard": "A estratégia preferida é outra, não destruir, desviar.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "fbcc0c3fe02de98262482071d8639d8e79ee1a4597240941ddcc39079b835d8c"
+  },
+  {
+    "id": "S04B",
+    "expected": "Um empurrão pequeno, dado cedo.",
+    "heard": "um empurrão pequeno, dado cedo.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "735c5fb2718ba4697a37896bd41ad0765583aa227e06dbab7292e74974c8f9fc"
+  },
+  {
+    "id": "S05A",
+    "expected": "Numa estimativa simples, o desvio vale cerca de três vezes a mudança de velocidade, vezes o tempo até o encontro.",
+    "heard": "Numa estimativa simples, o desvio vale cerca de três vezes a mudança de velocidade, vezes o tempo até o encontro.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "be1df8a474959675aabb195b22c46b1e17b3247858b6322f11f295e6a19be9a4"
+  },
+  {
+    "id": "S06A",
+    "expected": "Em 2022, a NASA testou o empurrão. A sonda DART, de quase 600 quilos, acertou Dimorphos a 6 quilômetros por segundo.",
+    "heard": "Em 2022, a NASA testou o empurrão. A SONDA DART, de quase 600 quilos, acertou Dimorphos a 6 quilômetros por segundo.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "aa6f2dc65bf165c31db477441d3653a1b549410410bb9e98879ab3579fa1cdbf"
+  },
+  {
+    "id": "S06B",
+    "expected": "Uma pequena lua de asteroide, com uns 150 metros, que nunca ameaçou a Terra.",
+    "heard": "uma pequena lua de asteroide, com 150 metros, que nunca ameaçou a Terra.",
+    "similarity": 0.9743589743589743,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "870c8adb5f90ce7a9ef098534f6764f457a34ad129d05ae2fdc4b2eb87a8b322"
+  },
+  {
+    "id": "S07A",
+    "expected": "Medido: a órbita dela encurtou 33 minutos. E os detritos lançados multiplicaram o empurrão de duas a cinco vezes.",
+    "heard": "Medido, a órbita dela encurtou 33 minutos, e os detritos lançados multiplicaram empurrão de duas a cinco vezes",
+    "similarity": 0.994535519125683,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "192c2b97be4ba5c7641286014b1e72779ff5ef4b0ac5bc8e682354b14b658884"
+  },
+  {
+    "id": "S08A",
+    "expected": "Agora, a hipótese: o mesmo golpe, num asteroide assim, com 10 anos de aviso. O desvio seria de uns 2.500 quilômetros.",
+    "heard": "Agora, a hipótese, o mesmo golpe, num asteroide assim, com 10 anos de aviso. O desvio seria de uns 2.500 quilômetros.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "63e2b5cd45f85988ef0a3b3c741ab05e5b9e41990ee72f0cf89e6c58aee193d2"
+  },
+  {
+    "id": "S08B",
+    "expected": "Para errar a Terra com folga, seriam uns 13 mil. Precisaríamos de várias naves, ou de décadas.",
+    "heard": "para errar a terra com folga. Seriam uns 13 mil precisaríamos de várias naves ou de décadas.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "5f560008167546265362a1e66638983c05dbcf72ec4316bc4f7a89f464ee8a6c"
+  },
+  {
+    "id": "S09A",
+    "expected": "E o tamanho pesa ao cubo: dez vezes mais largo, mil vezes mais massa. O mesmo golpe rende mil vezes menos.",
+    "heard": "e o tamanho pés ao cubo, dez vezes mais largo, mil vezes mais massa. O mesmo golpe rende mil vezes menos.",
+    "similarity": 0.9938650306748467,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "426215fc02347f223d2f6060c305909544991f1b78772e8be73c70dccc54c25e"
+  },
+  {
+    "id": "S10A",
+    "expected": "A composição também conta. Dimorphos é um monte de cascalho solto, e isso ajudou.",
+    "heard": "A composição também conta. Dimorphos é um monte de cascalho solto, e isso ajudou.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "505bef975fc7b3802a17cd836c3cc3168f952031a9bb3519a48d4df1ecb58d59"
+  },
+  {
+    "id": "S10B",
+    "expected": "Numa rocha maciça, a resposta ainda não foi medida.",
+    "heard": "numa rocha maciça, a resposta ainda não foi medida.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "ec760ba80f89a25c879d6d2feca0a6e8b6364eb86fd794cb60387618e1fcb62c"
+  },
+  {
+    "id": "S11A",
+    "expected": "Com anos de aviso, desviar é possível. Com poucos meses, sobrariam opções que só existem em simulação.",
+    "heard": "com anos de aviso, desviar é possível. Com poucos meses, sobrariam opções que só existem em simulação.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "71fd6b260ddb7c42ed301b5d79df59ef03d51e136fffa05b2d72f508bedf8f5d"
+  },
+  {
+    "id": "S11B",
+    "expected": "Por isso, a primeira defesa é um telescópio.",
+    "heard": "Por isso, a primeira defesa é um telescópio",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "f8c4c1472f2b31cc5e3af1b7395e24ecd0122b7fff49b511167cd53caa7f841e"
+  },
+  {
+    "id": "S11C",
+    "expected": "E se o aviso viesse tarde demais?",
+    "heard": "E se o aviso viesse tarde demais?",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "1b38982c813d603c141051ea41690e42c3f68984d1097c7d5c8d5d950b36d1a7"
+  }
+]

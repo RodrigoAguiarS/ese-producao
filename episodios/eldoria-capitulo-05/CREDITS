@@ -1,0 +1,36 @@
+A Última Chama de Eldoria — Capítulo 5: O Primeiro Passo no Avesso
+Canal E SE...? · série original · estilo 16-bit Pixel RPG (pixel-rpg)
+
+Direção, roteiro, desenho de cenários (planície de Pedrarrubra vista de cima, ruínas em dois modos — Eldoria e Avesso —, o Avesso em
+  perspectiva: céu de sangue, vidro negro, árvores mortas, Muralha torcida, geral noturno com a faixa escura do sul), interface (leitura do
+  astrolábio, SEPARAÇÃO, grupo, mensagens), animação, partitura e efeitos sonoros: criados nesta produção, em código (src/, tools/). Nenhum
+  asset, personagem, interface, fonte, melodia ou efeito de jogo existente.
+Personagens, paleta, fonte de pixels e interface da série: referência criada nos Capítulos 1–4 (src/serie/px.js, font.js, ui.js, chars.js,
+  sheet.js, grupo.js, sheet2.js, ceu.js, sheet3.js, muralha.js, sheet4.js), usadas sem alteração; acréscimos deste capítulo em
+  src/serie/avesso.js e src/serie/sheet5.js (Avesso, inversão de paleta com o ouro isento, janela da fenda estável, Rasgado que se levanta
+  do vidro, cúpula dourada, silhueta imóvel, figuras pequenas de frente e de costas, janelas de leitura e SEPARAÇÃO, bota em close).
+Música e efeitos: síntese própria (pulso, triângulo de 4 bits, ruído LFSR, sino e caixa de música de tabela de onda, eco) —
+  tools/chip.py (primitivas da série) e tools/make_audio.py (partitura deste capítulo: música em espelho em dó♯ dórico — motivo, inversão,
+  retrógrado). Motivo da série (BÍBLIA §7), variado.
+
+Vozes: Microsoft Edge TTS via edge-tts (serviço online). Uso sujeito aos termos do serviço Microsoft; ferramenta compartilhada
+  G:/ese-producao/tools/voz.py.
+  Narrador: pt-BR-AntonioNeural · Kael: en-US-BrianMultilingualNeural (lendo pt-BR) · Iros: it-IT-GiuseppeMultilingualNeural (lendo pt-BR)
+  · Nara: pt-BR-ThalitaMultilingualNeural · Thessa e Ignira: pt-BR-FranciscaNeural (Ignira mais grave e lenta, como no Cap. 1).
+Reconhecimento de fala (verificação): faster-whisper, modelo "small" (MIT).
+
+Vinheta oficial E SE...?: componente do canal (core/branding/ese-outro), usado sem alteração.
+  Logotipo E SE...? — material do canal.
+  Barlow Condensed SemiBold — SIL Open Font License 1.1 (core/branding/ese-outro/fonts), usada pela vinheta para a pergunta final.
+  Assinatura sonora — síntese própria do canal (ese_outro_audio.py).
+
+Ferramentas: Lemo-Opuscar (core/render: servidor, still, events, readcheck, video, page; branding/ese-outro/tools/plan.mjs) usado somente
+  para leitura; Playwright/Chromium; FFmpeg; Python (numpy, scipy, soundfile, Pillow, edge-tts, faster-whisper); Node.
+
+Fatos científicos: nenhum (exceção do usuário para a série; ver FACTS.md). O Avesso, as fendas e Eldoria são fictícios.
+Thumbnail: não gerado (o usuário adiciona thumbnail.png).
+
+Referências de direção (só gramática; nada copiado): Orphée (Jean Cocteau, 1950) — o espelho como limiar e a "outra camada" que é o mesmo
+  lugar em ruína; a gramática dos RPGs de console dos anos 1990 com mundo duplo (mesma geografia, paleta e música trocadas).
+
+O responsável pela publicação responde pelos materiais usados no vídeo.

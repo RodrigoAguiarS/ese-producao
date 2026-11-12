@@ -1,0 +1,217 @@
+[
+ {
+  "id": "l01",
+  "text": "No dia seguinte, os quatro seguiram os rastros das fendas.",
+  "critical_terms": [
+   "fendas"
+  ]
+ },
+ {
+  "id": "nara1",
+  "text": "Estas fendas já fecharam.",
+  "voice": "pt-BR-ThalitaMultilingualNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ {
+  "id": "thessa1",
+  "text": "A ruína fica logo adiante.",
+  "voice": "pt-BR-FranciscaNeural",
+  "rate": "-6%",
+  "pitch": "-4Hz",
+  "critical_terms": [
+   "ruína"
+  ]
+ },
+ {
+  "id": "l02",
+  "text": "Entre as ruínas, uma fenda continuava aberta.",
+  "critical_terms": [
+   "fenda"
+  ]
+ },
+ {
+  "id": "iros1",
+  "text": "Esta fenda é diferente.",
+  "voice": "it-IT-GiuseppeMultilingualNeural",
+  "rate": "+12%",
+  "pitch": "+0Hz",
+  "critical_terms": [
+   "fenda"
+  ]
+ },
+ {
+  "id": "iros2",
+  "text": "Ela leva a outra camada do mundo, aqui mesmo.",
+  "voice": "it-IT-GiuseppeMultilingualNeural",
+  "rate": "+12%",
+  "pitch": "+0Hz",
+  "critical_terms": [
+   "camada"
+  ]
+ },
+ {
+  "id": "nara2",
+  "text": "Outra camada?",
+  "voice": "pt-BR-ThalitaMultilingualNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ {
+  "id": "l03",
+  "text": "O poente descia, mas a luz de Ignira mostrou o outro lado.",
+  "critical_terms": [
+   "Ignira"
+  ]
+ },
+ {
+  "id": "ignira1",
+  "text": "Há um mundo do outro lado.",
+  "voice": "pt-BR-FranciscaNeural",
+  "rate": "-15%",
+  "pitch": "-8Hz"
+ },
+ {
+  "id": "kael1",
+  "text": "Vamos descobrir o que está acontecendo.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "rate": "+0%",
+  "pitch": "+4Hz"
+ },
+ {
+  "id": "thessa2",
+  "text": "Eu fico por último.",
+  "voice": "pt-BR-FranciscaNeural",
+  "rate": "-6%",
+  "pitch": "-4Hz"
+ },
+ {
+  "id": "l04",
+  "text": "Do outro lado, o mundo era o mesmo… e completamente outro.",
+  "say": "Do outro lado, o mundo era o mesmo, e completamente outro."
+ },
+ {
+  "id": "ignira2",
+  "text": "Este é o Avesso.",
+  "voice": "pt-BR-FranciscaNeural",
+  "rate": "-15%",
+  "pitch": "-8Hz",
+  "critical_terms": [
+   "Avesso"
+  ]
+ },
+ {
+  "id": "iros3",
+  "text": "Não há vento. Nem estrelas.",
+  "voice": "it-IT-GiuseppeMultilingualNeural",
+  "rate": "+12%",
+  "pitch": "+0Hz"
+ },
+ {
+  "id": "nara3",
+  "text": "Sem folhas. Sem sons.",
+  "voice": "pt-BR-ThalitaMultilingualNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ {
+  "id": "thessa3",
+  "text": "Aquela é a minha muralha… torcida.",
+  "voice": "pt-BR-FranciscaNeural",
+  "rate": "-6%",
+  "pitch": "-4Hz",
+  "critical_terms": [
+   "muralha"
+  ]
+ },
+ {
+  "id": "l05",
+  "text": "Então, os espectros se levantaram do chão.",
+  "critical_terms": [
+   "espectros"
+  ]
+ },
+ {
+  "id": "thessa4",
+  "text": "Formação! Atrás de mim!",
+  "voice": "pt-BR-FranciscaNeural",
+  "rate": "-6%",
+  "pitch": "-4Hz"
+ },
+ {
+  "id": "nara4",
+  "text": "Pisem onde a seiva brilhar!",
+  "voice": "pt-BR-ThalitaMultilingualNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz",
+  "critical_terms": [
+   "seiva"
+  ]
+ },
+ {
+  "id": "ignira3",
+  "text": "Fiquem na minha luz.",
+  "voice": "pt-BR-FranciscaNeural",
+  "rate": "-15%",
+  "pitch": "-8Hz"
+ },
+ {
+  "id": "iros4",
+  "text": "Lá fora, a luz vermelha está acabando!",
+  "voice": "it-IT-GiuseppeMultilingualNeural",
+  "rate": "+12%",
+  "pitch": "+0Hz"
+ },
+ {
+  "id": "thessa5",
+  "text": "Todos de volta! Agora!",
+  "voice": "pt-BR-FranciscaNeural",
+  "rate": "-6%",
+  "pitch": "-4Hz"
+ },
+ {
+  "id": "kael2",
+  "text": "Rápido! Até a fenda!",
+  "voice": "en-US-BrianMultilingualNeural",
+  "rate": "+0%",
+  "pitch": "+4Hz",
+  "critical_terms": [
+   "fenda"
+  ]
+ },
+ {
+  "id": "l06",
+  "text": "E, de repente, estavam de volta a Eldoria.",
+  "critical_terms": [
+   "Eldoria"
+  ]
+ },
+ {
+  "id": "iros5",
+  "text": "O Avesso ocupa o mesmo lugar que Eldoria.",
+  "voice": "it-IT-GiuseppeMultilingualNeural",
+  "rate": "+12%",
+  "pitch": "+0Hz",
+  "critical_terms": [
+   "Avesso",
+   "Eldoria"
+  ]
+ },
+ {
+  "id": "iros6",
+  "text": "E a parede entre eles está fina.",
+  "voice": "it-IT-GiuseppeMultilingualNeural",
+  "rate": "+12%",
+  "pitch": "+0Hz",
+  "critical_terms": [
+   "parede"
+  ]
+ },
+ {
+  "id": "l07",
+  "text": "E você, entraria no avesso do seu próprio mundo?",
+  "critical_terms": [
+   "avesso"
+  ]
+ }
+]

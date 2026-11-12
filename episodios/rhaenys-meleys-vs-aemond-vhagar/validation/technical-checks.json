@@ -1,0 +1,276 @@
+{
+  "ok": true,
+  "official": {
+    "episode": "rhaenys-meleys-vs-aemond-vhagar",
+    "duration": 105.0,
+    "checks": [
+      {
+        "check": "vídeo 1080×1920, 30 fps, H.264",
+        "ok": true,
+        "detail": "1080x1920 30/1 h264"
+      },
+      {
+        "check": "áudio AAC 48 kHz",
+        "ok": true,
+        "detail": "aac 48000"
+      },
+      {
+        "check": "duração final = timeline (±0,05 s)",
+        "ok": true,
+        "detail": "105.000 s vs 105.0"
+      },
+      {
+        "check": "duração dentro do padrão do canal (90–120 s)",
+        "ok": true,
+        "detail": "105.00 s"
+      },
+      {
+        "check": "entre 8 e 12 cenas narrativas",
+        "ok": true,
+        "detail": "10 cenas"
+      },
+      {
+        "check": "cenas contíguas e a última termina no fim do vídeo",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "capítulos no MP4 correspondem às cenas",
+        "ok": true,
+        "detail": "10 capítulos para 10 cenas"
+      },
+      {
+        "check": "vinheta ocupa os últimos segundos: t0 = duração − duração da vinheta",
+        "ok": true,
+        "detail": "t0 102.0, dur 3, total 105.0"
+      },
+      {
+        "check": "vinheta não é cena independente (nenhuma cena começa depois de t0)",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "eventos sonoros da vinheta presentes (assinatura, lock, pop, glint)",
+        "ok": true,
+        "detail": "['ese-glint', 'ese-lock', 'ese-pop', 'ese-signature']"
+      },
+      {
+        "check": "eventos da vinheta dentro dos últimos segundos",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "decodificação integral sem erros",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "nenhum quadro preto (blackdetect)",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "loudness integrado ≈ −16 LUFS (−16,6 a −15,4)",
+        "ok": true,
+        "detail": "-16.2 LUFS"
+      },
+      {
+        "check": "true peak ≤ −1 dBTP",
+        "ok": true,
+        "detail": "-1.1 dBTP"
+      },
+      {
+        "check": "pico de amostra ≤ −1 dBFS (sem clipping)",
+        "ok": true,
+        "detail": "-1.15 dBFS"
+      },
+      {
+        "check": "a faixa de narração vai até o fim da última fala (não foi cortada)",
+        "ok": true,
+        "detail": "última amostra audível 99.10 s; fim da fala no roteiro 99.11 s"
+      },
+      {
+        "check": "a narração termina antes da assinatura sonora (folga ≥ 0)",
+        "ok": true,
+        "detail": "folga +3.25 s (assinatura em 102.35, voz até 99.10)"
+      },
+      {
+        "check": "a vinheta não passa do nível da fala (sem picos indesejados)",
+        "ok": true,
+        "detail": "máx. da vinheta -14.5 dBFS (RMS 100 ms) vs fala p95 -13.3 dBFS"
+      },
+      {
+        "check": "a mix final preserva a fala: transcrição da mix ≈ transcrição da voz isolada (≥ 0,95)",
+        "ok": true,
+        "detail": "0.966"
+      },
+      {
+        "check": "a voz isolada reproduz o roteiro (≥ 0,85; o ASR erra nomes e \"E SE\")",
+        "ok": true,
+        "detail": "0.997"
+      },
+      {
+        "check": "a chamada final (convite) aparece inteira na transcrição da mix",
+        "ok": true,
+        "detail": "rmelha Rainha que Nunca Foi Caiu Com Sua Dragão Se ela Tivesse Recuado"
+      },
+      {
+        "check": "SRT com uma legenda por fala do roteiro",
+        "ok": true,
+        "detail": "6 legendas"
+      },
+      {
+        "check": "tempos do SRT = tempos do roteiro (±1 ms)",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "legendas sem sobreposição",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "a última legenda sai até 0,5 s depois do início da vinheta (limpa o encerramento)",
+        "ok": true,
+        "detail": "99.71 s"
+      },
+      {
+        "check": "legendas sincronizadas com a fala (início audível da voz ≤ 0,08 s do instante da legenda)",
+        "ok": true,
+        "detail": "desvio máx. 0.005 s em 6/6 falas"
+      },
+      {
+        "check": "ASR da mix: o último trecho falado termina junto com a última fala (±0,5 s)",
+        "ok": true,
+        "detail": "ASR 99.06 s; roteiro 99.11 s"
+      },
+      {
+        "check": "a animação termina estável (último quadro ≈ 0,4 s antes)",
+        "ok": true,
+        "detail": "diferença média 1.54/255"
+      },
+      {
+        "check": "logotipo presente no último quadro (contorno azul-elétrico)",
+        "ok": true,
+        "detail": "32219 px"
+      },
+      {
+        "check": "botão vermelho INSCREVA-SE presente no último quadro",
+        "ok": true,
+        "detail": "30619 px"
+      },
+      {
+        "check": "nenhum vermelho/ciano da marca nas áreas de interface do Shorts (topo < 250 px, base > 1440 px) nem vermelho nas margens laterais de 58 px",
+        "ok": true,
+        "detail": "0 px"
+      },
+      {
+        "check": "último quadro não é preto",
+        "ok": true,
+        "detail": "luminância média 36.1"
+      },
+      {
+        "check": "pergunta final visível antes da vinheta (destaque amarelo)",
+        "ok": true,
+        "detail": "15147 px amarelos em t0−0,5 s"
+      }
+    ]
+  },
+  "extra": {
+    "mp4_sha256": "4ed7736657c85044bf4064b4e27101348c382b0fb0639df1026f58f72f434c20",
+    "checks": [
+      {
+        "name": "formato 1080×1920, 30 fps, H.264",
+        "ok": true,
+        "evidence": "1080x1920 30/1 h264"
+      },
+      {
+        "name": "duração 105 s (±0,1)",
+        "ok": true,
+        "evidence": "105.000"
+      },
+      {
+        "name": "dez cenas cortadas no compasso de 2,5 s",
+        "ok": true,
+        "evidence": "[0.0, 10.0, 20.0, 30.0, 37.5, 47.5, 57.5, 70.0, 80.0, 90.0]"
+      },
+      {
+        "name": "vinheta dentro da duração (t0 = 102 s, sem avisos)",
+        "ok": true,
+        "evidence": "102.0"
+      },
+      {
+        "name": "stem narracao: 48 kHz, 105 s, finito, sem clipping",
+        "ok": true,
+        "evidence": "pico 0.760"
+      },
+      {
+        "name": "stem musica: 48 kHz, 105 s, finito, sem clipping",
+        "ok": true,
+        "evidence": "pico 0.284"
+      },
+      {
+        "name": "stem efeitos: 48 kHz, 105 s, finito, sem clipping",
+        "ok": true,
+        "evidence": "pico 0.359"
+      },
+      {
+        "name": "stem ambiencia: 48 kHz, 105 s, finito, sem clipping",
+        "ok": true,
+        "evidence": "pico 0.067"
+      },
+      {
+        "name": "stem mix: 48 kHz, 105 s, finito, sem clipping",
+        "ok": true,
+        "evidence": "pico 0.797"
+      },
+      {
+        "name": "legendas sem sobreposição e ≥ 1,8 s",
+        "ok": true,
+        "evidence": "6"
+      },
+      {
+        "name": "silêncio real 29.4–30.0 s (mix < −50 dBFS RMS)",
+        "ok": true,
+        "evidence": "-62.7 dBFS"
+      },
+      {
+        "name": "silêncio real 80.0–80.6 s (mix < −50 dBFS RMS)",
+        "ok": true,
+        "evidence": "-68.8 dBFS"
+      },
+      {
+        "name": "técnicas do estilo presentes no código",
+        "ok": true,
+        "evidence": "{'impacto (impactFrame)': True, 'harmony (still)': True, 'rim duro (rimShift)': True, 'faixa de luz (band)': True, 'flare': True, 'tracking de fita': True, 'título cromado': True}"
+      },
+      {
+        "name": "tiras críticas geradas",
+        "ok": true,
+        "evidence": "['colisao-impacto.jpg', 'corte-fita.jpg', 'espiral.jpg', 'final-vinheta.jpg', 'fumaca-calmaria.jpg', 'golpe-asa.jpg', 'mergulho-fogo.jpg', 'mordida.jpg', 'olho-apaga.jpg', 'queda.jpg', 'rasgo-asa.jpg', 'separacao.jpg']"
+      },
+      {
+        "name": "provas atuais (hash das fontes igual ao índice)",
+        "ok": true,
+        "evidence": "proof-index.json × fontes atuais"
+      },
+      {
+        "name": "determinismo: o mesmo instante gera o mesmo quadro",
+        "ok": true,
+        "evidence": "d39c61c3c5fe / d39c61c3c5fe"
+      },
+      {
+        "name": "nenhum quadro com luma média < 16 (cenas escuras acima do preto)",
+        "ok": true,
+        "evidence": "mínimo 24.8, 3150 quadros"
+      },
+      {
+        "name": "poster extraído do MP4 final",
+        "ok": true,
+        "evidence": "400148"
+      }
+    ]
+  },
+  "mp4_sha256": "4ed7736657c85044bf4064b4e27101348c382b0fb0639df1026f58f72f434c20",
+  "note": "Checks técnicos não substituem a revisão cinematográfica e auditiva."
+}

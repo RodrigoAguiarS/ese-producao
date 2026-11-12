@@ -1,0 +1,15 @@
+{
+  "source_episode": "G:\\ese-producao\\episodios\\gta6-pixel-missao-02",
+  "files": {
+    "G:\\ese-producao\\episodios\\gta6-pixel-missao-02\\src\\shared\\px.js": "c01df4add62f3f6848d86b9d76c89b527c9cb9385211f0690c70e9e31eb33a48",
+    "G:\\ese-producao\\episodios\\gta6-pixel-missao-02\\src\\shared\\font.js": "9523f32e7a2bc526b82cffa7bf01e93ee729df9365aa37ef83d78e91749f68e3",
+    "G:\\ese-producao\\episodios\\gta6-pixel-missao-02\\src\\shared\\ui.js": "80dffe790a10fe381bf1796d28a0b09ea4519ba88a402b7a7b3eab6e25077909",
+    "G:\\ese-producao\\episodios\\gta6-pixel-missao-02\\src\\shared\\sprites.js": "6865cd7e1d04563f68c1ff7a8327c314f53a7d9d5e1afe7ea30a5ef5bb63b34e",
+    "G:\\ese-producao\\episodios\\gta6-pixel-missao-02\\src\\shared\\extra.js": "b8a6743daa76f0cd04413687a450c3bef44b99bdb534655d41b173f3b2b76775",
+    "G:\\ese-producao\\episodios\\gta6-pixel-missao-02\\src\\shared\\chip.py": "6bd3136e55ca299fff2c4d401cc7b3220b254dcb1b7104d9fc1d5fd7aaac4ac7",
+    "G:\\ese-producao\\episodios\\gta6-pixel-missao-02\\src\\scenes\\alley.js": "f96c7bf811a2745cb1cb8e5a95d3bc869bd7e842ace8ec401ad9f94ac5bffb9e",
+    "G:\\ese-producao\\episodios\\gta6-pixel-missao-02\\src\\scenes\\orla.js": "6d2f5f7f670dc43662a91567cc1169a9ae143e9f96de1d0b846d1ce5b368b6dd",
+    "G:\\ese-producao\\episodios\\gta6-pixel-missao-02\\src\\mission.js": "c180127832acdc72f0a5e77254073be8d1e08cde5fb7c4bfda3c4eb741c347d3"
+  },
+  "note": "Primitivas existentes, Gaivota sem figurante, trem e racks preservados; novas composições e percursos em main.js/world.js."
+}

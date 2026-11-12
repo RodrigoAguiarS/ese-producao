@@ -1,0 +1,9 @@
+PROJETO: G:/ese-producao
+TEMA: E se a temperatura da Terra aumentasse 20 °C instantaneamente?
+SLUG: terra-temperatura-aumentasse-20-graus
+ESTILO OBRIGATÓRIO: Isometric Infographic (iso-infographic)
+FORMATO: YouTube Shorts 1080×1920, 30 fps, alvo 64 s, exatamente oito cenas, pt-BR, legendas e vinheta oficial nos últimos três segundos.
+ESCOPO: aumento instantâneo de 20 °C na temperatura do ar próximo à superfície em escala global; separar consequências imediatas de efeitos que dependem de persistência.
+CENAS: planeta esquenta; calor insuportável; colapso elétrico; perigo de calor+umidade; natureza sob pressão sem incêndio universal; oceanos sem fervura instantânea; crise acumulada; novo limite e pergunta final.
+DIREÇÃO: cidades isométricas, indicadores térmicos integrados, infraestrutura, pessoas e veículos animados, ecossistemas, transições fluidas; evitar imagens estáticas com zoom.
+RESTRIÇÕES: biblioteca somente leitura; pipeline oficial; sem APIs pagas; produção completa sem aprovação intermediária.

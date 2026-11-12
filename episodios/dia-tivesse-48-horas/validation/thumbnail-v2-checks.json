@@ -1,0 +1,75 @@
+{
+  "thumbnail_sha256": "fff9c3e8746db3cb07f689970d72573692c201cac179cc2cf4c373dd509b5291",
+  "checks": [
+    {
+      "name": "resolução e proporção iguais às do vídeo e a params",
+      "ok": true,
+      "evidence": "thumbnail 1080x1920; MP4 1080x1920; params 1080x1920"
+    },
+    {
+      "name": "formato JPEG",
+      "ok": true,
+      "evidence": "format=JPEG; quality=95 (tools/thumbnail.mjs)"
+    },
+    {
+      "name": "logo com 15% da largura, proporção preservada",
+      "ok": true,
+      "evidence": "162x162 px (15% de 1080 = 162.0); PNG original 1254x1254"
+    },
+    {
+      "name": "posição do logo: x = W − tamanho − 12% W; y = 64% H",
+      "ok": true,
+      "evidence": "x=788 y=1229; área visível [797, 1239, 939, 1381]; margem direita 141 px (mín. 5% = 54)"
+    },
+    {
+      "name": "logo inteiro na faixa y=250–1440",
+      "ok": true,
+      "evidence": "y 1239–1381"
+    },
+    {
+      "name": "logo inteiro no recorte central 2:3",
+      "ok": true,
+      "evidence": "recorte x=0 y=150 1080x1620; logo [797, 1239, 939, 1381]; prévia 270 px em validation/thumb-crop-2x3.jpg"
+    },
+    {
+      "name": "logo inteiro no recorte central 3:4",
+      "ok": true,
+      "evidence": "recorte x=0 y=240 1080x1440; logo [797, 1239, 939, 1381]; prévia 270 px em validation/thumb-crop-3x4.jpg"
+    },
+    {
+      "name": "logo inteiro no recorte central 1:1",
+      "ok": true,
+      "evidence": "recorte x=0 y=420 1080x1080; logo [797, 1239, 939, 1381]; prévia 270 px em validation/thumb-crop-1x1.jpg"
+    },
+    {
+      "name": "texto = \"E SE\" + título de episode.json (sem reescrever)",
+      "ok": true,
+      "evidence": "título \"E se o dia tivesse 48 horas?\"; renderizado: E SE | O DIA TIVESSE | 48 HORAS?"
+    },
+    {
+      "name": "assunto dentro de y=250–1440",
+      "ok": true,
+      "evidence": "recorte do quadro x 0–786, y 752–1422"
+    },
+    {
+      "name": "logo não cobre o assunto principal (fica à direita do recorte)",
+      "ok": true,
+      "evidence": "logo x 797–939; recorte termina em x=786"
+    },
+    {
+      "name": "contraste do texto reduzido a 270 px (max(p99 − p50, p50 − p1) da luma ≥ 80; texto escuro sobre fundo claro)",
+      "ok": true,
+      "evidence": "contraste = 209"
+    },
+    {
+      "name": "sem quadro vazio/preto",
+      "ok": true,
+      "evidence": "luminância média 64.6, desvio 49.7, máx 255"
+    },
+    {
+      "name": "coerência com o episódio",
+      "ok": true,
+      "evidence": "cena 7, a noite longa: cidade acesa e faixa de luz do horizonte (render 65.2); estilo tilt-shift (noite azul-marinho, amarelo #ffd23a do filme, branco, Barlow Condensed); sem imagem externa; conferido por inspeção visual"
+    }
+  ]
+}

@@ -1,0 +1,626 @@
+{
+  "ok": true,
+  "official": {
+    "episode": "oceano-no-interior-da-terra",
+    "duration": 64.0,
+    "checks": [
+      {
+        "check": "vídeo 1080×1920, 30 fps, H.264",
+        "ok": true,
+        "detail": "1080x1920 30/1 h264"
+      },
+      {
+        "check": "áudio AAC 48 kHz",
+        "ok": true,
+        "detail": "aac 48000"
+      },
+      {
+        "check": "duração final = timeline (±0,05 s)",
+        "ok": true,
+        "detail": "64.000 s vs 64.0"
+      },
+      {
+        "check": "duração dentro do padrão do canal (60–70 s)",
+        "ok": true,
+        "detail": "64.00 s"
+      },
+      {
+        "check": "exatamente oito cenas narrativas",
+        "ok": true,
+        "detail": "8 cenas"
+      },
+      {
+        "check": "cenas contíguas e a última termina no fim do vídeo",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "oito capítulos no MP4",
+        "ok": true,
+        "detail": "8"
+      },
+      {
+        "check": "vinheta ocupa os últimos segundos: t0 = duração − duração da vinheta",
+        "ok": true,
+        "detail": "t0 61, dur 3, total 64.0"
+      },
+      {
+        "check": "vinheta não é cena independente (nenhuma cena começa depois de t0)",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "eventos sonoros da vinheta presentes (assinatura, lock, pop, glint)",
+        "ok": true,
+        "detail": "['ese-glint', 'ese-lock', 'ese-pop', 'ese-signature']"
+      },
+      {
+        "check": "eventos da vinheta dentro dos últimos segundos",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "decodificação integral sem erros",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "nenhum quadro preto (blackdetect)",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "loudness integrado ≈ −16 LUFS (−16,6 a −15,4)",
+        "ok": true,
+        "detail": "-15.9 LUFS"
+      },
+      {
+        "check": "true peak ≤ −1 dBTP",
+        "ok": true,
+        "detail": "-5.2 dBTP"
+      },
+      {
+        "check": "pico de amostra ≤ −1 dBFS (sem clipping)",
+        "ok": true,
+        "detail": "-5.16 dBFS"
+      },
+      {
+        "check": "a faixa de narração vai até o fim da última fala (não foi cortada)",
+        "ok": true,
+        "detail": "última amostra audível 60.38 s; fim da fala no roteiro 60.38 s"
+      },
+      {
+        "check": "a narração termina antes da assinatura sonora (folga ≥ 0)",
+        "ok": true,
+        "detail": "folga +0.97 s (assinatura em 61.35, voz até 60.38)"
+      },
+      {
+        "check": "a vinheta não passa do nível da fala (sem picos indesejados)",
+        "ok": true,
+        "detail": "máx. da vinheta -22.4 dBFS (RMS 100 ms) vs fala p95 -14.6 dBFS"
+      },
+      {
+        "check": "a mix final preserva a fala: transcrição da mix ≈ transcrição da voz isolada (≥ 0,95)",
+        "ok": true,
+        "detail": "1.000"
+      },
+      {
+        "check": "a voz isolada reproduz o roteiro (≥ 0,85; o ASR erra nomes e \"E SE\")",
+        "ok": true,
+        "detail": "0.986"
+      },
+      {
+        "check": "a chamada final (convite) aparece inteira na transcrição da mix",
+        "ok": true,
+        "detail": "em numa pedra? Inscreva-se no isse e descubra mais cenários incríveis."
+      },
+      {
+        "check": "SRT com uma legenda por fala do roteiro",
+        "ok": true,
+        "detail": "9 legendas"
+      },
+      {
+        "check": "tempos do SRT = tempos do roteiro (±1 ms)",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "legendas sem sobreposição",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "a última legenda sai até 0,5 s depois do início da vinheta (limpa o encerramento)",
+        "ok": true,
+        "detail": "61.03 s"
+      },
+      {
+        "check": "legendas sincronizadas com a fala (início audível da voz ≤ 0,08 s do instante da legenda)",
+        "ok": true,
+        "detail": "desvio máx. 0.005 s em 9/9 falas"
+      },
+      {
+        "check": "ASR da mix: o último trecho falado termina junto com a última fala (±0,5 s)",
+        "ok": true,
+        "detail": "ASR 60.22 s; roteiro 60.38 s"
+      },
+      {
+        "check": "a animação termina estável (último quadro ≈ 0,4 s antes)",
+        "ok": true,
+        "detail": "diferença média 1.51/255"
+      },
+      {
+        "check": "logotipo presente no último quadro (contorno azul-elétrico)",
+        "ok": true,
+        "detail": "32280 px"
+      },
+      {
+        "check": "botão vermelho INSCREVA-SE presente no último quadro",
+        "ok": true,
+        "detail": "30642 px"
+      },
+      {
+        "check": "nenhum vermelho/ciano da marca nas áreas de interface do Shorts (topo < 250 px, base > 1440 px) nem vermelho nas margens laterais de 58 px",
+        "ok": true,
+        "detail": "0 px"
+      },
+      {
+        "check": "último quadro não é preto",
+        "ok": true,
+        "detail": "luminância média 37.3"
+      },
+      {
+        "check": "pergunta final visível antes da vinheta (destaque amarelo)",
+        "ok": true,
+        "detail": "11864 px amarelos em t0−0,5 s"
+      }
+    ]
+  },
+  "extra": {
+    "mp4_sha256": "723babc856a688156b3caf9446b2207ed1c8c9dee14aea103374199cabd8a6bd",
+    "checks": [
+      {
+        "name": "Provas correspondem às fontes atuais",
+        "ok": true,
+        "evidence": {
+          "timeline.json": "327a67b4297113013a65efc88d6598832b49180df1abd55279327d81b81b362a",
+          "src\\main.js": "14ba0b61defb0438e805d86c98426215614bb1b8e1da2fa129e5f480eeacb3b9",
+          "src\\drawings.js": "0a86cdf7d63aefe407912136b822048933ce320270091a6f9f8010f18f145ae5",
+          "outro.json": "2dcd66ee31be8ca95543a9d67d397e33e569b6ac74258d263189413dbb9b5c1f"
+        }
+      },
+      {
+        "name": "Tiras e folhas correspondem às provas inspecionáveis",
+        "ok": true,
+        "evidence": [
+          "contact-sheet.jpg",
+          "style-proof.jpg",
+          "comparacao.jpg",
+          "strips\\loupe.jpg",
+          "strips\\melt.jpg",
+          "strips\\outro.jpg",
+          "strips\\press-1.jpg",
+          "strips\\press-2.jpg",
+          "strips\\press-3.jpg",
+          "strips\\press-4.jpg",
+          "strips\\press-5.jpg",
+          "strips\\press-6.jpg",
+          "strips\\press-7.jpg",
+          "strips\\wash.jpg"
+        ]
+      },
+      {
+        "name": "Determinismo visual em ordem inversa",
+        "ok": true,
+        "evidence": [
+          {
+            "t": 62.5,
+            "sha256": "f66f9d4f0cb0e1e81105bbaa185f53f0cb28d4a79eeb34df3b062deb1b9c3812",
+            "ok": true
+          },
+          {
+            "t": 55,
+            "sha256": "81e0206a409679efd770df2d48535c97127b10fa9e7cef90989ef934afad4197",
+            "ok": true
+          },
+          {
+            "t": 48.7,
+            "sha256": "69277f319dbc3f7d782e399de929532e4bae37f725727a3817d9213d32edc7cb",
+            "ok": true
+          },
+          {
+            "t": 42,
+            "sha256": "c2f82377764386953b6eee99715a417161bf69adcd2f9778e9bc6ed56f07d8ea",
+            "ok": true
+          },
+          {
+            "t": 35.2,
+            "sha256": "7a5754dea2e0ff95797f638e14c8c81f9e41fe5417f0e7e868bf94bb751d1818",
+            "ok": true
+          },
+          {
+            "t": 27,
+            "sha256": "6981d925fd6eeadb1b6334afb2a3fdf540dc3156c9edd83190aaba442eeaf8c1",
+            "ok": true
+          },
+          {
+            "t": 18.7,
+            "sha256": "4e30ba39dae9ccae5063f1d83ca0b215d285da8db79cde988a36be6386d82a89",
+            "ok": true
+          },
+          {
+            "t": 10.4,
+            "sha256": "adb7c07897b1fad45a41aa9dc0b2e14b0515f6e450239fa40d1e7ccf60075ff2",
+            "ok": true
+          },
+          {
+            "t": 2.4,
+            "sha256": "926aa1670dfe621e6464c9b41a3cbcf1871b9f3bc72c6d0f86f9b9157d578d61",
+            "ok": true
+          }
+        ]
+      },
+      {
+        "name": "Tipografias de estilo carregadas",
+        "ok": true,
+        "evidence": [
+          {
+            "name": "Bodoni Moda",
+            "loaded": true
+          },
+          {
+            "name": "Pinyon Script",
+            "loaded": true
+          }
+        ]
+      },
+      {
+        "name": "Legendas em até duas linhas e zonas móveis",
+        "ok": true,
+        "evidence": [
+          {
+            "id": "s01",
+            "lines": [
+              "E se houvesse outro oceano dentro da",
+              "Terra? Mas sem uma única onda."
+            ],
+            "width": 575.314453125,
+            "x0": 247.3427734375,
+            "x1": 822.6572265625,
+            "y0": 1296,
+            "y1": 1425,
+            "size": 46
+          },
+          {
+            "id": "s02",
+            "lines": [
+              "Entre 410 e 660 quilômetros,",
+              "minerais podem armazenar água."
+            ],
+            "width": 541.48828125,
+            "x0": 264.255859375,
+            "x1": 805.744140625,
+            "y0": 1296,
+            "y1": 1425,
+            "size": 46
+          },
+          {
+            "id": "s03",
+            "lines": [
+              "Na ringwoodita, hidrogênio fica ligado à",
+              "estrutura cristalina. Não são cavernas inundadas."
+            ],
+            "width": 790.580078125,
+            "x0": 139.7099609375,
+            "x1": 930.2900390625,
+            "y0": 1296,
+            "y1": 1425,
+            "size": 46
+          },
+          {
+            "id": "s04",
+            "lines": [
+              "Um diamante brasileiro revelou esse mineral",
+              "hidratado. Evidência local, não um mapa global."
+            ],
+            "width": 773.7568359375,
+            "x0": 148.12158203125,
+            "x1": 921.87841796875,
+            "y0": 1296,
+            "y1": 1425,
+            "size": 46
+          },
+          {
+            "id": "s05",
+            "lines": [
+              "A capacidade pode equivaler a vários",
+              "oceanos. A quantidade real ainda é incerta."
+            ],
+            "width": 700.6689453125,
+            "x0": 184.66552734375,
+            "x1": 885.33447265625,
+            "y0": 1296,
+            "y1": 1425,
+            "size": 46
+          },
+          {
+            "id": "s06",
+            "lines": [
+              "Mudanças nos minerais podem",
+              "liberar água e favorecer fusão parcial."
+            ],
+            "width": 603.884765625,
+            "x0": 233.0576171875,
+            "x1": 836.9423828125,
+            "y0": 1296,
+            "y1": 1425,
+            "size": 46
+          },
+          {
+            "id": "s07",
+            "lines": [
+              "Mas fazê-la subir toda de repente é",
+              "ficção. Não há previsão de dilúvio."
+            ],
+            "width": 558.1318359375,
+            "x0": 255.93408203125,
+            "x1": 814.06591796875,
+            "y0": 1296,
+            "y1": 1425,
+            "size": 46
+          },
+          {
+            "id": "s08c",
+            "lines": [
+              "Inscreva-se no E SE...? e",
+              "descubra mais cenários incríveis!"
+            ],
+            "width": 512.9853515625,
+            "x0": 278.50732421875,
+            "x1": 791.49267578125,
+            "y0": 1296,
+            "y1": 1425,
+            "size": 46
+          }
+        ]
+      },
+      {
+        "name": "Legendas retêm 0,6 s após fala e duram ≥1,8 s",
+        "ok": true,
+        "evidence": [
+          [
+            "s01",
+            0.6500000000000004
+          ],
+          [
+            "s02",
+            0.6500000000000004
+          ],
+          [
+            "s03",
+            0.6500000000000021
+          ],
+          [
+            "s04",
+            0.6499999999999986
+          ],
+          [
+            "s05",
+            0.6499999999999986
+          ],
+          [
+            "s06",
+            0.6499999999999986
+          ],
+          [
+            "s07",
+            0.6500000000000057
+          ],
+          [
+            "s08q",
+            0.6500000000000057
+          ],
+          [
+            "s08c",
+            0.6499999999999986
+          ]
+        ]
+      },
+      {
+        "name": "Vinheta oficial dentro da oitava cena e sem avisos",
+        "ok": true,
+        "evidence": {
+          "enabled": true,
+          "total": 64,
+          "duration": 3,
+          "k": 1,
+          "t0": 61,
+          "shift": 0,
+          "shiftCap": 0.1500000000000002,
+          "narrativeEnd": 61,
+          "lock": 62,
+          "signatureAt": 61.35,
+          "popAt": 62.62,
+          "glintAt": 63.48,
+          "end": 64,
+          "warnings": [],
+          "question": "Que segredos cabem numa pedra?",
+          "questionStart": 53.25
+        }
+      },
+      {
+        "name": "Pergunta sincronizada na imagem oficial",
+        "ok": true,
+        "evidence": 53.25
+      },
+      {
+        "name": "Stem atual: narracao",
+        "ok": true,
+        "evidence": "dab97235249e52e722fb9030fcb94a99240029c84382c97cc6ea34c74c6ce6fd"
+      },
+      {
+        "name": "Stem atual: musica",
+        "ok": true,
+        "evidence": "454292227b4c0f8e8883e608ff13e0b212baad783340e4a035209071a95659fb"
+      },
+      {
+        "name": "Stem atual: efeitos",
+        "ok": true,
+        "evidence": "35239c1732209f9d96418dea072e1b156e5a0209d0fc1952fab0a375fcdb1c8a"
+      },
+      {
+        "name": "Stem atual: ambiencia",
+        "ok": true,
+        "evidence": "454292227b4c0f8e8883e608ff13e0b212baad783340e4a035209071a95659fb"
+      },
+      {
+        "name": "Stem atual: mix",
+        "ok": true,
+        "evidence": "11e5d3941dd1ef4fa52cee07f8a58987190e37f376ecb9c377ba324b1b278dab"
+      },
+      {
+        "name": "Mix corresponde à soma dos quatro stems",
+        "ok": true,
+        "evidence": {
+          "max_absolute_error": 0.0
+        }
+      },
+      {
+        "name": "Dois silêncios reais de mix",
+        "ok": true,
+        "evidence": [
+          {
+            "t0": 29.48,
+            "t1": 30.725,
+            "voice_dbfs": -200.0,
+            "mix_dbfs": -200.0,
+            "nonvoice_max": 0.0
+          },
+          {
+            "t0": 42.95,
+            "t1": 44.225,
+            "voice_dbfs": -200.0,
+            "mix_dbfs": -200.0,
+            "nonvoice_max": 0.0
+          }
+        ]
+      },
+      {
+        "name": "Música de fundo em silêncio digital",
+        "ok": true,
+        "evidence": {
+          "max_sample": 0.0
+        }
+      },
+      {
+        "name": "Ambiência em silêncio digital",
+        "ok": true,
+        "evidence": {
+          "max_sample": 0.0
+        }
+      },
+      {
+        "name": "Sem ruídos ou efeitos antes da vinheta",
+        "ok": true,
+        "evidence": {
+          "max_sample_before_61": 0.0
+        }
+      },
+      {
+        "name": "Mix narrativa contém exclusivamente a voz",
+        "ok": true,
+        "evidence": "Comparação de todas as amostras de0 a61 s nos WAVs PCM24."
+      },
+      {
+        "name": "Narração original e imagem silenciosa preservadas",
+        "ok": true,
+        "evidence": {
+          "voice_sha256": "dab97235249e52e722fb9030fcb94a99240029c84382c97cc6ea34c74c6ce6fd",
+          "silent_video_sha256": "13fe16645e337022c9cc5ae3b207fe353aa944c3b519d06ae13477660f9f3774"
+        }
+      },
+      {
+        "name": "Partitura retirada e assinatura oficial preservada",
+        "ok": true,
+        "evidence": {
+          "score_events": 0,
+          "outro_events": [
+            {
+              "t": 61.35,
+              "type": "ese-signature"
+            },
+            {
+              "t": 62,
+              "type": "ese-lock"
+            },
+            {
+              "t": 62.62,
+              "type": "ese-pop"
+            },
+            {
+              "t": 63.48,
+              "type": "ese-glint"
+            }
+          ]
+        }
+      },
+      {
+        "name": "Quadros finais extraídos do MP4 atual",
+        "ok": true,
+        "evidence": {
+          "times": [
+            0,
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14,
+            16,
+            18,
+            20,
+            22,
+            24,
+            26,
+            28,
+            30,
+            32,
+            34,
+            36,
+            38,
+            40,
+            42,
+            44,
+            46,
+            48,
+            50,
+            52,
+            54,
+            56,
+            58,
+            60,
+            61,
+            61.6,
+            62,
+            62.8,
+            63.95
+          ],
+          "mp4_sha256": "723babc856a688156b3caf9446b2207ed1c8c9dee14aea103374199cabd8a6bd"
+        }
+      },
+      {
+        "name": "Sem créditos de demo na imagem/código narrativo",
+        "ok": true,
+        "evidence": "Busca textual nos três arquivos autorais; último quadro requer inspeção real."
+      }
+    ],
+    "limits": [
+      "Medições e transcrição não equivalem a audição subjetiva.",
+      "Ciência e originalidade dependem da inspeção registrada, não de flags de código.",
+      "Sem fumaça, lava, explosões ou mapas geográficos: tiras desses fenômenos não se aplicam."
+    ]
+  },
+  "mp4_sha256": "723babc856a688156b3caf9446b2207ed1c8c9dee14aea103374199cabd8a6bd",
+  "note": "Checks técnicos não substituem a revisão cinematográfica e auditiva."
+}

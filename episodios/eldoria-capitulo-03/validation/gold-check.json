@@ -1,0 +1,324 @@
+{
+  "frames": [
+    {
+      "t": 1.6,
+      "count": 0,
+      "ember": null,
+      "sample": [],
+      "bbox": null
+    },
+    {
+      "t": 6.66,
+      "count": 0,
+      "ember": null,
+      "sample": [],
+      "bbox": null
+    },
+    {
+      "t": 10.6,
+      "count": 0,
+      "ember": null,
+      "sample": [],
+      "bbox": null
+    },
+    {
+      "t": 15.66,
+      "count": 1,
+      "ember": null,
+      "sample": [
+        [
+          69,
+          160,
+          40
+        ]
+      ],
+      "bbox": [
+        69,
+        160,
+        69,
+        160
+      ]
+    },
+    {
+      "t": 19.6,
+      "count": 0,
+      "ember": null,
+      "sample": [],
+      "bbox": null
+    },
+    {
+      "t": 24.66,
+      "count": 0,
+      "ember": null,
+      "sample": [],
+      "bbox": null
+    },
+    {
+      "t": 28.6,
+      "count": 0,
+      "ember": null,
+      "sample": [],
+      "bbox": null
+    },
+    {
+      "t": 35.14,
+      "count": 0,
+      "ember": null,
+      "sample": [],
+      "bbox": null
+    },
+    {
+      "t": 39.6,
+      "count": 0,
+      "ember": null,
+      "sample": [],
+      "bbox": null
+    },
+    {
+      "t": 43.92,
+      "count": 0,
+      "ember": null,
+      "sample": [],
+      "bbox": null
+    },
+    {
+      "t": 47.6,
+      "count": 0,
+      "ember": null,
+      "sample": [],
+      "bbox": null
+    },
+    {
+      "t": 53.4,
+      "count": 0,
+      "ember": null,
+      "sample": [],
+      "bbox": null
+    },
+    {
+      "t": 57.6,
+      "count": 0,
+      "ember": null,
+      "sample": [],
+      "bbox": null
+    },
+    {
+      "t": 61.18,
+      "count": 0,
+      "ember": null,
+      "sample": [],
+      "bbox": null
+    },
+    {
+      "t": 64.6,
+      "count": 36,
+      "ember": null,
+      "sample": [
+        [
+          79,
+          102,
+          41
+        ],
+        [
+          79,
+          103,
+          40
+        ],
+        [
+          80,
+          103,
+          39
+        ],
+        [
+          79,
+          104,
+          40
+        ],
+        [
+          80,
+          104,
+          40
+        ],
+        [
+          79,
+          105,
+          40
+        ],
+        [
+          80,
+          105,
+          40
+        ],
+        [
+          79,
+          106,
+          40
+        ],
+        [
+          80,
+          106,
+          40
+        ],
+        [
+          79,
+          107,
+          41
+        ],
+        [
+          80,
+          107,
+          40
+        ],
+        [
+          79,
+          108,
+          41
+        ]
+      ],
+      "bbox": [
+        79,
+        102,
+        84,
+        117
+      ]
+    },
+    {
+      "t": 74.1,
+      "count": 32,
+      "ember": null,
+      "sample": [
+        [
+          94,
+          116,
+          41
+        ],
+        [
+          95,
+          116,
+          40
+        ],
+        [
+          93,
+          117,
+          41
+        ],
+        [
+          94,
+          117,
+          40
+        ],
+        [
+          95,
+          117,
+          39
+        ],
+        [
+          92,
+          118,
+          41
+        ],
+        [
+          93,
+          118,
+          40
+        ],
+        [
+          94,
+          118,
+          39
+        ],
+        [
+          91,
+          119,
+          41
+        ],
+        [
+          92,
+          119,
+          40
+        ],
+        [
+          93,
+          119,
+          39
+        ],
+        [
+          90,
+          120,
+          41
+        ]
+      ],
+      "bbox": [
+        84,
+        116,
+        95,
+        127
+      ]
+    },
+    {
+      "t": 79.6,
+      "count": 0,
+      "ember": null,
+      "sample": [],
+      "bbox": null
+    },
+    {
+      "t": 85.4,
+      "count": 0,
+      "ember": null,
+      "sample": [],
+      "bbox": null
+    },
+    {
+      "t": 89.6,
+      "count": 0,
+      "ember": null,
+      "sample": [],
+      "bbox": null
+    },
+    {
+      "t": 98.36,
+      "count": 1,
+      "ember": [
+        105,
+        268
+      ],
+      "sample": [
+        [
+          105,
+          268,
+          40
+        ]
+      ],
+      "bbox": [
+        105,
+        268,
+        105,
+        268
+      ]
+    },
+    {
+      "t": 95,
+      "count": 1,
+      "ember": [
+        126,
+        160
+      ],
+      "sample": [
+        [
+          126,
+          160,
+          40
+        ]
+      ],
+      "bbox": [
+        126,
+        160,
+        126,
+        160
+      ]
+    }
+  ],
+  "final_t": 95.0,
+  "final_only_ember": true
+}

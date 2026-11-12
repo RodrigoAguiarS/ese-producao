@@ -1,0 +1,26 @@
+A Batalha de Pouso das Gralhas: Rhaenys e Meleys vs. Aemond e Vhagar — canal E SE...?
+
+PERSONAGENS E ACONTECIMENTOS
+Rhaenys Targaryen, Meleys, Aemond Targaryen, Vhagar e a Batalha de Pouso das Gralhas pertencem à obra de George R. R. Martin
+(Fire & Blood) e à série House of the Dragon (HBO). O usuário declarou em 2026-11-09 ter o direito de usá-los; esta produção
+não verificou nem avaliou essa licença. Nenhum trecho, imagem, som, design de figurino ou semelhança com atores da série foi usado.
+Fontes de pesquisa e alcance da leitura: FACTS.md.
+
+IMAGEM
+Desenho, rigs 3D dos dragões, retratos, cenários, câmera e animação: código autoral deste episódio (src/).
+Ferramentas do estilo usadas sem cópia nem alteração, importadas da biblioteca Lemo-Opuscar (licença MIT, Copyright (c) 2026 LemoLab):
+  styles/cel-anime-80s/demo/cel.js (caminhos, cel, ribbon, flutter, airbrush) e post.js (passe WebGL de fita e CRT).
+Render: core/render (still.mjs, video.mjs, events.mjs, readcheck.mjs) da mesma biblioteca; Playwright Core e Chromium.
+
+SOM
+Trilha, efeitos e ambiência: síntese original em numpy/scipy (tools/make_audio.py). Sem amostras nem bibliotecas de som externas.
+Voz: Microsoft Edge TTS, voz pt-BR-AntonioNeural (serviço online; os termos de uso são responsabilidade do titular do canal).
+Verificação de fala: faster-whisper (modelo small), local.
+
+TIPOGRAFIA
+Barlow Condensed SemiBold — SIL Open Font License 1.1 (core/branding/ese-outro/fonts, biblioteca Lemo-Opuscar).
+
+IDENTIDADE DO CANAL
+Vinheta oficial E SE...? (core/branding/ese-outro): logotipo, animação e assinatura sonora — material do canal.
+
+O responsável pelo canal responde pelos materiais utilizados e pelas condições de distribuição.

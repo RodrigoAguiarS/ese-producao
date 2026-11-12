@@ -1,0 +1,1173 @@
+[
+  {
+    "t": 1.2,
+    "inst": "lead",
+    "midi": 77,
+    "dur": 0.282
+  },
+  {
+    "t": 1.5,
+    "inst": "lead",
+    "midi": 74,
+    "dur": 0.282
+  },
+  {
+    "t": 1.8,
+    "inst": "lead",
+    "midi": 72,
+    "dur": 0.564
+  },
+  {
+    "t": 1.2,
+    "inst": "bass",
+    "midi": 45
+  },
+  {
+    "t": 2.4,
+    "inst": "lead",
+    "midi": 74,
+    "dur": 0.282
+  },
+  {
+    "t": 2.7,
+    "inst": "lead",
+    "midi": 77,
+    "dur": 0.282
+  },
+  {
+    "t": 3.0,
+    "inst": "lead",
+    "midi": 84,
+    "dur": 0.564
+  },
+  {
+    "t": 3.6,
+    "inst": "lead",
+    "midi": 81,
+    "dur": 0.282
+  },
+  {
+    "t": 3.9,
+    "inst": "lead",
+    "midi": 77,
+    "dur": 0.282
+  },
+  {
+    "t": 4.2,
+    "inst": "lead",
+    "midi": 74,
+    "dur": 0.564
+  },
+  {
+    "t": 2.4,
+    "inst": "bass",
+    "midi": 38
+  },
+  {
+    "t": 3.6,
+    "inst": "bass",
+    "midi": 45
+  },
+  {
+    "t": 4.8,
+    "inst": "lead",
+    "midi": 70,
+    "dur": 0.282
+  },
+  {
+    "t": 5.1,
+    "inst": "lead",
+    "midi": 74,
+    "dur": 0.282
+  },
+  {
+    "t": 5.4,
+    "inst": "lead",
+    "midi": 77,
+    "dur": 0.564
+  },
+  {
+    "t": 6.0,
+    "inst": "lead",
+    "midi": 79,
+    "dur": 0.282
+  },
+  {
+    "t": 6.3,
+    "inst": "lead",
+    "midi": 77,
+    "dur": 0.282
+  },
+  {
+    "t": 6.6,
+    "inst": "lead",
+    "midi": 74,
+    "dur": 0.564
+  },
+  {
+    "t": 4.8,
+    "inst": "bass",
+    "midi": 34
+  },
+  {
+    "t": 6.0,
+    "inst": "bass",
+    "midi": 41
+  },
+  {
+    "t": 7.2,
+    "inst": "lead",
+    "midi": 72,
+    "dur": 0.282
+  },
+  {
+    "t": 7.5,
+    "inst": "lead",
+    "midi": 76,
+    "dur": 0.282
+  },
+  {
+    "t": 7.8,
+    "inst": "lead",
+    "midi": 79,
+    "dur": 0.564
+  },
+  {
+    "t": 8.4,
+    "inst": "lead",
+    "midi": 81,
+    "dur": 0.282
+  },
+  {
+    "t": 8.7,
+    "inst": "lead",
+    "midi": 79,
+    "dur": 0.282
+  },
+  {
+    "t": 9.0,
+    "inst": "lead",
+    "midi": 76,
+    "dur": 0.564
+  },
+  {
+    "t": 7.2,
+    "inst": "bass",
+    "midi": 36
+  },
+  {
+    "t": 7.5,
+    "inst": "bass",
+    "midi": 36
+  },
+  {
+    "t": 7.8,
+    "inst": "bass",
+    "midi": 48
+  },
+  {
+    "t": 8.1,
+    "inst": "bass",
+    "midi": 36
+  },
+  {
+    "t": 8.4,
+    "inst": "bass",
+    "midi": 43
+  },
+  {
+    "t": 8.7,
+    "inst": "bass",
+    "midi": 36
+  },
+  {
+    "t": 9.0,
+    "inst": "bass",
+    "midi": 48
+  },
+  {
+    "t": 9.3,
+    "inst": "bass",
+    "midi": 43
+  },
+  {
+    "t": 9.6,
+    "inst": "lead",
+    "midi": 81,
+    "dur": 0.282
+  },
+  {
+    "t": 9.9,
+    "inst": "lead",
+    "midi": 77,
+    "dur": 0.282
+  },
+  {
+    "t": 10.2,
+    "inst": "lead",
+    "midi": 74,
+    "dur": 0.564
+  },
+  {
+    "t": 10.8,
+    "inst": "lead",
+    "midi": 77,
+    "dur": 0.282
+  },
+  {
+    "t": 11.1,
+    "inst": "lead",
+    "midi": 81,
+    "dur": 0.282
+  },
+  {
+    "t": 11.4,
+    "inst": "lead",
+    "midi": 86,
+    "dur": 0.564
+  },
+  {
+    "t": 9.6,
+    "inst": "bass",
+    "midi": 38
+  },
+  {
+    "t": 9.9,
+    "inst": "bass",
+    "midi": 38
+  },
+  {
+    "t": 10.2,
+    "inst": "bass",
+    "midi": 50
+  },
+  {
+    "t": 10.5,
+    "inst": "bass",
+    "midi": 38
+  },
+  {
+    "t": 10.8,
+    "inst": "bass",
+    "midi": 45
+  },
+  {
+    "t": 11.1,
+    "inst": "bass",
+    "midi": 38
+  },
+  {
+    "t": 11.4,
+    "inst": "bass",
+    "midi": 50
+  },
+  {
+    "t": 11.7,
+    "inst": "bass",
+    "midi": 45
+  },
+  {
+    "t": 12.0,
+    "inst": "lead",
+    "midi": 84,
+    "dur": 0.282
+  },
+  {
+    "t": 12.3,
+    "inst": "lead",
+    "midi": 81,
+    "dur": 0.282
+  },
+  {
+    "t": 12.6,
+    "inst": "lead",
+    "midi": 77,
+    "dur": 0.564
+  },
+  {
+    "t": 13.2,
+    "inst": "lead",
+    "midi": 81,
+    "dur": 0.282
+  },
+  {
+    "t": 13.5,
+    "inst": "lead",
+    "midi": 84,
+    "dur": 0.282
+  },
+  {
+    "t": 13.8,
+    "inst": "lead",
+    "midi": 89,
+    "dur": 0.564
+  },
+  {
+    "t": 12.0,
+    "inst": "bass",
+    "midi": 38
+  },
+  {
+    "t": 12.3,
+    "inst": "bass",
+    "midi": 38
+  },
+  {
+    "t": 12.6,
+    "inst": "bass",
+    "midi": 50
+  },
+  {
+    "t": 12.9,
+    "inst": "bass",
+    "midi": 38
+  },
+  {
+    "t": 13.2,
+    "inst": "bass",
+    "midi": 45
+  },
+  {
+    "t": 13.5,
+    "inst": "bass",
+    "midi": 38
+  },
+  {
+    "t": 13.8,
+    "inst": "bass",
+    "midi": 50
+  },
+  {
+    "t": 14.1,
+    "inst": "bass",
+    "midi": 45
+  },
+  {
+    "t": 14.4,
+    "inst": "lead",
+    "midi": 82,
+    "dur": 0.282
+  },
+  {
+    "t": 14.7,
+    "inst": "lead",
+    "midi": 77,
+    "dur": 0.282
+  },
+  {
+    "t": 15.0,
+    "inst": "lead",
+    "midi": 74,
+    "dur": 0.564
+  },
+  {
+    "t": 15.6,
+    "inst": "lead",
+    "midi": 77,
+    "dur": 0.282
+  },
+  {
+    "t": 15.9,
+    "inst": "lead",
+    "midi": 82,
+    "dur": 0.282
+  },
+  {
+    "t": 16.2,
+    "inst": "lead",
+    "midi": 86,
+    "dur": 0.564
+  },
+  {
+    "t": 14.4,
+    "inst": "bass",
+    "midi": 34
+  },
+  {
+    "t": 15.6,
+    "inst": "bass",
+    "midi": 41
+  },
+  {
+    "t": 16.8,
+    "inst": "lead",
+    "midi": 73,
+    "dur": 0.564
+  },
+  {
+    "t": 17.4,
+    "inst": "lead",
+    "midi": 76,
+    "dur": 0.282
+  },
+  {
+    "t": 17.7,
+    "inst": "lead",
+    "midi": 81,
+    "dur": 0.564
+  },
+  {
+    "t": 18.3,
+    "inst": "lead",
+    "midi": 79,
+    "dur": 0.282
+  },
+  {
+    "t": 18.6,
+    "inst": "lead",
+    "midi": 76,
+    "dur": 0.564
+  },
+  {
+    "t": 16.8,
+    "inst": "bass",
+    "midi": 33
+  },
+  {
+    "t": 18.0,
+    "inst": "bass",
+    "midi": 40
+  },
+  {
+    "t": 19.2,
+    "inst": "bass",
+    "midi": 38
+  },
+  {
+    "t": 19.5,
+    "inst": "bass",
+    "midi": 38
+  },
+  {
+    "t": 19.8,
+    "inst": "bass",
+    "midi": 50
+  },
+  {
+    "t": 20.1,
+    "inst": "bass",
+    "midi": 38
+  },
+  {
+    "t": 20.4,
+    "inst": "bass",
+    "midi": 45
+  },
+  {
+    "t": 20.7,
+    "inst": "bass",
+    "midi": 38
+  },
+  {
+    "t": 21.0,
+    "inst": "bass",
+    "midi": 50
+  },
+  {
+    "t": 21.3,
+    "inst": "bass",
+    "midi": 45
+  },
+  {
+    "t": 21.6,
+    "inst": "bass",
+    "midi": 38
+  },
+  {
+    "t": 21.9,
+    "inst": "bass",
+    "midi": 38
+  },
+  {
+    "t": 23.7,
+    "inst": "bass",
+    "midi": 45
+  },
+  {
+    "t": 24.0,
+    "inst": "bass",
+    "midi": 34
+  },
+  {
+    "t": 25.2,
+    "inst": "bass",
+    "midi": 41
+  },
+  {
+    "t": 26.4,
+    "inst": "bass",
+    "midi": 36
+  },
+  {
+    "t": 27.6,
+    "inst": "bass",
+    "midi": 43
+  },
+  {
+    "t": 28.8,
+    "inst": "bass",
+    "midi": 38
+  },
+  {
+    "t": 30.0,
+    "inst": "bass",
+    "midi": 45
+  },
+  {
+    "t": 31.2,
+    "inst": "bass",
+    "midi": 38
+  },
+  {
+    "t": 31.5,
+    "inst": "bass",
+    "midi": 38
+  },
+  {
+    "t": 31.8,
+    "inst": "bass",
+    "midi": 50
+  },
+  {
+    "t": 32.1,
+    "inst": "bass",
+    "midi": 38
+  },
+  {
+    "t": 32.4,
+    "inst": "bass",
+    "midi": 45
+  },
+  {
+    "t": 32.7,
+    "inst": "bass",
+    "midi": 38
+  },
+  {
+    "t": 33.0,
+    "inst": "bass",
+    "midi": 50
+  },
+  {
+    "t": 33.3,
+    "inst": "bass",
+    "midi": 45
+  },
+  {
+    "t": 33.6,
+    "inst": "bass",
+    "midi": 34
+  },
+  {
+    "t": 33.9,
+    "inst": "bass",
+    "midi": 34
+  },
+  {
+    "t": 34.2,
+    "inst": "bass",
+    "midi": 46
+  },
+  {
+    "t": 34.5,
+    "inst": "bass",
+    "midi": 34
+  },
+  {
+    "t": 34.8,
+    "inst": "bass",
+    "midi": 41
+  },
+  {
+    "t": 35.1,
+    "inst": "bass",
+    "midi": 34
+  },
+  {
+    "t": 35.4,
+    "inst": "bass",
+    "midi": 46
+  },
+  {
+    "t": 35.7,
+    "inst": "bass",
+    "midi": 41
+  },
+  {
+    "t": 36.0,
+    "inst": "bass",
+    "midi": 33
+  },
+  {
+    "t": 36.3,
+    "inst": "bass",
+    "midi": 33
+  },
+  {
+    "t": 36.6,
+    "inst": "bass",
+    "midi": 45
+  },
+  {
+    "t": 36.9,
+    "inst": "bass",
+    "midi": 33
+  },
+  {
+    "t": 37.2,
+    "inst": "bass",
+    "midi": 40
+  },
+  {
+    "t": 37.5,
+    "inst": "bass",
+    "midi": 33
+  },
+  {
+    "t": 37.8,
+    "inst": "bass",
+    "midi": 45
+  },
+  {
+    "t": 38.1,
+    "inst": "bass",
+    "midi": 40
+  },
+  {
+    "t": 38.4,
+    "inst": "bass",
+    "midi": 38
+  },
+  {
+    "t": 39.6,
+    "inst": "bass",
+    "midi": 45
+  },
+  {
+    "t": 40.8,
+    "inst": "bass",
+    "midi": 38
+  },
+  {
+    "t": 42.0,
+    "inst": "bass",
+    "midi": 45
+  },
+  {
+    "t": 44.7,
+    "inst": "lead",
+    "midi": 89,
+    "dur": 0.282
+  },
+  {
+    "t": 45.0,
+    "inst": "lead",
+    "midi": 74,
+    "dur": 0.564
+  },
+  {
+    "t": 43.2,
+    "inst": "bass",
+    "midi": 34
+  },
+  {
+    "t": 44.4,
+    "inst": "bass",
+    "midi": 41
+  },
+  {
+    "t": 45.6,
+    "inst": "lead",
+    "midi": 72,
+    "dur": 0.282
+  },
+  {
+    "t": 45.9,
+    "inst": "lead",
+    "midi": 88,
+    "dur": 0.282
+  },
+  {
+    "t": 46.2,
+    "inst": "lead",
+    "midi": 79,
+    "dur": 0.564
+  },
+  {
+    "t": 46.8,
+    "inst": "lead",
+    "midi": 81,
+    "dur": 0.282
+  },
+  {
+    "t": 47.1,
+    "inst": "lead",
+    "midi": 91,
+    "dur": 0.282
+  },
+  {
+    "t": 47.4,
+    "inst": "lead",
+    "midi": 76,
+    "dur": 0.564
+  },
+  {
+    "t": 45.6,
+    "inst": "bass",
+    "midi": 36
+  },
+  {
+    "t": 45.9,
+    "inst": "bass",
+    "midi": 36
+  },
+  {
+    "t": 46.2,
+    "inst": "bass",
+    "midi": 48
+  },
+  {
+    "t": 46.5,
+    "inst": "bass",
+    "midi": 36
+  },
+  {
+    "t": 46.8,
+    "inst": "bass",
+    "midi": 43
+  },
+  {
+    "t": 47.1,
+    "inst": "bass",
+    "midi": 36
+  },
+  {
+    "t": 47.4,
+    "inst": "bass",
+    "midi": 48
+  },
+  {
+    "t": 47.7,
+    "inst": "bass",
+    "midi": 43
+  },
+  {
+    "t": 48.0,
+    "inst": "lead",
+    "midi": 81,
+    "dur": 0.282
+  },
+  {
+    "t": 48.3,
+    "inst": "lead",
+    "midi": 89,
+    "dur": 0.282
+  },
+  {
+    "t": 48.6,
+    "inst": "lead",
+    "midi": 74,
+    "dur": 0.564
+  },
+  {
+    "t": 49.2,
+    "inst": "lead",
+    "midi": 77,
+    "dur": 0.282
+  },
+  {
+    "t": 49.5,
+    "inst": "lead",
+    "midi": 93,
+    "dur": 0.282
+  },
+  {
+    "t": 49.8,
+    "inst": "lead",
+    "midi": 86,
+    "dur": 0.564
+  },
+  {
+    "t": 48.0,
+    "inst": "bass",
+    "midi": 38
+  },
+  {
+    "t": 48.3,
+    "inst": "bass",
+    "midi": 38
+  },
+  {
+    "t": 48.6,
+    "inst": "bass",
+    "midi": 50
+  },
+  {
+    "t": 48.9,
+    "inst": "bass",
+    "midi": 38
+  },
+  {
+    "t": 49.2,
+    "inst": "bass",
+    "midi": 45
+  },
+  {
+    "t": 49.5,
+    "inst": "bass",
+    "midi": 38
+  },
+  {
+    "t": 49.8,
+    "inst": "bass",
+    "midi": 50
+  },
+  {
+    "t": 50.1,
+    "inst": "bass",
+    "midi": 45
+  },
+  {
+    "t": 50.4,
+    "inst": "lead",
+    "midi": 84,
+    "dur": 0.282
+  },
+  {
+    "t": 50.4,
+    "inst": "bass",
+    "midi": 38
+  },
+  {
+    "t": 23.6,
+    "inst": "cluster",
+    "note": "acorde dissonante da revelação",
+    "midi": [
+      50,
+      56,
+      62,
+      68
+    ]
+  },
+  {
+    "t": 50.7,
+    "inst": "bass",
+    "midi": 33,
+    "dur": 8.21,
+    "note": "pedal e nota suspensa até o botão"
+  },
+  {
+    "t": 52.95,
+    "inst": "p12",
+    "midi": 81,
+    "dur": 5.96,
+    "note": "pedal e nota suspensa até o botão"
+  },
+  {
+    "t": 54.15,
+    "inst": "p25",
+    "midi": 69,
+    "dur": 4.76,
+    "note": "pedal e nota suspensa até o botão"
+  },
+  {
+    "t": 59.73,
+    "inst": "lead",
+    "midi": 74,
+    "note": "desligamento: perda de bits"
+  },
+  {
+    "t": 60.07,
+    "inst": "lead",
+    "midi": 70,
+    "note": "desligamento: perda de bits"
+  },
+  {
+    "t": 60.41,
+    "inst": "lead",
+    "midi": 65,
+    "note": "desligamento: perda de bits"
+  },
+  {
+    "t": 60.75,
+    "inst": "lead",
+    "midi": 62,
+    "note": "desligamento: perda de bits"
+  },
+  {
+    "t": 61.09,
+    "inst": "lead",
+    "midi": 58,
+    "note": "desligamento: perda de bits"
+  },
+  {
+    "t": 61.43,
+    "inst": "lead",
+    "midi": 50,
+    "note": "desligamento: perda de bits"
+  },
+  {
+    "t": 64.05,
+    "inst": "bass",
+    "midi": 38,
+    "note": "ré maior chega aos poucos"
+  },
+  {
+    "t": 64.4,
+    "inst": "p25",
+    "midi": 62,
+    "note": "ré maior chega aos poucos"
+  },
+  {
+    "t": 64.75,
+    "inst": "p12",
+    "midi": 66,
+    "note": "ré maior chega aos poucos"
+  },
+  {
+    "t": 65.1,
+    "inst": "p25",
+    "midi": 69,
+    "note": "ré maior chega aos poucos"
+  },
+  {
+    "t": 66.4,
+    "inst": "lead",
+    "midi": 74,
+    "note": "resolução em ré maior"
+  },
+  {
+    "t": 66.7,
+    "inst": "lead",
+    "midi": 78,
+    "note": "resolução em ré maior"
+  },
+  {
+    "t": 67.0,
+    "inst": "lead",
+    "midi": 81,
+    "note": "resolução em ré maior"
+  },
+  {
+    "t": 67.6,
+    "inst": "lead",
+    "midi": 78,
+    "note": "resolução em ré maior"
+  },
+  {
+    "t": 67.9,
+    "inst": "lead",
+    "midi": 74,
+    "note": "resolução em ré maior"
+  },
+  {
+    "t": 68.2,
+    "inst": "lead",
+    "midi": 76,
+    "note": "resolução em ré maior"
+  },
+  {
+    "t": 68.8,
+    "inst": "lead",
+    "midi": 79,
+    "note": "resolução em ré maior"
+  },
+  {
+    "t": 69.1,
+    "inst": "lead",
+    "midi": 83,
+    "note": "resolução em ré maior"
+  },
+  {
+    "t": 69.4,
+    "inst": "lead",
+    "midi": 86,
+    "note": "resolução em ré maior"
+  },
+  {
+    "t": 70.0,
+    "inst": "lead",
+    "midi": 83,
+    "note": "resolução em ré maior"
+  },
+  {
+    "t": 70.3,
+    "inst": "lead",
+    "midi": 79,
+    "note": "resolução em ré maior"
+  },
+  {
+    "t": 70.6,
+    "inst": "lead",
+    "midi": 81,
+    "note": "resolução em ré maior"
+  },
+  {
+    "t": 71.2,
+    "inst": "lead",
+    "midi": 81,
+    "note": "resolução em ré maior"
+  },
+  {
+    "t": 71.5,
+    "inst": "lead",
+    "midi": 85,
+    "note": "resolução em ré maior"
+  },
+  {
+    "t": 71.8,
+    "inst": "lead",
+    "midi": 88,
+    "note": "resolução em ré maior"
+  },
+  {
+    "t": 72.4,
+    "inst": "lead",
+    "midi": 85,
+    "note": "resolução em ré maior"
+  },
+  {
+    "t": 72.7,
+    "inst": "lead",
+    "midi": 81,
+    "note": "resolução em ré maior"
+  },
+  {
+    "t": 73.0,
+    "inst": "lead",
+    "midi": 83,
+    "note": "resolução em ré maior"
+  },
+  {
+    "t": 73.6,
+    "inst": "lead",
+    "midi": 86,
+    "note": "resolução em ré maior"
+  },
+  {
+    "t": 74.2,
+    "inst": "lead",
+    "midi": 81,
+    "note": "resolução em ré maior"
+  },
+  {
+    "t": 74.8,
+    "inst": "lead",
+    "midi": 78,
+    "note": "resolução em ré maior"
+  },
+  {
+    "t": 75.4,
+    "inst": "lead",
+    "midi": 74,
+    "note": "resolução em ré maior"
+  },
+  {
+    "t": 76.0,
+    "inst": "lead",
+    "midi": 74,
+    "note": "resolução em ré maior"
+  },
+  {
+    "t": 76.3,
+    "inst": "lead",
+    "midi": 78,
+    "note": "resolução em ré maior"
+  },
+  {
+    "t": 76.6,
+    "inst": "lead",
+    "midi": 81,
+    "note": "resolução em ré maior"
+  },
+  {
+    "t": 77.2,
+    "inst": "lead",
+    "midi": 78,
+    "note": "resolução em ré maior"
+  },
+  {
+    "t": 77.5,
+    "inst": "lead",
+    "midi": 74,
+    "note": "resolução em ré maior"
+  },
+  {
+    "t": 77.8,
+    "inst": "lead",
+    "midi": 76,
+    "note": "resolução em ré maior"
+  },
+  {
+    "t": 78.4,
+    "inst": "lead",
+    "midi": 79,
+    "note": "resolução em ré maior"
+  },
+  {
+    "t": 78.7,
+    "inst": "lead",
+    "midi": 83,
+    "note": "resolução em ré maior"
+  },
+  {
+    "t": 79.0,
+    "inst": "lead",
+    "midi": 86,
+    "note": "resolução em ré maior"
+  },
+  {
+    "t": 79.6,
+    "inst": "lead",
+    "midi": 83,
+    "note": "resolução em ré maior"
+  },
+  {
+    "t": 79.9,
+    "inst": "lead",
+    "midi": 79,
+    "note": "resolução em ré maior"
+  },
+  {
+    "t": 80.2,
+    "inst": "lead",
+    "midi": 81,
+    "note": "resolução em ré maior"
+  },
+  {
+    "t": 80.8,
+    "inst": "lead",
+    "midi": 81,
+    "note": "resolução em ré maior"
+  },
+  {
+    "t": 81.1,
+    "inst": "lead",
+    "midi": 85,
+    "note": "resolução em ré maior"
+  },
+  {
+    "t": 81.4,
+    "inst": "lead",
+    "midi": 88,
+    "note": "resolução em ré maior"
+  },
+  {
+    "t": 82.0,
+    "inst": "lead",
+    "midi": 85,
+    "note": "resolução em ré maior"
+  },
+  {
+    "t": 82.3,
+    "inst": "lead",
+    "midi": 81,
+    "note": "resolução em ré maior"
+  },
+  {
+    "t": 82.6,
+    "inst": "lead",
+    "midi": 83,
+    "note": "resolução em ré maior"
+  }
+]

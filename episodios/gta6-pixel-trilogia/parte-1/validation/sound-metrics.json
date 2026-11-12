@@ -1,0 +1,82 @@
+{
+  "method": "RMS nas janelas t0..speech_end de cada fala, relativo à voz",
+  "voice_rms_dbfs": -17.393324630099876,
+  "stems_during_speech_db": {
+    "music": -20.5,
+    "effects": -15.5,
+    "ambience": -22.5
+  },
+  "silences": [
+    {
+      "t0": 44.150000000000006,
+      "t1": 44.85,
+      "music_peak": 0.0,
+      "fx_peak": 0.0,
+      "ambience_peak": 0.0,
+      "voice_peak": 0.0006139218433905875,
+      "mix_peak": 0.0006139218433905875
+    }
+  ],
+  "first_sound_after_silence": [
+    {
+      "t": 44.85,
+      "what": "voz \"Já existe um arquivo\" + nota grave suspensa do ponto de salvar"
+    }
+  ],
+  "near_silence_room": {
+    "t0": 0.0,
+    "t1": 11.45,
+    "note": "sem música até o jingle do título; só zumbido de tubo, tique-taque e ar do quarto"
+  },
+  "j_cut": {
+    "theme_starts": 16.0,
+    "map_cut_peak": 16.4
+  },
+  "l_cut": {
+    "tube_hum_leaks_into_scene7_from": 39.35,
+    "scene7_t0": 41.55
+  },
+  "organic_sound": {
+    "what": "assopro (ruído filtrado, sem crush)",
+    "t": [
+      11.43
+    ]
+  },
+  "collapse_steps": [
+    50.38,
+    51.28,
+    52.2,
+    53.48
+  ],
+  "score_events": 131,
+  "foley_events": 58,
+  "voice_peak": 0.6512700283365203,
+  "mix_peak": 0.7153318100045926,
+  "music_peak": 0.1055046858544629,
+  "effects_peak": 0.29649689327028533,
+  "outro_events": [
+    {
+      "t": 61.35,
+      "type": "ese-signature"
+    },
+    {
+      "t": 62,
+      "type": "ese-lock"
+    },
+    {
+      "t": 62.62,
+      "type": "ese-pop"
+    },
+    {
+      "t": 63.48,
+      "type": "ese-glint"
+    }
+  ],
+  "audio_sha256": {
+    "narracao": "f13999fe87cb07a5123b0fc606d020a7bda01a1116c0a2432af55d26dee0054c",
+    "musica": "19013ad945d799b031eb84c6f2045fdc87933cf994931f64605151b2fece2cee",
+    "efeitos": "894ff1e4db9078077bc538d67395285ac8b623f7d6214935177fb467a3611ec7",
+    "ambiencia": "f428fcdeae505c02cb65d2b18c5fbffd951ee579a5086148767ec46e67f0fd54",
+    "mix": "97d3fdb4633ca3a87dae7d27aafee962abbf907559abdcfe68a5c410a27e4958"
+  }
+}

@@ -1,0 +1,11 @@
+[
+  {"id":"s01","text":"E se todos os oceanos sumissem de repente? Não é evaporação: a água sai do planeta.","critical_terms":["oceanos","evaporação"]},
+  {"id":"s02","text":"No primeiro instante, surgiriam planícies abissais, dorsais e fossas que nunca vimos.","critical_terms":["planícies abissais","dorsais","fossas"]},
+  {"id":"s03","text":"Depois, a vida marinha entraria em colapso, e a cadeia alimentar global seria atingida.","critical_terms":["colapso","cadeia alimentar"]},
+  {"id":"s04","text":"Com menos vapor, haveria menos nuvens e chuva, e muitas regiões teriam secas extremas.","critical_terms":["nuvens","secas"]},
+  {"id":"s05","text":"Sem o calor que os oceanos guardam e distribuem, os extremos térmicos poderiam aumentar.","critical_terms":["poderiam"]},
+  {"id":"s06","text":"A humanidade perderia rotas marítimas, parte da comida e um equilíbrio climático.","critical_terms":["rotas marítimas"]},
+  {"id":"s07","text":"A vida em terra não acabaria de vez, mas a Terra deixaria de ser o planeta azul.","critical_terms":["planeta azul"]},
+  {"id":"s08q","text":"E você, conseguiria viver em um mundo sem oceanos?"},
+  {"id":"s08c","text":"Inscreva-se no E SE...? e descubra mais cenários incríveis!","say":"Inscreva-se no E Se, e descubra mais cenários incríveis!"}
+]

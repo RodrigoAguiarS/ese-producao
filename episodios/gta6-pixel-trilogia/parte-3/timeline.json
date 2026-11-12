@@ -1,0 +1,267 @@
+{
+  "duration": 64.0,
+  "fps": 30,
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "A chave",
+      "t0": 0.0,
+      "t1": 5.55
+    },
+    {
+      "id": "s02",
+      "title": "Travessia",
+      "t0": 5.55,
+      "t1": 10.8
+    },
+    {
+      "id": "s03",
+      "title": "Ilha Silêncio",
+      "t0": 10.8,
+      "t1": 16.8
+    },
+    {
+      "id": "s04",
+      "title": "Sala do Arquivo 00",
+      "t0": 16.8,
+      "t1": 25.35
+    },
+    {
+      "id": "s05",
+      "title": "O Farol",
+      "t0": 25.35,
+      "t1": 32.25
+    },
+    {
+      "id": "s06",
+      "title": "A escolha",
+      "t0": 32.25,
+      "t1": 40.05
+    },
+    {
+      "id": "s07",
+      "title": "Créditos",
+      "t0": 40.05,
+      "t1": 46.65
+    },
+    {
+      "id": "s08",
+      "title": "Quarto",
+      "t0": 46.65,
+      "t1": 64.0
+    }
+  ],
+  "cues": [
+    {
+      "id": "s01",
+      "scene": "s01",
+      "t0": 0.35,
+      "speech_end": 4.74,
+      "t1": 5.34,
+      "text": "Antes do amanhecer, Seu Tonico entrega a chave da Ilha Silêncio para Beto.",
+      "display": "subtitle",
+      "take_duration": 4.511666666666667,
+      "source_onset": 0.03,
+      "voice_start": 0.32
+    },
+    {
+      "id": "s02",
+      "scene": "s02",
+      "t0": 5.9,
+      "speech_end": 9.98,
+      "t1": 10.58,
+      "text": "O barco cruza o mar escuro. A ilha só aparece de noite.",
+      "display": "subtitle",
+      "take_duration": 4.199916666666667,
+      "source_onset": 0.03,
+      "voice_start": 5.87
+    },
+    {
+      "id": "s03",
+      "scene": "s03",
+      "t0": 11.15,
+      "speech_end": 15.6,
+      "t1": 16.2,
+      "text": "Na Ilha Silêncio, o relógio para. Até as ondas esperam.",
+      "display": "subtitle",
+      "take_duration": 4.578,
+      "source_onset": 0.03,
+      "voice_start": 11.12
+    },
+    {
+      "id": "s04",
+      "scene": "s04",
+      "t0": 17.15,
+      "speech_end": 21.43,
+      "t1": 22.03,
+      "text": "Marina explica: no arquivo um, Beto já estava salvo antes de chegar.",
+      "display": "subtitle",
+      "take_duration": 4.404791666666667,
+      "source_onset": 0.03,
+      "voice_start": 17.12
+    },
+    {
+      "id": "s04m",
+      "scene": "s04",
+      "t0": 22.05,
+      "speech_end": 24.49,
+      "t1": 25.09,
+      "text": "Se salvar por cima, o amanhã nunca chega.",
+      "display": "subtitle",
+      "take_duration": 2.556875,
+      "source_onset": 0.03,
+      "voice_start": 22.02
+    },
+    {
+      "id": "s05",
+      "scene": "s05",
+      "t0": 25.7,
+      "speech_end": 31.39,
+      "t1": 31.99,
+      "text": "No farol, o jogo oferece duas saídas: salvar por cima, ou começar um arquivo novo.",
+      "display": "subtitle",
+      "take_duration": 5.812541666666666,
+      "source_onset": 0.03,
+      "voice_start": 25.67
+    },
+    {
+      "id": "s06",
+      "scene": "s06",
+      "t0": 32.6,
+      "speech_end": 36.25,
+      "t1": 36.85,
+      "text": "Beto espera. Então decide: arquivo novo.",
+      "display": "subtitle",
+      "take_duration": 3.77625,
+      "source_onset": 0.03,
+      "voice_start": 32.57
+    },
+    {
+      "id": "s07",
+      "scene": "s07",
+      "t0": 40.4,
+      "speech_end": 44.98,
+      "t1": 45.58,
+      "text": "O sol nasce. Porto Coral segue em frente, sem esperar ninguém.",
+      "display": "subtitle",
+      "take_duration": 4.701125,
+      "source_onset": 0.03,
+      "voice_start": 40.37
+    },
+    {
+      "id": "s08h",
+      "scene": "s08",
+      "t0": 48.51,
+      "speech_end": 53.11,
+      "t1": 53.71,
+      "text": "No quarto, é manhã de verdade. Beto assopra o cartucho e o guarda.",
+      "display": "subtitle",
+      "take_duration": 4.704458333333333,
+      "source_onset": 0.03,
+      "voice_start": 48.48
+    },
+    {
+      "id": "s08q",
+      "scene": "s08",
+      "t0": 53.73,
+      "speech_end": 56.85,
+      "t1": 57.45,
+      "text": "E você, salvaria por cima ou começaria de novo?",
+      "display": "question",
+      "take_duration": 3.2416666666666667,
+      "source_onset": 0.03,
+      "voice_start": 53.7
+    },
+    {
+      "id": "s08c",
+      "scene": "s08",
+      "t0": 57.47,
+      "speech_end": 60.85,
+      "t1": 61.45,
+      "text": "Inscreva-se no E SE...? e descubra mais cenários incríveis!",
+      "display": "subtitle",
+      "take_duration": 3.511791666666667,
+      "source_onset": 0.03,
+      "voice_start": 57.44
+    }
+  ],
+  "outro": {
+    "enabled": true,
+    "duration": 3,
+    "t0": 61,
+    "question": "E você, salvaria por cima ou começaria de novo?"
+  },
+  "tempo": {
+    "bpm": 100,
+    "beat": 0.6,
+    "subdivision": 0.15
+  },
+  "sync": {
+    "amanhecer": 0.86,
+    "tonico": 1.96,
+    "chave": 2.86,
+    "ilha1": 3.32,
+    "beto1": 4.12,
+    "barco": 5.99,
+    "cruza": 6.39,
+    "escuro": 6.97,
+    "ilha2": 8.47,
+    "noite": 9.57,
+    "ilha3": 11.3,
+    "relogio": 12.56,
+    "para": 13.06,
+    "ondas": 14.8,
+    "esperam": 15.22,
+    "marina": 17.12,
+    "arquivo4": 18.36,
+    "beto4": 19.26,
+    "salvo": 20.06,
+    "chegar": 20.98,
+    "salvar4": 22.2,
+    "cima4": 22.78,
+    "amanha": 23.34,
+    "nunca": 23.68,
+    "farol": 25.81,
+    "saidas": 27.61,
+    "salvar5": 28.55,
+    "cima5": 29.19,
+    "comecar": 29.99,
+    "novo5": 31.05,
+    "beto6": 32.57,
+    "espera": 32.95,
+    "decide": 34.59,
+    "novo6": 35.89,
+    "sol": 40.49,
+    "nasce": 40.73,
+    "porto": 42.01,
+    "frente": 43.21,
+    "esperar7": 44.07,
+    "ninguem": 44.43,
+    "quarto": 48.64,
+    "manha": 49.32,
+    "assopra": 51.82,
+    "cartucho": 52.0,
+    "guarda": 52.68,
+    "salvaria": 54.48,
+    "comecaria": 55.72,
+    "novo8": 56.48,
+    "fim_pergunta": 56.85
+  },
+  "outro_plan": {
+    "enabled": true,
+    "total": 64,
+    "duration": 3,
+    "k": 1,
+    "t0": 61,
+    "shift": 0,
+    "shiftCap": 0.1500000000000002,
+    "narrativeEnd": 61,
+    "lock": 62,
+    "signatureAt": 61.35,
+    "popAt": 62.62,
+    "glintAt": 63.48,
+    "end": 64,
+    "warnings": []
+  },
+  "narr_end": 46.65
+}

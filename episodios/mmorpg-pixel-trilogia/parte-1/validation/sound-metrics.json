@@ -1,0 +1,21 @@
+{
+  "sample_rate": 48000,
+  "duration": 67.75,
+  "speech_rms": {
+    "voice": 0.13801736284889352,
+    "music": 0.013801736614114246,
+    "effects": 0.024543342686684427,
+    "ambience": 0.010963108847920459
+  },
+  "silences": [
+    [
+      35.5,
+      35.95
+    ],
+    [
+      51.75,
+      52.2
+    ]
+  ],
+  "subjective_listening": false
+}

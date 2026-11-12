@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "steps": {
+    "direction": {
+      "status": "passed",
+      "fingerprint": "9b10a685cde941930a1c06b5077dc0be3682dce94b6ae51a5fdb06a603e7a6e1",
+      "outputs": {
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\TREATMENT.md": "62295585ee61aa26a94d813a8380d85f3a59ba9c0b26abd0a18de85fe85f2239",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\FACTS.md": "e2c8384ad298f7320da89b4d04cc6cf1513d4bc0ea7687a9f4cbf40d536dd246"
+      },
+      "note": "Revisão 2026-11-10 pedida pelo usuário: profecia em duas partes no lugar da fala científica (só nesta série), nova fala de Ignira, 102 s, ajustes de tempo pelo readcheck e pela sincronia das legendas, acento do título; ver TREATMENT §15.",
+      "approved_at": "2026-11-10T07:05:59.474079+00:00"
+    },
+    "preflight": {
+      "status": "passed",
+      "fingerprint": "2954719bfea97da172f1cd8f7d97850880159aae24f91060e78d3a9a4250d2e4",
+      "started_at": "2026-11-10T07:05:59.645878+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/tecnico.py",
+        "preflight",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\validation\\preflight.json": "64198c43dabf201597d793408f3c418425123657737a61a2ae2c1d86bd6445c8"
+      },
+      "log": "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\logs\\preflight-35df3f2bd7.log",
+      "elapsed_seconds": 0.281,
+      "finished_at": "2026-11-10T07:06:00.162682+00:00"
+    },
+    "voice": {
+      "status": "passed",
+      "fingerprint": "bf2871ff6591526ba670c6c0601e7eb0e4a1fa962eb23f0ad146e524624be16d",
+      "started_at": "2026-11-10T12:51:40.848107+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/voz.py",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\audio\\voice\\l01.wav": "7881251d032cba8dda976c9b5690139157cace47d1bf79b12560176a9f294de3",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\audio\\voice\\l02.wav": "f69a53e6f57295e3ad2065dbe7b04c8b1a5219abde156a34ef23a6a429b5c755",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\audio\\voice\\l03.wav": "e27c0d9bee23f391c9e621fc21b49528d5ed46ebdeae7e3c4286d7fb51e2d0ff",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\audio\\voice\\l04.wav": "ac8c4de2088e00834a9021e902420b3010056b498d65c59f3ca5288a60b3ab42",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\audio\\voice\\l05.wav": "0048fb595c95ceb428ccd0f5e4d7c11d27b6931622ded6605135adbb8b43b150",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\audio\\voice\\l06.wav": "d9600aa8bb62cda7da3da21d7192c8cb791197d9bf163985256a038693211ab3",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\audio\\voice\\l07.wav": "4c6959b74d657c0c28abe3d0d27a0d04b65c244b6b3eeaaa78007745b4aed6cd",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\audio\\voice\\l08.wav": "26b443471743910619bc3b81bedefc470c1e72acd35672bb89e306681677ce6d",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\audio\\voice\\l09.wav": "9dd87c838263eb12fe40951b5c62a21424cae3b7707737488885c5e67ae12b77",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\audio\\voice\\l10.wav": "e7ca4e526f7a12cbb812c44e1afcae63d577d003a541abf26d264d1a78e20a45",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\audio\\voice\\l11.wav": "57faa31264096dbc300c2acff4f58350f51c35d6dc8dc8275862a732930c4681",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\audio\\voice\\l12.wav": "a644ab0a373fb1ecf79580d8f96364d37ac1d069f503a798cd16810c6cfa2965",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\audio\\voice\\l13.wav": "c37d71a9c71c6279b274e62f46c28e2cf887ac8da836edb66ebd1c67efbbb6d9",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\audio\\voice\\l14.wav": "5da60e37a2012ac099a16f4d0032f497153fb75bcc43c0a15e30bfe5cdbe2ee1",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\audio\\voice\\s00.wav": "ecdda46a6b24b08d264d0da285d23f9d81d2035bd424cbe84474dc74321019c2",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\audio\\voice\\s01.wav": "7d7b794bad803cee321a45737dec89dbae782a4bc54eec529a0020226cc17ee9",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\audio\\voice\\s02.wav": "e47ba66e7d65711fa7eeedcb19e7e92bf1e476da17427be96fd2f69cb544f0d0",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\audio\\voice\\dur.json": "834d9cc6e2e233ffca48c8ff4013634517ee619396f36ab79d38d63436b71f35"
+      },
+      "log": "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\logs\\voice-545a057cf7.log",
+      "elapsed_seconds": 12.984,
+      "finished_at": "2026-11-10T12:51:53.870042+00:00"
+    },
+    "voice-check": {
+      "status": "passed",
+      "fingerprint": "56b0bf4bb16f961131324777adaf97cf1c81edd19cf213be157419da8400aba7",
+      "started_at": "2026-11-10T12:51:54.034781+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/tecnico.py",
+        "voice-check",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\validation\\takes-asr.json": "4633d33c18b45488143313a84852df90143eb30fb54c94cc5404ca25399c5824",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\audio\\voice\\words-pt.json": "26f330b62b768061584abb30528cf77bd3d124a7e61f4fd7adc3d176c583d9af"
+      },
+      "log": "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\logs\\voice-check-5659c4110c.log",
+      "elapsed_seconds": 15.407,
+      "finished_at": "2026-11-10T12:52:09.452963+00:00"
+    },
+    "timeline": {
+      "status": "passed",
+      "fingerprint": "31a92eca9de5baef3d9a5c80b98539e541ecf51ef7c9e6f44751758b6c0b2b5a",
+      "started_at": "2026-11-10T12:52:09.673769+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "tools/make_timeline.py"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\timeline.json": "63b4e363451f7702faf4990b5f64d83ac2e99627ee8c970ac396a555fb486115",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\audio\\narracao-raw.wav": "4f82c4f51def921e45631c153f9697925f2488f7227e447afca8b677db40efeb",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\outro.json": "1da785178a2eb35cf1e314736ae3e16ba629f4e4c4119ae0f199471eaed381f4"
+      },
+      "log": "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\logs\\timeline-42788c46fa.log",
+      "elapsed_seconds": 5.469,
+      "finished_at": "2026-11-10T12:52:15.144209+00:00"
+    },
+    "events": {
+      "status": "passed",
+      "fingerprint": "aa89778827ffb0fd4dc09f1e8828b3ac3efbf06be34dfb5971c913ba4fd20535",
+      "started_at": "2026-11-10T12:52:15.403456+00:00",
+      "command": [
+        "C:\\Users\\Rodri\\AppData\\Local\\JetBrains\\IntelliJIdea2026.1\\acp-agents\\.runtimes\\node\\24.13.0\\bin\\node.exe",
+        "G:\\lemo-opuscar\\lemo-opuscar/core/render/events.mjs",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01",
+        "--size",
+        "1080x1920"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\events.json": "b8e87f4a905cc99290f742168c8e03a7a752e218e16f1e8e305ee22dd53daf73"
+      },
+      "log": "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\logs\\events-26182e0332.log",
+      "elapsed_seconds": 1.797,
+      "finished_at": "2026-11-10T12:52:17.273213+00:00"
+    },
+    "audio": {
+      "status": "passed",
+      "fingerprint": "328177d72bd68bf331b090da6ae2cba4fead3166d83a861d9d31574be9084f95",
+      "started_at": "2026-11-10T12:52:37.795909+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "tools/make_audio.py"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\audio\\narracao.wav": "3d90d480829349a10a0ea2964b8427c1b9d23e90b0b5a693a28bb6eec3a10572",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\audio\\musica.wav": "412048ba426281b6d2586020f8286b868abbb1bfd279c81f8e5afc16de3f470a",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\audio\\efeitos.wav": "998a054f0e4f9a26ae0bc44fa3c84bc9d72bf7e22b6074ff6d86346e3d8f236c",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\audio\\ambiencia.wav": "d222949a403019f54515fcc1b0f5029508f73913d15e59edf0f3faee070f4cd9",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\audio\\mix.wav": "2f6d491787c6eb644e772827026c5eb0c9f18af915861ba5b0a06cafbedb8493",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\audio\\score-events.json": "77d49077761e0acd87c72272b3ce20ccd7b8a2a2be47f5e9c5c80d5d39169254"
+      },
+      "log": "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\logs\\audio-42bc9a5043.log",
+      "elapsed_seconds": 6.125,
+      "finished_at": "2026-11-10T12:52:43.995748+00:00"
+    },
+    "audio-check": {
+      "status": "passed",
+      "fingerprint": "430896b9cefb32e10ce7833d2c28affe22f6f75f6f2832394918a44c839888e3",
+      "started_at": "2026-11-10T12:52:44.566565+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/tecnico.py",
+        "audio-check",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\validation\\audio-checks.json": "e50eb44db5d1f4378d7f2be9b1305097680a72195246a1580c011e9ca4338c42"
+      },
+      "log": "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\logs\\audio-check-7541294289.log",
+      "elapsed_seconds": 3.375,
+      "finished_at": "2026-11-10T12:52:47.939567+00:00"
+    },
+    "subtitles": {
+      "status": "passed",
+      "fingerprint": "3e6271792e1e7c81a811d7d0b45b3b664fc36ff6a845dd0c80790199cc2e52d0",
+      "started_at": "2026-11-10T12:52:17.416238+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/tecnico.py",
+        "subtitles",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\eldoria-capitulo-01.srt": "d51fe6ba5002b83be2402dc3c7efb271e27d5152d462556805daf34cb5232665"
+      },
+      "log": "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\logs\\subtitles-fb6976eb5c.log",
+      "elapsed_seconds": 0.125,
+      "finished_at": "2026-11-10T12:52:17.559014+00:00"
+    },
+    "readcheck": {
+      "status": "passed",
+      "fingerprint": "12af35d1011717560225c44b79a1d8cff291cf2ae6d3f794e9d5fe0f84f0b8a8",
+      "started_at": "2026-11-10T12:52:17.829210+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/tecnico.py",
+        "readcheck",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\validation\\readcheck.json": "198e8a4fb4c0e9f2c9cb33d534cba8c900c17e7937dbcbfbf7574df389090835"
+      },
+      "log": "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\logs\\readcheck-6cb2ef2d3c.log",
+      "elapsed_seconds": 6.5,
+      "finished_at": "2026-11-10T12:52:24.355597+00:00"
+    },
+    "proof": {
+      "status": "passed",
+      "fingerprint": "53a286aa5e7921a2b53ff531e4072de9c6042c5e6ed0197d313765007c4cfc60",
+      "started_at": "2026-11-10T12:52:24.680075+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "tools/proof.py"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\style-proof.jpg": "27c980a1cfca45aeebc912226769d15c83b0731724f33a24f5a38fb8d82da905",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\contact-sheet.jpg": "9eb03d14d4a160597c5f1a1aa5c6b490e0ab1f5fb5fe4fbf71952b8c0ed4d445",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\comparacao.jpg": "e08b5bcd1b38be40cdfa72e91270e4c4e5ccc61e27f8f6fcc525e4610d1e893f",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\validation\\proof-index.json": "5e3c5ae7973b8e29b0b8184e23322b11805b7220450c94d8f981674279c8490f",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\strips\\chama-apaga-fumaca.jpg": "77899e72c1c83dca7723328c38d0febb3ae75692c97c253de313a5247a760a25",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\strips\\contra-ataque.jpg": "ae25439b7490ec3b9d99b45c4a5549aecbe1f2ec2b9a939fcdea712d69ec447d",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\strips\\final-vinheta.jpg": "15aa7df9914c7559c2ccbc9840cbc5a127cfa58d663f9f71eb026e51b12d041a",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\strips\\frente-dourada.jpg": "fc2714740297a3395a982a752bcfd7da65e04fc231e2c98d74c6477b901819b3",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\strips\\impacto-sem-efeito.jpg": "8ae165bd131cde95838a3a15bf26cbeeef4af1dd59fd04aa5faa74972c931c8b",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\strips\\match-cut-ouro.jpg": "2071f97a95b95428077bd5e6880e8fbe3fd255eb731fa888f9a09a7e135c4d5f",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\strips\\mosaico-final.jpg": "c6fdf86378b03691efe059417e82f996bec08bb9b7c923106da9e149cdaba117",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\strips\\porta-mosaico.jpg": "8a454a53cc8335bfcced8f94254c98a445bb250b00b401a2e64105927f0fc219",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\strips\\proteger-golpes.jpg": "a48ed4938940625810c75b9509c721f890b2c597d22ef734fe6d335a3ca4e5b6",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\strips\\redemoinho.jpg": "f7e2fa9c26ea9031e4b53780318f8b54ce3ff2a82715b47fcf84bbe2fd9dabb4",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\strips\\silencio-agarre.jpg": "7d82b3bd0bab27e55c2c5b3257d77dae2f3b6e51afb4b0a082aaa0ff9f274c07",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\stills\\ref\\chk.jpg": "8e2fe0c6b90c4b259ec86cb62139de1481aee47d12fe00282c474ceb8c5a39ab",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\stills\\ref\\sheet1_0.jpg": "2842334f53306083731be5b73ebad0f540b79bbef1aa48384ab34cca39711845",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\stills\\ref\\sheet2_0.jpg": "100e068dddc3b51f8ba2ebb003647dab8bec280e19c994c12a74b42ff11af5af"
+      },
+      "log": "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\logs\\proof-b371660833.log",
+      "elapsed_seconds": 11.563,
+      "finished_at": "2026-11-10T12:52:36.299989+00:00"
+    },
+    "visual-review": {
+      "status": "passed",
+      "fingerprint": "657394bc9ec19f7b13c13811c24873f5772f002a949c7f6425d9ea419d1abf4b",
+      "outputs": {
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\validation\\visual-review.md": "66986929778f38df394b0428cdb2914292fdd6a3a7172d71f835b77b5725c8fd"
+      },
+      "note": "v2: provas novas inspecionadas (falas l07, l11, l12, s00); visual inalterado; detalhes e limitações em validation/visual-review.md.",
+      "approved_at": "2026-11-10T12:58:03.132664+00:00"
+    },
+    "audio-review": {
+      "status": "passed",
+      "fingerprint": "6e616311c86449af669b48602ed06d48a31a48df993a6f1ea78c1705a7bcd479",
+      "outputs": {
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\validation\\audio-review.md": "568b518ebcc6e2cf4c69e451ed8fee4bfccab439588dbcc870f6e95139478473"
+      },
+      "note": "v2: medições das tomadas novas inspecionadas, sem audição; detalhes em validation/audio-review.md.",
+      "approved_at": "2026-11-10T12:58:03.813334+00:00"
+    },
+    "render": {
+      "status": "passed",
+      "fingerprint": "5dc70cfb3a2c84c59fd1535d58d3e3863d7817ded322a03efd4c61be1d0925ed",
+      "started_at": "2026-11-10T12:58:07.296523+00:00",
+      "command": [
+        "C:\\Users\\Rodri\\AppData\\Local\\JetBrains\\IntelliJIdea2026.1\\acp-agents\\.runtimes\\node\\24.13.0\\bin\\node.exe",
+        "G:\\lemo-opuscar\\lemo-opuscar/core/render/video.mjs",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01",
+        "--fps",
+        "30",
+        "--workers",
+        "3",
+        "--size",
+        "1080x1920",
+        "--out",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01/video-silent.mp4"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\video-silent.mp4": "b1bcdc835cd9ca53462df5584b452807d7c7f5c1a9df0758a8c2b3d518b1b97c"
+      },
+      "log": "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\logs\\render-594b055641.log",
+      "elapsed_seconds": 68.922,
+      "finished_at": "2026-11-10T12:59:16.298082+00:00"
+    },
+    "master": {
+      "status": "passed",
+      "fingerprint": "2d590872548a2c926aef6da3f6c25429a2ca9ff8a2d4710bceb3c144468ddf81",
+      "started_at": "2026-11-10T12:59:18.333630+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/tecnico.py",
+        "master",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\eldoria-capitulo-01.mp4": "2b6a38d756c33a33ecdd1e8f1ff446ebafa4c1c9d8c3ea039259a0fc21353648",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\audio\\mix-final-aac.wav": "12b181ceff859df06eff5bcb2794b7930fe4386051b8d189332c7b36072bfc0a"
+      },
+      "log": "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\logs\\master-c9c22eb2f0.log",
+      "elapsed_seconds": 7.234,
+      "finished_at": "2026-11-10T12:59:25.614166+00:00"
+    },
+    "final-asr": {
+      "status": "passed",
+      "fingerprint": "15a0004f615833c6e43fd29dee7bb5d7afd642822a7b1e9385ba2d4a51e108c9",
+      "started_at": "2026-11-10T12:59:26.696522+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/tecnico.py",
+        "final-asr",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\validation\\full-transcriptions.json": "a2171fd96968c0be35a31df534362d72f34b46e414b94331db35ce3095bec108"
+      },
+      "log": "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\logs\\final-asr-cf0496b9ee.log",
+      "elapsed_seconds": 43.703,
+      "finished_at": "2026-11-10T13:00:10.459812+00:00"
+    },
+    "validate": {
+      "status": "passed",
+      "fingerprint": "3f6219eb8da24fc5d17668d0c93a7ae3b8165e07f50d1cd2ef8e0822d824d443",
+      "started_at": "2026-11-10T13:00:11.963349+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/tecnico.py",
+        "validate",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\validation\\technical-checks.json": "7749df09d27e75e323a2fd6e1abb55e524fb0c461b64df7209cc2d7c3823aa96",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\poster.jpg": "a9c4ba2a88f6c18e002cb37d4772b420bc5225a16dfc5f1d98c64b201e63bcae",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\VALIDATION.md": "00c8a6c08150cc75597701c722e54cefbf69b310fd174c30567563905899f3cb",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\validation\\extra-checks.json": "e13a38d5781bcf99949adf3ac6bec5da9b7d880761fe8b196f1b9ee6b1c46584"
+      },
+      "log": "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\logs\\validate-80722e14aa.log",
+      "elapsed_seconds": 33.797,
+      "finished_at": "2026-11-10T13:00:45.813195+00:00"
+    },
+    "deliver": {
+      "status": "passed",
+      "fingerprint": "1173f6f1a5a621657cad6c8268f6b19336a510486faa376eb15bfdcf89138cb3",
+      "outputs": {
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\validation\\final-review.md": "44860638294c683acf3bc4d37cede1a6c1abe0d1e5036ebecd818af4e8734e51",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\VALIDATION.md": "00c8a6c08150cc75597701c722e54cefbf69b310fd174c30567563905899f3cb",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\REBUILD.md": "c450447609419c7c4a750b62e2dc0c8718ac8c16a9ba39db6e64ae818d5f9e6e",
+        "G:\\ese-producao\\episodios\\eldoria-capitulo-01\\CREDITS": "2b1668c8cb8cf7e6ceb9a7a59bf00ff7ac7fa4d37d86419fc5c849936ef8ed03"
+      },
+      "note": "v2: MP4 inspecionado (quadros reais), checks 34/34 e 19/19, ASR conferido; sem audição humana; detalhes em validation/final-review.md.",
+      "approved_at": "2026-11-10T13:03:28.511632+00:00"
+    }
+  },
+  "updated_at": "2026-11-10T13:03:28.511632+00:00"
+}

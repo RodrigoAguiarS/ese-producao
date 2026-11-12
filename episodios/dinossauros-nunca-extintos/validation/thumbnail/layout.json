@@ -1,0 +1,61 @@
+{
+  "title": "E se os dinossauros nunca tivessem sido extintos?",
+  "display_text": "E SE OS DINOSSAUROS NUNCA TIVESSEM SIDO EXTINTOS?",
+  "text_bounds": [
+    {
+      "text": "E SE",
+      "x0": 385.6810546875,
+      "x1": 694.3189453125,
+      "y0": 270,
+      "y1": 416,
+      "size": 140
+    },
+    {
+      "text": "OS DINOSSAUROS",
+      "x0": 140.63022460937498,
+      "x1": 939.369775390625,
+      "y0": 435,
+      "y1": 526,
+      "size": 85
+    },
+    {
+      "text": "NUNCA TIVESSEM",
+      "x0": 159.9879296875,
+      "x1": 920.0120703125,
+      "y0": 541,
+      "y1": 626,
+      "size": 79
+    },
+    {
+      "text": "SIDO EXTINTOS?",
+      "x0": 147.91374023437498,
+      "x1": 932.0862597656251,
+      "y0": 643,
+      "y1": 736,
+      "size": 87
+    }
+  ],
+  "logo": {
+    "x": 788,
+    "y": 1229,
+    "width": 162,
+    "height": 162
+  },
+  "source_scene": 5,
+  "subject": "original hypothetical descendant D, quadruped C and broadleaf tree from plate V",
+  "hero_box": [
+    193.68574577649395,
+    810.82888671875,
+    842.0246913580247,
+    1314.2746619655295
+  ],
+  "secondary_box": [
+    170.4395584983019,
+    1242.9028718192055,
+    467.85408266097556,
+    1410.3799309437131
+  ],
+  "science_note": "formas hipotéticas",
+  "ink": "#1c1510",
+  "paper": "#f1e8d2"
+}

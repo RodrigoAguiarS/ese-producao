@@ -1,0 +1,90 @@
+{
+  "method": "RMS nas janelas t0..speech_end de cada fala, relativo à voz",
+  "voice_rms_dbfs": -17.393324630099876,
+  "stems_during_speech_db": {
+    "music": -20.500000000000004,
+    "effects": -15.5,
+    "ambience": -22.5
+  },
+  "silences": [
+    {
+      "t0": 22.54,
+      "t1": 23.14,
+      "music_peak": 0.0,
+      "fx_peak": 0.0,
+      "ambience_peak": 0.0,
+      "voice_peak": 0.0,
+      "mix_peak": 0.0
+    },
+    {
+      "t0": 58.89,
+      "t1": 59.51,
+      "music_peak": 0.0,
+      "fx_peak": 0.0,
+      "ambience_peak": 0.0,
+      "voice_peak": 0.0,
+      "mix_peak": 0.0
+    }
+  ],
+  "first_sound_after_silence": [
+    {
+      "t": 23.14,
+      "what": "acorde dissonante da revelação (cena 4)"
+    },
+    {
+      "t": 59.51,
+      "what": "escala descendente do desligamento (cena 9)"
+    }
+  ],
+  "organic_sound": {
+    "what": "respiração de Beto antes de apertar o botão (ruído filtrado, sem crush)",
+    "t": [
+      57.65
+    ]
+  },
+  "voices": {
+    "narrator_only": true,
+    "processing": "um único locutor; sem voz de telefone nesta missão"
+  },
+  "score_note": {
+    "reveal_cluster": 23.58,
+    "music_mute": [
+      22.09,
+      23.55
+    ],
+    "scene8_drop": 50.55,
+    "resolution_d_major_from": 66.4,
+    "music_drop_scene8_db": null
+  },
+  "score_events": 210,
+  "foley_events": 162,
+  "voice_peak": 0.6557394374471568,
+  "mix_peak": 0.7465511296067634,
+  "music_peak": 0.103361902594557,
+  "effects_peak": 0.28951002777887075,
+  "outro_events": [
+    {
+      "t": 79.35,
+      "type": "ese-signature"
+    },
+    {
+      "t": 80,
+      "type": "ese-lock"
+    },
+    {
+      "t": 80.62,
+      "type": "ese-pop"
+    },
+    {
+      "t": 81.48,
+      "type": "ese-glint"
+    }
+  ],
+  "audio_sha256": {
+    "narracao": "4133569574dd10d834e03f9dd4f2285448f529e75db6404eec0520b72a32212c",
+    "musica": "3f684eabdaceac20f7a9062b71428df5e68dadebfc3308c11287b77cd529dedb",
+    "efeitos": "7d7fa76fd35d59e600655f078fbd7660050b83147e5d93095b29c9c1955e5997",
+    "ambiencia": "87f3380c5441b8e51b896ef075f8bacd59e7dcf7d1cb1233f39c178a0446c760",
+    "mix": "a5c7047b5a141a046cbc24b6c1a4d88df3e72a3be3b0fc3d336c7f9e665680be"
+  }
+}

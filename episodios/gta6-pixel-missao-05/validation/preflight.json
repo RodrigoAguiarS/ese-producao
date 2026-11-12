@@ -1,0 +1,154 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "name": "AGENTS.md",
+      "ok": true,
+      "evidence": "Presença verificada."
+    },
+    {
+      "name": "DIRECTOR.md",
+      "ok": true,
+      "evidence": "Presença verificada."
+    },
+    {
+      "name": "TECHNIQUE.md",
+      "ok": true,
+      "evidence": "Presença verificada."
+    },
+    {
+      "name": "core/render/video.mjs",
+      "ok": true,
+      "evidence": "Presença verificada."
+    },
+    {
+      "name": "output/CATALOGO-ESTILOS-E-SE.md",
+      "ok": true,
+      "evidence": "Presença verificada."
+    },
+    {
+      "name": "output/QUALITY-GUIDELINES-E-SE.md",
+      "ok": true,
+      "evidence": "Presença verificada."
+    },
+    {
+      "name": "python",
+      "ok": true,
+      "evidence": "Python 3.11.9"
+    },
+    {
+      "name": "node",
+      "ok": true,
+      "evidence": "v24.13.0"
+    },
+    {
+      "name": "ffmpeg",
+      "ok": true,
+      "evidence": "ffmpeg version 9.0.1-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers"
+    },
+    {
+      "name": "ffprobe (ao lado do ffmpeg)",
+      "ok": true,
+      "evidence": "Presença verificada."
+    },
+    {
+      "name": "numpy",
+      "ok": true,
+      "evidence": "Presença verificada."
+    },
+    {
+      "name": "scipy",
+      "ok": true,
+      "evidence": "Presença verificada."
+    },
+    {
+      "name": "soundfile",
+      "ok": true,
+      "evidence": "Presença verificada."
+    },
+    {
+      "name": "PIL",
+      "ok": true,
+      "evidence": "Presença verificada."
+    },
+    {
+      "name": "edge_tts",
+      "ok": true,
+      "evidence": "Presença verificada."
+    },
+    {
+      "name": "faster_whisper",
+      "ok": true,
+      "evidence": "Presença verificada."
+    },
+    {
+      "name": "browser (presença; sem execução)",
+      "ok": true,
+      "evidence": "Presença verificada."
+    },
+    {
+      "name": "playwright-core",
+      "ok": true,
+      "evidence": "Presença verificada."
+    },
+    {
+      "name": "estilo oficial definido",
+      "ok": true,
+      "evidence": "pixel-rpg"
+    },
+    {
+      "name": "FPS compatível com o validador oficial",
+      "ok": true,
+      "evidence": "fps=30; o validador atual exige 30 fps. Não alterar o STYLE.md para passar."
+    },
+    {
+      "name": "formato compatível com o validador oficial",
+      "ok": true,
+      "evidence": "1080x1920; exigência atual: 1080x1920."
+    },
+    {
+      "name": "duração planejada compatível (faixa do manifesto; fora de 60–70 s só com exceção registrada)",
+      "ok": true,
+      "evidence": "80 em [75, 85]"
+    },
+    {
+      "name": "contagem planejada compatível (8, ou outra só com exceção registrada)",
+      "ok": true,
+      "evidence": "10"
+    },
+    {
+      "name": "alvo de loudness compatível com o validador oficial",
+      "ok": true,
+      "evidence": "-16 LUFS; faixa atual do validador: -16,6 a -15,4. A medição final continua obrigatória."
+    },
+    {
+      "name": "core/tts/tts_zh.py",
+      "ok": true,
+      "evidence": "Arquivo oficial necessário à produção."
+    },
+    {
+      "name": "core/branding/ese-outro/README.md",
+      "ok": true,
+      "evidence": "Arquivo oficial necessário à produção."
+    },
+    {
+      "name": "core/branding/ese-outro/ese-outro.js",
+      "ok": true,
+      "evidence": "Arquivo oficial necessário à produção."
+    },
+    {
+      "name": "core/branding/ese-outro/tools/validate_integration.py",
+      "ok": true,
+      "evidence": "Arquivo oficial necessário à produção."
+    },
+    {
+      "name": "core/branding/ese-outro/tools/check_layout.mjs",
+      "ok": true,
+      "evidence": "Arquivo oficial necessário à produção."
+    }
+  ],
+  "limits": [
+    "Não verifica a ciência, licenças ou leitura do STYLE.md; exigem revisão de direção.",
+    "Não testa rede TTS, renderização, modelos ASR nem disponibilidade de recursos ainda não criados."
+  ]
+}

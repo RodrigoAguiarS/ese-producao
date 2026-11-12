@@ -1,0 +1,861 @@
+{
+  "duration": 105.0,
+  "fps": 30,
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "SAINDO DO BOSQUE",
+      "t0": 0.0,
+      "t1": 9.0
+    },
+    {
+      "id": "s02",
+      "title": "AS COLINAS",
+      "t0": 9.0,
+      "t1": 18.0
+    },
+    {
+      "id": "s03",
+      "title": "CÉU-ALTO",
+      "t0": 18.0,
+      "t1": 27.0
+    },
+    {
+      "id": "s04",
+      "title": "IROS EM CASA",
+      "t0": 27.0,
+      "t1": 38.0
+    },
+    {
+      "id": "s05",
+      "title": "OS REGISTROS",
+      "t0": 38.0,
+      "t1": 46.0
+    },
+    {
+      "id": "s06",
+      "title": "FORA DE HORA",
+      "t0": 46.0,
+      "t1": 56.0
+    },
+    {
+      "id": "s07",
+      "title": "O POENTE VERMELHO",
+      "t0": 56.0,
+      "t1": 63.0
+    },
+    {
+      "id": "s08",
+      "title": "A BATALHA NA TORRE",
+      "t0": 63.0,
+      "t1": 78.0
+    },
+    {
+      "id": "s09",
+      "title": "A ANOMALIA",
+      "t0": 78.0,
+      "t1": 88.0
+    },
+    {
+      "id": "s10",
+      "title": "IROS DEIXA A TORRE",
+      "t0": 88.0,
+      "t1": 105.0
+    }
+  ],
+  "cues": [
+    {
+      "id": "l01",
+      "scene": "s01",
+      "t0": 3.0,
+      "speech_end": 6.34,
+      "t1": 6.94,
+      "text": "Kael e Nara deixaram o Bosque de Velin, guiados por Iros.",
+      "speaker": "narrador",
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " Kael",
+          "start": 0.0,
+          "end": 0.34
+        },
+        {
+          "word": " e",
+          "start": 0.34,
+          "end": 0.48
+        },
+        {
+          "word": " Nara",
+          "start": 0.48,
+          "end": 0.68
+        },
+        {
+          "word": " deixaram",
+          "start": 0.68,
+          "end": 1.08
+        },
+        {
+          "word": " o",
+          "start": 1.08,
+          "end": 1.22
+        },
+        {
+          "word": " Bosque",
+          "start": 1.22,
+          "end": 1.6
+        },
+        {
+          "word": " de",
+          "start": 1.6,
+          "end": 1.72
+        },
+        {
+          "word": " Velin,",
+          "start": 1.72,
+          "end": 2.12
+        },
+        {
+          "word": " guiados",
+          "start": 2.26,
+          "end": 2.7
+        },
+        {
+          "word": " por",
+          "start": 2.7,
+          "end": 3.0
+        },
+        {
+          "word": " Iros.",
+          "start": 3.0,
+          "end": 3.22
+        }
+      ]
+    },
+    {
+      "id": "l02",
+      "scene": "s02",
+      "t0": 9.5,
+      "speech_end": 12.66,
+      "t1": 13.26,
+      "text": "Por colinas sem fim, Iros os levou de volta para casa.",
+      "speaker": "narrador",
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " por",
+          "start": 0.0,
+          "end": 0.14
+        },
+        {
+          "word": " colinas",
+          "start": 0.14,
+          "end": 0.58
+        },
+        {
+          "word": " sem",
+          "start": 0.58,
+          "end": 0.78
+        },
+        {
+          "word": " fim,",
+          "start": 0.78,
+          "end": 1.06
+        },
+        {
+          "word": " Iros",
+          "start": 1.38,
+          "end": 1.6
+        },
+        {
+          "word": " os",
+          "start": 1.6,
+          "end": 1.74
+        },
+        {
+          "word": " levou",
+          "start": 1.74,
+          "end": 2.04
+        },
+        {
+          "word": " de",
+          "start": 2.04,
+          "end": 2.18
+        },
+        {
+          "word": " volta",
+          "start": 2.18,
+          "end": 2.46
+        },
+        {
+          "word": " para",
+          "start": 2.46,
+          "end": 2.76
+        },
+        {
+          "word": " casa.",
+          "start": 2.76,
+          "end": 3.04
+        }
+      ]
+    },
+    {
+      "id": "l03",
+      "scene": "s03",
+      "t0": 18.25,
+      "speech_end": 21.6,
+      "t1": 22.2,
+      "text": "No alto da colina, erguia-se o Observatório de Céu-Alto.",
+      "speaker": "narrador",
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " no",
+          "start": 0.0,
+          "end": 0.18
+        },
+        {
+          "word": " alto",
+          "start": 0.18,
+          "end": 0.44
+        },
+        {
+          "word": " da",
+          "start": 0.44,
+          "end": 0.56
+        },
+        {
+          "word": " colina,",
+          "start": 0.56,
+          "end": 1.02
+        },
+        {
+          "word": " erguia",
+          "start": 1.32,
+          "end": 1.72
+        },
+        {
+          "word": "-se",
+          "start": 1.72,
+          "end": 1.84
+        },
+        {
+          "word": " observatório",
+          "start": 1.84,
+          "end": 2.64
+        },
+        {
+          "word": " de",
+          "start": 2.64,
+          "end": 2.76
+        },
+        {
+          "word": " Céu",
+          "start": 2.76,
+          "end": 3.08
+        },
+        {
+          "word": "-Alto.",
+          "start": 3.08,
+          "end": 3.34
+        }
+      ]
+    },
+    {
+      "id": "l04",
+      "scene": "s04",
+      "t0": 27.25,
+      "speech_end": 29.59,
+      "t1": 30.19,
+      "text": "Pela primeira vez, viam Iros em casa.",
+      "speaker": "narrador",
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " pela",
+          "start": 0.0,
+          "end": 0.18
+        },
+        {
+          "word": " primeira",
+          "start": 0.18,
+          "end": 0.46
+        },
+        {
+          "word": " vez.",
+          "start": 0.46,
+          "end": 0.86
+        },
+        {
+          "word": " Viam",
+          "start": 1.14,
+          "end": 1.5
+        },
+        {
+          "word": " iros",
+          "start": 1.5,
+          "end": 1.86
+        },
+        {
+          "word": " em",
+          "start": 1.86,
+          "end": 1.98
+        },
+        {
+          "word": " casa.",
+          "start": 1.98,
+          "end": 2.24
+        }
+      ]
+    },
+    {
+      "id": "l05",
+      "scene": "s05",
+      "t0": 38.25,
+      "speech_end": 41.98,
+      "t1": 42.58,
+      "text": "Ali, Iros guardava séculos de registros sobre cada eclipse.",
+      "speaker": "narrador",
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " Ali,",
+          "start": 0.0,
+          "end": 0.32
+        },
+        {
+          "word": " Iros",
+          "start": 0.66,
+          "end": 0.88
+        },
+        {
+          "word": " guardava",
+          "start": 0.88,
+          "end": 1.4
+        },
+        {
+          "word": " séculos",
+          "start": 1.4,
+          "end": 1.86
+        },
+        {
+          "word": " de",
+          "start": 1.86,
+          "end": 2.04
+        },
+        {
+          "word": " registros",
+          "start": 2.04,
+          "end": 2.6
+        },
+        {
+          "word": " sobre",
+          "start": 2.6,
+          "end": 2.86
+        },
+        {
+          "word": " cada",
+          "start": 2.86,
+          "end": 3.16
+        },
+        {
+          "word": " eclipse.",
+          "start": 3.16,
+          "end": 3.52
+        }
+      ]
+    },
+    {
+      "id": "l06",
+      "scene": "s06",
+      "t0": 52.0,
+      "speech_end": 54.35,
+      "t1": 54.95,
+      "text": "O eclipse tinha chegado anos antes da hora.",
+      "speaker": "narrador",
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " o",
+          "start": 0.0,
+          "end": 0.12
+        },
+        {
+          "word": " eclipse",
+          "start": 0.12,
+          "end": 0.48
+        },
+        {
+          "word": " tinha",
+          "start": 0.48,
+          "end": 0.84
+        },
+        {
+          "word": " chegado",
+          "start": 0.84,
+          "end": 1.3
+        },
+        {
+          "word": " anos",
+          "start": 1.3,
+          "end": 1.58
+        },
+        {
+          "word": " antes",
+          "start": 1.58,
+          "end": 1.88
+        },
+        {
+          "word": " da",
+          "start": 1.88,
+          "end": 2.12
+        },
+        {
+          "word": " hora.",
+          "start": 2.12,
+          "end": 2.3
+        }
+      ]
+    },
+    {
+      "id": "l07",
+      "scene": "s07",
+      "t0": 56.25,
+      "speech_end": 59.87,
+      "t1": 60.47,
+      "text": "Então o sol se pôs vermelho, e a luz abriu novas fendas.",
+      "speaker": "narrador",
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " então",
+          "start": 0.0,
+          "end": 0.34
+        },
+        {
+          "word": " o",
+          "start": 0.34,
+          "end": 0.56
+        },
+        {
+          "word": " sol",
+          "start": 0.56,
+          "end": 0.74
+        },
+        {
+          "word": " se",
+          "start": 0.74,
+          "end": 0.94
+        },
+        {
+          "word": " pôs",
+          "start": 0.94,
+          "end": 1.2
+        },
+        {
+          "word": " vermelho",
+          "start": 1.2,
+          "end": 1.76
+        },
+        {
+          "word": " e",
+          "start": 1.76,
+          "end": 2.06
+        },
+        {
+          "word": " a",
+          "start": 2.06,
+          "end": 2.18
+        },
+        {
+          "word": " luz",
+          "start": 2.18,
+          "end": 2.34
+        },
+        {
+          "word": " abriu",
+          "start": 2.34,
+          "end": 2.74
+        },
+        {
+          "word": " novas",
+          "start": 2.74,
+          "end": 3.14
+        },
+        {
+          "word": " fendas.",
+          "start": 3.14,
+          "end": 3.46
+        }
+      ]
+    },
+    {
+      "id": "l08",
+      "scene": "s08",
+      "t0": 63.5,
+      "speech_end": 67.95,
+      "t1": 68.55,
+      "text": "Só a luz de Ignira desfazia os espectros, e mais deles saíam das fendas.",
+      "speaker": "narrador",
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " só",
+          "start": 0.0,
+          "end": 0.24
+        },
+        {
+          "word": " a",
+          "start": 0.24,
+          "end": 0.38
+        },
+        {
+          "word": " luz",
+          "start": 0.38,
+          "end": 0.54
+        },
+        {
+          "word": " de",
+          "start": 0.54,
+          "end": 0.74
+        },
+        {
+          "word": " Ignira",
+          "start": 0.74,
+          "end": 1.06
+        },
+        {
+          "word": " desfazia",
+          "start": 1.06,
+          "end": 1.6
+        },
+        {
+          "word": " os",
+          "start": 1.6,
+          "end": 1.74
+        },
+        {
+          "word": " espectros,",
+          "start": 1.74,
+          "end": 2.44
+        },
+        {
+          "word": " e",
+          "start": 2.62,
+          "end": 2.8
+        },
+        {
+          "word": " mais",
+          "start": 2.8,
+          "end": 3.04
+        },
+        {
+          "word": " deles",
+          "start": 3.04,
+          "end": 3.34
+        },
+        {
+          "word": " saíam",
+          "start": 3.34,
+          "end": 3.76
+        },
+        {
+          "word": " das",
+          "start": 3.76,
+          "end": 3.9
+        },
+        {
+          "word": " fendas.",
+          "start": 3.9,
+          "end": 4.3
+        }
+      ]
+    },
+    {
+      "id": "l09",
+      "scene": "s08",
+      "t0": 71.75,
+      "speech_end": 75.16,
+      "t1": 75.76,
+      "text": "Quando o sol sumiu, a primeira estrela acendeu a runa de Iros.",
+      "speaker": "narrador",
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " Quando",
+          "start": 0.0,
+          "end": 0.22
+        },
+        {
+          "word": " o",
+          "start": 0.22,
+          "end": 0.36
+        },
+        {
+          "word": " sol",
+          "start": 0.36,
+          "end": 0.52
+        },
+        {
+          "word": " sumiu,",
+          "start": 0.52,
+          "end": 0.98
+        },
+        {
+          "word": " a",
+          "start": 1.2,
+          "end": 1.3
+        },
+        {
+          "word": " primeira",
+          "start": 1.3,
+          "end": 1.54
+        },
+        {
+          "word": " estrela",
+          "start": 1.54,
+          "end": 2.06
+        },
+        {
+          "word": " acendeu",
+          "start": 2.06,
+          "end": 2.42
+        },
+        {
+          "word": " a",
+          "start": 2.42,
+          "end": 2.6
+        },
+        {
+          "word": " runa",
+          "start": 2.6,
+          "end": 2.94
+        },
+        {
+          "word": " de",
+          "start": 2.94,
+          "end": 3.06
+        },
+        {
+          "word": " Iros.",
+          "start": 3.06,
+          "end": 3.28
+        }
+      ]
+    },
+    {
+      "id": "l10",
+      "scene": "s09",
+      "t0": 78.5,
+      "speech_end": 82.45,
+      "t1": 83.05,
+      "text": "Nos registros daquela noite, Iros achou um rastro que não vinha do céu.",
+      "speaker": "narrador",
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " nos",
+          "start": 0.0,
+          "end": 0.16
+        },
+        {
+          "word": " registros",
+          "start": 0.16,
+          "end": 0.74
+        },
+        {
+          "word": " daquela",
+          "start": 0.74,
+          "end": 1.02
+        },
+        {
+          "word": " noite,",
+          "start": 1.02,
+          "end": 1.44
+        },
+        {
+          "word": " Iros",
+          "start": 1.72,
+          "end": 2.0
+        },
+        {
+          "word": " achou",
+          "start": 2.0,
+          "end": 2.36
+        },
+        {
+          "word": " um",
+          "start": 2.36,
+          "end": 2.46
+        },
+        {
+          "word": " rastro",
+          "start": 2.46,
+          "end": 2.9
+        },
+        {
+          "word": " que",
+          "start": 2.9,
+          "end": 3.02
+        },
+        {
+          "word": " não",
+          "start": 3.02,
+          "end": 3.18
+        },
+        {
+          "word": " vinha",
+          "start": 3.18,
+          "end": 3.5
+        },
+        {
+          "word": " do",
+          "start": 3.5,
+          "end": 3.64
+        },
+        {
+          "word": " céu.",
+          "start": 3.64,
+          "end": 3.86
+        }
+      ]
+    },
+    {
+      "id": "l11",
+      "scene": "s10",
+      "t0": 94.0,
+      "speech_end": 96.83,
+      "t1": 97.43,
+      "text": "E, ao sul, algo já esperava por eles.",
+      "speaker": "narrador",
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " e,",
+          "start": 0.0,
+          "end": 0.2
+        },
+        {
+          "word": " ao",
+          "start": 0.54,
+          "end": 0.66
+        },
+        {
+          "word": " sul,",
+          "start": 0.66,
+          "end": 0.96
+        },
+        {
+          "word": " algo",
+          "start": 1.32,
+          "end": 1.56
+        },
+        {
+          "word": " já",
+          "start": 1.56,
+          "end": 1.76
+        },
+        {
+          "word": " esperava",
+          "start": 1.76,
+          "end": 2.28
+        },
+        {
+          "word": " por",
+          "start": 2.28,
+          "end": 2.48
+        },
+        {
+          "word": " eles.",
+          "start": 2.48,
+          "end": 2.7
+        }
+      ]
+    },
+    {
+      "id": "l12",
+      "scene": "s10",
+      "t0": 97.5,
+      "speech_end": 100.85,
+      "t1": 101.45,
+      "text": "E você, deixaria sua casa para descobrir a verdade?",
+      "speaker": "narrador",
+      "display": "question",
+      "words": [
+        {
+          "word": " E",
+          "start": 0.0,
+          "end": 0.12
+        },
+        {
+          "word": " você,",
+          "start": 0.12,
+          "end": 0.46
+        },
+        {
+          "word": " deixaria",
+          "start": 0.7,
+          "end": 1.36
+        },
+        {
+          "word": " sua",
+          "start": 1.36,
+          "end": 1.6
+        },
+        {
+          "word": " casa",
+          "start": 1.6,
+          "end": 1.96
+        },
+        {
+          "word": " para",
+          "start": 1.96,
+          "end": 2.2
+        },
+        {
+          "word": " descobrir",
+          "start": 2.2,
+          "end": 2.64
+        },
+        {
+          "word": " a",
+          "start": 2.64,
+          "end": 2.82
+        },
+        {
+          "word": " verdade?",
+          "start": 2.82,
+          "end": 3.02
+        }
+      ]
+    }
+  ],
+  "outro": {
+    "enabled": true,
+    "duration": 3,
+    "t0": 102.0,
+    "question": "E você, deixaria sua casa para descobrir a verdade?"
+  },
+  "outro_plan": {
+    "enabled": true,
+    "total": 105,
+    "duration": 3,
+    "k": 1,
+    "t0": 102,
+    "shift": 0,
+    "shiftCap": 0.1500000000000002,
+    "narrativeEnd": 102,
+    "lock": 103,
+    "signatureAt": 102.35,
+    "popAt": 103.62,
+    "glintAt": 104.48,
+    "end": 105,
+    "warnings": []
+  },
+  "tempo": {
+    "bpm": 120,
+    "bar": 2.0,
+    "beat": 0.5,
+    "grid_zero": 0.0
+  },
+  "asr_words_present": true
+}

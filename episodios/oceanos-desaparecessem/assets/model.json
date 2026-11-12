@@ -1,0 +1,21 @@
+{
+  "model_status": "esquem\u00e1tico, n\u00e3o \u00e9 batimetria real",
+  "vertical_exaggeration": 40.0,
+  "target_mean_depth_km": 3.682,
+  "model_mean_depth_km": 3.682,
+  "abyssal_param_km": 5.355,
+  "ridge_top_km": 2.5,
+  "model_max_depth_km": 10.406,
+  "land_fraction": 0.3352,
+  "ocean_fraction": 0.6648,
+  "coast_source": "G:\\lemo-opuscar\\lemo-opuscar\\output\\terra-com-aneis\\src\\coastlines.geojson",
+  "coast_sha256": "851f581ff5ffb844deed8ae1a9ce22e3c4bb3d74fa342cadb5d8e39b41ae7c3c",
+  "textures": {
+    "clouds.png": "a8f6bc06e15ac0182f3971b8fe0d4f5e070175b589e509da38d9a8f63b48b48b",
+    "color.png": "7c7c7f1ba8d1db4e12a797153c997d8d06d8d74a1360dd1b4a9a8c6916c485bb",
+    "height_rg.png": "84d6e373598b29504bae79874e07ca379e705d6ec90af7ceec9c4ff8120c3137",
+    "normal.png": "1b83457cd31194b5d0c88de216d51e94893f5d06c57ef1e360752526d76ef9f8",
+    "plankton.png": "4c4e7203881dac553f82a4fc86bb764f732236e0880f4faaaf69eee7e0f3924a",
+    "water.png": "f9d6098fcbd46758345c505969f931b0fd235f6dd4a65006a2efb549c3593a56"
+  }
+}

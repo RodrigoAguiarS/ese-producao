@@ -1,0 +1,40 @@
+{
+  "manifest_production_inputs": [
+    "sources/brief-original.txt",
+    "G:/lemo-opuscar/lemo-opuscar/styles/iso-infographic/demo/engine.js",
+    "G:/lemo-opuscar/lemo-opuscar/core/branding/ese-outro/ese-outro.js",
+    "G:/lemo-opuscar/lemo-opuscar/core/branding/ese-outro/fonts/BarlowCondensed-SemiBold.ttf",
+    "G:/lemo-opuscar/lemo-opuscar/styles/iso-infographic/poster.jpg",
+    "G:/ese-producao/episodios/gta6-pixel-missao-05/contact-sheet.jpg",
+    "G:/ese-producao/episodios/gta6-pixel-missao-04/contact-sheet.jpg"
+  ],
+  "helpers": [
+    "src/engine.js",
+    "src/film.js",
+    "src/main.js",
+    "tools/make_timeline.py",
+    "tools/make_events.py",
+    "tools/make_audio.py",
+    "tools/proof.py",
+    "tools/validate_extra.py"
+  ],
+  "fonts": [
+    "system-ui",
+    "G:/lemo-opuscar/lemo-opuscar/core/branding/ese-outro/fonts/BarlowCondensed-SemiBold.ttf"
+  ],
+  "images": [
+    "G:/lemo-opuscar/lemo-opuscar/styles/iso-infographic/poster.jpg",
+    "G:/ese-producao/episodios/gta6-pixel-missao-05/contact-sheet.jpg",
+    "G:/ese-producao/episodios/gta6-pixel-missao-04/contact-sheet.jpg"
+  ],
+  "shaders": [],
+  "libraries": [
+    "Canvas 2D",
+    "Lemo iso-infographic engine technique (read-only source, adapted locally)",
+    "Official E SE...? outro component"
+  ],
+  "research_sources": [
+    "https://www.nist.gov/itl/ai-risk-management-framework",
+    "https://www.cisa.gov/topics/critical-infrastructure-security-and-resilience"
+  ]
+}

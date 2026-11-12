@@ -1,0 +1,37 @@
+A Última Chama de Eldoria — Capítulo 4: A Muralha
+Canal E SE...? · série original · estilo 16-bit Pixel RPG (pixel-rpg)
+
+Direção, roteiro, desenho de cenários (desfiladeiro de arenito, torre do portão de Pedrarrubra, adarve com braseiros, escada, planície dos
+  pilares, face da muralha, corte vertical da batalha, fundação ao anoitecer, adarve noturno, geral com a escuridão ao sul), interface,
+  animação, partitura e efeitos sonoros: criados nesta produção, em código (src/, tools/). Nenhum asset, personagem, interface, fonte,
+  melodia ou efeito de jogo existente.
+Personagens, paleta, fonte de pixels e interface da série: referência criada nos Capítulos 1–3 (src/serie/px.js, font.js, ui.js, chars.js,
+  sheet.js, grupo.js, sheet2.js, ceu.js, sheet3.js), usadas sem alteração; acréscimos deste capítulo em src/serie/muralha.js e
+  src/serie/sheet4.js (Thessa: poses, retratos, túnica vinho, escudo-torre com sol, lança curta; guardas; Rasgado escalando; anel de sol
+  dos guardiões; prata do escudo; cipó de seiva; janela de grupo com quatro linhas; ficha de personagem).
+Música e efeitos: síntese própria (pulso, triângulo de 4 bits, ruído LFSR, sino e caixa de música de tabela de onda, eco) —
+  tools/chip.py (primitivas da série, criadas no Cap. 2, com acréscimos deste capítulo: trompa de Thessa, coração, sino de alarme,
+  crepitar, estandarte, vapor) e tools/make_audio.py (partitura deste capítulo: passacaglia em si dórico).
+  Motivo da série (BÍBLIA §7), variado em si dórico.
+
+Vozes: Microsoft Edge TTS via edge-tts (serviço online). Uso sujeito aos termos do serviço Microsoft; ferramenta compartilhada
+  G:/ese-producao/tools/voz.py.
+  Narrador: pt-BR-AntonioNeural · Kael: en-US-BrianMultilingualNeural (lendo pt-BR) · Iros: it-IT-GiuseppeMultilingualNeural (lendo pt-BR)
+  · Nara: pt-BR-ThalitaMultilingualNeural · Thessa: pt-BR-FranciscaNeural.
+Reconhecimento de fala (verificação): faster-whisper, modelo "small" (MIT).
+
+Vinheta oficial E SE...?: componente do canal (core/branding/ese-outro), usado sem alteração.
+  Logotipo E SE...? — material do canal.
+  Barlow Condensed SemiBold — SIL Open Font License 1.1 (core/branding/ese-outro/fonts), usada pela vinheta para a pergunta final.
+  Assinatura sonora — síntese própria do canal (ese_outro_audio.py).
+
+Ferramentas: Lemo-Opuscar (core/render: servidor, still, events, readcheck, video, page; branding/ese-outro/tools/plan.mjs) usado somente
+  para leitura; Playwright/Chromium; FFmpeg; Python (numpy, scipy, soundfile, Pillow, edge-tts, faster-whisper); Node.
+
+Fatos científicos: nenhum (exceção do usuário para a série; ver FACTS.md). Pedrarrubra, o Santuário de Aurin e Eldoria são fictícios.
+Thumbnail: não gerado (o usuário adiciona thumbnail.png).
+
+Referências de direção (só gramática; nada copiado): Os Sete Samurais (Akira Kurosawa, 1954) — a defesa preparada antes do ataque e o
+  estranho que se junta ao grupo; a gramática dos RPGs táticos de console dos anos 1990 (turnos, ficha de personagem, convidado no grupo).
+
+O responsável pela publicação responde pelos materiais usados no vídeo.

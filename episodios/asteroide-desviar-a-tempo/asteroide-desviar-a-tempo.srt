@@ -1,0 +1,67 @@
+1
+00:00:00,900 --> 00:00:09,380
+Em fevereiro de 2025, um asteroide do tamanho de um prédio chegou a ter 3% de chance de atingir a Terra em 2032.
+
+2
+00:00:09,760 --> 00:00:15,780
+Dias depois, novas medições descartaram o impacto. Mas e se não descartassem?
+
+3
+00:00:16,160 --> 00:00:24,980
+No cinema, a saída é explodir a rocha. Mas, sem tempo para se espalhar, os pedaços ainda podem atingir a Terra.
+
+4
+00:00:25,610 --> 00:00:29,520
+A estratégia preferida é outra: não destruir, desviar.
+
+5
+00:00:29,560 --> 00:00:31,980
+Um empurrão pequeno, dado cedo.
+
+6
+00:00:32,350 --> 00:00:39,880
+Numa estimativa simples, o desvio vale cerca de três vezes a mudança de velocidade, vezes o tempo até o encontro.
+
+7
+00:00:40,560 --> 00:00:50,090
+Em 2022, a NASA testou o empurrão. A sonda DART, de quase 600 quilos, acertou Dimorphos a 6 quilômetros por segundo.
+
+8
+00:00:50,130 --> 00:00:55,713
+Uma pequena lua de asteroide, com uns 150 metros, que nunca ameaçou a Terra.
+
+9
+00:00:56,070 --> 00:01:04,840
+Medido: a órbita dela encurtou 33 minutos. E os detritos lançados multiplicaram o empurrão de duas a cinco vezes.
+
+10
+00:01:05,330 --> 00:01:15,130
+Agora, a hipótese: o mesmo golpe, num asteroide assim, com dez anos de aviso. O desvio seria de uns 2.500 quilômetros.
+
+11
+00:01:15,910 --> 00:01:21,880
+Para errar a Terra com folga, seriam uns 13 mil. Precisaríamos de várias naves, ou de décadas.
+
+12
+00:01:22,240 --> 00:01:30,347
+E o tamanho pesa ao cubo: dez vezes mais largo, mil vezes mais massa. O mesmo golpe rende mil vezes menos.
+
+13
+00:01:30,730 --> 00:01:36,780
+A composição também conta. Dimorphos é um monte de cascalho solto, e isso ajudou.
+
+14
+00:01:36,820 --> 00:01:40,547
+Numa rocha maciça, a resposta ainda não foi medida.
+
+15
+00:01:40,900 --> 00:01:48,780
+Com anos de aviso, desviar é possível. Com poucos meses, sobrariam opções que só existem em simulação.
+
+16
+00:01:48,820 --> 00:01:51,640
+Por isso, a primeira defesa é um telescópio.
+
+17
+00:01:52,050 --> 00:01:54,640
+E se o aviso viesse tarde demais?

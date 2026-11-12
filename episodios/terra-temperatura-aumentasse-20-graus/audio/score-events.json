@@ -1,0 +1,70 @@
+[
+  {
+    "t": 0.25,
+    "type": "thermal-jump"
+  },
+  {
+    "t": 5.85,
+    "type": "transition"
+  },
+  {
+    "t": 6.25,
+    "type": "compressor"
+  },
+  {
+    "t": 13.85,
+    "type": "transition"
+  },
+  {
+    "t": 14.25,
+    "type": "grid-load"
+  },
+  {
+    "t": 17.8,
+    "type": "relay"
+  },
+  {
+    "t": 19.2,
+    "type": "blackout"
+  },
+  {
+    "t": 21.85,
+    "type": "transition"
+  },
+  {
+    "t": 22.25,
+    "type": "humidity"
+  },
+  {
+    "t": 29.35,
+    "type": "transition"
+  },
+  {
+    "t": 29.75,
+    "type": "fire-risk"
+  },
+  {
+    "t": 37.85,
+    "type": "transition"
+  },
+  {
+    "t": 38.25,
+    "type": "ocean-layer"
+  },
+  {
+    "t": 47.35,
+    "type": "transition"
+  },
+  {
+    "t": 47.75,
+    "type": "global-pressure"
+  },
+  {
+    "t": 55.35,
+    "type": "transition"
+  },
+  {
+    "t": 55.75,
+    "type": "adaptation"
+  }
+]

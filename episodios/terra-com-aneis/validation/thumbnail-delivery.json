@@ -1,0 +1,13 @@
+{
+  "scope": "thumbnail only",
+  "delivered": "G:\\lemo-opuscar\\lemo-opuscar\\output\\terra-com-aneis\\thumbnail.jpg",
+  "sha256": "53dfb99be368c0aebb412ad836b4e329c7358995d110c4ec29a5bcd577a88cf9",
+  "preserved": [
+    "G:\\lemo-opuscar\\lemo-opuscar\\output\\terra-com-aneis\\validation\\thumbnail\\backups\\CREDITS-7e1fba420689",
+    "G:\\lemo-opuscar\\lemo-opuscar\\output\\terra-com-aneis\\validation\\thumbnail\\backups\\REBUILD-54093d89993d.md"
+  ],
+  "unchanged_original_files": 212,
+  "changed_protected": [],
+  "video_reviews_approved": false,
+  "timestamp": "2026-11-11T22:14:25.782424-03:00"
+}

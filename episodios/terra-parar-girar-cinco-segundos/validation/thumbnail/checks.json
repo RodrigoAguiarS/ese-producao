@@ -1,0 +1,93 @@
+{
+  "scope": "thumbnail only; no audiovisual review",
+  "checks": [
+    {
+      "name": "resolução e proporção",
+      "ok": true,
+      "evidence": "(1080, 1920); FFprobe do master existente"
+    },
+    {
+      "name": "JPEG qualidade 96",
+      "ok": true,
+      "evidence": "Quantização luminância <=10, renderer quality=96"
+    },
+    {
+      "name": "título integral",
+      "ok": true,
+      "evidence": "Apenas caixa e quebras de linha mudam: E se a Terra parasse por cinco segundos?"
+    },
+    {
+      "name": "logo oficial 15%, quadrado",
+      "ok": true,
+      "evidence": "PNG oficial original; [828, 1235, 162, 162]"
+    },
+    {
+      "name": "logo na área segura",
+      "ok": true,
+      "evidence": "x=828..990, y=1235..1397; margem direita 90px e base 523px"
+    },
+    {
+      "name": "logo inteiro 2x3",
+      "ok": true,
+      "evidence": "recorte central y=150..1770; crop-2x3-270.jpg"
+    },
+    {
+      "name": "logo inteiro 3x4",
+      "ok": true,
+      "evidence": "recorte central y=240..1680; crop-3x4-270.jpg"
+    },
+    {
+      "name": "logo inteiro 1x1",
+      "ok": true,
+      "evidence": "recorte central y=420..1500; crop-1x1-270.jpg"
+    },
+    {
+      "name": "texto dentro da área segura",
+      "ok": true,
+      "evidence": [
+        {
+          "text": "E SE",
+          "x0": 420.0180130004883,
+          "x1": 659.9819869995117,
+          "y0": 317,
+          "y1": 412,
+          "size": 134
+        },
+        {
+          "text": "A TERRA PARASSE",
+          "x0": 171.40005493164062,
+          "x1": 908.5999450683594,
+          "y0": 452,
+          "y1": 525,
+          "size": 100
+        },
+        {
+          "text": "POR CINCO",
+          "x0": 307.61602783203125,
+          "x1": 772.3839721679688,
+          "y0": 559,
+          "y1": 636,
+          "size": 106
+        },
+        {
+          "text": "SEGUNDOS?",
+          "x0": 234.8125,
+          "x1": 845.1875,
+          "y0": 675,
+          "y1": 764,
+          "size": 125
+        }
+      ]
+    },
+    {
+      "name": "originais protegidos intactos",
+      "ok": true,
+      "evidence": {
+        "files": 160,
+        "changed": [],
+        "baseline": "legacy-before.json"
+      }
+    }
+  ],
+  "thumbnail_sha256": "9433c8e17a5bda7d7f5919e4c8059594a2ca8be90b30f329594c29deea585f8c"
+}

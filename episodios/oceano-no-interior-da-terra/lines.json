@@ -1,0 +1,11 @@
+[
+  {"id":"s01","text":"E se houvesse outro oceano dentro da Terra? Mas sem uma única onda."},
+  {"id":"s02","text":"Entre 410 e 660 quilômetros, minerais podem armazenar água.","say":"Entre quatrocentos e dez e seiscentos e sessenta quilômetros, minerais podem armazenar água."},
+  {"id":"s03","text":"Na ringwoodita, hidrogênio fica ligado à estrutura cristalina. Não são cavernas inundadas.","critical_terms":["hidrogênio","estrutura cristalina"]},
+  {"id":"s04","text":"Um diamante brasileiro revelou esse mineral hidratado. Evidência local, não um mapa global.","critical_terms":["evidência local"]},
+  {"id":"s05","text":"A capacidade pode equivaler a vários oceanos. A quantidade real ainda é incerta.","critical_terms":["capacidade","incerta"]},
+  {"id":"s06","text":"Mudanças nos minerais podem liberar água e favorecer fusão parcial.","critical_terms":["podem","fusão parcial"]},
+  {"id":"s07","text":"Mas fazê-la subir toda de repente é ficção. Não há previsão de dilúvio.","critical_terms":["ficção"]},
+  {"id":"s08q","text":"Que segredos cabem numa pedra?"},
+  {"id":"s08c","text":"Inscreva-se no E SE...? e descubra mais cenários incríveis!","say":"Inscreva-se no E Se, e descubra mais cenários incríveis!"}
+]

@@ -1,0 +1,238 @@
+{
+  "duration": 64.0,
+  "fps": 30,
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "O cartucho",
+      "t0": 0.0,
+      "t1": 7.95
+    },
+    {
+      "id": "s02",
+      "title": "Assoprar",
+      "t0": 7.95,
+      "t1": 14.7
+    },
+    {
+      "id": "s03",
+      "title": "Porto Coral",
+      "t0": 14.7,
+      "t1": 20.85
+    },
+    {
+      "id": "s04",
+      "title": "Sem limite",
+      "t0": 20.85,
+      "t1": 29.4
+    },
+    {
+      "id": "s05",
+      "title": "Missões",
+      "t0": 29.4,
+      "t1": 34.65
+    },
+    {
+      "id": "s06",
+      "title": "Hora igual",
+      "t0": 34.65,
+      "t1": 41.55
+    },
+    {
+      "id": "s07",
+      "title": "O farol",
+      "t0": 41.55,
+      "t1": 48.9
+    },
+    {
+      "id": "s08",
+      "title": "A pergunta",
+      "t0": 48.9,
+      "t1": 64.0
+    }
+  ],
+  "cues": [
+    {
+      "id": "s01",
+      "scene": "s01",
+      "t0": 0.35,
+      "speech_end": 6.86,
+      "t1": 7.46,
+      "text": "E se GTA 6 tivesse saído em 1995? Um garoto acha um cartucho sem nome.",
+      "display": "subtitle",
+      "take_duration": 6.625583333333333,
+      "source_onset": 0.03,
+      "voice_start": 0.32
+    },
+    {
+      "id": "s02",
+      "scene": "s02",
+      "t0": 8.3,
+      "speech_end": 13.62,
+      "t1": 14.22,
+      "text": "A etiqueta diz: não jogue à noite. Ele sopra o cartucho e a tela liga.",
+      "display": "subtitle",
+      "take_duration": 5.442208333333333,
+      "source_onset": 0.03,
+      "voice_start": 8.27
+    },
+    {
+      "id": "s03",
+      "scene": "s03",
+      "t0": 15.05,
+      "speech_end": 19.76,
+      "t1": 20.36,
+      "text": "Surge Porto Coral, uma cidade inventada, com praias, carros e rádio.",
+      "display": "subtitle",
+      "take_duration": 4.831583333333334,
+      "source_onset": 0.03,
+      "voice_start": 15.02
+    },
+    {
+      "id": "s04",
+      "scene": "s04",
+      "t0": 21.2,
+      "speech_end": 28.34,
+      "t1": 28.94,
+      "text": "Cartuchos de 16 bits tinham, no máximo, uns seis megabytes. Essa cidade parece não ter fim.",
+      "display": "subtitle",
+      "take_duration": 7.254583333333334,
+      "source_onset": 0.03,
+      "voice_start": 21.17
+    },
+    {
+      "id": "s05",
+      "scene": "s05",
+      "t0": 29.75,
+      "speech_end": 33.65,
+      "t1": 34.25,
+      "text": "Ele dirige pela orla, aceita missões e vê o trânsito andar sozinho.",
+      "display": "subtitle",
+      "take_duration": 4.007291666666666,
+      "source_onset": 0.03,
+      "voice_start": 29.72
+    },
+    {
+      "id": "s06",
+      "scene": "s06",
+      "t0": 35.0,
+      "speech_end": 40.56,
+      "t1": 41.16,
+      "text": "O relógio do jogo marca a hora do quarto dele. E um pescador olha para fora da tela.",
+      "display": "subtitle",
+      "take_duration": 5.68425,
+      "source_onset": 0.03,
+      "voice_start": 34.97
+    },
+    {
+      "id": "s07",
+      "scene": "s07",
+      "t0": 41.9,
+      "speech_end": 47.87,
+      "t1": 48.47,
+      "text": "No farol, o jogo oferece salvar. Já existe um arquivo com o nome dele, salvo amanhã.",
+      "display": "subtitle",
+      "take_duration": 6.091708333333333,
+      "source_onset": 0.03,
+      "voice_start": 41.87
+    },
+    {
+      "id": "s08h",
+      "scene": "s08",
+      "t0": 49.25,
+      "speech_end": 54.14,
+      "t1": 54.74,
+      "text": "Porto Coral esconde um segredo maior. Na parte dois, ele vai procurar.",
+      "display": "subtitle",
+      "take_duration": 5.013625,
+      "source_onset": 0.03,
+      "voice_start": 49.22
+    },
+    {
+      "id": "s08q",
+      "scene": "s08",
+      "t0": 54.76,
+      "speech_end": 56.8,
+      "t1": 57.4,
+      "text": "E você, entraria em Porto Coral?",
+      "display": "question",
+      "take_duration": 2.167875,
+      "source_onset": 0.03,
+      "voice_start": 54.73
+    },
+    {
+      "id": "s08c",
+      "scene": "s08",
+      "t0": 57.42,
+      "speech_end": 60.8,
+      "t1": 61.4,
+      "text": "Inscreva-se no E SE...? e descubra mais cenários incríveis!",
+      "display": "subtitle",
+      "take_duration": 3.511791666666667,
+      "source_onset": 0.03,
+      "voice_start": 57.39
+    }
+  ],
+  "outro": {
+    "enabled": true,
+    "duration": 3,
+    "t0": 61,
+    "question": "E você, entraria em Porto Coral?"
+  },
+  "tempo": {
+    "bpm": 100,
+    "beat": 0.6,
+    "subdivision": 0.15
+  },
+  "sync": {
+    "garoto": 4.92,
+    "cartucho1": 5.74,
+    "etiqueta": 8.39,
+    "noite": 10.29,
+    "sopra": 11.43,
+    "liga": 13.23,
+    "porto": 15.44,
+    "inventada": 16.96,
+    "praias": 18.12,
+    "carros": 18.82,
+    "radio": 19.4,
+    "cartuchos": 21.17,
+    "megabytes": 24.59,
+    "cidade": 26.63,
+    "fim": 27.97,
+    "dirige": 29.9,
+    "aceita": 31.2,
+    "transito": 32.38,
+    "relogio": 35.09,
+    "quarto": 36.87,
+    "pescador": 38.75,
+    "tela": 40.15,
+    "farol": 42.01,
+    "salvar": 43.63,
+    "arquivo": 45.67,
+    "nome": 46.35,
+    "amanha": 47.47,
+    "segredo": 50.38,
+    "parte": 52.2,
+    "procurar": 53.58,
+    "entraria": 55.21,
+    "fim_pergunta": 56.8
+  },
+  "outro_plan": {
+    "enabled": true,
+    "total": 64,
+    "duration": 3,
+    "k": 1,
+    "t0": 61,
+    "shift": 0,
+    "shiftCap": 0.1500000000000002,
+    "narrativeEnd": 61,
+    "lock": 62,
+    "signatureAt": 61.35,
+    "popAt": 62.62,
+    "glintAt": 63.48,
+    "end": 64,
+    "warnings": []
+  },
+  "narr_end": 48.9
+}

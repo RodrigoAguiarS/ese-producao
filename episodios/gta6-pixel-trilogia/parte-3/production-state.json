@@ -1,0 +1,348 @@
+{
+  "schema_version": 1,
+  "steps": {
+    "direction": {
+      "status": "passed",
+      "fingerprint": "256a50f1fc2c94abe92fc70e00c23332f5a7cfdd989d1aa2a49984627ed65d51",
+      "outputs": {
+        "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3\\TREATMENT.md": "e3d293770ffbb7cf032e6f7e5bda9716b34f6ded81bd7c104b92091bc3adbe38",
+        "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3\\FACTS.md": "d26dc426ab602305cd45a8703ac179e4f164066d1b9e7bbb855fa79130db7229"
+      },
+      "note": "Tratamento (três estruturas, escolha, logline, referências), fatos fictícios, estilo pixel-rpg relido inteiro, STYLE x canal e exceções conferidos; detalhes no TREATMENT.md.",
+      "approved_at": "2026-11-08T19:41:04.882097+00:00"
+    },
+    "preflight": {
+      "status": "passed",
+      "fingerprint": "25640d6b8eeacfd6669ef4eae35f02be83296faa89d2541faeaefc1c69b924a1",
+      "started_at": "2026-11-08T19:41:05.423464+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/tecnico.py",
+        "preflight",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3\\validation\\preflight.json": "95475d5e6d6b58f2887361ef10a40f6767e7d86821aa0d09323bc08a69d24d2c"
+      },
+      "log": "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3\\logs\\preflight-c5420e5be4.log",
+      "elapsed_seconds": 0.328,
+      "finished_at": "2026-11-08T19:41:05.751597+00:00"
+    },
+    "voice": {
+      "status": "passed",
+      "fingerprint": "4d596a74bcfebafb8ed320ac52c07bdeadf951d5f54e9142203c003b4e9e706c",
+      "started_at": "2026-11-08T19:42:34.919391+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/voz.py",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3\\audio\\voice\\s01.wav": "0f009118cab0c16ce0f22901a4a6b6958e3f3f02ffb65cc6a508fc027d78b414",
+        "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3\\audio\\voice\\s02.wav": "8e3abf20d3455bd0f76049e47f317ed89cc771df6723c284c628db693cb793f8",
+        "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3\\audio\\voice\\s03.wav": "e359c44907cfa604c9b5a0f5f085f7fda104811d2992b0323ede4923741895e1",
+        "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3\\audio\\voice\\s04.wav": "9e5c167ff0e8d27f746dd80099a85ea81eecca66a69e0fcf619d3bd53d836d36",
+        "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3\\audio\\voice\\s04m.wav": "b7f5a4d6cb8ba910797a7e349ee405e791dd26136a18e2eb2924d38c01855fb0",
+        "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3\\audio\\voice\\s05.wav": "e65f4f517a13de9c8ebe127102fc2c2f4c3c0c11725ed54c84505b412a9b74c0",
+        "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3\\audio\\voice\\s06.wav": "68cbf686a7209f5f4f55d572b6c4a33043029e01215d9f5e37041f1c288cda47",
+        "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3\\audio\\voice\\s07.wav": "7c92412190b68bb38d00e10cf33d4c5814c3be61f5861e0ba5bc65cbb4b0cb30",
+        "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3\\audio\\voice\\s08c.wav": "7ab610fa606c03945a396390e5b386d09cbbbe463bbf538e3de36f4f65d5e642",
+        "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3\\audio\\voice\\s08h.wav": "e081a922f213cd8f14083dc0f4a4525a3272eecc15d52b76eecf303df47ab8bb",
+        "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3\\audio\\voice\\s08q.wav": "031837c44202977bd73adf42e2dc24264e2a8f293b727164ce7297ab2070f16d",
+        "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3\\audio\\voice\\dur.json": "ca01f1698f1fe699aace555ed6e0cdc0bb98a04e10534826e150166ed928300e"
+      },
+      "log": "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3\\logs\\voice-43db88d936.log",
+      "elapsed_seconds": 8.86,
+      "finished_at": "2026-11-08T19:42:43.777272+00:00"
+    },
+    "voice-check": {
+      "status": "passed",
+      "fingerprint": "833b4435a10031c8de8d90d1d5bdc90805a05297326a07d7204d770a95dcd2fb",
+      "started_at": "2026-11-08T19:42:43.874540+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/tecnico.py",
+        "voice-check",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3\\validation\\takes-asr.json": "ce4362abf1f7183a7453f6be1f9798ea52facfc6db08a4ac825da20a5463dd37",
+        "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3\\audio\\voice\\words-pt.json": "1c7c953e5e9c5bde2c13f57e8e5b904e545c03c368a6f0f91455b474f0fb1ff1"
+      },
+      "log": "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3\\logs\\voice-check-e722ea5a50.log",
+      "elapsed_seconds": 8.266,
+      "finished_at": "2026-11-08T19:42:52.141559+00:00"
+    },
+    "timeline": {
+      "status": "passed",
+      "fingerprint": "ad6f295ecf619a132855d23af9dc42d2459d3ae25ab10a587f9a9cba50458914",
+      "started_at": "2026-11-08T19:44:10.415312+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "tools/make_timeline.py"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3\\timeline.json": "38f089dceb61dcddda16d3f9e2db2f92ef4efe182b4089e3d19ef54ea6bac503",
+        "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3\\audio\\narracao-raw.wav": "fcc49b3d77bc8d56a9b33541bed8af2a8287eb216de6e5ff6ecc4f6e8b6032f2",
+        "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3\\outro.json": "ccb6ebeb71ac79e7313f7ca8a76147a99d0ce158116109fd25a25596729b42fc"
+      },
+      "log": "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3\\logs\\timeline-2a792a2f2c.log",
+      "elapsed_seconds": 2.578,
+      "finished_at": "2026-11-08T19:44:13.003278+00:00"
+    },
+    "events": {
+      "status": "passed",
+      "fingerprint": "e997b8bb88b4e8e97adc2f0e1ba44cc8ff38c6a4379d1aebc97a476ee891449d",
+      "started_at": "2026-11-08T20:03:01.257396+00:00",
+      "command": [
+        "C:\\Users\\Rodri\\AppData\\Local\\JetBrains\\IntelliJIdea2026.1\\acp-agents\\.runtimes\\node\\24.13.0\\bin\\node.exe",
+        "G:\\lemo-opuscar\\lemo-opuscar/core/render/events.mjs",
+        "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3",
+        "--size",
+        "1080x1920"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3\\events.json": "5111a6fdc19fa201f9781626c0246833b859188a86d20417f327671e30ebe392"
+      },
+      "log": "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3\\logs\\events-fbec28161e.log",
+      "elapsed_seconds": 1.14,
+      "finished_at": "2026-11-08T20:03:02.429374+00:00"
+    },
+    "audio": {
+      "status": "passed",
+      "fingerprint": "1ee6f7449234292e5b9f3d8784d8b08f5f6d85098ba7ca9f8349136db3df1a5e",
+      "started_at": "2026-11-08T20:04:49.087498+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "tools/make_audio.py"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3\\audio\\narracao.wav": "9437a6594a9c4c4de8ed58276ff8dc26bf07bace8e496b98fff174601171be8e",
+        "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3\\audio\\musica.wav": "25220655bba52751db03e89d3a77974d7718f686aeb397c3a2d658168274660c",
+        "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3\\audio\\efeitos.wav": "9e2fdd4cb9c9058686ea048ad852cc8aba961d0b118a85bdccbcd91f1c850927",
+        "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3\\audio\\ambiencia.wav": "c5bb7ca650eff57010caf22d8a3940e8d264a8b0462cb568cf455e253a0541ee",
+        "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3\\audio\\mix.wav": "486f0f2dc2e9441b7767bcfef46f08842d439bb532a709a990a9a94472a41992"
+      },
+      "log": "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3\\logs\\audio-1224dd408b.log",
+      "elapsed_seconds": 4.797,
+      "finished_at": "2026-11-08T20:04:53.898132+00:00"
+    },
+    "audio-check": {
+      "status": "passed",
+      "fingerprint": "8602a24ec2a74273ba9dafe02ad242311d6d9be0de9ea8b0b30e7ad5d6e3b67f",
+      "started_at": "2026-11-08T20:04:54.428781+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/tecnico.py",
+        "audio-check",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3\\validation\\audio-checks.json": "50300d1721795f5990694d7f97bc2ded4dc098b6fa909c8348d67829fbd8edad"
+      },
+      "log": "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3\\logs\\audio-check-2f37743412.log",
+      "elapsed_seconds": 2.11,
+      "finished_at": "2026-11-08T20:04:56.526095+00:00"
+    },
+    "subtitles": {
+      "status": "passed",
+      "fingerprint": "f6dc62cfc21707e3640ec0f65cfb2a69f57878570059ec687620e02275fa2b6c",
+      "started_at": "2026-11-08T20:00:24.776376+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/tecnico.py",
+        "subtitles",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3\\parte-3.srt": "39021e5ba310b5c839a1ec48ff80971e008664f623e661216ef6c2ca8853ab7a"
+      },
+      "log": "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3\\logs\\subtitles-b44dab8b0b.log",
+      "elapsed_seconds": 0.203,
+      "finished_at": "2026-11-08T20:00:24.990093+00:00"
+    },
+    "readcheck": {
+      "status": "passed",
+      "fingerprint": "898df51697a21173f6e4ca346150f89d28d3576f3d468b32a139298be3625c12",
+      "started_at": "2026-11-08T20:03:03.053123+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/tecnico.py",
+        "readcheck",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3\\validation\\readcheck.json": "fe8c2212b31c0dd76662c1c19fb8d7f989d4051daad1a02e534eca461ab96b93"
+      },
+      "log": "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3\\logs\\readcheck-cef11a5451.log",
+      "elapsed_seconds": 4.718,
+      "finished_at": "2026-11-08T20:03:07.803376+00:00"
+    },
+    "proof": {
+      "status": "passed",
+      "fingerprint": "0c8aa2c992812a4ee529f52f08170a35bc7628ae98cc94fae84a102111bae195",
+      "started_at": "2026-11-08T20:03:08.694255+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "tools/proof.py"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3\\style-proof.jpg": "b23d4d52dd041fff4be4ec9c0139b5ca3b2e37227db43c67338b27e22149ed42",
+        "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3\\contact-sheet.jpg": "8fbbdb6960ad46dbc3f6ec3bb1283caebfc92c95e47bd13434c04ddc34b65dd9",
+        "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3\\comparacao.jpg": "ab6d2eb0c70200e5fe9fef9da3dfcc8eb3f588427e3f2b44b8deceb779bb3506"
+      },
+      "log": "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3\\logs\\proof-9ac2a68790.log",
+      "elapsed_seconds": 16.375,
+      "finished_at": "2026-11-08T20:03:25.302451+00:00"
+    },
+    "visual-review": {
+      "status": "passed",
+      "fingerprint": "efc20922fb10f265a2a196564ce1838d0b98f821205b8ea10b3de65290bd2887",
+      "outputs": {
+        "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3\\validation\\visual-review.md": "84a96b6f2c7323ae720614363cbf2a11c57618a8849d8196df2776b8f97366d3"
+      },
+      "note": "Folha de contato, quadros de estilo, comparação e oito tiras críticas inspecionados; fraquezas e tiras não abertas documentadas no relatório visual.",
+      "approved_at": "2026-11-08T20:04:17.414797+00:00"
+    },
+    "audio-review": {
+      "status": "passed",
+      "fingerprint": "340b9dceafd73739733046942efd9b468feb436aefc76ef3b2a48bbf69136866",
+      "outputs": {
+        "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3\\validation\\audio-review.md": "f44f06892a127bbe09297ac3642b39eb69b48991562df46457022feb729f4ce5"
+      },
+      "note": "Medições, stems, silêncio real, colapso, resolução e ASR inspecionados; sem escuta humana, limitação documentada no relatório sonoro.",
+      "approved_at": "2026-11-08T20:05:06.004459+00:00"
+    },
+    "render": {
+      "status": "passed",
+      "fingerprint": "12771c5d7bf3f26d5bbcc52387267599223dadf5f0bfe9166ad05440012306af",
+      "started_at": "2026-11-08T20:05:10.587949+00:00",
+      "command": [
+        "C:\\Users\\Rodri\\AppData\\Local\\JetBrains\\IntelliJIdea2026.1\\acp-agents\\.runtimes\\node\\24.13.0\\bin\\node.exe",
+        "G:\\lemo-opuscar\\lemo-opuscar/core/render/video.mjs",
+        "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3",
+        "--fps",
+        "30",
+        "--workers",
+        "3",
+        "--size",
+        "1080x1920",
+        "--out",
+        "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3/video-silent.mp4"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3\\video-silent.mp4": "419b4e56e91a452ab27b100a2e516f7617631b7fad4170b876f78571548c3547"
+      },
+      "log": "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3\\logs\\render-458fb5c28e.log",
+      "elapsed_seconds": 45.235,
+      "finished_at": "2026-11-08T20:05:55.837391+00:00"
+    },
+    "master": {
+      "status": "passed",
+      "fingerprint": "428f7fb6d0c56519bd3d59e6fa70e04538d304627542efe33417e5e165741fd1",
+      "started_at": "2026-11-08T20:05:56.959423+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/tecnico.py",
+        "master",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3\\parte-3.mp4": "f3d2f38bee9c75d80db0e8b38d4218854a31cf6249c76d67f9125a5eca3a6622",
+        "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3\\audio\\mix-final-aac.wav": "940c0fcdcc16a7fa534113f073e1af142b3cb95a5d8fd174c9bbd59ca85d6298"
+      },
+      "log": "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3\\logs\\master-194f3b0f89.log",
+      "elapsed_seconds": 3.359,
+      "finished_at": "2026-11-08T20:06:00.319029+00:00"
+    },
+    "final-asr": {
+      "status": "passed",
+      "fingerprint": "4d854aaa2b9f02d00d6b2f43c4bc7a9f662fecdc69f5ac450743dbbae597d8a1",
+      "started_at": "2026-11-08T20:06:01.427854+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/tecnico.py",
+        "final-asr",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3\\validation\\full-transcriptions.json": "c025b6cf727b28d2c2deba8b0850367cc860ca1d74936978fd57a23aea599d46"
+      },
+      "log": "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3\\logs\\final-asr-f917c4eb80.log",
+      "elapsed_seconds": 32.375,
+      "finished_at": "2026-11-08T20:06:33.804048+00:00"
+    },
+    "validate": {
+      "status": "passed",
+      "fingerprint": "e892cf708b37a9a3ee6f345ab9bb51011d0e70b2da5494bf0eae536c86074774",
+      "started_at": "2026-11-08T20:07:12.225826+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/tecnico.py",
+        "validate",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3\\validation\\technical-checks.json": "05c41d784d2241f00a88e33028bb8e1b680b6d7c886723de32779a634fc9191c",
+        "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3\\poster.jpg": "31a6b915a60c877a5e464ba346437d2ff505829329b90257949229b1dc3e5acb",
+        "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3\\VALIDATION.md": "4843ea553cc84bbbdbb36f4de2ecdef03257455bf3ead1a1c09b5d8fd2d07e91",
+        "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3\\validation\\extra-checks.json": "8e1196d81d982b0130178c2662e83a48976892399988f6cbd0ceddf6ea8d4b28"
+      },
+      "log": "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3\\logs\\validate-351bdce565.log",
+      "elapsed_seconds": 20.031,
+      "finished_at": "2026-11-08T20:07:32.273626+00:00"
+    },
+    "deliver": {
+      "status": "passed",
+      "fingerprint": "63e2880bcb4c147a85f2788f551ddee71c6a38d39f4d734539349137985a1c49",
+      "outputs": {
+        "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3\\validation\\final-review.md": "ea9d53911292e0ad725e4d093698edf6154f868bab1cd9c8d1663bae6cc3ca12",
+        "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3\\VALIDATION.md": "4843ea553cc84bbbdbb36f4de2ecdef03257455bf3ead1a1c09b5d8fd2d07e91",
+        "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3\\REBUILD.md": "3cabe2ded7df7224c5af8a7e746cd0201b9e69db199926074eabe2617f568461",
+        "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\parte-3\\CREDITS": "ad6470c305c510f47bf32aa45ca406e77aee1fdf76c476e9047efe2dd3e1f0db"
+      },
+      "note": "Revisão final documentada: folha de quadros do MP4, ASR da voz e da mix, checks oficiais e complementares; sem escuta humana e fraquezas declaradas.",
+      "approved_at": "2026-11-08T20:08:05.740973+00:00"
+    }
+  },
+  "updated_at": "2026-11-08T20:08:05.740973+00:00"
+}

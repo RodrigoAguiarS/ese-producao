@@ -1,0 +1,322 @@
+[
+  {
+    "id": "l01",
+    "expected": "Depois de conhecer o segredo de Aurin, Kael não conseguia descansar.",
+    "heard": "depois de conhecer o segredo de Aurin, Kael não conseguia descansar.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "c102ed60cae217ffb73e7cbb95a614048b4bf1759f73c7854dccd9f3e2a188b2"
+  },
+  {
+    "id": "kael1",
+    "expected": "Se a Chama é ela… o que viemos salvar?",
+    "heard": "Se a chama é ela, o que viemos salvar?",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "b37fc5e38bc3d43bfbab77b74d9b969a7ec5a35b32a8ff795bdd55976a992f21"
+  },
+  {
+    "id": "iros1",
+    "expected": "Este nicho tem os glifos da porta!",
+    "heard": "Este nicho tem os glifos da porta.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "70c69e5302c2ce6b92c8b46ebb58ace2a1a15619523aa83354d3d85b85379953"
+  },
+  {
+    "id": "l02",
+    "expected": "Dentro, havia registros antigos dos guardiões.",
+    "heard": "dentro, havia registros antigos dos guardiões.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "d92ed9ebd5cba118cacb3608e35a3dff70537ef9e0011f5545bd9a831afa93c4"
+  },
+  {
+    "id": "iros2",
+    "expected": "Lua vermelha, Chama apagada… foi planejado!",
+    "heard": "lua vermelha, chama apagada, foi planejado.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "b273142e33a2f4e22d77472657e472f3785e16e902de4d45515f2f524a50275e"
+  },
+  {
+    "id": "l03",
+    "expected": "O apagamento da Chama não tinha sido um acaso.",
+    "heard": "o apagamento da chama não tinha sido um acaso.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "d410ed4f462e41483f3c13859d4f4d4f958d3288bf679705d00594441dfb2b9b"
+  },
+  {
+    "id": "iros3",
+    "expected": "Os sinais dos guardiões… e este, de centro vazio.",
+    "heard": "os sinais dos guardiões, e este, de centro vazio.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "ec0dd140b4ed952846f8b33ebd5dc314fb3fe04c2311d9752c980158a8e5c321"
+  },
+  {
+    "id": "nara1",
+    "expected": "É o sol do seu escudo, Thessa.",
+    "heard": "é o sol do seu escudo, Thessa.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "3703e33855aa6df85f9058c95d70383b5acfb0b507fe0990f4febed37b0e56c1"
+  },
+  {
+    "id": "kael2",
+    "expected": "Sua família era dos guardiões?",
+    "heard": "sua família era dos guardiões?",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "904877c3de2667ee2d1e1ab270f582224a73509b12856e1c402704fc42988a40"
+  },
+  {
+    "id": "thessa1",
+    "expected": "Não.",
+    "heard": "Não.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "0588539697448be768febc01a843b423af66bd05303548d244383bc8ec1f30e7"
+  },
+  {
+    "id": "l04",
+    "expected": "Thessa mentiu. E todos perceberam.",
+    "heard": "Thessa mentiu. E todos perceberam.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "d64ae011dbe25cdb0b9c360de07ca6baa4fc0d25243f6769cfb804dd691d34e1"
+  },
+  {
+    "id": "kael3",
+    "expected": "Chega de segredos.",
+    "heard": "chega de segredos.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "f60da599cf677ed712c787fc0a33474792cce8da99da8ff1ac2b5a20b70147be"
+  },
+  {
+    "id": "thessa2",
+    "expected": "Minha família vem dos guardiões do Santuário.",
+    "heard": "minha família vem dos Guardiões do Santuário.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "9185acdd6af7743ed058b61d9fe315ea5c9deacba9ea79d96f7cd6881953aa74"
+  },
+  {
+    "id": "thessa3",
+    "expected": "Eu escondi. Tive medo de perder a confiança de vocês.",
+    "heard": "eu escondi, tive medo de perder a confiança de vocês.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "86e43e985131a2646205bdb7db050baf73d95aeca6bb48fdae550b7d079e8261"
+  },
+  {
+    "id": "thessa4",
+    "expected": "E tem algo pior. Os meus ajudaram a apagar a Chama.",
+    "heard": "e tem algo pior, os meus ajudaram a apagar a chama.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "be9cd1764ba78c0006c706b9c50233a6038c5cdb7881ad5a6143a1a25d3de323"
+  },
+  {
+    "id": "l05",
+    "expected": "Thessa só conhecia pedaços daquela noite.",
+    "heard": "Thessa só conhecia pedaços daquela noite.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "5e7d9390bca98ed6e71abcba3f7b033892450d2816e9907374cc7b0b792a4318"
+  },
+  {
+    "id": "thessa5",
+    "expected": "Queriam salvar alguém.",
+    "heard": "Queriam salvar alguém.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "b8bd4be732f0e5b128e1023e3d7909ae06d5805b11189bb7183ca1764d10e903"
+  },
+  {
+    "id": "kael4",
+    "expected": "Salvar quem?",
+    "heard": "Salvar quem?",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "493f33285183ae4cc042b49755e3290dab23293a46d3d7e4841b155e7b7b6154"
+  },
+  {
+    "id": "thessa6",
+    "expected": "Eu não sei.",
+    "heard": "eu não sei.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "f4d2bc810d5ae2dc7779c2ca696f14adc8fb831cc650fe003635ad97121caa27"
+  },
+  {
+    "id": "thessa7",
+    "expected": "Eu estava na muralha. Não sei quem foi, nem como.",
+    "heard": "eu estava na muralha, não sei quem foi nem como.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "481eb1c428c4bfb3e30cd6329e8e5215d74e57569c566bcbf0234f6957979ef7"
+  },
+  {
+    "id": "kael5",
+    "expected": "Vocês colocaram Eldoria inteira em perigo!",
+    "heard": "Vocês colocaram Eldoria inteira em perigo.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "f16e5d1bfbf9ffb4e642cda0ec0acef558bf74155adba1ae3d9ca8b2a5c2d51a"
+  },
+  {
+    "id": "thessa8",
+    "expected": "Nem eu sei o que isso causou, Kael!",
+    "heard": "nem eu sei o que isso causou, Kael.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "39132215c7dbe48f8db51da89ae583ec3f1db2fa583d7aa1673549ff7f89ce47"
+  },
+  {
+    "id": "kael6",
+    "expected": "Mas escondeu de nós.",
+    "heard": "mas escondeu de nós.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "263f94e103ea9307523d21628ae2d5e41bea98f834908c28356c0f3b988e0907"
+  },
+  {
+    "id": "nara2",
+    "expected": "Divididos, somos presa fácil.",
+    "heard": "divididos, somos presa fácil.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "89c08b6317c5bc8c3d0af3790b5679a4996a029778254c2c31520034a8f37fda"
+  },
+  {
+    "id": "nara3",
+    "expected": "Desconfiei dela. Mas ela nunca nos deixou cair.",
+    "heard": "Desconfiei dela, mas ela nunca nos deixou cair.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "f2e6dbf7869e159a124d3f7bcf9d3e533871b997c0c5e4742c301d8594813f89"
+  },
+  {
+    "id": "iros4",
+    "expected": "Aqui! O último registro é um mapa.",
+    "heard": "Aqui, o último registro é um mapa.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "a97691a7c9fc35c47a8ce0505de6cd0ca57961545a7fb633baf766247aeea15b"
+  },
+  {
+    "id": "iros5",
+    "expected": "As marcas dos guardiões levam ao Santuário de Aurin.",
+    "heard": "As marcas dos guardiões levam ao santuário de Aurin.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "e08747e7bce6529fec3d619002151d35f09e0d84c668604d8ff020b82f61ef7b"
+  },
+  {
+    "id": "kael7",
+    "expected": "Lá, vamos ver o que aconteceu.",
+    "heard": "lá, vamos ver o que aconteceu.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "a9783b05ed37ecb2a79b4c2a5937a4cf64c208a91e3383aa9e9b7b041e49055b"
+  },
+  {
+    "id": "thessa9",
+    "expected": "Esconder foi escolha minha. Guiar vocês também será.",
+    "heard": "esconder foi escolha minha, guiar vocês também será.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "747b75c3c95b51a4a49f153b2d4fd353403f272fb1ba8dc35e667e0d8f056c94"
+  },
+  {
+    "id": "kael8",
+    "expected": "Então vá na frente.",
+    "heard": "Então vá na frente.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "2259fbf4887fae2d238119db5d15f35baf906b7a4902255fc8a310c168f29936"
+  },
+  {
+    "id": "l06",
+    "expected": "Naquela noite, os quatro partiram rumo às montanhas do norte.",
+    "heard": "naquela noite, os quatro partiram rumo às montanhas do norte.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "a7e1628716a2c92fce8a4f07f18fa39624b35470a5bc20c07ad7810b053b0d59"
+  },
+  {
+    "id": "l07",
+    "expected": "E você, perdoaria uma mentira contada por medo?",
+    "heard": "e você, perdoaria uma mentira contada por medo?",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "501794f14d7e602ab0991d20a87088feedd8676e3e4821aa3cbd448259c76568"
+  }
+]

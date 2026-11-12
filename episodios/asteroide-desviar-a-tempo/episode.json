@@ -1,0 +1,784 @@
+{
+  "schema_version": 1,
+  "editorial_order": "Após dia-tivesse-48-horas (tilt-shift) e terra-tivesse-duas-luas (hologram-hud), conforme ordem editorial explícita dos manifestos (o manifesto de dia-tivesse-48-horas registra vir depois de terra-tivesse-duas-luas; nenhum manifesto registra episódio posterior a dia-tivesse-48-horas); sem uso de mtime.",
+  "steps": [
+    {
+      "id": "direction",
+      "kind": "review",
+      "inputs": [
+        "TREATMENT.md",
+        "FACTS.md",
+        "{lib}/styles/{style}/STYLE.md",
+        "{lib}/output/QUALITY-GUIDELINES-E-SE.md",
+        "{lib}/output/PROMPT-MESTRE-E-SE.md",
+        "{root}/config/canal.json"
+      ],
+      "outputs": [
+        "TREATMENT.md",
+        "FACTS.md"
+      ],
+      "cache": {
+        "params": [],
+        "env": [],
+        "manifest": [
+          "title",
+          "style",
+          "editorial_order",
+          "previous_episodes",
+          "exceptions"
+        ]
+      }
+    },
+    {
+      "id": "preflight",
+      "deps": [
+        "direction"
+      ],
+      "inputs": [
+        "{root}/tools/preflight.py",
+        "{root}/tools/tecnico.py",
+        "{root}/config/canal.json",
+        "{lib}/styles/{style}/STYLE.md"
+      ],
+      "outputs": [
+        "validation/preflight.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/tecnico.py",
+        "preflight",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "cache": {
+        "params": [
+          "width",
+          "height",
+          "fps",
+          "preferred_duration",
+          "scenes",
+          "lufs"
+        ],
+        "env": [
+          "lemo_root",
+          "python",
+          "node",
+          "ffmpeg",
+          "browser"
+        ],
+        "manifest": [
+          "style"
+        ]
+      }
+    },
+    {
+      "id": "voice",
+      "deps": [
+        "direction",
+        "preflight"
+      ],
+      "inputs": [
+        "lines.json",
+        "{lib}/core/tts/tts_zh.py",
+        "{root}/tools/voz.py",
+        "{root}/tools/cache.py"
+      ],
+      "outputs": [
+        "audio/voice/*.wav",
+        "audio/voice/dur.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/voz.py",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "timeout_seconds": 3600,
+      "cache": {
+        "params": [
+          "voice",
+          "rate",
+          "pitch"
+        ],
+        "env": [
+          "python",
+          "ffmpeg"
+        ],
+        "manifest": [],
+        "deps": [
+          "direction"
+        ]
+      }
+    },
+    {
+      "id": "voice-check",
+      "deps": [
+        "voice"
+      ],
+      "inputs": [
+        "lines.json",
+        "audio/voice/*.wav",
+        "{root}/tools/tecnico.py"
+      ],
+      "outputs": [
+        "validation/takes-asr.json",
+        "audio/voice/words-pt.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/tecnico.py",
+        "voice-check",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "cache": {
+        "params": [
+          "asr_model",
+          "asr_prompt"
+        ],
+        "env": [
+          "python"
+        ],
+        "manifest": []
+      }
+    },
+    {
+      "id": "timeline",
+      "deps": [
+        "voice-check"
+      ],
+      "inputs": [
+        "lines.json",
+        "audio/voice/dur.json",
+        "audio/voice/words-pt.json",
+        "tools/make_timeline.py",
+        "tools/common.py",
+        "{lib}/core/branding/ese-outro/tools/plan.mjs"
+      ],
+      "outputs": [
+        "timeline.json",
+        "audio/narracao-raw.wav",
+        "outro.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "tools/make_timeline.py"
+      ],
+      "cache": {
+        "params": [
+          "fps",
+          "preferred_duration",
+          "duration_range",
+          "scenes",
+          "outro_duration"
+        ],
+        "env": [
+          "python",
+          "ffmpeg"
+        ],
+        "manifest": []
+      }
+    },
+    {
+      "id": "events",
+      "deps": [
+        "timeline"
+      ],
+      "inputs": [
+        "index.html",
+        "src",
+        "timeline.json",
+        "outro.json",
+        "assets/fonts",
+        "{lib}/core/lib.js",
+        "{lib}/core/render/*.mjs",
+        "{lib}/core/branding/ese-outro/ese-outro.js",
+        "{lib}/core/branding/ese-outro/ese-outro.config.json",
+        "{lib}/core/branding/ese-outro/fonts",
+        "{lib}/assets/branding/logo-ese.png"
+      ],
+      "outputs": [
+        "events.json"
+      ],
+      "command": [
+        "{node}",
+        "{lib}/core/render/events.mjs",
+        "{episode}",
+        "--size",
+        "{width}x{height}"
+      ],
+      "cache": {
+        "params": [
+          "width",
+          "height"
+        ],
+        "env": [
+          "node",
+          "browser"
+        ],
+        "manifest": []
+      }
+    },
+    {
+      "id": "audio",
+      "deps": [
+        "events"
+      ],
+      "inputs": [
+        "tools/make_audio.py",
+        "tools/common.py",
+        "timeline.json",
+        "events.json",
+        "audio/narracao-raw.wav",
+        "assets/foley/lib",
+        "{lib}/core/branding/ese-outro/audio"
+      ],
+      "outputs": [
+        "audio/narracao.wav",
+        "audio/musica.wav",
+        "audio/efeitos.wav",
+        "audio/ambiencia.wav",
+        "audio/mix.wav",
+        "validation/sound-metrics.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "tools/make_audio.py"
+      ],
+      "cache": {
+        "params": [],
+        "env": [
+          "python",
+          "ffmpeg"
+        ],
+        "manifest": []
+      }
+    },
+    {
+      "id": "audio-check",
+      "deps": [
+        "audio"
+      ],
+      "inputs": [
+        "timeline.json",
+        "audio/narracao.wav",
+        "audio/musica.wav",
+        "audio/efeitos.wav",
+        "audio/ambiencia.wav",
+        "audio/mix.wav",
+        "{root}/tools/audio_check.py",
+        "{root}/tools/tecnico.py"
+      ],
+      "outputs": [
+        "validation/audio-checks.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/tecnico.py",
+        "audio-check",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "cache": {
+        "params": [],
+        "env": [
+          "python",
+          "ffmpeg"
+        ],
+        "manifest": []
+      }
+    },
+    {
+      "id": "audio-review",
+      "kind": "review",
+      "deps": [
+        "audio-check"
+      ],
+      "inputs": [
+        "validation/audio-checks.json",
+        "audio/narracao.wav",
+        "audio/musica.wav",
+        "audio/efeitos.wav",
+        "audio/ambiencia.wav",
+        "audio/mix.wav",
+        "TREATMENT.md",
+        "validation/audio-review.md"
+      ],
+      "outputs": [
+        "validation/audio-review.md"
+      ],
+      "cache": {
+        "params": [],
+        "env": [],
+        "manifest": []
+      }
+    },
+    {
+      "id": "subtitles",
+      "deps": [
+        "timeline"
+      ],
+      "inputs": [
+        "timeline.json",
+        "{root}/tools/tecnico.py"
+      ],
+      "outputs": [
+        "{slug}.srt"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/tecnico.py",
+        "subtitles",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "cache": {
+        "params": [],
+        "env": [
+          "python"
+        ],
+        "manifest": []
+      }
+    },
+    {
+      "id": "readcheck",
+      "deps": [
+        "events",
+        "subtitles"
+      ],
+      "inputs": [
+        "index.html",
+        "src",
+        "timeline.json",
+        "outro.json",
+        "assets/fonts",
+        "{lib}/core/lib.js",
+        "{lib}/core/render/*.mjs",
+        "{lib}/core/branding/ese-outro/ese-outro.js",
+        "{lib}/core/branding/ese-outro/ese-outro.config.json",
+        "{lib}/core/branding/ese-outro/fonts",
+        "{lib}/assets/branding/logo-ese.png",
+        "{root}/tools/tecnico.py"
+      ],
+      "outputs": [
+        "validation/readcheck.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/tecnico.py",
+        "readcheck",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "cache": {
+        "params": [
+          "width",
+          "height"
+        ],
+        "env": [
+          "python",
+          "node",
+          "browser"
+        ],
+        "manifest": []
+      }
+    },
+    {
+      "id": "proof",
+      "deps": [
+        "readcheck"
+      ],
+      "inputs": [
+        "index.html",
+        "src",
+        "timeline.json",
+        "outro.json",
+        "assets/fonts",
+        "{lib}/core/lib.js",
+        "{lib}/core/render/*.mjs",
+        "{lib}/core/branding/ese-outro/ese-outro.js",
+        "{lib}/core/branding/ese-outro/ese-outro.config.json",
+        "{lib}/core/branding/ese-outro/fonts",
+        "{lib}/assets/branding/logo-ese.png",
+        "tools/proof.py",
+        "tools/common.py",
+        "{lib}/styles/{style}/poster.jpg",
+        "{lib}/core/render/still.mjs",
+        "{root}/episodios/dia-tivesse-48-horas/contact-sheet.jpg",
+        "{root}/episodios/terra-tivesse-duas-luas/contact-sheet.jpg"
+      ],
+      "outputs": [
+        "style-proof.jpg",
+        "contact-sheet.jpg",
+        "comparacao.jpg"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "tools/proof.py"
+      ],
+      "cache": {
+        "params": [
+          "width",
+          "height",
+          "fps"
+        ],
+        "env": [
+          "python",
+          "node",
+          "browser"
+        ],
+        "manifest": [
+          "style",
+          "previous_episodes"
+        ]
+      }
+    },
+    {
+      "id": "visual-review",
+      "kind": "review",
+      "deps": [
+        "proof"
+      ],
+      "inputs": [
+        "style-proof.jpg",
+        "contact-sheet.jpg",
+        "comparacao.jpg",
+        "TREATMENT.md",
+        "validation/visual-review.md"
+      ],
+      "outputs": [
+        "validation/visual-review.md"
+      ],
+      "cache": {
+        "params": [],
+        "env": [],
+        "manifest": [
+          "style",
+          "previous_episodes"
+        ]
+      }
+    },
+    {
+      "id": "render",
+      "deps": [
+        "visual-review",
+        "audio-review"
+      ],
+      "inputs": [
+        "index.html",
+        "src",
+        "timeline.json",
+        "outro.json",
+        "assets/fonts",
+        "{lib}/core/lib.js",
+        "{lib}/core/render/*.mjs",
+        "{lib}/core/branding/ese-outro/ese-outro.js",
+        "{lib}/core/branding/ese-outro/ese-outro.config.json",
+        "{lib}/core/branding/ese-outro/fonts",
+        "{lib}/assets/branding/logo-ese.png",
+        "{lib}/package-lock.json"
+      ],
+      "outputs": [
+        "video-silent.mp4"
+      ],
+      "command": [
+        "{node}",
+        "{lib}/core/render/video.mjs",
+        "{episode}",
+        "--fps",
+        "{fps}",
+        "--workers",
+        "3",
+        "--size",
+        "{width}x{height}",
+        "--out",
+        "{episode}/video-silent.mp4"
+      ],
+      "timeout_seconds": 7200,
+      "cache": {
+        "params": [
+          "width",
+          "height",
+          "fps"
+        ],
+        "env": [
+          "node",
+          "browser",
+          "ffmpeg"
+        ],
+        "manifest": [],
+        "deps": [
+          "visual-review"
+        ]
+      }
+    },
+    {
+      "id": "master",
+      "deps": [
+        "render",
+        "audio"
+      ],
+      "inputs": [
+        "video-silent.mp4",
+        "audio/mix.wav",
+        "timeline.json",
+        "{root}/tools/tecnico.py",
+        "{root}/config/canal.json"
+      ],
+      "outputs": [
+        "{slug}.mp4",
+        "audio/mix-final-aac.wav"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/tecnico.py",
+        "master",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "cache": {
+        "params": [
+          "width",
+          "height",
+          "fps",
+          "lufs"
+        ],
+        "env": [
+          "python",
+          "ffmpeg"
+        ],
+        "manifest": [
+          "title"
+        ]
+      }
+    },
+    {
+      "id": "final-asr",
+      "deps": [
+        "master"
+      ],
+      "inputs": [
+        "audio/narracao.wav",
+        "audio/mix-final-aac.wav",
+        "timeline.json",
+        "{root}/tools/tecnico.py"
+      ],
+      "outputs": [
+        "validation/full-transcriptions.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/tecnico.py",
+        "final-asr",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "cache": {
+        "params": [
+          "asr_model",
+          "asr_prompt"
+        ],
+        "env": [
+          "python"
+        ],
+        "manifest": []
+      }
+    },
+    {
+      "id": "validate",
+      "deps": [
+        "final-asr",
+        "subtitles",
+        "readcheck"
+      ],
+      "inputs": [
+        "{slug}.mp4",
+        "{slug}.srt",
+        "timeline.json",
+        "events.json",
+        "audio",
+        "validation/full-transcriptions.json",
+        "tools/validate_extra.py",
+        "{lib}/core/branding/ese-outro/tools/*.py",
+        "{lib}/core/branding/ese-outro/tools/*.mjs",
+        "{lib}/core/branding/ese-outro/ese-outro.js",
+        "{root}/tools/tecnico.py",
+        "validation/audio-checks.json",
+        "validation/audio-review.md",
+        "tools/common.py",
+        "tools/fisica.py",
+        "validation/fisica.json",
+        "validation/sound-metrics.json",
+        "lines.json",
+        "outro.json",
+        "src",
+        "index.html",
+        "assets/fonts",
+        "validation/proof-index.json",
+        "strips",
+        "thumbnail.jpg",
+        "thumbnail.html",
+        "thumb",
+        "tools/thumbnail.mjs",
+        "tools/thumbnail_check.py",
+        "validation/thumbnail-layout.json",
+        "{lib}/assets/branding/logo-ese.png",
+        "{lib}/core/render/still.mjs"
+      ],
+      "outputs": [
+        "validation/technical-checks.json",
+        "poster.jpg",
+        "VALIDATION.md",
+        "validation/extra-checks.json",
+        "validation/thumbnail-checks.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/tecnico.py",
+        "validate",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "cache": {
+        "params": [
+          "width",
+          "height",
+          "fps"
+        ],
+        "env": [
+          "python",
+          "node",
+          "browser",
+          "ffmpeg"
+        ],
+        "manifest": []
+      }
+    },
+    {
+      "id": "deliver",
+      "kind": "review",
+      "deps": [
+        "validate"
+      ],
+      "inputs": [
+        "{slug}.mp4",
+        "{slug}.srt",
+        "poster.jpg",
+        "TREATMENT.md",
+        "FACTS.md",
+        "CREDITS",
+        "VALIDATION.md",
+        "REBUILD.md",
+        "validation/technical-checks.json",
+        "validation/final-review.md",
+        "validation/preflight.json",
+        "validation/audio-checks.json",
+        "validation/audio-review.md",
+        "thumbnail.jpg",
+        "validation/extra-checks.json",
+        "validation/visual-review.md",
+        "validation/fisica.json",
+        "validation/audio-inspecao.json",
+        "validation/espectrograma-stems.png",
+        "validation/thumbnail-checks.json",
+        "tools/fisica.py",
+        "tools/inspect_audio.py",
+        "tools/make_font.py",
+        "tools/foley_lib.py",
+        "assets/foley/raw"
+      ],
+      "outputs": [
+        "validation/final-review.md",
+        "VALIDATION.md",
+        "REBUILD.md",
+        "CREDITS"
+      ],
+      "cache": {
+        "params": [],
+        "env": [],
+        "manifest": [
+          "title",
+          "exceptions"
+        ]
+      }
+    }
+  ],
+  "pipeline_revision": 2,
+  "title": "E se um asteroide estivesse vindo em direção à Terra — daria para desviá-lo a tempo?",
+  "style": "chalkboard",
+  "previous_episodes": [
+    {
+      "slug": "dia-tivesse-48-horas",
+      "style": "tilt-shift",
+      "record": "G:/ese-producao/episodios/dia-tivesse-48-horas/TREATMENT.md",
+      "proof": "G:/ese-producao/episodios/dia-tivesse-48-horas/contact-sheet.jpg",
+      "external": false
+    },
+    {
+      "slug": "terra-tivesse-duas-luas",
+      "style": "hologram-hud",
+      "record": "G:/ese-producao/episodios/terra-tivesse-duas-luas/TREATMENT.md",
+      "proof": "G:/ese-producao/episodios/terra-tivesse-duas-luas/contact-sheet.jpg",
+      "external": false
+    }
+  ],
+  "exceptions": [
+    "STYLE §4 (quadro em chinês + inglês, legenda bilíngue): canal em pt-BR; quadro só com palavras-chave em português e legenda de uma língua.",
+    "STYLE §4 fonte EMS Delight/Casual Hand: não estão no disco; usada EMS Tech (OFL, mesma família EMS, derivada de Architects Daughter), já presente no Lemo em styles/whiteboard/demo/fonts/EMSTech.json, convertida para fonte SVG em assets/fonts; acentos do português vêm da própria fonte; Δ, ≈ e setas desenhados como traços (STYLE §4 prevê símbolos como traços).",
+    "STYLE §4 legenda em fonte kai: Inter (OFL, já no produtor em episodios/oceanos-desaparecessem/fonts), face lisa e legível em pt-BR; placa escura suave acima da zona inferior do Shorts.",
+    "STYLE §7 música 15–18 dB abaixo da voz: adotado 18–20 dB (atende ao STYLE e à referência do canal, QUALITY §4).",
+    "STYLE §7 três gravações de giz: usadas duas CC0 (fattirewhitey; Tomproberts), baixadas com autorização do usuário em 2026-11-12; a terceira (WWS, CC BY) não foi baixada.",
+    "STYLE §7 instrumentos amostrados (vcsl/vsco2ce) e modelo físico (core/audio/pluck.py): as bibliotecas não estão no Lemo e pluck.py exige numba, que não está instalado (nada instalado); violão de nylon, marimba, contrabaixo pizzicato e sino por síntese modal própria em tools/make_audio.py.",
+    "Formato vertical 1080 × 1920 (canal); o STYLE não fixa proporção; câmera sempre frontal, lousa lida em colunas.",
+    "Vinheta sem convite falado: a voz termina na pergunta final (precedente do canal: dia-tivesse-48-horas, terra-tivesse-duas-luas); botão INSCREVA-SE permanece.",
+    "Preferência do usuário (memória do canal): sem leitos contínuos de ruído agudo nem whooshes; giz como grãos curtos por traço, filtrados; energia > 2,5 kHz medida nos intervalos sem fala."
+  ],
+  "params": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "voice": "pt-BR-AntonioNeural",
+    "rate": "+0%",
+    "pitch": "-2Hz",
+    "preferred_duration": 118,
+    "duration_range": [
+      90,
+      120
+    ],
+    "scenes": 11,
+    "outro_duration": 3,
+    "lufs": -16,
+    "asr_model": "small",
+    "asr_prompt": "asteroide, NASA, DART, Dimorphos, detritos, cascalho, telescópio, quilômetros, desvio, órbita, maciça, empurrão, simulação"
+  }
+}

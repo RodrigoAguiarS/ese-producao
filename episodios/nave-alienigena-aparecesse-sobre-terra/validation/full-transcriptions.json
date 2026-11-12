@@ -1,0 +1,2551 @@
+{
+  "voice": {
+    "text": "numa manhã qualquer uma nave alienígena pará-se sobre a terra do tamanho do Brasil a 36 mil quilômetros parada sobre o mesmo ponto em minutos a imagem corre por 6 bilhões de conectados de lagos a São Paulo o mesmo céu mais de 10 luas enfileiradas e nenhum som especialistas arriscam três respostas contato invasão ou só observação governos e exércitos entram em alerta máximo existe um protocolo mas é um acordo de cientistas e falem sinais não em naves e a nave não faz nada nenhum sinal nada muda nas mares dia 1 dia 9 o silêncio assusta mais que um ataque as bolsas despencam e o pregão é suspenso mercados esvaziam templos lotam mais uma pesquisa sugere a maioria dos fiéis não tem me perder a fé no décimo primeiro dia vem um pulso da nave 2 3 5 7 11 números primos alguém está contando os dados formam uma grade de números primos só 12 por cento é traduzido mas há um gráfico e nós o conhecemos é o ar da terra lido de fora como web já leu outros mundos de cerca de 280 partes por milhão para 427 mas a curva continua cruza uma linha e acaba não era um ataque era um aviso eles cruzaram as estrelas para mostrar uma curva que já medimos se o aviso viesse do céu você escutaria",
+    "segments": [
+      {
+        "t0": 0.0,
+        "t1": 8.4,
+        "text": " numa manhã qualquer uma nave alienígena pará-se sobre a terra do tamanho do Brasil a",
+        "words": [
+          {
+            "w": " numa",
+            "t0": 0.0,
+            "t1": 0.84
+          },
+          {
+            "w": " manhã",
+            "t0": 0.84,
+            "t1": 1.5
+          },
+          {
+            "w": " qualquer",
+            "t0": 1.5,
+            "t1": 1.82
+          },
+          {
+            "w": " uma",
+            "t0": 1.82,
+            "t1": 2.42
+          },
+          {
+            "w": " nave",
+            "t0": 2.42,
+            "t1": 2.74
+          },
+          {
+            "w": " alienígena",
+            "t0": 2.74,
+            "t1": 3.32
+          },
+          {
+            "w": " pará",
+            "t0": 3.32,
+            "t1": 3.64
+          },
+          {
+            "w": "-se",
+            "t0": 3.64,
+            "t1": 3.72
+          },
+          {
+            "w": " sobre",
+            "t0": 3.72,
+            "t1": 4.0
+          },
+          {
+            "w": " a",
+            "t0": 4.0,
+            "t1": 4.14
+          },
+          {
+            "w": " terra",
+            "t0": 4.14,
+            "t1": 4.4
+          },
+          {
+            "w": " do",
+            "t0": 4.4,
+            "t1": 6.54
+          },
+          {
+            "w": " tamanho",
+            "t0": 6.54,
+            "t1": 6.94
+          },
+          {
+            "w": " do",
+            "t0": 6.94,
+            "t1": 7.18
+          },
+          {
+            "w": " Brasil",
+            "t0": 7.18,
+            "t1": 7.5
+          },
+          {
+            "w": " a",
+            "t0": 7.5,
+            "t1": 8.4
+          }
+        ]
+      },
+      {
+        "t0": 8.4,
+        "t1": 13.96,
+        "text": " 36 mil quilômetros parada sobre o mesmo ponto em minutos a imagem corre por 6",
+        "words": [
+          {
+            "w": " 36",
+            "t0": 8.4,
+            "t1": 8.78
+          },
+          {
+            "w": " mil",
+            "t0": 8.78,
+            "t1": 9.12
+          },
+          {
+            "w": " quilômetros",
+            "t0": 9.12,
+            "t1": 9.66
+          },
+          {
+            "w": " parada",
+            "t0": 9.66,
+            "t1": 10.36
+          },
+          {
+            "w": " sobre",
+            "t0": 10.36,
+            "t1": 10.6
+          },
+          {
+            "w": " o",
+            "t0": 10.6,
+            "t1": 10.74
+          },
+          {
+            "w": " mesmo",
+            "t0": 10.74,
+            "t1": 10.94
+          },
+          {
+            "w": " ponto",
+            "t0": 10.94,
+            "t1": 11.36
+          },
+          {
+            "w": " em",
+            "t0": 11.36,
+            "t1": 12.0
+          },
+          {
+            "w": " minutos",
+            "t0": 12.0,
+            "t1": 12.36
+          },
+          {
+            "w": " a",
+            "t0": 12.36,
+            "t1": 12.82
+          },
+          {
+            "w": " imagem",
+            "t0": 12.82,
+            "t1": 13.14
+          },
+          {
+            "w": " corre",
+            "t0": 13.14,
+            "t1": 13.5
+          },
+          {
+            "w": " por",
+            "t0": 13.5,
+            "t1": 13.74
+          },
+          {
+            "w": " 6",
+            "t0": 13.74,
+            "t1": 13.96
+          }
+        ]
+      },
+      {
+        "t0": 13.96,
+        "t1": 18.96,
+        "text": " bilhões de conectados de lagos a São Paulo o mesmo céu mais de 10 luas",
+        "words": [
+          {
+            "w": " bilhões",
+            "t0": 13.96,
+            "t1": 14.42
+          },
+          {
+            "w": " de",
+            "t0": 14.42,
+            "t1": 14.62
+          },
+          {
+            "w": " conectados",
+            "t0": 14.62,
+            "t1": 15.22
+          },
+          {
+            "w": " de",
+            "t0": 15.22,
+            "t1": 15.76
+          },
+          {
+            "w": " lagos",
+            "t0": 15.76,
+            "t1": 16.14
+          },
+          {
+            "w": " a",
+            "t0": 16.14,
+            "t1": 16.26
+          },
+          {
+            "w": " São",
+            "t0": 16.26,
+            "t1": 16.4
+          },
+          {
+            "w": " Paulo",
+            "t0": 16.4,
+            "t1": 16.74
+          },
+          {
+            "w": " o",
+            "t0": 16.74,
+            "t1": 17.12
+          },
+          {
+            "w": " mesmo",
+            "t0": 17.12,
+            "t1": 17.32
+          },
+          {
+            "w": " céu",
+            "t0": 17.32,
+            "t1": 17.7
+          },
+          {
+            "w": " mais",
+            "t0": 17.7,
+            "t1": 18.18
+          },
+          {
+            "w": " de",
+            "t0": 18.18,
+            "t1": 18.34
+          },
+          {
+            "w": " 10",
+            "t0": 18.34,
+            "t1": 18.56
+          },
+          {
+            "w": " luas",
+            "t0": 18.56,
+            "t1": 18.96
+          }
+        ]
+      },
+      {
+        "t0": 18.96,
+        "t1": 25.08,
+        "text": " enfileiradas e nenhum som especialistas arriscam três respostas contato",
+        "words": [
+          {
+            "w": " enfileiradas",
+            "t0": 18.96,
+            "t1": 19.62
+          },
+          {
+            "w": " e",
+            "t0": 19.62,
+            "t1": 20.72
+          },
+          {
+            "w": " nenhum",
+            "t0": 20.72,
+            "t1": 20.98
+          },
+          {
+            "w": " som",
+            "t0": 20.98,
+            "t1": 21.34
+          },
+          {
+            "w": " especialistas",
+            "t0": 21.34,
+            "t1": 22.66
+          },
+          {
+            "w": " arriscam",
+            "t0": 22.66,
+            "t1": 23.2
+          },
+          {
+            "w": " três",
+            "t0": 23.2,
+            "t1": 23.5
+          },
+          {
+            "w": " respostas",
+            "t0": 23.5,
+            "t1": 24.14
+          },
+          {
+            "w": " contato",
+            "t0": 24.14,
+            "t1": 25.08
+          }
+        ]
+      },
+      {
+        "t0": 25.08,
+        "t1": 30.3,
+        "text": " invasão ou só observação governos e exércitos entram em alerta máximo",
+        "words": [
+          {
+            "w": " invasão",
+            "t0": 25.08,
+            "t1": 25.88
+          },
+          {
+            "w": " ou",
+            "t0": 25.88,
+            "t1": 26.38
+          },
+          {
+            "w": " só",
+            "t0": 26.38,
+            "t1": 26.64
+          },
+          {
+            "w": " observação",
+            "t0": 26.64,
+            "t1": 27.36
+          },
+          {
+            "w": " governos",
+            "t0": 27.36,
+            "t1": 28.46
+          },
+          {
+            "w": " e",
+            "t0": 28.46,
+            "t1": 28.56
+          },
+          {
+            "w": " exércitos",
+            "t0": 28.56,
+            "t1": 29.04
+          },
+          {
+            "w": " entram",
+            "t0": 29.04,
+            "t1": 29.38
+          },
+          {
+            "w": " em",
+            "t0": 29.38,
+            "t1": 29.54
+          },
+          {
+            "w": " alerta",
+            "t0": 29.54,
+            "t1": 29.92
+          },
+          {
+            "w": " máximo",
+            "t0": 29.92,
+            "t1": 30.3
+          }
+        ]
+      },
+      {
+        "t0": 30.3,
+        "t1": 35.68,
+        "text": " existe um protocolo mas é um acordo de cientistas e falem sinais não em naves",
+        "words": [
+          {
+            "w": " existe",
+            "t0": 30.3,
+            "t1": 30.94
+          },
+          {
+            "w": " um",
+            "t0": 30.94,
+            "t1": 31.12
+          },
+          {
+            "w": " protocolo",
+            "t0": 31.12,
+            "t1": 31.76
+          },
+          {
+            "w": " mas",
+            "t0": 31.76,
+            "t1": 32.12
+          },
+          {
+            "w": " é",
+            "t0": 32.12,
+            "t1": 32.26
+          },
+          {
+            "w": " um",
+            "t0": 32.26,
+            "t1": 32.34
+          },
+          {
+            "w": " acordo",
+            "t0": 32.34,
+            "t1": 32.68
+          },
+          {
+            "w": " de",
+            "t0": 32.68,
+            "t1": 32.86
+          },
+          {
+            "w": " cientistas",
+            "t0": 32.86,
+            "t1": 33.44
+          },
+          {
+            "w": " e",
+            "t0": 33.44,
+            "t1": 33.92
+          },
+          {
+            "w": " falem",
+            "t0": 33.92,
+            "t1": 34.22
+          },
+          {
+            "w": " sinais",
+            "t0": 34.22,
+            "t1": 34.74
+          },
+          {
+            "w": " não",
+            "t0": 34.74,
+            "t1": 35.2
+          },
+          {
+            "w": " em",
+            "t0": 35.2,
+            "t1": 35.4
+          },
+          {
+            "w": " naves",
+            "t0": 35.4,
+            "t1": 35.68
+          }
+        ]
+      },
+      {
+        "t0": 35.68,
+        "t1": 45.04,
+        "text": " e a nave não faz nada nenhum sinal nada muda nas mares dia 1 dia 9 o silêncio",
+        "words": [
+          {
+            "w": " e",
+            "t0": 35.68,
+            "t1": 36.42
+          },
+          {
+            "w": " a",
+            "t0": 36.42,
+            "t1": 36.54
+          },
+          {
+            "w": " nave",
+            "t0": 36.54,
+            "t1": 36.8
+          },
+          {
+            "w": " não",
+            "t0": 36.8,
+            "t1": 37.0
+          },
+          {
+            "w": " faz",
+            "t0": 37.0,
+            "t1": 37.26
+          },
+          {
+            "w": " nada",
+            "t0": 37.26,
+            "t1": 37.62
+          },
+          {
+            "w": " nenhum",
+            "t0": 37.62,
+            "t1": 38.48
+          },
+          {
+            "w": " sinal",
+            "t0": 38.48,
+            "t1": 38.98
+          },
+          {
+            "w": " nada",
+            "t0": 38.98,
+            "t1": 40.22
+          },
+          {
+            "w": " muda",
+            "t0": 40.22,
+            "t1": 40.62
+          },
+          {
+            "w": " nas",
+            "t0": 40.62,
+            "t1": 40.78
+          },
+          {
+            "w": " mares",
+            "t0": 40.78,
+            "t1": 41.18
+          },
+          {
+            "w": " dia",
+            "t0": 41.18,
+            "t1": 42.06
+          },
+          {
+            "w": " 1",
+            "t0": 42.06,
+            "t1": 42.34
+          },
+          {
+            "w": " dia",
+            "t0": 42.34,
+            "t1": 43.5
+          },
+          {
+            "w": " 9",
+            "t0": 43.5,
+            "t1": 43.9
+          },
+          {
+            "w": " o",
+            "t0": 43.9,
+            "t1": 44.62
+          },
+          {
+            "w": " silêncio",
+            "t0": 44.62,
+            "t1": 45.04
+          }
+        ]
+      },
+      {
+        "t0": 45.04,
+        "t1": 49.66,
+        "text": " assusta mais que um ataque as bolsas despencam e o pregão é suspenso",
+        "words": [
+          {
+            "w": " assusta",
+            "t0": 45.04,
+            "t1": 45.4
+          },
+          {
+            "w": " mais",
+            "t0": 45.4,
+            "t1": 45.76
+          },
+          {
+            "w": " que",
+            "t0": 45.76,
+            "t1": 45.94
+          },
+          {
+            "w": " um",
+            "t0": 45.94,
+            "t1": 46.06
+          },
+          {
+            "w": " ataque",
+            "t0": 46.06,
+            "t1": 46.44
+          },
+          {
+            "w": " as",
+            "t0": 46.44,
+            "t1": 47.18
+          },
+          {
+            "w": " bolsas",
+            "t0": 47.18,
+            "t1": 47.54
+          },
+          {
+            "w": " despencam",
+            "t0": 47.54,
+            "t1": 48.1
+          },
+          {
+            "w": " e",
+            "t0": 48.1,
+            "t1": 48.54
+          },
+          {
+            "w": " o",
+            "t0": 48.54,
+            "t1": 48.62
+          },
+          {
+            "w": " pregão",
+            "t0": 48.62,
+            "t1": 48.96
+          },
+          {
+            "w": " é",
+            "t0": 48.96,
+            "t1": 49.08
+          },
+          {
+            "w": " suspenso",
+            "t0": 49.08,
+            "t1": 49.66
+          }
+        ]
+      },
+      {
+        "t0": 49.66,
+        "t1": 55.34,
+        "text": " mercados esvaziam templos lotam mais uma pesquisa sugere a maioria dos fiéis não tem",
+        "words": [
+          {
+            "w": " mercados",
+            "t0": 49.66,
+            "t1": 50.48
+          },
+          {
+            "w": " esvaziam",
+            "t0": 50.48,
+            "t1": 51.1
+          },
+          {
+            "w": " templos",
+            "t0": 51.1,
+            "t1": 51.8
+          },
+          {
+            "w": " lotam",
+            "t0": 51.8,
+            "t1": 52.2
+          },
+          {
+            "w": " mais",
+            "t0": 52.2,
+            "t1": 52.66
+          },
+          {
+            "w": " uma",
+            "t0": 52.66,
+            "t1": 52.8
+          },
+          {
+            "w": " pesquisa",
+            "t0": 52.8,
+            "t1": 53.24
+          },
+          {
+            "w": " sugere",
+            "t0": 53.24,
+            "t1": 53.72
+          },
+          {
+            "w": " a",
+            "t0": 53.72,
+            "t1": 54.1
+          },
+          {
+            "w": " maioria",
+            "t0": 54.1,
+            "t1": 54.36
+          },
+          {
+            "w": " dos",
+            "t0": 54.36,
+            "t1": 54.64
+          },
+          {
+            "w": " fiéis",
+            "t0": 54.64,
+            "t1": 54.96
+          },
+          {
+            "w": " não",
+            "t0": 54.96,
+            "t1": 55.12
+          },
+          {
+            "w": " tem",
+            "t0": 55.12,
+            "t1": 55.34
+          }
+        ]
+      },
+      {
+        "t0": 55.34,
+        "t1": 63.48,
+        "text": " me perder a fé no décimo primeiro dia vem um pulso da nave 2 3 5 7 11 números",
+        "words": [
+          {
+            "w": " me",
+            "t0": 55.34,
+            "t1": 55.48
+          },
+          {
+            "w": " perder",
+            "t0": 55.48,
+            "t1": 55.78
+          },
+          {
+            "w": " a",
+            "t0": 55.78,
+            "t1": 55.94
+          },
+          {
+            "w": " fé",
+            "t0": 55.94,
+            "t1": 56.12
+          },
+          {
+            "w": " no",
+            "t0": 56.12,
+            "t1": 56.78
+          },
+          {
+            "w": " décimo",
+            "t0": 56.78,
+            "t1": 57.18
+          },
+          {
+            "w": " primeiro",
+            "t0": 57.18,
+            "t1": 57.5
+          },
+          {
+            "w": " dia",
+            "t0": 57.5,
+            "t1": 57.86
+          },
+          {
+            "w": " vem",
+            "t0": 57.86,
+            "t1": 58.34
+          },
+          {
+            "w": " um",
+            "t0": 58.34,
+            "t1": 58.5
+          },
+          {
+            "w": " pulso",
+            "t0": 58.5,
+            "t1": 58.78
+          },
+          {
+            "w": " da",
+            "t0": 58.78,
+            "t1": 58.9
+          },
+          {
+            "w": " nave",
+            "t0": 58.9,
+            "t1": 59.18
+          },
+          {
+            "w": " 2",
+            "t0": 59.18,
+            "t1": 59.72
+          },
+          {
+            "w": " 3",
+            "t0": 59.72,
+            "t1": 60.46
+          },
+          {
+            "w": " 5",
+            "t0": 60.46,
+            "t1": 61.26
+          },
+          {
+            "w": " 7",
+            "t0": 61.26,
+            "t1": 62.06
+          },
+          {
+            "w": " 11",
+            "t0": 62.06,
+            "t1": 62.72
+          },
+          {
+            "w": " números",
+            "t0": 62.72,
+            "t1": 63.48
+          }
+        ]
+      },
+      {
+        "t0": 63.48,
+        "t1": 69.74,
+        "text": " primos alguém está contando os dados formam uma grade de números primos só 12",
+        "words": [
+          {
+            "w": " primos",
+            "t0": 63.48,
+            "t1": 64.14
+          },
+          {
+            "w": " alguém",
+            "t0": 64.14,
+            "t1": 65.24
+          },
+          {
+            "w": " está",
+            "t0": 65.24,
+            "t1": 65.54
+          },
+          {
+            "w": " contando",
+            "t0": 65.54,
+            "t1": 66.08
+          },
+          {
+            "w": " os",
+            "t0": 66.08,
+            "t1": 66.72
+          },
+          {
+            "w": " dados",
+            "t0": 66.72,
+            "t1": 66.94
+          },
+          {
+            "w": " formam",
+            "t0": 66.94,
+            "t1": 67.42
+          },
+          {
+            "w": " uma",
+            "t0": 67.42,
+            "t1": 67.6
+          },
+          {
+            "w": " grade",
+            "t0": 67.6,
+            "t1": 67.86
+          },
+          {
+            "w": " de",
+            "t0": 67.86,
+            "t1": 68.06
+          },
+          {
+            "w": " números",
+            "t0": 68.06,
+            "t1": 68.32
+          },
+          {
+            "w": " primos",
+            "t0": 68.32,
+            "t1": 68.94
+          },
+          {
+            "w": " só",
+            "t0": 68.94,
+            "t1": 69.38
+          },
+          {
+            "w": " 12",
+            "t0": 69.38,
+            "t1": 69.74
+          }
+        ]
+      },
+      {
+        "t0": 69.74,
+        "t1": 75.56,
+        "text": " por cento é traduzido mas há um gráfico e nós o conhecemos é o ar da",
+        "words": [
+          {
+            "w": " por",
+            "t0": 69.74,
+            "t1": 69.94
+          },
+          {
+            "w": " cento",
+            "t0": 69.94,
+            "t1": 70.32
+          },
+          {
+            "w": " é",
+            "t0": 70.32,
+            "t1": 70.42
+          },
+          {
+            "w": " traduzido",
+            "t0": 70.42,
+            "t1": 70.92
+          },
+          {
+            "w": " mas",
+            "t0": 70.92,
+            "t1": 71.44
+          },
+          {
+            "w": " há",
+            "t0": 71.44,
+            "t1": 71.62
+          },
+          {
+            "w": " um",
+            "t0": 71.62,
+            "t1": 71.72
+          },
+          {
+            "w": " gráfico",
+            "t0": 71.72,
+            "t1": 72.36
+          },
+          {
+            "w": " e",
+            "t0": 72.36,
+            "t1": 73.24
+          },
+          {
+            "w": " nós",
+            "t0": 73.24,
+            "t1": 73.5
+          },
+          {
+            "w": " o",
+            "t0": 73.5,
+            "t1": 73.66
+          },
+          {
+            "w": " conhecemos",
+            "t0": 73.66,
+            "t1": 74.2
+          },
+          {
+            "w": " é",
+            "t0": 74.2,
+            "t1": 75.18
+          },
+          {
+            "w": " o",
+            "t0": 75.18,
+            "t1": 75.28
+          },
+          {
+            "w": " ar",
+            "t0": 75.28,
+            "t1": 75.42
+          },
+          {
+            "w": " da",
+            "t0": 75.42,
+            "t1": 75.56
+          }
+        ]
+      },
+      {
+        "t0": 75.56,
+        "t1": 81.58,
+        "text": " terra lido de fora como web já leu outros mundos de cerca de 280 partes por milhão",
+        "words": [
+          {
+            "w": " terra",
+            "t0": 75.56,
+            "t1": 75.9
+          },
+          {
+            "w": " lido",
+            "t0": 75.9,
+            "t1": 76.4
+          },
+          {
+            "w": " de",
+            "t0": 76.4,
+            "t1": 76.54
+          },
+          {
+            "w": " fora",
+            "t0": 76.54,
+            "t1": 76.84
+          },
+          {
+            "w": " como",
+            "t0": 76.84,
+            "t1": 77.4
+          },
+          {
+            "w": " web",
+            "t0": 77.4,
+            "t1": 77.74
+          },
+          {
+            "w": " já",
+            "t0": 77.74,
+            "t1": 77.98
+          },
+          {
+            "w": " leu",
+            "t0": 77.98,
+            "t1": 78.16
+          },
+          {
+            "w": " outros",
+            "t0": 78.16,
+            "t1": 78.44
+          },
+          {
+            "w": " mundos",
+            "t0": 78.44,
+            "t1": 78.88
+          },
+          {
+            "w": " de",
+            "t0": 78.88,
+            "t1": 79.36
+          },
+          {
+            "w": " cerca",
+            "t0": 79.36,
+            "t1": 79.66
+          },
+          {
+            "w": " de",
+            "t0": 79.66,
+            "t1": 79.84
+          },
+          {
+            "w": " 280",
+            "t0": 79.84,
+            "t1": 80.26
+          },
+          {
+            "w": " partes",
+            "t0": 80.26,
+            "t1": 81.04
+          },
+          {
+            "w": " por",
+            "t0": 81.04,
+            "t1": 81.3
+          },
+          {
+            "w": " milhão",
+            "t0": 81.3,
+            "t1": 81.58
+          }
+        ]
+      },
+      {
+        "t0": 81.58,
+        "t1": 89.86,
+        "text": " para 427 mas a curva continua cruza uma linha e acaba não era um ataque era um",
+        "words": [
+          {
+            "w": " para",
+            "t0": 81.58,
+            "t1": 81.78
+          },
+          {
+            "w": " 427",
+            "t0": 81.78,
+            "t1": 82.78
+          },
+          {
+            "w": " mas",
+            "t0": 82.78,
+            "t1": 83.68
+          },
+          {
+            "w": " a",
+            "t0": 83.68,
+            "t1": 83.88
+          },
+          {
+            "w": " curva",
+            "t0": 83.88,
+            "t1": 84.12
+          },
+          {
+            "w": " continua",
+            "t0": 84.12,
+            "t1": 84.64
+          },
+          {
+            "w": " cruza",
+            "t0": 84.64,
+            "t1": 85.26
+          },
+          {
+            "w": " uma",
+            "t0": 85.26,
+            "t1": 85.4
+          },
+          {
+            "w": " linha",
+            "t0": 85.4,
+            "t1": 85.7
+          },
+          {
+            "w": " e",
+            "t0": 85.7,
+            "t1": 86.08
+          },
+          {
+            "w": " acaba",
+            "t0": 86.08,
+            "t1": 86.38
+          },
+          {
+            "w": " não",
+            "t0": 86.38,
+            "t1": 87.66
+          },
+          {
+            "w": " era",
+            "t0": 87.66,
+            "t1": 87.96
+          },
+          {
+            "w": " um",
+            "t0": 87.96,
+            "t1": 88.08
+          },
+          {
+            "w": " ataque",
+            "t0": 88.08,
+            "t1": 88.46
+          },
+          {
+            "w": " era",
+            "t0": 88.46,
+            "t1": 89.7
+          },
+          {
+            "w": " um",
+            "t0": 89.7,
+            "t1": 89.86
+          }
+        ]
+      },
+      {
+        "t0": 89.86,
+        "t1": 95.08,
+        "text": " aviso eles cruzaram as estrelas para mostrar uma curva que já medimos se o",
+        "words": [
+          {
+            "w": " aviso",
+            "t0": 89.86,
+            "t1": 90.24
+          },
+          {
+            "w": " eles",
+            "t0": 90.24,
+            "t1": 90.96
+          },
+          {
+            "w": " cruzaram",
+            "t0": 90.96,
+            "t1": 91.46
+          },
+          {
+            "w": " as",
+            "t0": 91.46,
+            "t1": 91.62
+          },
+          {
+            "w": " estrelas",
+            "t0": 91.62,
+            "t1": 92.08
+          },
+          {
+            "w": " para",
+            "t0": 92.08,
+            "t1": 92.26
+          },
+          {
+            "w": " mostrar",
+            "t0": 92.26,
+            "t1": 92.58
+          },
+          {
+            "w": " uma",
+            "t0": 92.58,
+            "t1": 92.8
+          },
+          {
+            "w": " curva",
+            "t0": 92.8,
+            "t1": 93.18
+          },
+          {
+            "w": " que",
+            "t0": 93.18,
+            "t1": 93.32
+          },
+          {
+            "w": " já",
+            "t0": 93.32,
+            "t1": 93.5
+          },
+          {
+            "w": " medimos",
+            "t0": 93.5,
+            "t1": 93.9
+          },
+          {
+            "w": " se",
+            "t0": 93.9,
+            "t1": 94.98
+          },
+          {
+            "w": " o",
+            "t0": 94.98,
+            "t1": 95.08
+          }
+        ]
+      },
+      {
+        "t0": 95.08,
+        "t1": 97.58,
+        "text": " aviso viesse do céu você escutaria",
+        "words": [
+          {
+            "w": " aviso",
+            "t0": 95.08,
+            "t1": 95.46
+          },
+          {
+            "w": " viesse",
+            "t0": 95.46,
+            "t1": 95.94
+          },
+          {
+            "w": " do",
+            "t0": 95.94,
+            "t1": 96.06
+          },
+          {
+            "w": " céu",
+            "t0": 96.06,
+            "t1": 96.32
+          },
+          {
+            "w": " você",
+            "t0": 96.32,
+            "t1": 97.02
+          },
+          {
+            "w": " escutaria",
+            "t0": 97.02,
+            "t1": 97.58
+          }
+        ]
+      }
+    ],
+    "audio_sha256": "9aad6ca995c9dad877db8970849bc37b10138215635c141a0eb946e557790b8b",
+    "settings": {
+      "model": "small",
+      "options": {
+        "language": "pt",
+        "beam_size": 5,
+        "word_timestamps": true,
+        "initial_prompt": "nave alienígena, Brasil, órbita, Lagos, Lisboa, Nova York, São Paulo, ONU, protocolo, pregão, radiotelescópio, números primos, Arecibo, Webb, partes por milhão, E se"
+      },
+      "faster_whisper": "1.2.1",
+      "compute_type": "int8",
+      "ctranslate2": "4.8.5",
+      "adapter": "4de7afa867fc202a472246a6fc850f08e002c8cbb796dc2b737030ac86b18d25"
+    },
+    "similarity": 0.9398686205154119
+  },
+  "mix": {
+    "text": "numa manhã qualquer, uma nave alienígena pará-se sobre a terra do tamanho do Brasil, a 36 mil quilômetros, parada sobre o mesmo ponto. Em minutos, a imagem corre por 6 bilhões de conectados de lagos a São Paulo, o mesmo céu, mais de 10 luas enfileiradas. E nenhum som, especialistas arriscam 3 respostas, contato, invasão ou só observação. Governos e exércitos entram em alerta máximo. Existe um protocolo, mas é um acordo de cientistas, e falem sinais, não em naves. E a nave não faz nada. Nenhum sinal. Nada muda nas mares. Dia 1. Dia 9. O silêncio assusta mais que um ataque. As bolsas despencam, e o pregão é suspenso. Mercados esvaziam, templos lotam, mas uma pesquisa sugere, a maioria dos fiéis não teme perder a fé. No décimo primeiro dia, vem um pulso da nave. 2, 3, 5, 7, 11. Números primos. Alguém está contando. Os dados formam uma grade de números primos, só 12% é traduzido, mas há um gráfico. E nós o conhecemos. É o ar da terra, lido de fora, como o web já leu outros mundos. De cerca de 280 partes por milhão para 427, mas a curva continua. Cruza uma linha, e acaba. Não era um ataque. Era um aviso. Eles cruzaram as estrelas para mostrar uma curva que já medimos. Se o aviso viesse do céu, você escutaria?",
+    "segments": [
+      {
+        "t0": 0.0,
+        "t1": 9.12,
+        "text": " numa manhã qualquer, uma nave alienígena pará-se sobre a terra do tamanho do Brasil, a 36 mil",
+        "words": [
+          {
+            "w": " numa",
+            "t0": 0.0,
+            "t1": 0.82
+          },
+          {
+            "w": " manhã",
+            "t0": 0.82,
+            "t1": 1.5
+          },
+          {
+            "w": " qualquer,",
+            "t0": 1.5,
+            "t1": 1.82
+          },
+          {
+            "w": " uma",
+            "t0": 2.26,
+            "t1": 2.42
+          },
+          {
+            "w": " nave",
+            "t0": 2.42,
+            "t1": 2.74
+          },
+          {
+            "w": " alienígena",
+            "t0": 2.74,
+            "t1": 3.32
+          },
+          {
+            "w": " pará",
+            "t0": 3.32,
+            "t1": 3.64
+          },
+          {
+            "w": "-se",
+            "t0": 3.64,
+            "t1": 3.72
+          },
+          {
+            "w": " sobre",
+            "t0": 3.72,
+            "t1": 4.0
+          },
+          {
+            "w": " a",
+            "t0": 4.0,
+            "t1": 4.14
+          },
+          {
+            "w": " terra",
+            "t0": 4.14,
+            "t1": 4.4
+          },
+          {
+            "w": " do",
+            "t0": 4.4,
+            "t1": 5.58
+          },
+          {
+            "w": " tamanho",
+            "t0": 5.58,
+            "t1": 6.92
+          },
+          {
+            "w": " do",
+            "t0": 6.92,
+            "t1": 7.18
+          },
+          {
+            "w": " Brasil,",
+            "t0": 7.18,
+            "t1": 7.52
+          },
+          {
+            "w": " a",
+            "t0": 8.06,
+            "t1": 8.4
+          },
+          {
+            "w": " 36",
+            "t0": 8.4,
+            "t1": 8.76
+          },
+          {
+            "w": " mil",
+            "t0": 8.76,
+            "t1": 9.12
+          }
+        ]
+      },
+      {
+        "t0": 9.12,
+        "t1": 15.22,
+        "text": " quilômetros, parada sobre o mesmo ponto. Em minutos, a imagem corre por 6 bilhões de conectados",
+        "words": [
+          {
+            "w": " quilômetros,",
+            "t0": 9.12,
+            "t1": 9.66
+          },
+          {
+            "w": " parada",
+            "t0": 9.94,
+            "t1": 10.34
+          },
+          {
+            "w": " sobre",
+            "t0": 10.34,
+            "t1": 10.6
+          },
+          {
+            "w": " o",
+            "t0": 10.6,
+            "t1": 10.72
+          },
+          {
+            "w": " mesmo",
+            "t0": 10.72,
+            "t1": 10.92
+          },
+          {
+            "w": " ponto.",
+            "t0": 10.92,
+            "t1": 11.36
+          },
+          {
+            "w": " Em",
+            "t0": 11.7,
+            "t1": 12.0
+          },
+          {
+            "w": " minutos,",
+            "t0": 12.0,
+            "t1": 12.34
+          },
+          {
+            "w": " a",
+            "t0": 12.76,
+            "t1": 12.82
+          },
+          {
+            "w": " imagem",
+            "t0": 12.82,
+            "t1": 13.12
+          },
+          {
+            "w": " corre",
+            "t0": 13.12,
+            "t1": 13.5
+          },
+          {
+            "w": " por",
+            "t0": 13.5,
+            "t1": 13.74
+          },
+          {
+            "w": " 6",
+            "t0": 13.74,
+            "t1": 13.96
+          },
+          {
+            "w": " bilhões",
+            "t0": 13.96,
+            "t1": 14.44
+          },
+          {
+            "w": " de",
+            "t0": 14.44,
+            "t1": 14.62
+          },
+          {
+            "w": " conectados",
+            "t0": 14.62,
+            "t1": 15.22
+          }
+        ]
+      },
+      {
+        "t0": 15.22,
+        "t1": 22.64,
+        "text": " de lagos a São Paulo, o mesmo céu, mais de 10 luas enfileiradas. E nenhum som, especialistas",
+        "words": [
+          {
+            "w": " de",
+            "t0": 15.22,
+            "t1": 15.76
+          },
+          {
+            "w": " lagos",
+            "t0": 15.76,
+            "t1": 16.14
+          },
+          {
+            "w": " a",
+            "t0": 16.14,
+            "t1": 16.26
+          },
+          {
+            "w": " São",
+            "t0": 16.26,
+            "t1": 16.4
+          },
+          {
+            "w": " Paulo,",
+            "t0": 16.4,
+            "t1": 16.74
+          },
+          {
+            "w": " o",
+            "t0": 17.0,
+            "t1": 17.12
+          },
+          {
+            "w": " mesmo",
+            "t0": 17.12,
+            "t1": 17.32
+          },
+          {
+            "w": " céu,",
+            "t0": 17.32,
+            "t1": 17.68
+          },
+          {
+            "w": " mais",
+            "t0": 18.02,
+            "t1": 18.18
+          },
+          {
+            "w": " de",
+            "t0": 18.18,
+            "t1": 18.36
+          },
+          {
+            "w": " 10",
+            "t0": 18.36,
+            "t1": 18.56
+          },
+          {
+            "w": " luas",
+            "t0": 18.56,
+            "t1": 18.94
+          },
+          {
+            "w": " enfileiradas.",
+            "t0": 18.94,
+            "t1": 19.62
+          },
+          {
+            "w": " E",
+            "t0": 20.56,
+            "t1": 20.72
+          },
+          {
+            "w": " nenhum",
+            "t0": 20.72,
+            "t1": 21.0
+          },
+          {
+            "w": " som,",
+            "t0": 21.0,
+            "t1": 21.34
+          },
+          {
+            "w": " especialistas",
+            "t0": 21.78,
+            "t1": 22.64
+          }
+        ]
+      },
+      {
+        "t0": 22.64,
+        "t1": 29.4,
+        "text": " arriscam 3 respostas, contato, invasão ou só observação. Governos e exércitos entram",
+        "words": [
+          {
+            "w": " arriscam",
+            "t0": 22.64,
+            "t1": 23.18
+          },
+          {
+            "w": " 3",
+            "t0": 23.18,
+            "t1": 23.46
+          },
+          {
+            "w": " respostas,",
+            "t0": 23.46,
+            "t1": 24.12
+          },
+          {
+            "w": " contato,",
+            "t0": 24.38,
+            "t1": 25.02
+          },
+          {
+            "w": " invasão",
+            "t0": 25.36,
+            "t1": 25.88
+          },
+          {
+            "w": " ou",
+            "t0": 25.88,
+            "t1": 26.4
+          },
+          {
+            "w": " só",
+            "t0": 26.4,
+            "t1": 26.64
+          },
+          {
+            "w": " observação.",
+            "t0": 26.64,
+            "t1": 27.34
+          },
+          {
+            "w": " Governos",
+            "t0": 27.88,
+            "t1": 28.44
+          },
+          {
+            "w": " e",
+            "t0": 28.44,
+            "t1": 28.54
+          },
+          {
+            "w": " exércitos",
+            "t0": 28.54,
+            "t1": 29.06
+          },
+          {
+            "w": " entram",
+            "t0": 29.06,
+            "t1": 29.4
+          }
+        ]
+      },
+      {
+        "t0": 29.4,
+        "t1": 34.72,
+        "text": " em alerta máximo. Existe um protocolo, mas é um acordo de cientistas, e falem sinais,",
+        "words": [
+          {
+            "w": " em",
+            "t0": 29.4,
+            "t1": 29.54
+          },
+          {
+            "w": " alerta",
+            "t0": 29.54,
+            "t1": 29.92
+          },
+          {
+            "w": " máximo.",
+            "t0": 29.92,
+            "t1": 30.3
+          },
+          {
+            "w": " Existe",
+            "t0": 30.62,
+            "t1": 31.02
+          },
+          {
+            "w": " um",
+            "t0": 31.02,
+            "t1": 31.12
+          },
+          {
+            "w": " protocolo,",
+            "t0": 31.12,
+            "t1": 31.76
+          },
+          {
+            "w": " mas",
+            "t0": 31.96,
+            "t1": 32.14
+          },
+          {
+            "w": " é",
+            "t0": 32.14,
+            "t1": 32.26
+          },
+          {
+            "w": " um",
+            "t0": 32.26,
+            "t1": 32.34
+          },
+          {
+            "w": " acordo",
+            "t0": 32.34,
+            "t1": 32.68
+          },
+          {
+            "w": " de",
+            "t0": 32.68,
+            "t1": 32.86
+          },
+          {
+            "w": " cientistas,",
+            "t0": 32.86,
+            "t1": 33.44
+          },
+          {
+            "w": " e",
+            "t0": 33.74,
+            "t1": 33.92
+          },
+          {
+            "w": " falem",
+            "t0": 33.92,
+            "t1": 34.22
+          },
+          {
+            "w": " sinais,",
+            "t0": 34.22,
+            "t1": 34.72
+          }
+        ]
+      },
+      {
+        "t0": 34.96,
+        "t1": 41.14,
+        "text": " não em naves. E a nave não faz nada. Nenhum sinal. Nada muda nas mares.",
+        "words": [
+          {
+            "w": " não",
+            "t0": 34.96,
+            "t1": 35.2
+          },
+          {
+            "w": " em",
+            "t0": 35.2,
+            "t1": 35.4
+          },
+          {
+            "w": " naves.",
+            "t0": 35.4,
+            "t1": 35.68
+          },
+          {
+            "w": " E",
+            "t0": 36.24,
+            "t1": 36.42
+          },
+          {
+            "w": " a",
+            "t0": 36.42,
+            "t1": 36.54
+          },
+          {
+            "w": " nave",
+            "t0": 36.54,
+            "t1": 36.8
+          },
+          {
+            "w": " não",
+            "t0": 36.8,
+            "t1": 37.0
+          },
+          {
+            "w": " faz",
+            "t0": 37.0,
+            "t1": 37.28
+          },
+          {
+            "w": " nada.",
+            "t0": 37.28,
+            "t1": 37.56
+          },
+          {
+            "w": " Nenhum",
+            "t0": 38.26,
+            "t1": 38.56
+          },
+          {
+            "w": " sinal.",
+            "t0": 38.56,
+            "t1": 38.98
+          },
+          {
+            "w": " Nada",
+            "t0": 39.86,
+            "t1": 40.22
+          },
+          {
+            "w": " muda",
+            "t0": 40.22,
+            "t1": 40.62
+          },
+          {
+            "w": " nas",
+            "t0": 40.62,
+            "t1": 40.76
+          },
+          {
+            "w": " mares.",
+            "t0": 40.76,
+            "t1": 41.14
+          }
+        ]
+      },
+      {
+        "t0": 41.92,
+        "t1": 46.42,
+        "text": " Dia 1. Dia 9. O silêncio assusta mais que um ataque.",
+        "words": [
+          {
+            "w": " Dia",
+            "t0": 41.92,
+            "t1": 42.06
+          },
+          {
+            "w": " 1.",
+            "t0": 42.06,
+            "t1": 42.3
+          },
+          {
+            "w": " Dia",
+            "t0": 43.22,
+            "t1": 43.5
+          },
+          {
+            "w": " 9.",
+            "t0": 43.5,
+            "t1": 43.84
+          },
+          {
+            "w": " O",
+            "t0": 44.4,
+            "t1": 44.6
+          },
+          {
+            "w": " silêncio",
+            "t0": 44.6,
+            "t1": 45.04
+          },
+          {
+            "w": " assusta",
+            "t0": 45.04,
+            "t1": 45.4
+          },
+          {
+            "w": " mais",
+            "t0": 45.4,
+            "t1": 45.76
+          },
+          {
+            "w": " que",
+            "t0": 45.76,
+            "t1": 45.92
+          },
+          {
+            "w": " um",
+            "t0": 45.92,
+            "t1": 46.06
+          },
+          {
+            "w": " ataque.",
+            "t0": 46.06,
+            "t1": 46.42
+          }
+        ]
+      },
+      {
+        "t0": 47.0,
+        "t1": 52.8,
+        "text": " As bolsas despencam, e o pregão é suspenso. Mercados esvaziam, templos lotam, mas uma",
+        "words": [
+          {
+            "w": " As",
+            "t0": 47.0,
+            "t1": 47.18
+          },
+          {
+            "w": " bolsas",
+            "t0": 47.18,
+            "t1": 47.54
+          },
+          {
+            "w": " despencam,",
+            "t0": 47.54,
+            "t1": 48.08
+          },
+          {
+            "w": " e",
+            "t0": 48.46,
+            "t1": 48.54
+          },
+          {
+            "w": " o",
+            "t0": 48.54,
+            "t1": 48.62
+          },
+          {
+            "w": " pregão",
+            "t0": 48.62,
+            "t1": 48.96
+          },
+          {
+            "w": " é",
+            "t0": 48.96,
+            "t1": 49.08
+          },
+          {
+            "w": " suspenso.",
+            "t0": 49.08,
+            "t1": 49.62
+          },
+          {
+            "w": " Mercados",
+            "t0": 49.98,
+            "t1": 50.46
+          },
+          {
+            "w": " esvaziam,",
+            "t0": 50.46,
+            "t1": 51.08
+          },
+          {
+            "w": " templos",
+            "t0": 51.42,
+            "t1": 51.8
+          },
+          {
+            "w": " lotam,",
+            "t0": 51.8,
+            "t1": 52.16
+          },
+          {
+            "w": " mas",
+            "t0": 52.5,
+            "t1": 52.62
+          },
+          {
+            "w": " uma",
+            "t0": 52.62,
+            "t1": 52.8
+          }
+        ]
+      },
+      {
+        "t0": 52.8,
+        "t1": 56.1,
+        "text": " pesquisa sugere, a maioria dos fiéis não teme perder a fé.",
+        "words": [
+          {
+            "w": " pesquisa",
+            "t0": 52.8,
+            "t1": 53.26
+          },
+          {
+            "w": " sugere,",
+            "t0": 53.26,
+            "t1": 53.72
+          },
+          {
+            "w": " a",
+            "t0": 54.0,
+            "t1": 54.1
+          },
+          {
+            "w": " maioria",
+            "t0": 54.1,
+            "t1": 54.36
+          },
+          {
+            "w": " dos",
+            "t0": 54.36,
+            "t1": 54.62
+          },
+          {
+            "w": " fiéis",
+            "t0": 54.62,
+            "t1": 54.96
+          },
+          {
+            "w": " não",
+            "t0": 54.96,
+            "t1": 55.12
+          },
+          {
+            "w": " teme",
+            "t0": 55.12,
+            "t1": 55.48
+          },
+          {
+            "w": " perder",
+            "t0": 55.48,
+            "t1": 55.78
+          },
+          {
+            "w": " a",
+            "t0": 55.78,
+            "t1": 55.94
+          },
+          {
+            "w": " fé.",
+            "t0": 55.94,
+            "t1": 56.1
+          }
+        ]
+      },
+      {
+        "t0": 56.620000000000005,
+        "t1": 64.04,
+        "text": " No décimo primeiro dia, vem um pulso da nave. 2, 3, 5, 7, 11. Números primos.",
+        "words": [
+          {
+            "w": " No",
+            "t0": 56.46,
+            "t1": 56.76
+          },
+          {
+            "w": " décimo",
+            "t0": 56.76,
+            "t1": 57.18
+          },
+          {
+            "w": " primeiro",
+            "t0": 57.18,
+            "t1": 57.48
+          },
+          {
+            "w": " dia,",
+            "t0": 57.48,
+            "t1": 57.88
+          },
+          {
+            "w": " vem",
+            "t0": 58.14,
+            "t1": 58.34
+          },
+          {
+            "w": " um",
+            "t0": 58.34,
+            "t1": 58.46
+          },
+          {
+            "w": " pulso",
+            "t0": 58.46,
+            "t1": 58.78
+          },
+          {
+            "w": " da",
+            "t0": 58.78,
+            "t1": 58.9
+          },
+          {
+            "w": " nave.",
+            "t0": 58.9,
+            "t1": 59.18
+          },
+          {
+            "w": " 2,",
+            "t0": 59.56,
+            "t1": 59.72
+          },
+          {
+            "w": " 3,",
+            "t0": 60.14,
+            "t1": 60.44
+          },
+          {
+            "w": " 5,",
+            "t0": 60.9,
+            "t1": 61.26
+          },
+          {
+            "w": " 7,",
+            "t0": 61.6,
+            "t1": 62.02
+          },
+          {
+            "w": " 11.",
+            "t0": 62.42,
+            "t1": 62.76
+          },
+          {
+            "w": " Números",
+            "t0": 63.1,
+            "t1": 63.56
+          },
+          {
+            "w": " primos.",
+            "t0": 63.56,
+            "t1": 64.04
+          }
+        ]
+      },
+      {
+        "t0": 64.92,
+        "t1": 70.92,
+        "text": " Alguém está contando. Os dados formam uma grade de números primos, só 12% é traduzido,",
+        "words": [
+          {
+            "w": " Alguém",
+            "t0": 64.92,
+            "t1": 65.26
+          },
+          {
+            "w": " está",
+            "t0": 65.26,
+            "t1": 65.52
+          },
+          {
+            "w": " contando.",
+            "t0": 65.52,
+            "t1": 66.04
+          },
+          {
+            "w": " Os",
+            "t0": 66.52,
+            "t1": 66.72
+          },
+          {
+            "w": " dados",
+            "t0": 66.72,
+            "t1": 66.94
+          },
+          {
+            "w": " formam",
+            "t0": 66.94,
+            "t1": 67.4
+          },
+          {
+            "w": " uma",
+            "t0": 67.4,
+            "t1": 67.58
+          },
+          {
+            "w": " grade",
+            "t0": 67.58,
+            "t1": 67.84
+          },
+          {
+            "w": " de",
+            "t0": 67.84,
+            "t1": 68.04
+          },
+          {
+            "w": " números",
+            "t0": 68.04,
+            "t1": 68.3
+          },
+          {
+            "w": " primos,",
+            "t0": 68.3,
+            "t1": 68.86
+          },
+          {
+            "w": " só",
+            "t0": 69.16,
+            "t1": 69.38
+          },
+          {
+            "w": " 12",
+            "t0": 69.38,
+            "t1": 69.76
+          },
+          {
+            "w": "%",
+            "t0": 69.76,
+            "t1": 69.94
+          },
+          {
+            "w": " é",
+            "t0": 69.94,
+            "t1": 70.42
+          },
+          {
+            "w": " traduzido,",
+            "t0": 70.42,
+            "t1": 70.92
+          }
+        ]
+      },
+      {
+        "t0": 71.22,
+        "t1": 77.72,
+        "text": " mas há um gráfico. E nós o conhecemos. É o ar da terra, lido de fora, como o web",
+        "words": [
+          {
+            "w": " mas",
+            "t0": 71.22,
+            "t1": 71.46
+          },
+          {
+            "w": " há",
+            "t0": 71.46,
+            "t1": 71.6
+          },
+          {
+            "w": " um",
+            "t0": 71.6,
+            "t1": 71.7
+          },
+          {
+            "w": " gráfico.",
+            "t0": 71.7,
+            "t1": 72.26
+          },
+          {
+            "w": " E",
+            "t0": 72.92,
+            "t1": 73.24
+          },
+          {
+            "w": " nós",
+            "t0": 73.24,
+            "t1": 73.5
+          },
+          {
+            "w": " o",
+            "t0": 73.5,
+            "t1": 73.64
+          },
+          {
+            "w": " conhecemos.",
+            "t0": 73.64,
+            "t1": 74.16
+          },
+          {
+            "w": " É",
+            "t0": 75.04,
+            "t1": 75.18
+          },
+          {
+            "w": " o",
+            "t0": 75.18,
+            "t1": 75.3
+          },
+          {
+            "w": " ar",
+            "t0": 75.3,
+            "t1": 75.42
+          },
+          {
+            "w": " da",
+            "t0": 75.42,
+            "t1": 75.56
+          },
+          {
+            "w": " terra,",
+            "t0": 75.56,
+            "t1": 75.88
+          },
+          {
+            "w": " lido",
+            "t0": 76.2,
+            "t1": 76.38
+          },
+          {
+            "w": " de",
+            "t0": 76.38,
+            "t1": 76.54
+          },
+          {
+            "w": " fora,",
+            "t0": 76.54,
+            "t1": 76.84
+          },
+          {
+            "w": " como",
+            "t0": 77.2,
+            "t1": 77.4
+          },
+          {
+            "w": " o",
+            "t0": 77.4,
+            "t1": 77.54
+          },
+          {
+            "w": " web",
+            "t0": 77.54,
+            "t1": 77.72
+          }
+        ]
+      },
+      {
+        "t0": 77.72,
+        "t1": 84.64,
+        "text": " já leu outros mundos. De cerca de 280 partes por milhão para 427, mas a curva continua.",
+        "words": [
+          {
+            "w": " já",
+            "t0": 77.72,
+            "t1": 77.98
+          },
+          {
+            "w": " leu",
+            "t0": 77.98,
+            "t1": 78.16
+          },
+          {
+            "w": " outros",
+            "t0": 78.16,
+            "t1": 78.44
+          },
+          {
+            "w": " mundos.",
+            "t0": 78.44,
+            "t1": 78.84
+          },
+          {
+            "w": " De",
+            "t0": 79.2,
+            "t1": 79.36
+          },
+          {
+            "w": " cerca",
+            "t0": 79.36,
+            "t1": 79.66
+          },
+          {
+            "w": " de",
+            "t0": 79.66,
+            "t1": 79.84
+          },
+          {
+            "w": " 280",
+            "t0": 79.84,
+            "t1": 80.24
+          },
+          {
+            "w": " partes",
+            "t0": 80.24,
+            "t1": 81.04
+          },
+          {
+            "w": " por",
+            "t0": 81.04,
+            "t1": 81.28
+          },
+          {
+            "w": " milhão",
+            "t0": 81.28,
+            "t1": 81.6
+          },
+          {
+            "w": " para",
+            "t0": 81.6,
+            "t1": 81.78
+          },
+          {
+            "w": " 427,",
+            "t0": 81.78,
+            "t1": 82.78
+          },
+          {
+            "w": " mas",
+            "t0": 83.44,
+            "t1": 83.68
+          },
+          {
+            "w": " a",
+            "t0": 83.68,
+            "t1": 83.86
+          },
+          {
+            "w": " curva",
+            "t0": 83.86,
+            "t1": 84.12
+          },
+          {
+            "w": " continua.",
+            "t0": 84.12,
+            "t1": 84.64
+          }
+        ]
+      },
+      {
+        "t0": 84.64,
+        "t1": 90.24,
+        "text": " Cruza uma linha, e acaba. Não era um ataque. Era um aviso.",
+        "words": [
+          {
+            "w": " Cruza",
+            "t0": 84.64,
+            "t1": 85.26
+          },
+          {
+            "w": " uma",
+            "t0": 85.26,
+            "t1": 85.4
+          },
+          {
+            "w": " linha,",
+            "t0": 85.4,
+            "t1": 85.7
+          },
+          {
+            "w": " e",
+            "t0": 86.0,
+            "t1": 86.08
+          },
+          {
+            "w": " acaba.",
+            "t0": 86.08,
+            "t1": 86.4
+          },
+          {
+            "w": " Não",
+            "t0": 87.5,
+            "t1": 87.66
+          },
+          {
+            "w": " era",
+            "t0": 87.66,
+            "t1": 87.96
+          },
+          {
+            "w": " um",
+            "t0": 87.96,
+            "t1": 88.08
+          },
+          {
+            "w": " ataque.",
+            "t0": 88.08,
+            "t1": 88.42
+          },
+          {
+            "w": " Era",
+            "t0": 89.46,
+            "t1": 89.7
+          },
+          {
+            "w": " um",
+            "t0": 89.7,
+            "t1": 89.86
+          },
+          {
+            "w": " aviso.",
+            "t0": 89.86,
+            "t1": 90.24
+          }
+        ]
+      },
+      {
+        "t0": 90.78,
+        "t1": 93.92,
+        "text": " Eles cruzaram as estrelas para mostrar uma curva que já medimos.",
+        "words": [
+          {
+            "w": " Eles",
+            "t0": 90.78,
+            "t1": 90.94
+          },
+          {
+            "w": " cruzaram",
+            "t0": 90.94,
+            "t1": 91.46
+          },
+          {
+            "w": " as",
+            "t0": 91.46,
+            "t1": 91.62
+          },
+          {
+            "w": " estrelas",
+            "t0": 91.62,
+            "t1": 92.08
+          },
+          {
+            "w": " para",
+            "t0": 92.08,
+            "t1": 92.26
+          },
+          {
+            "w": " mostrar",
+            "t0": 92.26,
+            "t1": 92.56
+          },
+          {
+            "w": " uma",
+            "t0": 92.56,
+            "t1": 92.78
+          },
+          {
+            "w": " curva",
+            "t0": 92.78,
+            "t1": 93.18
+          },
+          {
+            "w": " que",
+            "t0": 93.18,
+            "t1": 93.34
+          },
+          {
+            "w": " já",
+            "t0": 93.34,
+            "t1": 93.5
+          },
+          {
+            "w": " medimos.",
+            "t0": 93.5,
+            "t1": 93.92
+          }
+        ]
+      },
+      {
+        "t0": 94.68,
+        "t1": 97.58,
+        "text": " Se o aviso viesse do céu, você escutaria?",
+        "words": [
+          {
+            "w": " Se",
+            "t0": 94.68,
+            "t1": 94.96
+          },
+          {
+            "w": " o",
+            "t0": 94.96,
+            "t1": 95.06
+          },
+          {
+            "w": " aviso",
+            "t0": 95.06,
+            "t1": 95.46
+          },
+          {
+            "w": " viesse",
+            "t0": 95.46,
+            "t1": 95.94
+          },
+          {
+            "w": " do",
+            "t0": 95.94,
+            "t1": 96.06
+          },
+          {
+            "w": " céu,",
+            "t0": 96.06,
+            "t1": 96.32
+          },
+          {
+            "w": " você",
+            "t0": 96.8,
+            "t1": 97.02
+          },
+          {
+            "w": " escutaria?",
+            "t0": 97.02,
+            "t1": 97.58
+          }
+        ]
+      }
+    ],
+    "audio_sha256": "568f8fd3f5aa109760e570541dc7b46d19ef9e464ba75fc1390e67105a29f0c5",
+    "settings": {
+      "model": "small",
+      "options": {
+        "language": "pt",
+        "beam_size": 5,
+        "word_timestamps": true,
+        "initial_prompt": "nave alienígena, Brasil, órbita, Lagos, Lisboa, Nova York, São Paulo, ONU, protocolo, pregão, radiotelescópio, números primos, Arecibo, Webb, partes por milhão, E se"
+      },
+      "faster_whisper": "1.2.1",
+      "compute_type": "int8",
+      "ctranslate2": "4.8.5",
+      "adapter": "4de7afa867fc202a472246a6fc850f08e002c8cbb796dc2b737030ac86b18d25"
+    },
+    "similarity": 0.9344178952719878
+  }
+}

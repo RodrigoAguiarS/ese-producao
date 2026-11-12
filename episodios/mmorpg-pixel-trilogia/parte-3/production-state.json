@@ -1,0 +1,448 @@
+{
+  "schema_version": 1,
+  "steps": {
+    "direction": {
+      "status": "passed",
+      "fingerprint": "ba1797b66461d385850016746a8a919b98146f2904ced681f959ecaccfea4ba7",
+      "outputs": {
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\TREATMENT.md": "9da5b6c223ddab01105682150325903bf5e93dea04e4a38a6b5b4f22982ec453",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\FACTS.md": "e2ca545d5892265fb0b94bd9a76ca6cf28944efe3c834fc10baa2ec8bc05b151"
+      },
+      "note": "Tratamento B conferido; referências de obra/gramática declaradas, 3técnicas nativas, oito cenas, perfilShorts e aritmética de fechamento. P1/P2 somente leitura; ASR15/15 sem alternativa lexical.",
+      "approved_at": "2026-11-08T20:46:35.077928+00:00"
+    },
+    "preflight": {
+      "status": "passed",
+      "fingerprint": "f5e33141989c3fb7d72c91b68b5403458f196b7c3b8f7ae6ba657d4ee7abf669",
+      "started_at": "2026-11-08T20:46:35.346446+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/native_preflight.py",
+        "G:\\ese-producao",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\validation\\preflight.json": "a084c2e42f2665862b3f0f28c54233c3863e001b087eb8abf29783a2afe83516"
+      },
+      "log": "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\logs\\preflight-5f4ecc6d50.log",
+      "elapsed_seconds": 0.5,
+      "finished_at": "2026-11-08T20:46:35.917219+00:00"
+    },
+    "voice": {
+      "status": "passed",
+      "fingerprint": "9fda2d2f57c8ff4228acbf5424d4668f938da80f08fe2c24d4ccd952f4615b0d",
+      "started_at": "2026-11-08T20:46:36.074425+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/voz.py",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\audio\\voice\\p3_01.wav": "747b1f6d3135818aaf40bda7ace24816d53cb9197658c4495fe1d75463bbb4b4",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\audio\\voice\\p3_02.wav": "c09b76440c86e963f7849d091109fa25b7d8185ac875b5f470738e1bba71200c",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\audio\\voice\\p3_03.wav": "78be962ffe1720c95943f6c9a9e5935e57df38d8161fe4a718d70ed55c04616d",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\audio\\voice\\p3_04.wav": "1be16bc0297c1570adc109a4228496adb33985482cc041256f620e9d4ee3cc98",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\audio\\voice\\p3_05.wav": "f491f5fc409aac90bcc7da762c5417446e90a82479b9fa36429329a45a072f9b",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\audio\\voice\\p3_06.wav": "f919d41f4702ba08d069d9140f1a10f28d6c3e1ecd96be45367f45917d323ac7",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\audio\\voice\\p3_07.wav": "9c66c37d0b03e5e2af5a86fabe7ecf55ddd6bcc4717422d32d961d8e921e869a",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\audio\\voice\\p3_08.wav": "6d6a732ca616c51a268375e690b3cebf292b188693f10f0f356e91a4f7294626",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\audio\\voice\\p3_09.wav": "986940e4c3c69e1d56a7e51b91e5755630666676b8d80bff1b35552a7ad004e7",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\audio\\voice\\p3_10.wav": "7f1386640b1ba12b634f3c4f19e08779496697e018622ff1c440a55245560c5d",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\audio\\voice\\p3_11.wav": "6bd1e4f811d29eb2cd7b72107c48c5a093e4c63878480521192e0e9574ac3b9c",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\audio\\voice\\p3_12.wav": "94b6210af5e8ed0c36ae01c1543ee39c5fd76f05993d361bed59cdd22c3c50a0",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\audio\\voice\\p3_13.wav": "ba1539a39e2da52986a22e63f2338edddd29322f6d29b8e03b2d185a64ae8625",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\audio\\voice\\p3_14.wav": "90a6456f5756d753e2f9e437382b9c1c4fdd4080f9c716864dd49e4e5229c191",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\audio\\voice\\p3_15.wav": "f92edd0efc3f4a4407c718d20c38e578acddaf85a4247a84f46788517b516804",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\audio\\voice\\dur.json": "1559270954c8dd777a4e97901b8e4c53fdbf9a09298a019cf3460f9f702baad5"
+      },
+      "log": "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\logs\\voice-1badf2f8e3.log",
+      "elapsed_seconds": 0.234,
+      "finished_at": "2026-11-08T20:46:36.313999+00:00"
+    },
+    "voice-check": {
+      "status": "passed",
+      "fingerprint": "afc169d5af9f8fedffa51f6287a3a654293eb25c2cf1dde8ba725556c0473854",
+      "started_at": "2026-11-08T20:46:36.488116+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/tecnico.py",
+        "voice-check",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\validation\\takes-asr.json": "8a56bd775eddfd0885fd5d0908233d4b4dfae8c17befa4d1d1d7ba73c4227745",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\audio\\voice\\words-pt.json": "d5d7ed1524fa137c2de7b5509ed22cf9bd1461eebb04e636c5d13d9c44745ce1"
+      },
+      "log": "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\logs\\voice-check-40fb8b2d61.log",
+      "elapsed_seconds": 0.5,
+      "finished_at": "2026-11-08T20:46:37.059300+00:00"
+    },
+    "timeline": {
+      "status": "passed",
+      "fingerprint": "42b0cb21897bb3531edd6be37d76b21910e59f655611ad189d5059584236ad45",
+      "started_at": "2026-11-08T20:50:19.010001+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/native_timeline.py",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\timeline.json": "95b1f960f4406cb61e6ccda6372c53689920b25e61d3dc3a1ae0d88822c59540",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\audio\\narracao-raw.wav": "ff0233ec926750ad4e5eb3abb2103ac7a3ab5770eaf7191de607c5e7da960097",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\outro.json": "27cd04c808614522b169af6c3e51617af35cc1b298c1db4625f1745f35c0db2e"
+      },
+      "log": "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\logs\\timeline-920c36acaf.log",
+      "elapsed_seconds": 1.266,
+      "finished_at": "2026-11-08T20:50:20.358958+00:00"
+    },
+    "identity": {
+      "status": "passed",
+      "fingerprint": "5e680394f39feb0c3b9327e92a8b124584671e3eb42fdeaeb6774eced44d4039",
+      "started_at": "2026-11-08T20:50:20.438231+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "tools/build_finale.py"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\assets\\identity\\actors\\ada.px": "ba4683c3bdb20bcbd5460c7e583bb481206b743360a4c4deefc55f6e9a01c33d",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\assets\\identity\\actors\\bren.px": "4837ee93e9d0aca3f8659bcc786bcdf68e8813e38eb96841af6db2d1301c321c",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\assets\\identity\\actors\\iara.px": "aa66496b301b1d0901d1744f30e0ea321320ecde50ce4c3793d3afab45731fd1",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\assets\\identity\\actors\\nilo.px": "71391593b2fd177da91d533aff61e8b9bcd33b00383ad7f3837798eb5ddd91ce",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\assets\\identity\\fio.px": "91d3b3071d7011097051a74ae97da480c087da16e72c634ca51e06e935182312",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\assets\\identity\\portraits.px": "0850681d948d1ea32f2f3f51a37e14d14a871cdf672da8c30abe015f9c90396f",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\assets\\dungeon\\chamber.png": "8b874ee90ea5b19e1a7c1ff5261fbd1a38926efb28f48382135a2a50b8a53c73",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\assets\\dungeon\\chamber.px": "26f2fa890f9eda2d082908bc2f6e6653f41685f2c2a0f1e4818fc0d21f656966",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\assets\\dungeon\\confluence.png": "08c9c43de23876b6e587fe48fecfc39995447cdbcd36cfe3b323d6c427ebc475",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\assets\\dungeon\\confluence.px": "c09f5db2f90a992728297ed8f18c161b30aac2c967957ef98ee13b4f03c2caac",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\assets\\dungeon\\elevated.png": "bd362014d4595d6506d39fe0fece287359fb607992f71755aafe52d0ff0236b4",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\assets\\dungeon\\elevated.px": "324a38656c54a175bfe04930719fbc498875af61e2aa4617dd7976bcfeb406f8",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\assets\\dungeon\\manifest.json": "da2911a508b8825b1e80e93ce06fdab384ffa4c6199cb0778fcabf8ac96d0b33",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\assets\\dungeon\\model-sheet.png": "537646aee46884d9316edbe5d37aef1dbf2809b42a793852e9ec1925e5d2f11c",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\assets\\dungeon\\ressonante.png": "af3abe292a4f567a10909f0a3f5b7f5cc61eae5c34361b2d1e92acd69572753f",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\assets\\dungeon\\ressonante.px": "34fc7e7e66e265cf47cb0ac4fa0b947d7900b375edd879b704d1f1a533a743cd",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\assets\\dungeon\\village.png": "030393fa7d2ac98f7dd264f1c57d5578f165da8caedff2478a636783468fcb78",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\assets\\dungeon\\village.px": "9a6b5192b075cc61df9de9999907eed551ec55e9ae18be66101714efecf61e04",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\src\\core.js": "38e0c409182bc7d7629ff70a6d15ea157ad7765645d6c86c55d38228c148aade",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\src\\palette.json": "143b3f0c2b3011978a759872cda514cf2ca518ad3ebd3f647913463b8ca560ee"
+      },
+      "log": "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\logs\\identity-f17817aca6.log",
+      "elapsed_seconds": 0.203,
+      "finished_at": "2026-11-08T20:50:20.670085+00:00"
+    },
+    "events": {
+      "status": "passed",
+      "fingerprint": "284a5f86f06ac53700a607e02d9c7742b2501e5aa65915355f2983562670ec71",
+      "started_at": "2026-11-08T20:50:20.936792+00:00",
+      "command": [
+        "C:\\Users\\Rodri\\AppData\\Local\\JetBrains\\IntelliJIdea2026.1\\acp-agents\\.runtimes\\node\\24.13.0\\bin\\node.exe",
+        "G:\\lemo-opuscar\\lemo-opuscar/core/render/events.mjs",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3",
+        "--size",
+        "1080x1920"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\events.json": "5e2d0b0a7d69ad2efe6e0d4800702096614294e4bc06ce85a21a1d31d477210f"
+      },
+      "log": "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\logs\\events-19bb635ca0.log",
+      "elapsed_seconds": 1.047,
+      "finished_at": "2026-11-08T20:50:22.051134+00:00"
+    },
+    "subtitles": {
+      "status": "passed",
+      "fingerprint": "7cd90d1b855e1cdc9ed9076e317b8c475fc348e2fbf400d9b1ce775fb2d900d6",
+      "started_at": "2026-11-08T20:50:22.243765+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/tecnico.py",
+        "subtitles",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\parte-3.srt": "cb103f9c71714696c83001cc6571851f48abb9770f782cf8bd62e4355138cf52"
+      },
+      "log": "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\logs\\subtitles-3852026ef4.log",
+      "elapsed_seconds": 0.172,
+      "finished_at": "2026-11-08T20:50:22.480545+00:00"
+    },
+    "readcheck": {
+      "status": "passed",
+      "fingerprint": "c2aea137ed10bf38e12553cae5fd66f550d8a8d2b4d454d8a2b7ac01acb63f8a",
+      "started_at": "2026-11-08T20:50:22.845987+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/tecnico.py",
+        "readcheck",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\validation\\readcheck.json": "d2e107404f4b6c3d819b2f768bfcabe57253788f2f37f7a8337829459885e213"
+      },
+      "log": "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\logs\\readcheck-fde7b6ddba.log",
+      "elapsed_seconds": 5.062,
+      "finished_at": "2026-11-08T20:50:27.919526+00:00"
+    },
+    "cue-map": {
+      "status": "passed",
+      "fingerprint": "7752018ee5b7ec696af552c65d0ea7ee936f07e8392e07d2ed18d905dcd94721",
+      "started_at": "2026-11-08T20:50:28.206104+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "tools/cue_map.py"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\CUE-MAP.md": "86a71da70b682c37d51dab4926baf6b45ead8dc1d94b2bac9c1faf9c43004eb1"
+      },
+      "log": "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\logs\\cue-map-7119a4d0ce.log",
+      "elapsed_seconds": 0.078,
+      "finished_at": "2026-11-08T20:50:28.366426+00:00"
+    },
+    "proof": {
+      "status": "passed",
+      "fingerprint": "95e133a868e00172592fecbab3c1d524d46d921902b2a6fa7e5b4acf7d0c4bbf",
+      "started_at": "2026-11-08T20:53:30.283225+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/native_proof.py",
+        "G:\\ese-producao",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\style-proof.jpg": "d14dc270026db877ad7449c92e43224fab1228e07dbcaf6f090e6a55535cec2b",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\contact-sheet.jpg": "cfbfae185a5e5c488f2ba0aeeda7a596511007014107bc3aa2b4cc24a2d5dc43",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\comparacao.jpg": "8ca758460dda53e53459eab7702217e5256f1b56e2c7c908a0c106655af168f6",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\strips\\s1.jpg": "d6f6c5674e4c1b6178177d70a20b1013a88afdee266c90bc8191ace2b72d102d",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\strips\\s3.jpg": "f4c24e1db1a4064db0820fcea9fe6c9b2da8e49e74b07b7a4633c2244b04944d",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\strips\\s4.jpg": "70462cf41e8dc7efdc3a664c9e54b1f528ec0e0a08794bfe895e353c0573ae0d",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\strips\\s6.jpg": "5687270d7916afc9f1c58c95aade3032a73aab6eb329d4a927d8a2945a6023cf",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\strips\\s7.jpg": "83736d574ee21d5db37b5e4af1fddbe4987eced60b2656450709559982b112b4",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\validation\\page-checks.json": "add684a0289d576471782571231de16bef62ea7ff51641fa97f1068ef21c3aaa",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\validation\\proof-index.json": "11f11df7008c671400a45a58d12dd2abb0685f8dc8239ff40c9a2ec7a10ecbcc",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\validation\\state-samples.json": "70c33b8308e24351b39e15478a73cb1a515fa9831214365753c922279f7f24b7"
+      },
+      "log": "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\logs\\proof-46e665b61d.log",
+      "elapsed_seconds": 16.687,
+      "finished_at": "2026-11-08T20:53:47.053821+00:00"
+    },
+    "audio": {
+      "status": "passed",
+      "fingerprint": "26b9437ad5fcff89550384a6f7b9f31cacde58c2aad235222e75e9869d6e233e",
+      "started_at": "2026-11-08T20:51:00.308172+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "tools/make_audio.py"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\audio\\narracao.wav": "c82cd059eb3b484f08d9fff9d386cf765582d3eb8e570b6205ae7cdd5db8a917",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\audio\\musica.wav": "2973ce3d192c006bf5aeebab18a9aa250ccc40d06b787b041140b1b348ec0c25",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\audio\\efeitos.wav": "c39da12f6c567da3ae63d8a633edf8201aff3961ee74f2b15367f0772d81953b",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\audio\\ambiencia.wav": "1f792c4fc89ef5cfb2d4566ee8fd9633563e9fa6a53653bcb77e04a24382c3ea",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\audio\\mix.wav": "a460a4b39af9c7fa7e6f40f5083cca669596699b7d107cfd66745b7225695278",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\audio\\score-events.json": "40fc24e699ca19d7850dcfe28076475d678fee868d4b93a80f28ef99a4db7385",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\validation\\sound-metrics.json": "2c6d79973ce6c1b0240522e4aa94c9891f5237c0170726c317154e510bf29ef7",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\audio\\foley-events.json": "fdfe278e37357c4594b5cc713196d6573b2aa69b405c0b3dab49158bd655d625"
+      },
+      "log": "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\logs\\audio-13cd14fab9.log",
+      "elapsed_seconds": 2.719,
+      "finished_at": "2026-11-08T20:51:03.077425+00:00"
+    },
+    "audio-check": {
+      "status": "passed",
+      "fingerprint": "6b30bbddfb71182941c625f95d62ee828c49b57d4208f7854fbe39b5bd48237b",
+      "started_at": "2026-11-08T20:51:03.642847+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/tecnico.py",
+        "audio-check",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\validation\\audio-checks.json": "8fa4605d50ef582bbc2628c2d74f6844d4e255e1f9ba73793b729a76691728c0"
+      },
+      "log": "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\logs\\audio-check-e59ccc3abf.log",
+      "elapsed_seconds": 2.125,
+      "finished_at": "2026-11-08T20:51:05.835897+00:00"
+    },
+    "licenses": {
+      "status": "passed",
+      "fingerprint": "1630e62cd9ae0fbb018673d0f29afa00a43a1f4d66c5cc1f32160766ffd8cacb",
+      "started_at": "2026-11-08T20:54:36.680780+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/stage_licenses.py",
+        "G:\\ese-producao",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\sources\\LICENSE-lemo.txt": "18db4b0ec569066299dd4a249fd8b3932dc60586c53e7e9ada49679a5f1b970b",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\sources\\OFL-Barlow.txt": "186d750eb496a4c17a76385f82be6aea2ac1cf2de074a811d63786cf374ea73f"
+      },
+      "log": "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\logs\\licenses-fa0a64348d.log",
+      "elapsed_seconds": 0.078,
+      "finished_at": "2026-11-08T20:54:36.771268+00:00"
+    },
+    "visual-review": {
+      "status": "passed",
+      "fingerprint": "1b6d658c1141b966bb87217ee48beaa6255da482e0f0f1892302dd40fec6953e",
+      "outputs": {
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\validation\\visual-review.md": "57529f50ac85b3d4d81f3813ea96cb37c21651993f26ae6377be5b2ab19ad910"
+      },
+      "note": "Model sheet real,3styleframes,16quadros,5tiras0,2s,comparaçãoP2/P1/demo e270x480 inspecionados; rodada de correção conferida. Readcheck,pixels,paleta,zonas seguras,determinismo eSTATE passaram. Ver visual-review;sem playback contínuo.",
+      "approved_at": "2026-11-08T20:54:37.278607+00:00"
+    },
+    "audio-review": {
+      "status": "passed",
+      "fingerprint": "e5a22ce38d3783092773aa14880e3813b503e65e449712561c484a638f9344b8",
+      "outputs": {
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\validation\\audio-review.md": "8b77cf597e14e140622851d033dc1695f129f3790e1da252d7cf129a00d3e8bf"
+      },
+      "note": "5stems64s medidos,zero avisos,RMS-20/-15/-22,15/15ASR e eventos de foley inspecionados. Revisão técnica com escuta humana pendente explícita; não é audição subjetiva.",
+      "approved_at": "2026-11-08T20:54:37.927685+00:00"
+    },
+    "render": {
+      "status": "passed",
+      "fingerprint": "2d02233f581e5b219b21233285765578c0f4900113b7febe50ed82c72f454eaa",
+      "started_at": "2026-11-08T20:54:42.059758+00:00",
+      "command": [
+        "C:\\Users\\Rodri\\AppData\\Local\\JetBrains\\IntelliJIdea2026.1\\acp-agents\\.runtimes\\node\\24.13.0\\bin\\node.exe",
+        "G:\\lemo-opuscar\\lemo-opuscar/core/render/video.mjs",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3",
+        "--fps",
+        "24",
+        "--workers",
+        "3",
+        "--size",
+        "1080x1920",
+        "--out",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3/video-silent.mp4"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\video-silent.mp4": "39381df108310f06a2391d54f03aacf6a7b3171f37cc9814e8c3872701116a97"
+      },
+      "log": "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\logs\\render-5ddaa3f7d1.log",
+      "elapsed_seconds": 34.062,
+      "finished_at": "2026-11-08T20:55:16.228210+00:00"
+    },
+    "master": {
+      "status": "passed",
+      "fingerprint": "0ce579173ac99bb0a49629c166a9fd467d5fc4a467cd66bc63b39fad30c7b505",
+      "started_at": "2026-11-08T20:55:17.961222+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/tecnico.py",
+        "master",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\parte-3.mp4": "995538f05f5fbb13e680f1ca5d7bda9ca99e9084ba2ac714bf78415677d25e58",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\audio\\mix-final-aac.wav": "7b755d4ba7a3367c3660ef7ac58f46e5e7c448a018467c4cbf899e60470654c5"
+      },
+      "log": "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\logs\\master-9084669f43.log",
+      "elapsed_seconds": 4.313,
+      "finished_at": "2026-11-08T20:55:22.278828+00:00"
+    },
+    "final-asr": {
+      "status": "passed",
+      "fingerprint": "82d44ce1f6250642e63e479ad235a7ce41edd862139b81ff026af04640a973c1",
+      "started_at": "2026-11-08T20:55:23.072812+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/tecnico.py",
+        "final-asr",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\validation\\full-transcriptions.json": "e9a311fb87bdc8c4e27032bf5ac91f1a3f38f29c8243784dee78d7740e3846cf"
+      },
+      "log": "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\logs\\final-asr-b71b95a6d6.log",
+      "elapsed_seconds": 33.11,
+      "finished_at": "2026-11-08T20:55:56.201397+00:00"
+    },
+    "validate": {
+      "status": "passed",
+      "fingerprint": "f2792e69bbfd23d0e9e249ffd9b53024b7d6fd2828d18699c0ff3a09ed889195",
+      "started_at": "2026-11-08T20:57:17.566987+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/native_validate.py",
+        "G:\\ese-producao",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\validation\\technical-checks.json": "d52ee98ca9c4d327bd0f84f25b82ac7c6447a327cde5d63835ceb811d4b5bb71",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\poster.jpg": "113cb77109b10f326551ed6124fdbb3335c9f86b4b0c57a51ff7d5d4e9425fd9",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\VALIDATION.md": "177db1d444fc7bbfda1f5015ed8efa3f23241cfccb7ed906ae0460b248b32f01",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\validation\\extra-checks.json": "c4f65fff9c97cd75673ec705a25ee5ba7d1e3d1884cc0de64f2ff656ad718ead"
+      },
+      "log": "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\logs\\validate-1cc3009fdd.log",
+      "elapsed_seconds": 9.14,
+      "finished_at": "2026-11-08T20:57:26.713812+00:00"
+    },
+    "export-short": {
+      "status": "passed",
+      "fingerprint": "04b38d0fa285fd81653c703a36d9e9e537d0b94ea893306e60097820bda38b64",
+      "started_at": "2026-11-08T20:57:27.844653+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/export_short.py",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\parte-3-shorts.mp4": "995538f05f5fbb13e680f1ca5d7bda9ca99e9084ba2ac714bf78415677d25e58",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\validation\\export.json": "f34be1c77a34ed122682465c56441f570474483fadb956eadf66fbfde3661313"
+      },
+      "log": "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\logs\\export-short-f628b56113.log",
+      "elapsed_seconds": 0.141,
+      "finished_at": "2026-11-08T20:57:28.145442+00:00"
+    },
+    "deliver": {
+      "status": "passed",
+      "fingerprint": "c43466e5a4cbccc82318e0cafe500d2b7dc526d9b9955f43266fc89a060752f3",
+      "outputs": {
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\validation\\final-review.md": "f7c78f41cf0f658476a74a017a5030fd25bb78ee0c2509e2d1b980d1daea1173",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\VALIDATION.md": "177db1d444fc7bbfda1f5015ed8efa3f23241cfccb7ed906ae0460b248b32f01",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\REBUILD.md": "88edbe0e90a9d4242c41a3ec2d1ca2a66d9b09b440e00561a2e312ad570634ad",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-3\\CREDITS": "fbff31fdfab4bd26bfc87d2d42e248786578fe0d27c3786495b2105881390af8"
+      },
+      "note": "Master64s,folha e último frame reais inspecionados;42/42 nativos,layout3/3,ASR atual com erros lexicais registrados. Fontes/legendas/licenças/checkpoint final presentes,cópiaShorts idêntica. Revisão técnica,escuta humana pendente,P1/P2 preservados.",
+      "approved_at": "2026-11-08T20:59:08.213575+00:00"
+    }
+  },
+  "updated_at": "2026-11-08T20:59:08.213575+00:00"
+}

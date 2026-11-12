@@ -1,0 +1,15 @@
+[
+ {"id": "s01", "text": "Objetivo final: o Centro Oráculo, sob a Torre Meridiana.", "critical_terms": ["Oráculo", "Meridiana"]},
+ {"id": "s02", "text": "Beto desce ao subsolo e atravessa câmeras, lasers e portas.", "critical_terms": ["subsolo", "lasers"]},
+ {"id": "s03", "text": "Nos monitores, tudo foi registrado: a maleta, o caminhão, o trem, a emboscada.", "critical_terms": ["maleta", "caminhão", "trem", "emboscada"]},
+ {"id": "s04a", "text": "Uma gravação antiga mostra a sala do observador.", "critical_terms": ["gravação", "observador"]},
+ {"id": "s04b", "text": "Era ele. O amigo que traiu Beto observava cada passo desde o início.", "critical_terms": ["traiu", "início"]},
+ {"id": "s05", "text": "O Oráculo não via o futuro. Criava situações para induzir escolhas. Beto era o teste.", "critical_terms": ["Oráculo", "futuro", "teste"]},
+ {"id": "s06", "text": "A fotografia não era profecia. Era uma simulação para fazê-lo acreditar no destino.", "critical_terms": ["fotografia", "simulação"]},
+ {"id": "s07", "text": "Alarme. O sistema sabe que Beto descobriu a verdade.", "critical_terms": ["Alarme", "verdade"]},
+ {"id": "s08", "text": "No núcleo, o sistema aposta que ele vai desistir.", "critical_terms": ["núcleo", "desistir"]},
+ {"id": "s09", "text": "Beto aperta o botão. O Oráculo se apaga. Previsão inválida.", "critical_terms": ["botão", "Previsão"]},
+ {"id": "s10h", "text": "O futuro nunca esteve escrito. Alguém apenas queria que ele parecesse inevitável.", "critical_terms": ["futuro", "inevitável"]},
+ {"id": "s10q", "text": "E você, deixaria alguém escolher por você?"},
+ {"id": "s10c", "text": "Inscreva-se no E SE...? e descubra mais cenários incríveis!", "say": "Inscreva-se no E Se, e descubra mais cenários incríveis!"}
+]

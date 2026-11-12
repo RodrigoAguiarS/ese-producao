@@ -1,0 +1,62 @@
+[
+  {
+    "t": 0.2,
+    "type": "boot"
+  },
+  {
+    "t": 6.85,
+    "type": "transition"
+  },
+  {
+    "t": 7.2,
+    "type": "route"
+  },
+  {
+    "t": 13.85,
+    "type": "transition"
+  },
+  {
+    "t": 14.2,
+    "type": "flow"
+  },
+  {
+    "t": 22.35,
+    "type": "transition"
+  },
+  {
+    "t": 22.7,
+    "type": "scan"
+  },
+  {
+    "t": 30.35,
+    "type": "transition"
+  },
+  {
+    "t": 30.7,
+    "type": "relay"
+  },
+  {
+    "t": 37.85,
+    "type": "transition"
+  },
+  {
+    "t": 38.2,
+    "type": "deny"
+  },
+  {
+    "t": 46.85,
+    "type": "transition"
+  },
+  {
+    "t": 47.2,
+    "type": "cascade"
+  },
+  {
+    "t": 54.85,
+    "type": "transition"
+  },
+  {
+    "t": 55.2,
+    "type": "blackout"
+  }
+]

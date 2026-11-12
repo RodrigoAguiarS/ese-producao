@@ -1,0 +1,311 @@
+{
+  "ok": true,
+  "official": {
+    "episode": "asteroide-desviar-a-tempo",
+    "duration": 118.6,
+    "checks": [
+      {
+        "check": "vídeo 1080×1920, 30 fps, H.264",
+        "ok": true,
+        "detail": "1080x1920 30/1 h264"
+      },
+      {
+        "check": "áudio AAC 48 kHz",
+        "ok": true,
+        "detail": "aac 48000"
+      },
+      {
+        "check": "duração final = timeline (±0,05 s)",
+        "ok": true,
+        "detail": "118.600 s vs 118.6"
+      },
+      {
+        "check": "duração dentro do padrão do canal (90–120 s)",
+        "ok": true,
+        "detail": "118.60 s"
+      },
+      {
+        "check": "entre 8 e 12 cenas narrativas",
+        "ok": true,
+        "detail": "11 cenas"
+      },
+      {
+        "check": "cenas contíguas e a última termina no fim do vídeo",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "capítulos no MP4 correspondem às cenas",
+        "ok": true,
+        "detail": "11 capítulos para 11 cenas"
+      },
+      {
+        "check": "vinheta ocupa os últimos segundos: t0 = duração − duração da vinheta",
+        "ok": true,
+        "detail": "t0 115.6, dur 3.0, total 118.6"
+      },
+      {
+        "check": "vinheta não é cena independente (nenhuma cena começa depois de t0)",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "eventos sonoros da vinheta presentes (assinatura, lock, pop, glint)",
+        "ok": true,
+        "detail": "['ese-glint', 'ese-lock', 'ese-pop', 'ese-signature']"
+      },
+      {
+        "check": "eventos da vinheta dentro dos últimos segundos",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "decodificação integral sem erros",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "nenhum quadro preto (blackdetect)",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "loudness integrado ≈ −16 LUFS (−16,6 a −15,4)",
+        "ok": true,
+        "detail": "-16.0 LUFS"
+      },
+      {
+        "check": "true peak ≤ −1 dBTP",
+        "ok": true,
+        "detail": "-1.5 dBTP"
+      },
+      {
+        "check": "pico de amostra ≤ −1 dBFS (sem clipping)",
+        "ok": true,
+        "detail": "-1.54 dBFS"
+      },
+      {
+        "check": "a faixa de narração vai até o fim da última fala (não foi cortada)",
+        "ok": true,
+        "detail": "última amostra audível 114.18 s; fim da fala no roteiro 114.19 s"
+      },
+      {
+        "check": "a narração termina antes da assinatura sonora (folga ≥ 0)",
+        "ok": true,
+        "detail": "folga +1.77 s (assinatura em 115.95, voz até 114.18)"
+      },
+      {
+        "check": "a vinheta não passa do nível da fala (sem picos indesejados)",
+        "ok": true,
+        "detail": "máx. da vinheta -25.3 dBFS (RMS 100 ms) vs fala p95 -14.4 dBFS"
+      },
+      {
+        "check": "a mix final preserva a fala: transcrição da mix ≈ transcrição da voz isolada (≥ 0,95)",
+        "ok": true,
+        "detail": "0.996"
+      },
+      {
+        "check": "a voz isolada reproduz o roteiro (≥ 0,85; o ASR erra nomes e \"E SE\")",
+        "ok": true,
+        "detail": "0.959"
+      },
+      {
+        "check": "a chamada final (convite) aparece inteira na transcrição da mix",
+        "ok": true,
+        "detail": ", a primeira defesa é um telescópio. E se o aviso viesse tarde demais?"
+      },
+      {
+        "check": "SRT com uma legenda por fala do roteiro",
+        "ok": true,
+        "detail": "17 legendas"
+      },
+      {
+        "check": "tempos do SRT = tempos do roteiro (±1 ms)",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "legendas sem sobreposição",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "a última legenda sai até 0,5 s depois do início da vinheta (limpa o encerramento)",
+        "ok": true,
+        "detail": "114.64 s"
+      },
+      {
+        "check": "legendas sincronizadas com a fala (início audível da voz ≤ 0,08 s do instante da legenda)",
+        "ok": true,
+        "detail": "desvio máx. 0.000 s em 17/17 falas"
+      },
+      {
+        "check": "ASR da mix: o último trecho falado termina junto com a última fala (±0,5 s)",
+        "ok": true,
+        "detail": "ASR 113.94 s; roteiro 114.19 s"
+      },
+      {
+        "check": "a animação termina estável (último quadro ≈ 0,4 s antes)",
+        "ok": true,
+        "detail": "diferença média 1.50/255"
+      },
+      {
+        "check": "logotipo presente no último quadro (contorno azul-elétrico)",
+        "ok": true,
+        "detail": "32281 px"
+      },
+      {
+        "check": "botão vermelho INSCREVA-SE presente no último quadro",
+        "ok": true,
+        "detail": "30704 px"
+      },
+      {
+        "check": "nenhum vermelho/ciano da marca nas áreas de interface do Shorts (topo < 250 px, base > 1440 px) nem vermelho nas margens laterais de 58 px",
+        "ok": true,
+        "detail": "0 px"
+      },
+      {
+        "check": "último quadro não é preto",
+        "ok": true,
+        "detail": "luminância média 36.5"
+      },
+      {
+        "check": "pergunta final visível antes da vinheta (destaque amarelo)",
+        "ok": true,
+        "detail": "14144 px amarelos em t0−0,5 s"
+      }
+    ]
+  },
+  "extra": {
+    "mp4_sha256": "cf8aed87c5217b49e3b67a8760eb0a2f7ed7343e981631e78684ad4a511deb89",
+    "checks": [
+      {
+        "name": "formato 1080×1920 30 fps H.264",
+        "ok": true,
+        "evidence": "1080x1920 30/1 h264"
+      },
+      {
+        "name": "duração 118.6 s (±0,1) dentro de 90–120 s",
+        "ok": true,
+        "evidence": "118.600"
+      },
+      {
+        "name": "11 cenas contíguas cobrindo o filme",
+        "ok": true,
+        "evidence": "[0.0, 9.4, 15.8, 25.2667, 32.0, 40.2, 55.7333, 64.9667, 81.9, 90.3667, 100.5667]"
+      },
+      {
+        "name": "vinheta nos últimos 3 s, dentro da cena 11, sem aviso do plano oficial",
+        "ok": true,
+        "evidence": "{'enabled': True, 'duration': 3.0, 't0': 115.6, 'question': 'E se o aviso viesse tarde demais?'}"
+      },
+      {
+        "name": "stem narracao: 48 kHz, 118.6 s, finito, sem clipping",
+        "ok": true,
+        "evidence": "pico 0.560"
+      },
+      {
+        "name": "stem musica: 48 kHz, 118.6 s, finito, sem clipping",
+        "ok": true,
+        "evidence": "pico 0.146"
+      },
+      {
+        "name": "stem efeitos: 48 kHz, 118.6 s, finito, sem clipping",
+        "ok": true,
+        "evidence": "pico 0.512"
+      },
+      {
+        "name": "stem ambiencia: 48 kHz, 118.6 s, finito, sem clipping",
+        "ok": true,
+        "evidence": "pico 0.085"
+      },
+      {
+        "name": "stem mix: 48 kHz, 118.6 s, finito, sem clipping",
+        "ok": true,
+        "evidence": "pico 0.794"
+      },
+      {
+        "name": "silêncio de música na apagada e no veredito (DIRECTOR §6)",
+        "ok": true,
+        "evidence": "{'apagada': 0.0, 'veredito': 0.0}"
+      },
+      {
+        "name": "preferência do usuário: energia > 2,5 kHz fora da fala ≤ −42 dBFS (nível do episódio anterior aprovado)",
+        "ok": true,
+        "evidence": "-46.7 dBFS"
+      },
+      {
+        "name": "legendas sem sobreposição, ≥ 1,8 s e cobrindo a fala",
+        "ok": true,
+        "evidence": "17"
+      },
+      {
+        "name": "fala termina antes da assinatura (t0 + 0,25 s)",
+        "ok": true,
+        "evidence": "114.19"
+      },
+      {
+        "name": "pergunta da vinheta = última fala",
+        "ok": true,
+        "evidence": "E se o aviso viesse tarde demais?"
+      },
+      {
+        "name": "números da narração conferem com validation/fisica.json",
+        "ok": true,
+        "evidence": "['2.500 km em 10 anos', '13 mil km de folga (dois raios)', 'várias naves ou décadas', 'ao cubo: 10× largo → 1000× massa', 'órbita −33 min', 'detritos multiplicam de 2 a 5 (β 2,2–4,9)', 'quase 600 kg, 6 km/s, 150 m', 'Δv de um impacto tipo DART num corpo isolado ≈ o medido (ordem de grandeza)']"
+      },
+      {
+        "name": "hipótese e estimativa rotuladas na voz e na lousa",
+        "ok": true,
+        "evidence": "S05A/S07A/S08A + rótulos ESTIMATIVA/MEDIDO"
+      },
+      {
+        "name": "régua da lousa em escala relativa correta (2.500 de 12.742 km)",
+        "ok": true,
+        "evidence": "RL = 2500 / 12742 × diâmetro desenhado"
+      },
+      {
+        "name": "técnicas do estilo presentes no código",
+        "ok": true,
+        "evidence": "['escrever–apagar–reescrever (uma passada)', 'componente rastreada em laranja (Δv)', 'painel deslizante', 'giz como régua (marcas da meta)', 'segunda mão (giz pálido)', 'grãos sem brilho na frente do giz (STYLE §9)']"
+      },
+      {
+        "name": "sem mapas ou fronteiras (Terra é um círculo de giz, sem dados geográficos)",
+        "ok": true,
+        "evidence": "nenhum dado geográfico no projeto"
+      },
+      {
+        "name": "tiras críticas geradas pela etapa proof",
+        "ok": true,
+        "evidence": "['abertura-escrita.jpg', 'apagada-e-reescrita.jpg', 'cascalho.jpg', 'chicote-para-terra.jpg', 'corte-ao-cubo.jpg', 'corte-para-a-conta.jpg', 'impacto-dart.jpg', 'marcas-da-meta.jpg', 'painel-desliza.jpg', 'puxada-pergunta-vinheta.jpg', 'racha-e-fragmentos.jpg', 'regua-laranja.jpg']"
+      },
+      {
+        "name": "provas atuais (hash das fontes igual ao índice da prova)",
+        "ok": true,
+        "evidence": "proof-index.json × fontes atuais"
+      },
+      {
+        "name": "determinismo: mesmo instante gera mesmo quadro",
+        "ok": true,
+        "evidence": "7f83cde7cd2c / 7f83cde7cd2c"
+      },
+      {
+        "name": "sem assinatura da biblioteca no projeto (busca do DIRECTOR §11)",
+        "ok": true,
+        "evidence": "nenhuma ocorrência"
+      },
+      {
+        "name": "thumbnail: todos os checks de PRODUCAO.md (formato, logo 15 %, posição, recortes 2:3/3:4/1:1, texto, faixas, contraste a 270 px)",
+        "ok": true,
+        "evidence": "14/14 em validation/thumbnail-checks.json"
+      },
+      {
+        "name": "poster extraído do MP4 final (régua laranja sobre a Terra, 80,5 s)",
+        "ok": true,
+        "evidence": "190120"
+      }
+    ]
+  },
+  "mp4_sha256": "cf8aed87c5217b49e3b67a8760eb0a2f7ed7343e981631e78684ad4a511deb89",
+  "note": "Checks técnicos não substituem a revisão cinematográfica e auditiva."
+}

@@ -1,0 +1,243 @@
+[
+ {
+  "id": "l01",
+  "text": "De volta a Eldoria, os quatro seguiam para o norte.",
+  "critical_terms": [
+   "Eldoria"
+  ]
+ },
+ {
+  "id": "nara1",
+  "text": "Pelo menos aqui ainda há vento.",
+  "voice": "pt-BR-ThalitaMultilingualNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ {
+  "id": "iros1",
+  "text": "Luz vermelha? Ao meio-dia?",
+  "voice": "it-IT-GiuseppeMultilingualNeural",
+  "rate": "+12%",
+  "pitch": "+0Hz",
+  "critical_terms": [
+   "vermelha"
+  ]
+ },
+ {
+  "id": "l02",
+  "text": "A luz vermelha surgia fora de hora."
+ },
+ {
+  "id": "iros2",
+  "text": "O vermelho está descendo sobre aquele vale.",
+  "voice": "it-IT-GiuseppeMultilingualNeural",
+  "rate": "+12%",
+  "pitch": "+0Hz",
+  "critical_terms": [
+   "vale"
+  ]
+ },
+ {
+  "id": "kael1",
+  "text": "É Vau-do-Ferro. Minha casa.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "rate": "+0%",
+  "pitch": "+4Hz",
+  "critical_terms": [
+   "Vau-do-Ferro"
+  ]
+ },
+ {
+  "id": "kael2",
+  "text": "Odrin e Lia estão lá. Eu vou agora.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "rate": "+0%",
+  "pitch": "+4Hz",
+  "critical_terms": [
+   "Odrin",
+   "Lia"
+  ]
+ },
+ {
+  "id": "nara2",
+  "text": "Ninguém vai sozinho.",
+  "voice": "pt-BR-ThalitaMultilingualNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ {
+  "id": "thessa1",
+  "text": "Eu abro caminho.",
+  "voice": "pt-BR-FranciscaNeural",
+  "rate": "-6%",
+  "pitch": "-4Hz"
+ },
+ {
+  "id": "l03",
+  "text": "Ao entardecer, o céu de Vau-do-Ferro já sangrava em reflexos.",
+  "critical_terms": [
+   "Vau-do-Ferro"
+  ]
+ },
+ {
+  "id": "kael3",
+  "text": "Mestre Odrin!",
+  "voice": "en-US-BrianMultilingualNeural",
+  "rate": "+0%",
+  "pitch": "+4Hz",
+  "critical_terms": [
+   "Odrin"
+  ]
+ },
+ {
+  "id": "thessa2",
+  "text": "Água nas forjas! As brasas também são luz vermelha!",
+  "voice": "pt-BR-FranciscaNeural",
+  "rate": "-6%",
+  "pitch": "-4Hz",
+  "critical_terms": [
+   "forjas",
+   "brasas"
+  ]
+ },
+ {
+  "id": "nara3",
+  "text": "Sombras além da ponte!",
+  "voice": "pt-BR-ThalitaMultilingualNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz",
+  "critical_terms": [
+   "ponte"
+  ]
+ },
+ {
+  "id": "iros3",
+  "text": "Elas abrem em fila… como se alguém as guiasse.",
+  "voice": "it-IT-GiuseppeMultilingualNeural",
+  "rate": "+12%",
+  "pitch": "+0Hz",
+  "critical_terms": [
+   "fila"
+  ]
+ },
+ {
+  "id": "thessa3",
+  "text": "Ninguém passa desta ponte!",
+  "voice": "pt-BR-FranciscaNeural",
+  "rate": "-6%",
+  "pitch": "-4Hz",
+  "critical_terms": [
+   "ponte"
+  ]
+ },
+ {
+  "id": "kael4",
+  "text": "Lia! Atrás de mim!",
+  "voice": "en-US-BrianMultilingualNeural",
+  "rate": "+0%",
+  "pitch": "+4Hz",
+  "critical_terms": [
+   "Lia"
+  ]
+ },
+ {
+  "id": "l04",
+  "text": "Com Ignira, Kael abriu caminho para os moradores.",
+  "critical_terms": [
+   "Ignira",
+   "moradores"
+  ]
+ },
+ {
+  "id": "l05",
+  "text": "Então, o céu escureceu."
+ },
+ {
+  "id": "l06",
+  "text": "Entre as nuvens, surgiu o Arauto Rubro.",
+  "critical_terms": [
+   "Arauto",
+   "Rubro"
+  ]
+ },
+ {
+  "id": "iros4",
+  "text": "A coroa… é feita de vidro.",
+  "voice": "it-IT-GiuseppeMultilingualNeural",
+  "rate": "+12%",
+  "pitch": "+0Hz",
+  "critical_terms": [
+   "coroa",
+   "vidro"
+  ]
+ },
+ {
+  "id": "nara4",
+  "text": "As fendas estão se agitando!",
+  "voice": "pt-BR-ThalitaMultilingualNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz",
+  "critical_terms": [
+   "fendas"
+  ]
+ },
+ {
+  "id": "kael5",
+  "text": "Fiquem perto de mim!",
+  "voice": "en-US-BrianMultilingualNeural",
+  "rate": "+0%",
+  "pitch": "+4Hz"
+ },
+ {
+  "id": "kael6",
+  "text": "A luz não funciona nele!",
+  "voice": "en-US-BrianMultilingualNeural",
+  "rate": "+0%",
+  "pitch": "+4Hz",
+  "critical_terms": [
+   "luz"
+  ]
+ },
+ {
+  "id": "l07",
+  "text": "Então, o Arauto sumiu entre as sombras.",
+  "critical_terms": [
+   "Arauto",
+   "sombras"
+  ]
+ },
+ {
+  "id": "iros5",
+  "text": "Esses ataques não são acaso. Alguém os guia.",
+  "voice": "it-IT-GiuseppeMultilingualNeural",
+  "rate": "+12%",
+  "pitch": "+0Hz",
+  "critical_terms": [
+   "acaso"
+  ]
+ },
+ {
+  "id": "thessa4",
+  "text": "Então vamos descobrir quem.",
+  "voice": "pt-BR-FranciscaNeural",
+  "rate": "-6%",
+  "pitch": "-4Hz"
+ },
+ {
+  "id": "kael7",
+  "text": "Ignira… o que ele quer?",
+  "voice": "en-US-BrianMultilingualNeural",
+  "rate": "+0%",
+  "pitch": "+4Hz",
+  "critical_terms": [
+   "Ignira"
+  ]
+ },
+ {
+  "id": "l08",
+  "text": "E você, encararia uma ameaça que agora tem rosto?",
+  "critical_terms": [
+   "rosto"
+  ]
+ }
+]

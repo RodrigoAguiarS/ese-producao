@@ -1,0 +1,328 @@
+{
+  "schema_version": 1,
+  "steps": {
+    "direction": {
+      "status": "passed",
+      "fingerprint": "36bf9273d1c536ec00aea3860d958789668e76d7a476a65a25c81028ae72b1e2",
+      "outputs": {
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\TREATMENT.md": "a70dc6cc209320fbaa31cd939c7ddb2151e06460fc43cc9a08bb2db868c12119",
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\FACTS.md": "e934fbca19ae4356760e7c34d306257dc94801b5bf29a0ec495b6ec399501a44"
+      },
+      "note": "Tratamento atualizado: sem musica de fundo a pedido do usuario; resto inalterado.",
+      "approved_at": "2026-11-08T05:48:49.798278+00:00"
+    },
+    "voice": {
+      "status": "passed",
+      "fingerprint": "bbef1be1db9737bf220e56de7ff56d007f4b1c9737be0934cc217aff82e278cc",
+      "started_at": "2026-11-08T05:48:50.095664+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/voz.py",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\audio\\voice\\s01_1.wav": "d2a4e5b4a49cc7cbe5f42835e8f4d8f37b557f216d344593b3a9f1d21c471cd0",
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\audio\\voice\\s01_2.wav": "5b2902340143036687933b07eebb0e78ce73cd586e2a9ae233779199ec88d5e4",
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\audio\\voice\\s02_1.wav": "4ee3c695875044fd81d67c529f96340a16eda418d08b6bad5b3f3669f2919038",
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\audio\\voice\\s02_2.wav": "a09cc37ff4593cd9a098b71e70ced3e060d36248712bb72d2f552bf32085f770",
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\audio\\voice\\s03_1.wav": "1581f9154d6dd4eda306ff38998696a997e228571101152839e680b42034d55a",
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\audio\\voice\\s03_2.wav": "446fcfbf9dee15ba9965381acefdcad9ef09f170288e8258b02ccac5a28fcc22",
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\audio\\voice\\s04_1.wav": "622755d1af6b31a651611a9747acb5d32d0c9d9013e1f261e135953e411fe7fc",
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\audio\\voice\\s04_2.wav": "060762aceb00b114c9f68578f6f12bc45f6a207061f084254c366f4393ce7975",
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\audio\\voice\\s05_1.wav": "25e73929b0d36ffb3c585da537a326840591db338652d24d7cac68f8fb3529f6",
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\audio\\voice\\s05_2.wav": "663dbb952d473f102e0e115174343fde8e76b50f46315e975300da5405984fa7",
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\audio\\voice\\s06_1.wav": "5160842914844d314ea7f0266ae84a93808da214afeeb713c5b3f539222a9cf6",
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\audio\\voice\\s07_1.wav": "bc55ef8799d0f4402812df28cad9212e6fd90afba33cf0f9881f6b9074d9e69a",
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\audio\\voice\\s07_2.wav": "87cf885ebef4da7f04177bbe7edda02d1e1dbf988fe022acb096a136c826c909",
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\audio\\voice\\s08_1.wav": "a72f3b694c899f316c8b66c29b9cfd6060f2bcb79d803eb593c1e4d663bdee71",
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\audio\\voice\\s08_2.wav": "75614aa5955ebc1a82fb5a151ea913263d3a6947d9f97b386b422f6ec559db5f",
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\audio\\voice\\s08_3.wav": "69d13be4cd8cfd758d5bbda52523406fa6344f4d2f1f5cf92613d44e0502b33b",
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\audio\\voice\\dur.json": "f191bb9d4e7e10e51e5ceaa04d0137c0b5aeb8e3fb2b261cb79270578b02c249"
+      },
+      "log": "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\logs\\voice-1954c4854d.log",
+      "elapsed_seconds": 0.282,
+      "finished_at": "2026-11-08T05:48:50.450597+00:00"
+    },
+    "voice-check": {
+      "status": "passed",
+      "fingerprint": "ae0f0515271b8afa2ea78d9a6c23b785d81ef6ca41b4cb78a47617a96dc63152",
+      "started_at": "2026-11-08T05:48:50.604408+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/tecnico.py",
+        "voice-check",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\validation\\takes-asr.json": "fdc0ff19d4d428747650771e3b898ef3336390a42fe408c19aa1cd070923cf43",
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\audio\\voice\\words-pt.json": "662024f2c46438b361973d6a9d3acb78bf9a9ec977b98dfd853b9450bdd80832"
+      },
+      "log": "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\logs\\voice-check-910cce9e80.log",
+      "elapsed_seconds": 0.563,
+      "finished_at": "2026-11-08T05:48:51.189498+00:00"
+    },
+    "timeline": {
+      "status": "passed",
+      "fingerprint": "2433b4202318ec1010dbd3b9c78eaacead7459be9fb036e162102a919acb8fb8",
+      "started_at": "2026-11-08T05:48:51.338518+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "tools/make_timeline.py"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\timeline.json": "ca72e0e5a2d14cd25a4518a16ed0916aa2c3d242320b8f2532899de5b7c0df3b",
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\audio\\narracao-raw.wav": "5e21c035c7e334387774d591e8723cbc8e1c1b1a6cc3bd57f8c2aa82a253b1d9",
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\outro.json": "3ccbc62e90d04cad50ce1012fe271259996c6b02ff723a9032b6929a7676089a"
+      },
+      "log": "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\logs\\timeline-5d2ed4dbf9.log",
+      "elapsed_seconds": 1.313,
+      "finished_at": "2026-11-08T05:48:52.655882+00:00"
+    },
+    "events": {
+      "status": "passed",
+      "fingerprint": "5afbed79a11b7aeff2d81ac71260f4bbc3ececc6a67e4b28034c35b6873bfbfc",
+      "started_at": "2026-11-08T05:48:52.861491+00:00",
+      "command": [
+        "C:\\Users\\Rodri\\AppData\\Local\\JetBrains\\IntelliJIdea2026.1\\acp-agents\\.runtimes\\node\\24.13.0\\bin\\node.exe",
+        "G:\\lemo-opuscar\\lemo-opuscar/core/render/events.mjs",
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse",
+        "--size",
+        "1080x1920"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\events.json": "08569f7edf6bd0e0ab58a7d408f37923ead1a2436bf74fb871330e8be9e2d422"
+      },
+      "log": "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\logs\\events-2e2b2d40a4.log",
+      "elapsed_seconds": 1.234,
+      "finished_at": "2026-11-08T05:48:54.123665+00:00"
+    },
+    "audio": {
+      "status": "passed",
+      "fingerprint": "a08590549bbaf54ebdc3117227e683d8e4f1a2f727e1ebba1bc5ae15e850f0ec",
+      "started_at": "2026-11-08T05:50:29.690253+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "tools/make_audio.py"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\audio\\narracao.wav": "6c0dd4eb05d9dd26cfd7e1f53916310f53ac3ab3cc051f7dda89c28b1e399154",
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\audio\\musica.wav": "454292227b4c0f8e8883e608ff13e0b212baad783340e4a035209071a95659fb",
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\audio\\efeitos.wav": "c80ccb4d295c92162b707ad6fd50a5745558d4bf96d7c38f3ba08332f97e7ce6",
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\audio\\ambiencia.wav": "d8312dcc177401455627321358ae22af126a78fe72e98187fb8129eddc96ab5c",
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\audio\\mix.wav": "f7226bcba8b0446d8cb86942f942240c391388d0cae59d51dc0d6967318ba53e"
+      },
+      "log": "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\logs\\audio-ab5fb1f4c8.log",
+      "elapsed_seconds": 10.515,
+      "finished_at": "2026-11-08T05:50:40.304768+00:00"
+    },
+    "subtitles": {
+      "status": "passed",
+      "fingerprint": "b76dc97d7fe07f432b6a25d158c04ce450561ed8d0fd48364f0fd2cf55c4ddf5",
+      "started_at": "2026-11-08T05:48:54.253682+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/tecnico.py",
+        "subtitles",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\campo-magnetico-desaparecesse.srt": "2de8f774b00db9378ade6afa67b33e175cb7808fc28f1cf292dd5aef60542046"
+      },
+      "log": "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\logs\\subtitles-59efafec1f.log",
+      "elapsed_seconds": 0.172,
+      "finished_at": "2026-11-08T05:48:54.516431+00:00"
+    },
+    "readcheck": {
+      "status": "passed",
+      "fingerprint": "925ed4b9fe2a215ae8b9824f6477ac2a6c65b8012a5ff9f7e6a52019fc7410dd",
+      "started_at": "2026-11-08T05:48:54.789489+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/tecnico.py",
+        "readcheck",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\validation\\readcheck.json": "e6e46119a6e82af89202dd37f20c94b4357676346425adaf92491a1908244b63"
+      },
+      "log": "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\logs\\readcheck-24605fe5d7.log",
+      "elapsed_seconds": 19.343,
+      "finished_at": "2026-11-08T05:49:14.121084+00:00"
+    },
+    "proof": {
+      "status": "passed",
+      "fingerprint": "8074f93894db06910e671a5d469c950dc416a714920e7e745c06019ef1e6dfe0",
+      "started_at": "2026-11-08T05:49:14.413479+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "tools/proof.py"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\style-proof.jpg": "c589dbdde939d93cc30988d21570bb327ab419d303de744529bb77ac610d184e",
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\contact-sheet.jpg": "1abcf85855a272059cd0b67c87674ba0b71e12c3f4239dd56efe819cc94e1bcc",
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\comparacao.jpg": "50752f7456311521e16531a5000d63ba30ccc1621ff733426b5d5bcf6f1b94da"
+      },
+      "log": "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\logs\\proof-a474a1a444.log",
+      "elapsed_seconds": 8.093,
+      "finished_at": "2026-11-08T05:49:22.550769+00:00"
+    },
+    "visual-review": {
+      "status": "passed",
+      "fingerprint": "0fb3104095e58e74115f8ef7c0f7023107594e62e4d5bb68ab1c0fe3aba27348",
+      "outputs": {
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\validation\\visual-review.md": "f80011be317ee935d7f9421ac9a256a5c602faa658c5c3e1ab00a450f41b0bad"
+      },
+      "note": "Imagens inalteradas (mudanca apenas de audio e documentos); provas regeneradas e conferidas por hash/contagem; revisoes anteriores validas.",
+      "approved_at": "2026-11-08T05:49:34.238585+00:00"
+    },
+    "render": {
+      "status": "passed",
+      "fingerprint": "823dde944880387fc44afed4543321d89fcb5967146e4fd34bc9a151c1ef8f52",
+      "started_at": "2026-11-08T05:49:35.886778+00:00",
+      "command": [
+        "C:\\Users\\Rodri\\AppData\\Local\\JetBrains\\IntelliJIdea2026.1\\acp-agents\\.runtimes\\node\\24.13.0\\bin\\node.exe",
+        "G:\\lemo-opuscar\\lemo-opuscar/core/render/video.mjs",
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse",
+        "--fps",
+        "30",
+        "--workers",
+        "3",
+        "--size",
+        "1080x1920",
+        "--out",
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse/video-silent.mp4"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\video-silent.mp4": "2a80b3883842fb8a1229024a5bddd1aa0fed116b56387c4a43549b85d818e571"
+      },
+      "log": "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\logs\\render-77ea193a19.log",
+      "elapsed_seconds": 53.14,
+      "finished_at": "2026-11-08T05:50:29.098299+00:00"
+    },
+    "master": {
+      "status": "passed",
+      "fingerprint": "34c5578b77fa3103fed455162ae5bd1dee12f23702ea3a90b0b4007fc9ffa228",
+      "started_at": "2026-11-08T05:50:41.325180+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/tecnico.py",
+        "master",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\campo-magnetico-desaparecesse.mp4": "96386cf1f786b30aaceac7ecaca4db37a5c94c8ea759e9290722408c6fe8af2c",
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\audio\\mix-final-aac.wav": "485a3f439cc032ba5cdcec3702e7ddbe79b4778e59077c10ce5c3e0f2960bebb"
+      },
+      "log": "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\logs\\master-9aa5a06b2d.log",
+      "elapsed_seconds": 3.609,
+      "finished_at": "2026-11-08T05:50:44.971051+00:00"
+    },
+    "final-asr": {
+      "status": "passed",
+      "fingerprint": "c975858dd0c3b29bef1f41f6abdcdf8e11551b104fa86e0d2e6d7eb86f78115b",
+      "started_at": "2026-11-08T05:50:45.748562+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/tecnico.py",
+        "final-asr",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\validation\\full-transcriptions.json": "5c9e250928257e92682570f6ec0b6333785964405f9dd6ebe53255b2b64d42fe"
+      },
+      "log": "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\logs\\final-asr-5f5c808ffe.log",
+      "elapsed_seconds": 22.031,
+      "finished_at": "2026-11-08T05:51:07.856869+00:00"
+    },
+    "validate": {
+      "status": "passed",
+      "fingerprint": "10f904800a720ab5752f07b035fac49ae7d57779834cb634acc8ba5d1d4e7549",
+      "started_at": "2026-11-08T05:51:08.790009+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/tecnico.py",
+        "validate",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\validation\\technical-checks.json": "f7cf1fbf442a1177eeed142e5f2ad244e120b7cbb135c567a89fedeaa958551d",
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\poster.jpg": "d549366ba4b550c78b16d0f3d692408129c2daca4d386ace8824cdf8f2d09989",
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\VALIDATION.md": "0823c78fc1a8b87b3f6c5da3ee4f15f19d5e3c467a87ed862793cf11edea90ea",
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\validation\\extra-checks.json": "c12d812efd2e4882fcf76f23a6bb4039555634bb57680a4f9ed2af7c7eb24629"
+      },
+      "log": "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\logs\\validate-a513f4d496.log",
+      "elapsed_seconds": 29.469,
+      "finished_at": "2026-11-08T05:51:38.313122+00:00"
+    },
+    "deliver": {
+      "status": "passed",
+      "fingerprint": "1483e9994f9da7459461e221cdcf2c2eaa3384ffefdd25684f08589f8cf41b11",
+      "outputs": {
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\validation\\final-review.md": "2b46f4eeef845bf1dd5495d2a68370a8e0e089cf33d6ef17e1933f2bcee2eab9",
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\VALIDATION.md": "0823c78fc1a8b87b3f6c5da3ee4f15f19d5e3c467a87ed862793cf11edea90ea",
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\REBUILD.md": "91e5ea316aa4a9518b7e2cd13fb48182a6537679595944a154681b9e14181776",
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\CREDITS": "82261c30404fe5441f39a83a0ace4fc955658c4baa8cf211fb00a70e05f2243f"
+      },
+      "note": "Versao sem musica de fundo remasterizada e revalidada (oficial 34/34 e complementares); ressalvas em validation/final-review.md.",
+      "approved_at": "2026-11-08T05:51:47.803729+00:00"
+    },
+    "thumbnail": {
+      "status": "passed",
+      "fingerprint": "30844bb572f785573c57418635ea79517b94599c773e7c9fa72f56da6c328d15",
+      "started_at": "2026-11-12T01:00:41.981062+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "tools/thumbnail.py",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\thumbnail.jpg": "f0abd16fb9c0cde40cb0f90cd6fd32c2b297f77676f33ea5f681be45871be755",
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\stills\\thumbnail-source.jpg": "92e8abd074d9b4f662d6641c43951736d6a265d845a099b9a7f6a056fcb6e7c2",
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\validation\\thumbnail-layout.json": "a17b56d5d5ff938dae667ff9b557bfaa966bc555a3f0217da1a44a3ee26bf8ee",
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\validation\\thumbnail-report.json": "fcf3f8e1ee027915c707a9defa2d7bf12ffa21b12ecfb7b3256b45b229063481",
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\validation\\thumbnail-previews\\1x1.jpg": "584d41662de7bb371c2c43d64b5779e4af8b9ce75257473222b4459049b25393",
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\validation\\thumbnail-previews\\2x3.jpg": "e97e9b1c3eee83c1045c1d8d8effce67ba1d92e6507a7baf6b4e82c1d10010bc",
+        "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\validation\\thumbnail-previews\\3x4.jpg": "8f0582630d07f3ff023ef13633a68431f9783df3853948898af8963d26a12d04"
+      },
+      "log": "G:\\ese-producao\\episodios\\campo-magnetico-desaparecesse\\logs\\thumbnail-04ed562f96.log",
+      "elapsed_seconds": 3.25,
+      "finished_at": "2026-11-12T01:00:45.260231+00:00"
+    }
+  },
+  "updated_at": "2026-11-12T01:00:45.260231+00:00"
+}

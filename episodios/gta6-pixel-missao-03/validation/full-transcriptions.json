@@ -1,0 +1,1097 @@
+{
+  "voice": {
+    "text": "Depois do farol, outra previsão, o trem sete explode à meia-noite. Beto pega a moto e dispara rumo aos trilhos. O trem cruza as fábricas. Ele precisa alcançar o vagão. Beto salta a bordo. A moto fica para trás. Projeto Oráculo. Servidores com previsões sobre milhares de pessoas. Humberto Aragão. Seu nome. Todas as missões foram registradas. Previsão 3. Beto será eliminado na próxima missão. Alguém observa cada passo. E se alguém já soubesse como sua história termina? Inscreva-se no e se descubra mais cenários incríveis.",
+    "segments": [
+      {
+        "t0": 0.0,
+        "t1": 4.58,
+        "text": " Depois do farol, outra previsão, o trem sete explode à meia-noite.",
+        "words": [
+          {
+            "w": " Depois",
+            "t0": 0.0,
+            "t1": 0.68
+          },
+          {
+            "w": " do",
+            "t0": 0.68,
+            "t1": 0.88
+          },
+          {
+            "w": " farol,",
+            "t0": 0.88,
+            "t1": 1.24
+          },
+          {
+            "w": " outra",
+            "t0": 1.54,
+            "t1": 1.8
+          },
+          {
+            "w": " previsão,",
+            "t0": 1.8,
+            "t1": 2.32
+          },
+          {
+            "w": " o",
+            "t0": 2.72,
+            "t1": 2.82
+          },
+          {
+            "w": " trem",
+            "t0": 2.82,
+            "t1": 2.98
+          },
+          {
+            "w": " sete",
+            "t0": 2.98,
+            "t1": 3.72
+          },
+          {
+            "w": " explode",
+            "t0": 3.72,
+            "t1": 3.76
+          },
+          {
+            "w": " à",
+            "t0": 3.76,
+            "t1": 3.98
+          },
+          {
+            "w": " meia",
+            "t0": 3.98,
+            "t1": 4.18
+          },
+          {
+            "w": "-noite.",
+            "t0": 4.18,
+            "t1": 4.58
+          }
+        ]
+      },
+      {
+        "t0": 8.08,
+        "t1": 10.68,
+        "text": " Beto pega a moto e dispara rumo aos trilhos.",
+        "words": [
+          {
+            "w": " Beto",
+            "t0": 8.08,
+            "t1": 8.68
+          },
+          {
+            "w": " pega",
+            "t0": 8.68,
+            "t1": 8.88
+          },
+          {
+            "w": " a",
+            "t0": 8.88,
+            "t1": 9.1
+          },
+          {
+            "w": " moto",
+            "t0": 9.1,
+            "t1": 9.3
+          },
+          {
+            "w": " e",
+            "t0": 9.3,
+            "t1": 9.48
+          },
+          {
+            "w": " dispara",
+            "t0": 9.48,
+            "t1": 9.78
+          },
+          {
+            "w": " rumo",
+            "t0": 9.78,
+            "t1": 10.08
+          },
+          {
+            "w": " aos",
+            "t0": 10.08,
+            "t1": 10.2
+          },
+          {
+            "w": " trilhos.",
+            "t0": 10.2,
+            "t1": 10.68
+          }
+        ]
+      },
+      {
+        "t0": 13.84,
+        "t1": 18.34,
+        "text": " O trem cruza as fábricas. Ele precisa alcançar o vagão.",
+        "words": [
+          {
+            "w": " O",
+            "t0": 13.84,
+            "t1": 14.44
+          },
+          {
+            "w": " trem",
+            "t0": 14.44,
+            "t1": 14.66
+          },
+          {
+            "w": " cruza",
+            "t0": 14.66,
+            "t1": 15.12
+          },
+          {
+            "w": " as",
+            "t0": 15.12,
+            "t1": 15.3
+          },
+          {
+            "w": " fábricas.",
+            "t0": 15.3,
+            "t1": 15.78
+          },
+          {
+            "w": " Ele",
+            "t0": 16.72,
+            "t1": 16.94
+          },
+          {
+            "w": " precisa",
+            "t0": 16.94,
+            "t1": 17.32
+          },
+          {
+            "w": " alcançar",
+            "t0": 17.32,
+            "t1": 17.9
+          },
+          {
+            "w": " o",
+            "t0": 17.9,
+            "t1": 18.06
+          },
+          {
+            "w": " vagão.",
+            "t0": 18.06,
+            "t1": 18.34
+          }
+        ]
+      },
+      {
+        "t0": 21.12,
+        "t1": 24.7,
+        "text": " Beto salta a bordo. A moto fica para trás.",
+        "words": [
+          {
+            "w": " Beto",
+            "t0": 21.12,
+            "t1": 21.72
+          },
+          {
+            "w": " salta",
+            "t0": 21.72,
+            "t1": 22.08
+          },
+          {
+            "w": " a",
+            "t0": 22.08,
+            "t1": 22.18
+          },
+          {
+            "w": " bordo.",
+            "t0": 22.18,
+            "t1": 22.46
+          },
+          {
+            "w": " A",
+            "t0": 23.36,
+            "t1": 23.54
+          },
+          {
+            "w": " moto",
+            "t0": 23.54,
+            "t1": 23.82
+          },
+          {
+            "w": " fica",
+            "t0": 23.82,
+            "t1": 24.16
+          },
+          {
+            "w": " para",
+            "t0": 24.16,
+            "t1": 24.38
+          },
+          {
+            "w": " trás.",
+            "t0": 24.38,
+            "t1": 24.7
+          }
+        ]
+      },
+      {
+        "t0": 28.02,
+        "t1": 32.94,
+        "text": " Projeto Oráculo. Servidores com previsões sobre milhares de pessoas.",
+        "words": [
+          {
+            "w": " Projeto",
+            "t0": 28.02,
+            "t1": 28.86
+          },
+          {
+            "w": " Oráculo.",
+            "t0": 28.86,
+            "t1": 29.26
+          },
+          {
+            "w": " Servidores",
+            "t0": 30.0,
+            "t1": 30.84
+          },
+          {
+            "w": " com",
+            "t0": 30.84,
+            "t1": 31.12
+          },
+          {
+            "w": " previsões",
+            "t0": 31.12,
+            "t1": 31.66
+          },
+          {
+            "w": " sobre",
+            "t0": 31.66,
+            "t1": 31.9
+          },
+          {
+            "w": " milhares",
+            "t0": 31.9,
+            "t1": 32.42
+          },
+          {
+            "w": " de",
+            "t0": 32.42,
+            "t1": 32.52
+          },
+          {
+            "w": " pessoas.",
+            "t0": 32.52,
+            "t1": 32.94
+          }
+        ]
+      },
+      {
+        "t0": 36.06,
+        "t1": 41.62,
+        "text": " Humberto Aragão. Seu nome. Todas as missões foram registradas.",
+        "words": [
+          {
+            "w": " Humberto",
+            "t0": 36.06,
+            "t1": 36.9
+          },
+          {
+            "w": " Aragão.",
+            "t0": 36.9,
+            "t1": 37.28
+          },
+          {
+            "w": " Seu",
+            "t0": 38.14,
+            "t1": 38.54
+          },
+          {
+            "w": " nome.",
+            "t0": 38.54,
+            "t1": 38.76
+          },
+          {
+            "w": " Todas",
+            "t0": 39.78,
+            "t1": 40.14
+          },
+          {
+            "w": " as",
+            "t0": 40.14,
+            "t1": 40.34
+          },
+          {
+            "w": " missões",
+            "t0": 40.34,
+            "t1": 40.72
+          },
+          {
+            "w": " foram",
+            "t0": 40.72,
+            "t1": 41.0
+          },
+          {
+            "w": " registradas.",
+            "t0": 41.0,
+            "t1": 41.62
+          }
+        ]
+      },
+      {
+        "t0": 43.06,
+        "t1": 46.54,
+        "text": " Previsão 3. Beto será eliminado na próxima missão.",
+        "words": [
+          {
+            "w": " Previsão",
+            "t0": 43.06,
+            "t1": 43.76
+          },
+          {
+            "w": " 3.",
+            "t0": 43.76,
+            "t1": 44.04
+          },
+          {
+            "w": " Beto",
+            "t0": 44.46,
+            "t1": 44.86
+          },
+          {
+            "w": " será",
+            "t0": 44.86,
+            "t1": 45.04
+          },
+          {
+            "w": " eliminado",
+            "t0": 45.04,
+            "t1": 45.58
+          },
+          {
+            "w": " na",
+            "t0": 45.58,
+            "t1": 45.72
+          },
+          {
+            "w": " próxima",
+            "t0": 45.72,
+            "t1": 46.08
+          },
+          {
+            "w": " missão.",
+            "t0": 46.08,
+            "t1": 46.54
+          }
+        ]
+      },
+      {
+        "t0": 51.92,
+        "t1": 57.1,
+        "text": " Alguém observa cada passo. E se alguém já soubesse como sua história termina?",
+        "words": [
+          {
+            "w": " Alguém",
+            "t0": 51.92,
+            "t1": 52.68
+          },
+          {
+            "w": " observa",
+            "t0": 52.68,
+            "t1": 53.28
+          },
+          {
+            "w": " cada",
+            "t0": 53.28,
+            "t1": 53.48
+          },
+          {
+            "w": " passo.",
+            "t0": 53.48,
+            "t1": 53.96
+          },
+          {
+            "w": " E",
+            "t0": 54.58,
+            "t1": 54.8
+          },
+          {
+            "w": " se",
+            "t0": 54.8,
+            "t1": 54.88
+          },
+          {
+            "w": " alguém",
+            "t0": 54.88,
+            "t1": 55.12
+          },
+          {
+            "w": " já",
+            "t0": 55.12,
+            "t1": 55.34
+          },
+          {
+            "w": " soubesse",
+            "t0": 55.34,
+            "t1": 55.88
+          },
+          {
+            "w": " como",
+            "t0": 55.88,
+            "t1": 56.06
+          },
+          {
+            "w": " sua",
+            "t0": 56.06,
+            "t1": 56.24
+          },
+          {
+            "w": " história",
+            "t0": 56.24,
+            "t1": 56.62
+          },
+          {
+            "w": " termina?",
+            "t0": 56.62,
+            "t1": 57.1
+          }
+        ]
+      },
+      {
+        "t0": 57.72,
+        "t1": 60.68,
+        "text": " Inscreva-se no e se descubra mais cenários incríveis.",
+        "words": [
+          {
+            "w": " Inscreva",
+            "t0": 57.72,
+            "t1": 58.3
+          },
+          {
+            "w": "-se",
+            "t0": 58.3,
+            "t1": 58.46
+          },
+          {
+            "w": " no",
+            "t0": 58.46,
+            "t1": 58.62
+          },
+          {
+            "w": " e",
+            "t0": 58.62,
+            "t1": 58.7
+          },
+          {
+            "w": " se",
+            "t0": 58.7,
+            "t1": 58.82
+          },
+          {
+            "w": " descubra",
+            "t0": 58.82,
+            "t1": 59.38
+          },
+          {
+            "w": " mais",
+            "t0": 59.38,
+            "t1": 59.64
+          },
+          {
+            "w": " cenários",
+            "t0": 59.64,
+            "t1": 60.06
+          },
+          {
+            "w": " incríveis.",
+            "t0": 60.06,
+            "t1": 60.68
+          }
+        ]
+      }
+    ],
+    "audio_sha256": "3341a2089c7c2a0df6fb16205cd112ea1cf65d1e74d5e214f00c0a5c45d46da9",
+    "settings": {
+      "model": "small",
+      "options": {
+        "language": "pt",
+        "beam_size": 5,
+        "word_timestamps": true,
+        "initial_prompt": "Português brasileiro. Beto, Humberto Aragão, Gaivota, trem sete, meia-noite, Projeto Oráculo, previsão três, milhares de pessoas, próxima missão, canal E Se."
+      },
+      "faster_whisper": "1.2.1",
+      "compute_type": "int8",
+      "ctranslate2": "4.8.5",
+      "adapter": "7e73b3d4b87f55873a588326934b6cd85dfad89d5a8638b00f7cc5fc3521b412"
+    },
+    "similarity": 0.9928909952606635
+  },
+  "mix": {
+    "text": "Depois do farol, outra previsão, o trem sete explode à meia-noite. Beto pega a moto e dispara rumo aos trilhos. O trem cruza as fábricas. Ele precisa alcançar o vagão. Beto salta a bordo. A moto fica para trás. Projeto Oráculo. Servidores com previsões sobre milhares de pessoas. Humberto Aragão. Seu nome. Todas as missões foram registradas. Previsão 3. Beto será eliminado na próxima missão. Alguém observa cada passo. E se alguém já soubesse como sua história termina? Inscreva-se no e se descubra mais cenários incríveis.",
+    "segments": [
+      {
+        "t0": 0.0,
+        "t1": 4.58,
+        "text": " Depois do farol, outra previsão, o trem sete explode à meia-noite.",
+        "words": [
+          {
+            "w": " Depois",
+            "t0": 0.0,
+            "t1": 0.66
+          },
+          {
+            "w": " do",
+            "t0": 0.66,
+            "t1": 0.88
+          },
+          {
+            "w": " farol,",
+            "t0": 0.88,
+            "t1": 1.24
+          },
+          {
+            "w": " outra",
+            "t0": 1.52,
+            "t1": 1.8
+          },
+          {
+            "w": " previsão,",
+            "t0": 1.8,
+            "t1": 2.3
+          },
+          {
+            "w": " o",
+            "t0": 2.7,
+            "t1": 2.82
+          },
+          {
+            "w": " trem",
+            "t0": 2.82,
+            "t1": 2.98
+          },
+          {
+            "w": " sete",
+            "t0": 2.98,
+            "t1": 3.74
+          },
+          {
+            "w": " explode",
+            "t0": 3.74,
+            "t1": 3.76
+          },
+          {
+            "w": " à",
+            "t0": 3.76,
+            "t1": 3.98
+          },
+          {
+            "w": " meia",
+            "t0": 3.98,
+            "t1": 4.18
+          },
+          {
+            "w": "-noite.",
+            "t0": 4.18,
+            "t1": 4.58
+          }
+        ]
+      },
+      {
+        "t0": 8.06,
+        "t1": 10.66,
+        "text": " Beto pega a moto e dispara rumo aos trilhos.",
+        "words": [
+          {
+            "w": " Beto",
+            "t0": 8.06,
+            "t1": 8.68
+          },
+          {
+            "w": " pega",
+            "t0": 8.68,
+            "t1": 8.88
+          },
+          {
+            "w": " a",
+            "t0": 8.88,
+            "t1": 9.1
+          },
+          {
+            "w": " moto",
+            "t0": 9.1,
+            "t1": 9.3
+          },
+          {
+            "w": " e",
+            "t0": 9.3,
+            "t1": 9.48
+          },
+          {
+            "w": " dispara",
+            "t0": 9.48,
+            "t1": 9.8
+          },
+          {
+            "w": " rumo",
+            "t0": 9.8,
+            "t1": 10.08
+          },
+          {
+            "w": " aos",
+            "t0": 10.08,
+            "t1": 10.22
+          },
+          {
+            "w": " trilhos.",
+            "t0": 10.22,
+            "t1": 10.66
+          }
+        ]
+      },
+      {
+        "t0": 13.82,
+        "t1": 15.78,
+        "text": " O trem cruza as fábricas.",
+        "words": [
+          {
+            "w": " O",
+            "t0": 13.82,
+            "t1": 14.44
+          },
+          {
+            "w": " trem",
+            "t0": 14.44,
+            "t1": 14.66
+          },
+          {
+            "w": " cruza",
+            "t0": 14.66,
+            "t1": 15.12
+          },
+          {
+            "w": " as",
+            "t0": 15.12,
+            "t1": 15.28
+          },
+          {
+            "w": " fábricas.",
+            "t0": 15.28,
+            "t1": 15.78
+          }
+        ]
+      },
+      {
+        "t0": 16.7,
+        "t1": 18.34,
+        "text": " Ele precisa alcançar o vagão.",
+        "words": [
+          {
+            "w": " Ele",
+            "t0": 16.7,
+            "t1": 16.94
+          },
+          {
+            "w": " precisa",
+            "t0": 16.94,
+            "t1": 17.32
+          },
+          {
+            "w": " alcançar",
+            "t0": 17.32,
+            "t1": 17.9
+          },
+          {
+            "w": " o",
+            "t0": 17.9,
+            "t1": 18.06
+          },
+          {
+            "w": " vagão.",
+            "t0": 18.06,
+            "t1": 18.34
+          }
+        ]
+      },
+      {
+        "t0": 21.1,
+        "t1": 22.46,
+        "text": " Beto salta a bordo.",
+        "words": [
+          {
+            "w": " Beto",
+            "t0": 21.1,
+            "t1": 21.72
+          },
+          {
+            "w": " salta",
+            "t0": 21.72,
+            "t1": 22.08
+          },
+          {
+            "w": " a",
+            "t0": 22.08,
+            "t1": 22.2
+          },
+          {
+            "w": " bordo.",
+            "t0": 22.2,
+            "t1": 22.46
+          }
+        ]
+      },
+      {
+        "t0": 23.32,
+        "t1": 24.7,
+        "text": " A moto fica para trás.",
+        "words": [
+          {
+            "w": " A",
+            "t0": 23.32,
+            "t1": 23.54
+          },
+          {
+            "w": " moto",
+            "t0": 23.54,
+            "t1": 23.84
+          },
+          {
+            "w": " fica",
+            "t0": 23.84,
+            "t1": 24.16
+          },
+          {
+            "w": " para",
+            "t0": 24.16,
+            "t1": 24.38
+          },
+          {
+            "w": " trás.",
+            "t0": 24.38,
+            "t1": 24.7
+          }
+        ]
+      },
+      {
+        "t0": 27.979999999999997,
+        "t1": 29.24,
+        "text": " Projeto Oráculo.",
+        "words": [
+          {
+            "w": " Projeto",
+            "t0": 27.979999999999997,
+            "t1": 28.86
+          },
+          {
+            "w": " Oráculo.",
+            "t0": 28.86,
+            "t1": 29.24
+          }
+        ]
+      },
+      {
+        "t0": 29.96,
+        "t1": 32.94,
+        "text": " Servidores com previsões sobre milhares de pessoas.",
+        "words": [
+          {
+            "w": " Servidores",
+            "t0": 29.96,
+            "t1": 30.84
+          },
+          {
+            "w": " com",
+            "t0": 30.84,
+            "t1": 31.12
+          },
+          {
+            "w": " previsões",
+            "t0": 31.12,
+            "t1": 31.64
+          },
+          {
+            "w": " sobre",
+            "t0": 31.64,
+            "t1": 31.9
+          },
+          {
+            "w": " milhares",
+            "t0": 31.9,
+            "t1": 32.42
+          },
+          {
+            "w": " de",
+            "t0": 32.42,
+            "t1": 32.52
+          },
+          {
+            "w": " pessoas.",
+            "t0": 32.52,
+            "t1": 32.94
+          }
+        ]
+      },
+      {
+        "t0": 36.02,
+        "t1": 37.28,
+        "text": " Humberto Aragão.",
+        "words": [
+          {
+            "w": " Humberto",
+            "t0": 36.02,
+            "t1": 36.9
+          },
+          {
+            "w": " Aragão.",
+            "t0": 36.9,
+            "t1": 37.28
+          }
+        ]
+      },
+      {
+        "t0": 37.9,
+        "t1": 38.76,
+        "text": " Seu nome.",
+        "words": [
+          {
+            "w": " Seu",
+            "t0": 37.9,
+            "t1": 38.54
+          },
+          {
+            "w": " nome.",
+            "t0": 38.54,
+            "t1": 38.76
+          }
+        ]
+      },
+      {
+        "t0": 39.74,
+        "t1": 41.62,
+        "text": " Todas as missões foram registradas.",
+        "words": [
+          {
+            "w": " Todas",
+            "t0": 39.74,
+            "t1": 40.14
+          },
+          {
+            "w": " as",
+            "t0": 40.14,
+            "t1": 40.34
+          },
+          {
+            "w": " missões",
+            "t0": 40.34,
+            "t1": 40.72
+          },
+          {
+            "w": " foram",
+            "t0": 40.72,
+            "t1": 41.0
+          },
+          {
+            "w": " registradas.",
+            "t0": 41.0,
+            "t1": 41.62
+          }
+        ]
+      },
+      {
+        "t0": 43.0,
+        "t1": 44.06,
+        "text": " Previsão 3.",
+        "words": [
+          {
+            "w": " Previsão",
+            "t0": 43.0,
+            "t1": 43.76
+          },
+          {
+            "w": " 3.",
+            "t0": 43.76,
+            "t1": 44.06
+          }
+        ]
+      },
+      {
+        "t0": 44.48,
+        "t1": 46.54,
+        "text": " Beto será eliminado na próxima missão.",
+        "words": [
+          {
+            "w": " Beto",
+            "t0": 44.48,
+            "t1": 44.84
+          },
+          {
+            "w": " será",
+            "t0": 44.84,
+            "t1": 45.04
+          },
+          {
+            "w": " eliminado",
+            "t0": 45.04,
+            "t1": 45.58
+          },
+          {
+            "w": " na",
+            "t0": 45.58,
+            "t1": 45.72
+          },
+          {
+            "w": " próxima",
+            "t0": 45.72,
+            "t1": 46.08
+          },
+          {
+            "w": " missão.",
+            "t0": 46.08,
+            "t1": 46.54
+          }
+        ]
+      },
+      {
+        "t0": 51.78,
+        "t1": 53.92,
+        "text": " Alguém observa cada passo.",
+        "words": [
+          {
+            "w": " Alguém",
+            "t0": 51.78,
+            "t1": 52.66
+          },
+          {
+            "w": " observa",
+            "t0": 52.66,
+            "t1": 53.28
+          },
+          {
+            "w": " cada",
+            "t0": 53.28,
+            "t1": 53.5
+          },
+          {
+            "w": " passo.",
+            "t0": 53.5,
+            "t1": 53.92
+          }
+        ]
+      },
+      {
+        "t0": 53.92,
+        "t1": 57.1,
+        "text": " E se alguém já soubesse como sua história termina?",
+        "words": [
+          {
+            "w": " E",
+            "t0": 53.92,
+            "t1": 54.74
+          },
+          {
+            "w": " se",
+            "t0": 54.74,
+            "t1": 54.88
+          },
+          {
+            "w": " alguém",
+            "t0": 54.88,
+            "t1": 55.14
+          },
+          {
+            "w": " já",
+            "t0": 55.14,
+            "t1": 55.34
+          },
+          {
+            "w": " soubesse",
+            "t0": 55.34,
+            "t1": 55.88
+          },
+          {
+            "w": " como",
+            "t0": 55.88,
+            "t1": 56.06
+          },
+          {
+            "w": " sua",
+            "t0": 56.06,
+            "t1": 56.24
+          },
+          {
+            "w": " história",
+            "t0": 56.24,
+            "t1": 56.62
+          },
+          {
+            "w": " termina?",
+            "t0": 56.62,
+            "t1": 57.1
+          }
+        ]
+      },
+      {
+        "t0": 57.72,
+        "t1": 60.68,
+        "text": " Inscreva-se no e se descubra mais cenários incríveis.",
+        "words": [
+          {
+            "w": " Inscreva",
+            "t0": 57.72,
+            "t1": 58.32
+          },
+          {
+            "w": "-se",
+            "t0": 58.32,
+            "t1": 58.46
+          },
+          {
+            "w": " no",
+            "t0": 58.46,
+            "t1": 58.62
+          },
+          {
+            "w": " e",
+            "t0": 58.62,
+            "t1": 58.68
+          },
+          {
+            "w": " se",
+            "t0": 58.68,
+            "t1": 58.82
+          },
+          {
+            "w": " descubra",
+            "t0": 58.82,
+            "t1": 59.38
+          },
+          {
+            "w": " mais",
+            "t0": 59.38,
+            "t1": 59.64
+          },
+          {
+            "w": " cenários",
+            "t0": 59.64,
+            "t1": 60.08
+          },
+          {
+            "w": " incríveis.",
+            "t0": 60.08,
+            "t1": 60.68
+          }
+        ]
+      }
+    ],
+    "audio_sha256": "98842992ca52b51205e6edd8ea2209bb4b3b1d1d5638e3eb658abf96ee6e8b5b",
+    "settings": {
+      "model": "small",
+      "options": {
+        "language": "pt",
+        "beam_size": 5,
+        "word_timestamps": true,
+        "initial_prompt": "Português brasileiro. Beto, Humberto Aragão, Gaivota, trem sete, meia-noite, Projeto Oráculo, previsão três, milhares de pessoas, próxima missão, canal E Se."
+      },
+      "faster_whisper": "1.2.1",
+      "compute_type": "int8",
+      "ctranslate2": "4.8.5",
+      "adapter": "7e73b3d4b87f55873a588326934b6cd85dfad89d5a8638b00f7cc5fc3521b412"
+    },
+    "similarity": 0.9928909952606635
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "action": "validate",
+  "official_exit_code": 0,
+  "official_failed_checks": [],
+  "authorized_failure": "duração dentro do padrão do canal (60–70 s)",
+  "evidence": "90.000 s",
+  "authority": "Pedido expresso do usuário: episódio especial de 90 segundos, sem alterar padrões globais.",
+  "note": "Verificador oficial executado sem modificação. O check de duração permanece reprovado no relatório oficial."
+}

@@ -1,0 +1,49 @@
+{
+  "size": [
+    1080,
+    1920
+  ],
+  "safe": {
+    "left": 58,
+    "right": 1022,
+    "top": 250,
+    "bottom": 1440,
+    "railX": 960,
+    "railFromY": 900
+  },
+  "elements": [
+    {
+      "element": "logo",
+      "box": [
+        170,
+        282,
+        910,
+        1022
+      ],
+      "ok": true,
+      "problems": []
+    },
+    {
+      "element": "button",
+      "box": [
+        190,
+        1172,
+        790,
+        1308
+      ],
+      "ok": true,
+      "problems": []
+    },
+    {
+      "element": "bell",
+      "box": [
+        794,
+        1166,
+        942,
+        1314
+      ],
+      "ok": true,
+      "problems": []
+    }
+  ]
+}

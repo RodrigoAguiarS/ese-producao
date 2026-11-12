@@ -1,0 +1,6 @@
+{
+  "ok": true,
+  "tool": "core/render/readcheck.mjs",
+  "stdout": "OK  titulo             at 0.80s   12 chars  need 2.30s  got 3.32s  \"A ÚLTIMA CHAMA\"\nOK  capitulo           at 0.80s   10 chars  need 2.17s  got 3.32s  \"CAPÍTULO 10\"\nOK  menu               at 4.80s   17 chars  need 2.63s  got 2.80s  \"REACENDER LIBERTAR\"\nOK  itens              at 35.92s   45 chars  need 4.50s  got 9.84s  \"ITENS REGISTRO RASGADO E\"\nOK  boss1              at 59.72s   18 chars  need 2.70s  got 3.20s  \"ARAUTO RUBRO HP ?????\"\nOK  m1                 at 66.20s   10 chars  need 2.17s  got 2.68s  \"REPELIDOS!\"\nOK  m2                 at 69.80s   15 chars  need 2.50s  got 2.80s  \"FENDAS COBERTAS!\"\nOK  m3                 at 73.20s   12 chars  need 2.30s  got 2.40s  \"SOMBRA PRESA!\"\nOK  m4                 at 76.20s   14 chars  need 2.43s  got 2.56s  \"CAMINHO ABERTO!\"\nOK  aurin1             at 93.76s   15 chars  need 2.50s  got 3.00s  \"Mil anos sozinha.\"\nOK  boss2              at 102.60s   21 chars  need 2.90s  got 3.00s  \"REFLEXO DE AURIN HP ????\"\nOK  aurin2             at 105.24s   14 chars  need 2.43s  got 2.64s  \"Obrigada, Kael.\"\nOK  ese-outro-pergunta at 112.96s   40 chars  need 4.17s  got 4.36s  \"E você, deixaria alguém \"\n",
+  "stderr": ""
+}

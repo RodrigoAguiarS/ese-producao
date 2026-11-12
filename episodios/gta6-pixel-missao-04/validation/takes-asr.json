@@ -1,0 +1,142 @@
+[
+  {
+    "id": "s01",
+    "expected": "Beto relê a previsão: alvo será eliminado. Só resta um aliado.",
+    "heard": "Beto relei a previsão, alvo será eliminado, só resta um aliado.",
+    "similarity": 0.98989898989899,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "187948b15bf4ac49f5b8e72660f1427d96fe4520315d7e8d74fc2359324a1607"
+  },
+  {
+    "id": "s02",
+    "expected": "Zeca oferece uma saída.",
+    "heard": "Zeca oferece uma saída.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "96ca697c01d340b244dc96147cc76a1cde12de191a1de38e22a92afcb5e02897"
+  },
+  {
+    "id": "s02v",
+    "expected": "Conheço uma rota segura. Encontre-me no estacionamento.",
+    "heard": "Conheça uma rota segura, encontre-me no estacionamento.",
+    "similarity": 0.9782608695652174,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "b8e3febc16d56e06d3870e81c4b17b83e80a7a8062702f84712184d4694f9ea3"
+  },
+  {
+    "id": "s03",
+    "expected": "No subterrâneo, Zeca espera junto ao táxi. Então os portões se fecham.",
+    "heard": "No subterrâneo, Zeca espera junta ao táxi. Então os portões se fecham.",
+    "similarity": 0.9821428571428571,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "d34f1f0571404535567ec7c9c955f605b126e550567eaf286fc4acd6538026b3"
+  },
+  {
+    "id": "s04",
+    "expected": "Homens armados cercam Beto.",
+    "heard": "Homens armados cercam Beto.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "8f56196cd81278f10d788f3614234bfcce9d4c219bf9b3c93d69f0a9d4bed3ae"
+  },
+  {
+    "id": "s04v",
+    "expected": "Você nunca esteve no controle.",
+    "heard": "Você nunca esteve no controle.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "5cb813808fe90faaf50440efb1d2d3a9837506da55e320145d128e8179991bfd"
+  },
+  {
+    "id": "s04b",
+    "expected": "O Oráculo manipulou cada missão.",
+    "heard": "O Oráculo Manipulou Cada Missão.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "98073c0546b10815aef532274b8f8334b5f6588d4b73bd82497057b0f0a07d4a"
+  },
+  {
+    "id": "s05",
+    "expected": "Beto escapa e alcança o carro.",
+    "heard": "Beto escapa e alcança o carro.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "4cf1dec0c93ffebb56214f46047d4695cc71e947c29ae85412fa994e3073bb60"
+  },
+  {
+    "id": "s06",
+    "expected": "A perseguição toma as ruas.",
+    "heard": "A perseguição toma as ruas.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "1290830f99c48aa1dd73a58bb1d02b111b7c4c825245b921e5ccd04cd03e476f"
+  },
+  {
+    "id": "s07",
+    "expected": "No terminal roubado, o centro de controle do Oráculo.",
+    "heard": "No terminal roubado, o centro de controle do Oráculo.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "19ca18e5a46c3b94b1d4799ab04e9a86ea32c872d9b71527b75e4bb9c57eb1cb"
+  },
+  {
+    "id": "s08h",
+    "expected": "Sob a Torre Meridiana, o Oráculo espera.",
+    "heard": "Sob a Torre Meridiana, o Oráculo espera.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "4a1f4ac0c9d4548414ad91a08275f5b35ddc02dadb504ae4bf697d644eb63caf"
+  },
+  {
+    "id": "s08m",
+    "expected": "Você não pode vencer. O sistema já viu o final.",
+    "heard": "Você não pode vencer. O sistema já viu o final.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "ea2a8879ba801f507d271a87d926a95bc5bb4257fc11e31cecd48715c253ad82"
+  },
+  {
+    "id": "s08q",
+    "expected": "E se até a sua traição já estivesse prevista?",
+    "heard": "E se até a sua traição já estivesse prevista?",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "f058c178f39c32ad4c21fdc5def5c0826967e15b19e4d6f863dbe448d3e0034e"
+  },
+  {
+    "id": "s08c",
+    "expected": "Inscreva-se no E SE...? e descubra mais cenários incríveis!",
+    "heard": "Inscreva-se no isse e descubra mais cenários incríveis.",
+    "similarity": 0.967032967032967,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "7ab610fa606c03945a396390e5b386d09cbbbe463bbf538e3de36f4f65d5e642"
+  }
+]

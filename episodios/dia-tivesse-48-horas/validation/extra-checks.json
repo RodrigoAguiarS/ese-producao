@@ -1,0 +1,160 @@
+{
+  "mp4_sha256": "3f2694fa39b744b9bfd51143789ced25d674b634001b014bd120781cb1f6c1e5",
+  "checks": [
+    {
+      "name": "formato 1080×1920 30 fps H.264",
+      "ok": true,
+      "evidence": "1080x1920 30/1 h264"
+    },
+    {
+      "name": "duração 111 s (±0,1) dentro de 90–120 s",
+      "ok": true,
+      "evidence": "111.000"
+    },
+    {
+      "name": "dez cenas contíguas na grade de 0,5 s",
+      "ok": true,
+      "evidence": "[0.0, 8.0, 16.0, 29.5, 41.0, 52.5, 63.0, 69.5, 79.5, 92.0]"
+    },
+    {
+      "name": "vinheta nos últimos 3 s, dentro da cena 10",
+      "ok": true,
+      "evidence": "{'enabled': True, 'duration': 3, 't0': 108.0, 'question': '24 horas de sol, 24 de noite... você se adaptaria?'}"
+    },
+    {
+      "name": "stem narracao: 48 kHz, 111 s, finito, sem clipping",
+      "ok": true,
+      "evidence": "pico 0.878"
+    },
+    {
+      "name": "stem musica: 48 kHz, 111 s, finito, sem clipping",
+      "ok": true,
+      "evidence": "pico 0.097"
+    },
+    {
+      "name": "stem efeitos: 48 kHz, 111 s, finito, sem clipping",
+      "ok": true,
+      "evidence": "pico 0.448"
+    },
+    {
+      "name": "stem ambiencia: 48 kHz, 111 s, finito, sem clipping",
+      "ok": true,
+      "evidence": "pico 0.091"
+    },
+    {
+      "name": "stem mix: 48 kHz, 111 s, finito, sem clipping",
+      "ok": true,
+      "evidence": "pico 0.849"
+    },
+    {
+      "name": "silêncio real na chegada do tempo real e quase-silêncio antes da assinatura",
+      "ok": true,
+      "evidence": "79.4-80.3: 0.0; 107.8-108.3: 0.059"
+    },
+    {
+      "name": "legendas sem sobreposição, ≥ 1,8 s e cobrindo a fala",
+      "ok": true,
+      "evidence": "20"
+    },
+    {
+      "name": "fala termina antes da assinatura (t0 + 0,25 s)",
+      "ok": true,
+      "evidence": "107.6"
+    },
+    {
+      "name": "pergunta da vinheta = última fala",
+      "ok": true,
+      "evidence": "24 horas de sol, 24 de noite... você se adaptaria?"
+    },
+    {
+      "name": "números da narração conferem com validation/fisica.json",
+      "ok": true,
+      "evidence": "['dias por ano ≈ 182', 'mês lunar < 15 dias', 'preamar a cada ~26 h', 'raio equatorial − polar 21 → ~5 km', 'Coriolis pela metade', '~5 bilhões de anos no ritmo atual']"
+    },
+    {
+      "name": "maré do código com período = metade do dia lunar de 48 h (fisica.json)",
+      "ok": true,
+      "evidence": "25.74351518596279"
+    },
+    {
+      "name": "relógio de sol da praça usa o mesmo modelo do Sol (sunDirAt)",
+      "ok": true,
+      "evidence": "plazaTexture → sunDirAt(hr)"
+    },
+    {
+      "name": "exagero declarado na tela (elipses) e premissa dita na voz",
+      "ok": true,
+      "evidence": "rótulo no gramado + S01B"
+    },
+    {
+      "name": "técnicas do estilo presentes no código",
+      "ok": true,
+      "evidence": "['faixa tilt-shift seguindo o sujeito projetado', 'gagueira de time-lapse 10 Hz com câmera lisa', 'speed drop ×3600 → ×1 (cena 9)', 'relógio com leitura de velocidade', 'sombras de nuvem (só sombra)', 'rastros de luz de longa exposição', 'títulos no mundo']"
+    },
+    {
+      "name": "sem mapas ou fronteiras (nenhum dado geográfico real no projeto)",
+      "ok": true,
+      "evidence": "assets sem dados geográficos"
+    },
+    {
+      "name": "tiras críticas geradas pela etapa proof",
+      "ok": true,
+      "evidence": "['abertura-speedup.jpg', 'aurora-pergunta-vinheta.jpg', 'janela-gesto.jpg', 'mare-por-do-sol.jpg', 'nuvens-sombra.jpg', 'rack-deserto-orla.jpg', 'rastros-noite.jpg', 'tape-stop-mergulho-drop.jpg', 'tinta-e-subida.jpg', 'transicao-s1-s2.jpg', 'transicao-s2-s3.jpg']"
+    },
+    {
+      "name": "provas atuais (hash das fontes igual ao índice da prova)",
+      "ok": true,
+      "evidence": "proof-index.json × fontes atuais"
+    },
+    {
+      "name": "determinismo: mesmo instante gera mesmo quadro",
+      "ok": true,
+      "evidence": "683eefd2577f / 683eefd2577f"
+    },
+    {
+      "name": "sem assinatura da biblioteca no projeto (busca do DIRECTOR §11)",
+      "ok": true,
+      "evidence": "nenhuma ocorrência"
+    },
+    {
+      "name": "thumbnail: JPEG no formato do vídeo",
+      "ok": true,
+      "evidence": "JPEG (1080, 1920) vs 1080x1920"
+    },
+    {
+      "name": "thumbnail: logo 15% da largura, margem 5%, canto inferior direito (layout)",
+      "ok": true,
+      "evidence": "{'x': 864, 'y': 1704, 'w': 162, 'h': 162}"
+    },
+    {
+      "name": "thumbnail: logo medido em pixels no lugar esperado (anel ciano, ±4 px)",
+      "ok": true,
+      "evidence": "esperado (877, 1720, 1008, 1850), medido (877, 1720, 1008, 1850)"
+    },
+    {
+      "name": "thumbnail: texto = \"E SE\" + título do episode.json (sem reescrever)",
+      "ok": true,
+      "evidence": "E SE O DIA TIVESSE 48 HORAS? / título: E se o dia tivesse 48 horas?"
+    },
+    {
+      "name": "thumbnail: título com margem ≥ 58 px e fora das faixas do Shorts (250–1440 px)",
+      "ok": true,
+      "evidence": "{'x': 64, 'y': 280, 'w': 952, 'h': 466}"
+    },
+    {
+      "name": "thumbnail: contraste do título reduzido a 270 px (p99 − p50 da luma ≥ 120)",
+      "ok": true,
+      "evidence": "182"
+    },
+    {
+      "name": "thumbnail: recompõe um momento do vídeo (cena 2, praça do relógio)",
+      "ok": true,
+      "evidence": "cena 2: cidade inteira com a praça do relógio de 48 h, fim de tarde (29:12)"
+    },
+    {
+      "name": "poster extraído do MP4 final (cidade inteira com o Sol de 24 h, 12,0 s)",
+      "ok": true,
+      "evidence": "426561"
+    }
+  ]
+}

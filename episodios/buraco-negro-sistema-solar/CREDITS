@@ -1,0 +1,25 @@
+E SE...? — E se um buraco negro atravessasse o Sistema Solar?
+
+Imagem
+- Todo o desenho (prancha, motor de tinta, integração N-corpos, lente gravitacional, cenas): código original deste episódio (src/*.js), Canvas 2D. Nenhuma imagem, textura ou vídeo de terceiros.
+- Letras à mão: Architects Daughter — SIL Open Font License 1.1 (fonts/OFL-architectsdaughter.txt). Cópia do arquivo já presente na biblioteca de estilos.
+- Campos técnicos e carimbo: B612 Regular e Bold — SIL Open Font License 1.1 (fonts/OFL-B612.txt). Cópia do arquivo já presente na biblioteca.
+- Logotipo E SE...? e vinheta de encerramento — material oficial do canal (core/branding/ese-outro; logotipo em assets/branding/logo-ese.png da biblioteca, somente leitura).
+- Vinheta: tipografia Barlow Condensed SemiBold — SIL OFL 1.1 (core/branding/ese-outro/fonts).
+
+Som
+- Voz: pt-BR-AntonioNeural (Microsoft Edge neural TTS, via edge-tts; serviço online usado na geração das tomadas). Conferida por faster-whisper (modelo small) na verificação por ASR.
+- Música, foley e ambiência: síntese própria em numpy/scipy (tools/make_audio.py); sem amostras. Assinatura sonora da vinheta: síntese própria do componente oficial (ese_outro_audio.py).
+
+Ciência (referências lidas e registradas em FACTS.md)
+- NASA Science, Black Holes: https://science.nasa.gov/universe/black-holes/ ; NASA Imagine the Universe, Black Hole FAQ.
+- Sahu et al. 2025, OGLE-2011-BLG-0462 (arXiv:2503.07820) e Sahu et al. 2022 (arXiv:2201.13296).
+- El-Badry et al. 2023, Gaia BH1 (arXiv:2209.06833).
+- Raymond et al. 2024, MNRAS 527, 6126 (arXiv:2311.12171); Brown & Rein 2022 (arXiv:2206.14240); Mamajek et al. 2015 (arXiv:1502.04655).
+- NASA Hubble, gravitational lenses; Wikipédia, Einstein radius e Schwarzschild radius (fórmulas, fonte secundária).
+
+Dados e mapas: nenhum mapa, dado geográfico ou fronteira.
+Ferramentas: Node + playwright-core + Chrome (core/render da biblioteca Lemo-Opuscar, somente leitura), ffmpeg, Python (numpy, scipy, soundfile, Pillow, edge-tts, faster-whisper).
+Responsabilidade: os materiais usados no vídeo são de responsabilidade do canal; todos os ativos de terceiros estão listados acima.
+
+Thumbnail (thumbnail.jpg, 2026-11-12): recomposição da cena 5 com recursos do próprio episódio: quadro real da página (index.html, src/, timeline.json; render(33.5) salvo em stills/thumb-base_33.5.jpg por {lib}/core/render/still.mjs), fontes Architects Daughter e B612 Bold (SIL OFL, fonts/), logotipo oficial {lib}/assets/branding/logo-ese.png (somente leitura, não alterado). Nenhuma imagem externa.

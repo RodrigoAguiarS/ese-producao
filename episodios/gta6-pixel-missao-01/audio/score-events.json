@@ -1,0 +1,1408 @@
+[
+  {
+    "t": 2.0,
+    "inst": "bass",
+    "midi": 45
+  },
+  {
+    "t": 2.25,
+    "inst": "bass",
+    "midi": 45
+  },
+  {
+    "t": 2.5,
+    "inst": "bass",
+    "midi": 57
+  },
+  {
+    "t": 2.75,
+    "inst": "bass",
+    "midi": 45
+  },
+  {
+    "t": 3.0,
+    "inst": "bass",
+    "midi": 52
+  },
+  {
+    "t": 3.25,
+    "inst": "bass",
+    "midi": 45
+  },
+  {
+    "t": 3.5,
+    "inst": "bass",
+    "midi": 57
+  },
+  {
+    "t": 3.75,
+    "inst": "bass",
+    "midi": 52
+  },
+  {
+    "t": 4.0,
+    "inst": "bass",
+    "midi": 41
+  },
+  {
+    "t": 4.25,
+    "inst": "bass",
+    "midi": 41
+  },
+  {
+    "t": 4.5,
+    "inst": "bass",
+    "midi": 53
+  },
+  {
+    "t": 4.75,
+    "inst": "bass",
+    "midi": 41
+  },
+  {
+    "t": 5.0,
+    "inst": "bass",
+    "midi": 48
+  },
+  {
+    "t": 5.25,
+    "inst": "bass",
+    "midi": 41
+  },
+  {
+    "t": 5.5,
+    "inst": "bass",
+    "midi": 53
+  },
+  {
+    "t": 5.75,
+    "inst": "bass",
+    "midi": 48
+  },
+  {
+    "t": 6.0,
+    "inst": "bass",
+    "midi": 43
+  },
+  {
+    "t": 6.25,
+    "inst": "bass",
+    "midi": 43
+  },
+  {
+    "t": 6.5,
+    "inst": "bass",
+    "midi": 55
+  },
+  {
+    "t": 6.75,
+    "inst": "bass",
+    "midi": 43
+  },
+  {
+    "t": 7.0,
+    "inst": "bass",
+    "midi": 50
+  },
+  {
+    "t": 7.25,
+    "inst": "bass",
+    "midi": 43
+  },
+  {
+    "t": 7.5,
+    "inst": "bass",
+    "midi": 55
+  },
+  {
+    "t": 7.75,
+    "inst": "bass",
+    "midi": 50
+  },
+  {
+    "t": 8.5,
+    "inst": "lead",
+    "midi": 69,
+    "dur": 0.47
+  },
+  {
+    "t": 9.0,
+    "inst": "lead",
+    "midi": 72,
+    "dur": 0.235
+  },
+  {
+    "t": 9.25,
+    "inst": "lead",
+    "midi": 76,
+    "dur": 0.235
+  },
+  {
+    "t": 9.5,
+    "inst": "lead",
+    "midi": 81,
+    "dur": 0.47
+  },
+  {
+    "t": 8.0,
+    "inst": "bass",
+    "midi": 45
+  },
+  {
+    "t": 8.25,
+    "inst": "bass",
+    "midi": 45
+  },
+  {
+    "t": 8.5,
+    "inst": "bass",
+    "midi": 57
+  },
+  {
+    "t": 8.75,
+    "inst": "bass",
+    "midi": 45
+  },
+  {
+    "t": 9.0,
+    "inst": "bass",
+    "midi": 52
+  },
+  {
+    "t": 9.25,
+    "inst": "bass",
+    "midi": 45
+  },
+  {
+    "t": 9.5,
+    "inst": "bass",
+    "midi": 57
+  },
+  {
+    "t": 9.75,
+    "inst": "bass",
+    "midi": 52
+  },
+  {
+    "t": 9.25,
+    "inst": "stab",
+    "chord": 4
+  },
+  {
+    "t": 9.75,
+    "inst": "stab",
+    "chord": 4
+  },
+  {
+    "t": 10.0,
+    "inst": "lead",
+    "midi": 79,
+    "dur": 0.235
+  },
+  {
+    "t": 10.25,
+    "inst": "lead",
+    "midi": 76,
+    "dur": 0.235
+  },
+  {
+    "t": 10.5,
+    "inst": "lead",
+    "midi": 72,
+    "dur": 0.47
+  },
+  {
+    "t": 11.0,
+    "inst": "lead",
+    "midi": 76,
+    "dur": 0.235
+  },
+  {
+    "t": 11.25,
+    "inst": "lead",
+    "midi": 79,
+    "dur": 0.235
+  },
+  {
+    "t": 11.5,
+    "inst": "lead",
+    "midi": 84,
+    "dur": 0.47
+  },
+  {
+    "t": 10.0,
+    "inst": "bass",
+    "midi": 45
+  },
+  {
+    "t": 10.25,
+    "inst": "bass",
+    "midi": 45
+  },
+  {
+    "t": 10.5,
+    "inst": "bass",
+    "midi": 57
+  },
+  {
+    "t": 10.75,
+    "inst": "bass",
+    "midi": 45
+  },
+  {
+    "t": 11.0,
+    "inst": "bass",
+    "midi": 52
+  },
+  {
+    "t": 11.25,
+    "inst": "bass",
+    "midi": 45
+  },
+  {
+    "t": 11.5,
+    "inst": "bass",
+    "midi": 57
+  },
+  {
+    "t": 11.75,
+    "inst": "bass",
+    "midi": 52
+  },
+  {
+    "t": 10.5,
+    "inst": "stab",
+    "chord": 5
+  },
+  {
+    "t": 11.25,
+    "inst": "stab",
+    "chord": 5
+  },
+  {
+    "t": 11.75,
+    "inst": "stab",
+    "chord": 5
+  },
+  {
+    "t": 12.0,
+    "inst": "lead",
+    "midi": 77,
+    "dur": 0.235
+  },
+  {
+    "t": 12.25,
+    "inst": "lead",
+    "midi": 72,
+    "dur": 0.235
+  },
+  {
+    "t": 12.5,
+    "inst": "lead",
+    "midi": 69,
+    "dur": 0.47
+  },
+  {
+    "t": 13.0,
+    "inst": "lead",
+    "midi": 72,
+    "dur": 0.235
+  },
+  {
+    "t": 13.25,
+    "inst": "lead",
+    "midi": 77,
+    "dur": 0.235
+  },
+  {
+    "t": 13.5,
+    "inst": "lead",
+    "midi": 81,
+    "dur": 0.47
+  },
+  {
+    "t": 12.0,
+    "inst": "bass",
+    "midi": 41
+  },
+  {
+    "t": 12.25,
+    "inst": "bass",
+    "midi": 41
+  },
+  {
+    "t": 12.5,
+    "inst": "bass",
+    "midi": 53
+  },
+  {
+    "t": 12.75,
+    "inst": "bass",
+    "midi": 41
+  },
+  {
+    "t": 13.0,
+    "inst": "bass",
+    "midi": 48
+  },
+  {
+    "t": 13.25,
+    "inst": "bass",
+    "midi": 41
+  },
+  {
+    "t": 13.5,
+    "inst": "bass",
+    "midi": 53
+  },
+  {
+    "t": 13.75,
+    "inst": "bass",
+    "midi": 48
+  },
+  {
+    "t": 12.5,
+    "inst": "stab",
+    "chord": 6
+  },
+  {
+    "t": 13.25,
+    "inst": "stab",
+    "chord": 6
+  },
+  {
+    "t": 13.75,
+    "inst": "stab",
+    "chord": 6
+  },
+  {
+    "t": 14.0,
+    "inst": "lead",
+    "midi": 68,
+    "dur": 0.47
+  },
+  {
+    "t": 14.0,
+    "inst": "bass",
+    "midi": 40
+  },
+  {
+    "t": 14.25,
+    "inst": "bass",
+    "midi": 40
+  },
+  {
+    "t": 14.5,
+    "inst": "bass",
+    "midi": 52
+  },
+  {
+    "t": 14.75,
+    "inst": "bass",
+    "midi": 40
+  },
+  {
+    "t": 15.0,
+    "inst": "bass",
+    "midi": 47
+  },
+  {
+    "t": 15.25,
+    "inst": "bass",
+    "midi": 40
+  },
+  {
+    "t": 15.5,
+    "inst": "bass",
+    "midi": 52
+  },
+  {
+    "t": 15.75,
+    "inst": "bass",
+    "midi": 47
+  },
+  {
+    "t": 16.0,
+    "inst": "bass",
+    "midi": 45
+  },
+  {
+    "t": 17.0,
+    "inst": "bass",
+    "midi": 52
+  },
+  {
+    "t": 18.0,
+    "inst": "bass",
+    "midi": 45
+  },
+  {
+    "t": 19.0,
+    "inst": "bass",
+    "midi": 52
+  },
+  {
+    "t": 21.5,
+    "inst": "lead",
+    "midi": 69,
+    "dur": 0.47
+  },
+  {
+    "t": 20.0,
+    "inst": "bass",
+    "midi": 41
+  },
+  {
+    "t": 21.0,
+    "inst": "bass",
+    "midi": 48
+  },
+  {
+    "t": 21.75,
+    "inst": "stab",
+    "chord": 2
+  },
+  {
+    "t": 22.0,
+    "inst": "lead",
+    "midi": 71,
+    "dur": 0.235
+  },
+  {
+    "t": 22.25,
+    "inst": "lead",
+    "midi": 74,
+    "dur": 0.235
+  },
+  {
+    "t": 22.5,
+    "inst": "lead",
+    "midi": 79,
+    "dur": 0.47
+  },
+  {
+    "t": 23.0,
+    "inst": "lead",
+    "midi": 77,
+    "dur": 0.235
+  },
+  {
+    "t": 23.25,
+    "inst": "lead",
+    "midi": 74,
+    "dur": 0.235
+  },
+  {
+    "t": 23.5,
+    "inst": "lead",
+    "midi": 71,
+    "dur": 0.47
+  },
+  {
+    "t": 22.0,
+    "inst": "bass",
+    "midi": 43
+  },
+  {
+    "t": 22.25,
+    "inst": "bass",
+    "midi": 43
+  },
+  {
+    "t": 22.5,
+    "inst": "bass",
+    "midi": 55
+  },
+  {
+    "t": 22.75,
+    "inst": "bass",
+    "midi": 43
+  },
+  {
+    "t": 23.0,
+    "inst": "bass",
+    "midi": 50
+  },
+  {
+    "t": 23.25,
+    "inst": "bass",
+    "midi": 43
+  },
+  {
+    "t": 23.5,
+    "inst": "bass",
+    "midi": 55
+  },
+  {
+    "t": 23.75,
+    "inst": "bass",
+    "midi": 50
+  },
+  {
+    "t": 22.5,
+    "inst": "stab",
+    "chord": 3
+  },
+  {
+    "t": 23.25,
+    "inst": "stab",
+    "chord": 3
+  },
+  {
+    "t": 23.75,
+    "inst": "stab",
+    "chord": 3
+  },
+  {
+    "t": 24.0,
+    "inst": "lead",
+    "midi": 76,
+    "dur": 0.235
+  },
+  {
+    "t": 24.25,
+    "inst": "lead",
+    "midi": 72,
+    "dur": 0.235
+  },
+  {
+    "t": 24.5,
+    "inst": "lead",
+    "midi": 69,
+    "dur": 0.47
+  },
+  {
+    "t": 25.0,
+    "inst": "lead",
+    "midi": 72,
+    "dur": 0.235
+  },
+  {
+    "t": 25.25,
+    "inst": "lead",
+    "midi": 76,
+    "dur": 0.235
+  },
+  {
+    "t": 25.5,
+    "inst": "lead",
+    "midi": 81,
+    "dur": 0.47
+  },
+  {
+    "t": 24.0,
+    "inst": "bass",
+    "midi": 45
+  },
+  {
+    "t": 24.25,
+    "inst": "bass",
+    "midi": 45
+  },
+  {
+    "t": 24.5,
+    "inst": "bass",
+    "midi": 57
+  },
+  {
+    "t": 24.75,
+    "inst": "bass",
+    "midi": 45
+  },
+  {
+    "t": 25.0,
+    "inst": "bass",
+    "midi": 52
+  },
+  {
+    "t": 25.25,
+    "inst": "bass",
+    "midi": 45
+  },
+  {
+    "t": 25.5,
+    "inst": "bass",
+    "midi": 57
+  },
+  {
+    "t": 25.75,
+    "inst": "bass",
+    "midi": 52
+  },
+  {
+    "t": 24.5,
+    "inst": "stab",
+    "chord": 4
+  },
+  {
+    "t": 25.25,
+    "inst": "stab",
+    "chord": 4
+  },
+  {
+    "t": 25.75,
+    "inst": "stab",
+    "chord": 4
+  },
+  {
+    "t": 26.0,
+    "inst": "lead",
+    "midi": 79,
+    "dur": 0.235
+  },
+  {
+    "t": 26.25,
+    "inst": "lead",
+    "midi": 76,
+    "dur": 0.235
+  },
+  {
+    "t": 26.5,
+    "inst": "lead",
+    "midi": 72,
+    "dur": 0.47
+  },
+  {
+    "t": 27.0,
+    "inst": "lead",
+    "midi": 76,
+    "dur": 0.235
+  },
+  {
+    "t": 27.25,
+    "inst": "lead",
+    "midi": 79,
+    "dur": 0.235
+  },
+  {
+    "t": 27.5,
+    "inst": "lead",
+    "midi": 84,
+    "dur": 0.47
+  },
+  {
+    "t": 26.0,
+    "inst": "bass",
+    "midi": 45
+  },
+  {
+    "t": 26.25,
+    "inst": "bass",
+    "midi": 45
+  },
+  {
+    "t": 26.5,
+    "inst": "bass",
+    "midi": 57
+  },
+  {
+    "t": 26.75,
+    "inst": "bass",
+    "midi": 45
+  },
+  {
+    "t": 27.0,
+    "inst": "bass",
+    "midi": 52
+  },
+  {
+    "t": 27.25,
+    "inst": "bass",
+    "midi": 45
+  },
+  {
+    "t": 27.5,
+    "inst": "bass",
+    "midi": 57
+  },
+  {
+    "t": 27.75,
+    "inst": "bass",
+    "midi": 52
+  },
+  {
+    "t": 26.5,
+    "inst": "stab",
+    "chord": 5
+  },
+  {
+    "t": 27.25,
+    "inst": "stab",
+    "chord": 5
+  },
+  {
+    "t": 27.75,
+    "inst": "stab",
+    "chord": 5
+  },
+  {
+    "t": 28.0,
+    "inst": "lead",
+    "midi": 77,
+    "dur": 0.235
+  },
+  {
+    "t": 28.25,
+    "inst": "lead",
+    "midi": 84,
+    "dur": 0.235
+  },
+  {
+    "t": 28.5,
+    "inst": "lead",
+    "midi": 69,
+    "dur": 0.47
+  },
+  {
+    "t": 29.0,
+    "inst": "lead",
+    "midi": 72,
+    "dur": 0.235
+  },
+  {
+    "t": 29.25,
+    "inst": "lead",
+    "midi": 89,
+    "dur": 0.235
+  },
+  {
+    "t": 29.5,
+    "inst": "lead",
+    "midi": 81,
+    "dur": 0.47
+  },
+  {
+    "t": 28.0,
+    "inst": "bass",
+    "midi": 41
+  },
+  {
+    "t": 28.25,
+    "inst": "bass",
+    "midi": 41
+  },
+  {
+    "t": 28.5,
+    "inst": "bass",
+    "midi": 53
+  },
+  {
+    "t": 28.75,
+    "inst": "bass",
+    "midi": 41
+  },
+  {
+    "t": 29.0,
+    "inst": "bass",
+    "midi": 48
+  },
+  {
+    "t": 29.25,
+    "inst": "bass",
+    "midi": 41
+  },
+  {
+    "t": 29.5,
+    "inst": "bass",
+    "midi": 53
+  },
+  {
+    "t": 29.75,
+    "inst": "bass",
+    "midi": 48
+  },
+  {
+    "t": 28.5,
+    "inst": "stab",
+    "chord": 6
+  },
+  {
+    "t": 29.25,
+    "inst": "stab",
+    "chord": 6
+  },
+  {
+    "t": 29.75,
+    "inst": "stab",
+    "chord": 6
+  },
+  {
+    "t": 30.0,
+    "inst": "lead",
+    "midi": 68,
+    "dur": 0.47
+  },
+  {
+    "t": 30.5,
+    "inst": "lead",
+    "midi": 71,
+    "dur": 0.235
+  },
+  {
+    "t": 30.75,
+    "inst": "lead",
+    "midi": 88,
+    "dur": 0.47
+  },
+  {
+    "t": 31.25,
+    "inst": "lead",
+    "midi": 86,
+    "dur": 0.235
+  },
+  {
+    "t": 31.5,
+    "inst": "lead",
+    "midi": 71,
+    "dur": 0.47
+  },
+  {
+    "t": 30.0,
+    "inst": "bass",
+    "midi": 40
+  },
+  {
+    "t": 30.25,
+    "inst": "bass",
+    "midi": 40
+  },
+  {
+    "t": 30.5,
+    "inst": "bass",
+    "midi": 52
+  },
+  {
+    "t": 30.75,
+    "inst": "bass",
+    "midi": 40
+  },
+  {
+    "t": 31.0,
+    "inst": "bass",
+    "midi": 47
+  },
+  {
+    "t": 31.25,
+    "inst": "bass",
+    "midi": 40
+  },
+  {
+    "t": 31.5,
+    "inst": "bass",
+    "midi": 52
+  },
+  {
+    "t": 31.75,
+    "inst": "bass",
+    "midi": 47
+  },
+  {
+    "t": 30.5,
+    "inst": "stab",
+    "chord": 7
+  },
+  {
+    "t": 31.25,
+    "inst": "stab",
+    "chord": 7
+  },
+  {
+    "t": 31.75,
+    "inst": "stab",
+    "chord": 7
+  },
+  {
+    "t": 32.0,
+    "inst": "lead",
+    "midi": 69,
+    "dur": 0.235
+  },
+  {
+    "t": 32.25,
+    "inst": "lead",
+    "midi": 84,
+    "dur": 0.235
+  },
+  {
+    "t": 32.5,
+    "inst": "lead",
+    "midi": 76,
+    "dur": 0.47
+  },
+  {
+    "t": 33.0,
+    "inst": "lead",
+    "midi": 72,
+    "dur": 0.235
+  },
+  {
+    "t": 33.25,
+    "inst": "lead",
+    "midi": 81,
+    "dur": 0.235
+  },
+  {
+    "t": 33.5,
+    "inst": "lead",
+    "midi": 67,
+    "dur": 0.47
+  },
+  {
+    "t": 32.0,
+    "inst": "bass",
+    "midi": 45
+  },
+  {
+    "t": 32.25,
+    "inst": "bass",
+    "midi": 45
+  },
+  {
+    "t": 32.5,
+    "inst": "bass",
+    "midi": 57
+  },
+  {
+    "t": 32.75,
+    "inst": "bass",
+    "midi": 45
+  },
+  {
+    "t": 33.0,
+    "inst": "bass",
+    "midi": 52
+  },
+  {
+    "t": 33.25,
+    "inst": "bass",
+    "midi": 45
+  },
+  {
+    "t": 33.5,
+    "inst": "bass",
+    "midi": 57
+  },
+  {
+    "t": 33.75,
+    "inst": "bass",
+    "midi": 52
+  },
+  {
+    "t": 32.5,
+    "inst": "stab",
+    "chord": 0
+  },
+  {
+    "t": 33.25,
+    "inst": "stab",
+    "chord": 0
+  },
+  {
+    "t": 33.75,
+    "inst": "stab",
+    "chord": 0
+  },
+  {
+    "t": 34.0,
+    "inst": "lead",
+    "midi": 69,
+    "dur": 0.235
+  },
+  {
+    "t": 34.25,
+    "inst": "lead",
+    "midi": 84,
+    "dur": 0.235
+  },
+  {
+    "t": 34.5,
+    "inst": "lead",
+    "midi": 69,
+    "dur": 0.47
+  },
+  {
+    "t": 35.0,
+    "inst": "lead",
+    "midi": 67,
+    "dur": 0.235
+  },
+  {
+    "t": 35.25,
+    "inst": "lead",
+    "midi": 64,
+    "dur": 0.235
+  },
+  {
+    "t": 35.5,
+    "inst": "lead",
+    "midi": 60,
+    "dur": 0.47
+  },
+  {
+    "t": 34.0,
+    "inst": "bass",
+    "midi": 45
+  },
+  {
+    "t": 34.25,
+    "inst": "bass",
+    "midi": 45
+  },
+  {
+    "t": 34.5,
+    "inst": "bass",
+    "midi": 57
+  },
+  {
+    "t": 34.75,
+    "inst": "bass",
+    "midi": 45
+  },
+  {
+    "t": 35.0,
+    "inst": "bass",
+    "midi": 52
+  },
+  {
+    "t": 35.25,
+    "inst": "bass",
+    "midi": 45
+  },
+  {
+    "t": 35.5,
+    "inst": "bass",
+    "midi": 57
+  },
+  {
+    "t": 35.75,
+    "inst": "bass",
+    "midi": 52
+  },
+  {
+    "t": 34.5,
+    "inst": "stab",
+    "chord": 1
+  },
+  {
+    "t": 35.25,
+    "inst": "stab",
+    "chord": 1
+  },
+  {
+    "t": 35.75,
+    "inst": "stab",
+    "chord": 1
+  },
+  {
+    "t": 36.0,
+    "inst": "lead",
+    "midi": 60,
+    "dur": 0.235
+  },
+  {
+    "t": 36.25,
+    "inst": "lead",
+    "midi": 57,
+    "dur": 0.235
+  },
+  {
+    "t": 36.5,
+    "inst": "lead",
+    "midi": 65,
+    "dur": 0.47
+  },
+  {
+    "t": 37.0,
+    "inst": "lead",
+    "midi": 76,
+    "dur": 0.235
+  },
+  {
+    "t": 37.25,
+    "inst": "lead",
+    "midi": 72,
+    "dur": 0.235
+  },
+  {
+    "t": 37.5,
+    "inst": "lead",
+    "midi": 69,
+    "dur": 0.47
+  },
+  {
+    "t": 36.0,
+    "inst": "bass",
+    "midi": 41
+  },
+  {
+    "t": 36.25,
+    "inst": "bass",
+    "midi": 41
+  },
+  {
+    "t": 36.5,
+    "inst": "bass",
+    "midi": 53
+  },
+  {
+    "t": 36.75,
+    "inst": "bass",
+    "midi": 41
+  },
+  {
+    "t": 37.0,
+    "inst": "bass",
+    "midi": 48
+  },
+  {
+    "t": 37.25,
+    "inst": "bass",
+    "midi": 41
+  },
+  {
+    "t": 37.5,
+    "inst": "bass",
+    "midi": 53
+  },
+  {
+    "t": 37.75,
+    "inst": "bass",
+    "midi": 48
+  },
+  {
+    "t": 36.5,
+    "inst": "stab",
+    "chord": 2
+  },
+  {
+    "t": 37.25,
+    "inst": "stab",
+    "chord": 2
+  },
+  {
+    "t": 37.75,
+    "inst": "stab",
+    "chord": 2
+  },
+  {
+    "t": 38.0,
+    "inst": "lead",
+    "midi": 71,
+    "dur": 0.235
+  },
+  {
+    "t": 38.25,
+    "inst": "lead",
+    "midi": 74,
+    "dur": 0.235
+  },
+  {
+    "t": 38.5,
+    "inst": "lead",
+    "midi": 79,
+    "dur": 0.47
+  },
+  {
+    "t": 39.0,
+    "inst": "lead",
+    "midi": 77,
+    "dur": 0.235
+  },
+  {
+    "t": 39.25,
+    "inst": "lead",
+    "midi": 74,
+    "dur": 0.235
+  },
+  {
+    "t": 39.5,
+    "inst": "lead",
+    "midi": 71,
+    "dur": 0.47
+  },
+  {
+    "t": 38.0,
+    "inst": "bass",
+    "midi": 43
+  },
+  {
+    "t": 38.25,
+    "inst": "bass",
+    "midi": 43
+  },
+  {
+    "t": 38.5,
+    "inst": "bass",
+    "midi": 55
+  },
+  {
+    "t": 38.75,
+    "inst": "bass",
+    "midi": 43
+  },
+  {
+    "t": 39.0,
+    "inst": "bass",
+    "midi": 50
+  },
+  {
+    "t": 39.25,
+    "inst": "bass",
+    "midi": 43
+  },
+  {
+    "t": 39.5,
+    "inst": "bass",
+    "midi": 55
+  },
+  {
+    "t": 39.75,
+    "inst": "bass",
+    "midi": 50
+  },
+  {
+    "t": 38.5,
+    "inst": "stab",
+    "chord": 3
+  },
+  {
+    "t": 39.25,
+    "inst": "stab",
+    "chord": 3
+  },
+  {
+    "t": 39.75,
+    "inst": "stab",
+    "chord": 3
+  },
+  {
+    "t": 40.0,
+    "inst": "lead",
+    "midi": 76,
+    "dur": 0.235
+  },
+  {
+    "t": 40.25,
+    "inst": "lead",
+    "midi": 72,
+    "dur": 0.235
+  },
+  {
+    "t": 40.5,
+    "inst": "lead",
+    "midi": 69,
+    "dur": 0.47
+  },
+  {
+    "t": 40.0,
+    "inst": "bass",
+    "midi": 45
+  },
+  {
+    "t": 40.25,
+    "inst": "bass",
+    "midi": 45
+  },
+  {
+    "t": 40.5,
+    "inst": "bass",
+    "midi": 57
+  },
+  {
+    "t": 40.75,
+    "inst": "bass",
+    "midi": 45
+  },
+  {
+    "t": 41.0,
+    "inst": "bass",
+    "midi": 52
+  },
+  {
+    "t": 40.5,
+    "inst": "stab",
+    "chord": 4
+  },
+  {
+    "t": 42.0,
+    "inst": "bass",
+    "midi": 45
+  },
+  {
+    "t": 43.0,
+    "inst": "bass",
+    "midi": 52
+  },
+  {
+    "t": 42.775,
+    "inst": "tri",
+    "midi": 45,
+    "note": "Am entrega"
+  },
+  {
+    "t": 42.775,
+    "inst": "p25",
+    "midi": 57,
+    "note": "Am entrega"
+  },
+  {
+    "t": 42.775,
+    "inst": "p25",
+    "midi": 60,
+    "note": "Am entrega"
+  },
+  {
+    "t": 42.775,
+    "inst": "p12",
+    "midi": 64,
+    "note": "Am entrega"
+  },
+  {
+    "t": 42.775,
+    "inst": "p25",
+    "midi": 69,
+    "note": "Am entrega"
+  },
+  {
+    "t": 49.375,
+    "inst": "bass",
+    "midi": 40,
+    "dur": 19.12,
+    "note": "E7sus suspenso"
+  },
+  {
+    "t": 49.975,
+    "inst": "p25",
+    "midi": 59,
+    "dur": 18.52,
+    "note": "E7sus suspenso"
+  },
+  {
+    "t": 50.975,
+    "inst": "p12",
+    "midi": 57,
+    "dur": 17.52,
+    "note": "E7sus suspenso"
+  },
+  {
+    "t": 52.375,
+    "inst": "p50",
+    "midi": 62,
+    "dur": 16.12,
+    "note": "E7sus suspenso"
+  },
+  {
+    "t": 55.375,
+    "inst": "p25",
+    "midi": 64,
+    "dur": 13.12,
+    "note": "E7sus suspenso"
+  },
+  {
+    "t": 57.375,
+    "inst": "p12",
+    "midi": 69,
+    "dur": 11.12,
+    "note": "E7sus suspenso"
+  }
+]

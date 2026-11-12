@@ -1,0 +1,16 @@
+{
+  "audio_sha256": {
+    "narracao": "9aad6ca995c9dad877db8970849bc37b10138215635c141a0eb946e557790b8b",
+    "musica": "1f1d18d2b201fb84f0ffb21eb4e5d5d78b63baaae9a165bcf1ec83f1896c2bb7",
+    "efeitos": "f16fdcbfc41a449a4e5582dd61e2715496c1427fdbb35f39a70141e1d4f5acb3",
+    "ambiencia": "ee8691f6de7b4374393c1a6a2111e14177f4c23ab61570ce21191072d2835c4e",
+    "mix": "2fad739d3862f425c047e30a8c23f7e86dfd2fdfe05bc60c588848c44686eafb"
+  },
+  "relative_db_em_fala": {
+    "musica": -18.37365532995142,
+    "efeitos": -16.5,
+    "ambiencia": -22.5
+  },
+  "peak_pre_ajuste": 0.8284758616051506,
+  "cross_t": 84.9859
+}

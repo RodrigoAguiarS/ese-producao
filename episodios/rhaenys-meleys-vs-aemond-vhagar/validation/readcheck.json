@@ -1,0 +1,6 @@
+{
+  "ok": true,
+  "tool": "core/render/readcheck.mjs",
+  "stdout": "OK  titulo             at 6.72s   22 chars  need 2.97s  got 3.32s  \"A QUEDA DA RAINHA VERMEL\"\nOK  ese-outro-pergunta at 97.88s   21 chars  need 2.90s  got 4.44s  \"E se ela tivesse recuado\"\n",
+  "stderr": ""
+}

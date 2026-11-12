@@ -1,0 +1,42 @@
+;FFMETADATA1
+title=E se GTA 6 tivesse uma missão secreta em 16 bits? (O Último Carregamento)
+[CHAPTER]
+TIMEBASE=1/1000
+START=0
+END=8375
+title=A ligação
+[CHAPTER]
+TIMEBASE=1/1000
+START=8375
+END=14375
+title=Caminho para o porto
+[CHAPTER]
+TIMEBASE=1/1000
+START=14375
+END=21375
+title=O veículo escondido
+[CHAPTER]
+TIMEBASE=1/1000
+START=21375
+END=27375
+title=A emboscada
+[CHAPTER]
+TIMEBASE=1/1000
+START=27375
+END=34375
+title=A perseguição
+[CHAPTER]
+TIMEBASE=1/1000
+START=34375
+END=40875
+title=A fuga
+[CHAPTER]
+TIMEBASE=1/1000
+START=40875
+END=48375
+title=A entrega
+[CHAPTER]
+TIMEBASE=1/1000
+START=48375
+END=68000
+title=A revelação

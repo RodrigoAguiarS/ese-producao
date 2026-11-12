@@ -1,0 +1,1144 @@
+{
+  "schema_version": 1,
+  "editorial_order": "após buraco-negro-sistema-solar (blueprint), que sucede oceanos-desaparecessem (teardown), pela relação editorial dos manifestos; sem mtime",
+  "steps": [
+    {
+      "id": "direction",
+      "kind": "review",
+      "inputs": [
+        "TREATMENT.md",
+        "FACTS.md",
+        "{lib}/styles/{style}/STYLE.md",
+        "{lib}/output/QUALITY-GUIDELINES-E-SE.md",
+        "{lib}/output/PROMPT-MESTRE-E-SE.md",
+        "{root}/config/canal.json",
+        "ROTEIRO.md",
+        "lines.json",
+        "validation/direction-review.md",
+        "sources/brief-original.txt",
+        "sources/research-log.json",
+        "../SERIES_BIBLE.md",
+        "../CONTINUIDADE.md",
+        "../PERSONAGENS.md",
+        "../MUNDO.md",
+        "../ESTILO-VISUAL.md",
+        "../RECURSOS-REUTILIZAVEIS.md",
+        "../PLANO-PARTE-2.md",
+        "../PLANO-PARTE-3.md",
+        "{root}/AGENTS.md",
+        "{root}/PRODUCAO.md",
+        "{root}/config/ambiente.local.json",
+        "{lib}/AGENTS.md",
+        "{lib}/DIRECTOR.md",
+        "{lib}/TECHNIQUE.md",
+        "{lib}/core/README.md",
+        "{lib}/styles/{style}/DEMO.md",
+        "{lib}/output/CATALOGO-ESTILOS-E-SE.md",
+        "{lib}/core/branding/ese-outro/README.md",
+        "G:/ese-producao/episodios/buraco-negro-sistema-solar/TREATMENT.md",
+        "G:/ese-producao/episodios/buraco-negro-sistema-solar/validation/final-review.md",
+        "G:/ese-producao/episodios/oceanos-desaparecessem/TREATMENT.md",
+        "G:/ese-producao/episodios/oceanos-desaparecessem/validation/final-review.md",
+        "G:/ese-producao/episodios/buraco-negro-sistema-solar/contact-sheet.jpg",
+        "G:/ese-producao/episodios/oceanos-desaparecessem/contact-sheet.jpg",
+        "{lib}/styles/pixel-rpg/poster.jpg",
+        "{root}/ese.ps1",
+        "{root}/tools/ese.ps1",
+        "sources/decisao-estilo-v2.md",
+        "validation/voice-diagnosis.md",
+        "sources/decisao-shorts-v3.md"
+      ],
+      "outputs": [
+        "TREATMENT.md",
+        "FACTS.md",
+        "validation/direction-review.md"
+      ],
+      "cache": {
+        "params": [],
+        "env": [],
+        "manifest": [
+          "title",
+          "style",
+          "editorial_order",
+          "previous_episodes",
+          "exceptions",
+          "validation_profile"
+        ]
+      },
+      "runtime_dependencies": [
+        "inspeção textual do agente",
+        "web.run search_query/open; pesquisa factual, sem assets externos"
+      ]
+    },
+    {
+      "id": "preflight",
+      "deps": [
+        "direction"
+      ],
+      "inputs": [
+        "{root}/tools/preflight.py",
+        "{root}/tools/tecnico.py",
+        "{root}/config/canal.json",
+        "{lib}/styles/{style}/STYLE.md",
+        "{root}/ese.ps1",
+        "{root}/tools/ese.ps1",
+        "tools/preflight_style.py",
+        "sources/decisao-estilo-v2.md",
+        "sources/decisao-shorts-v3.md"
+      ],
+      "outputs": [
+        "validation/preflight.json",
+        "validation/preflight-official.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "tools/preflight_style.py"
+      ],
+      "cache": {
+        "params": [
+          "width",
+          "height",
+          "fps",
+          "preferred_duration",
+          "scenes",
+          "lufs"
+        ],
+        "env": [
+          "lemo_root",
+          "python",
+          "node",
+          "ffmpeg",
+          "browser"
+        ],
+        "manifest": [
+          "style",
+          "validation_profile"
+        ]
+      }
+    },
+    {
+      "id": "voice",
+      "deps": [
+        "direction",
+        "preflight"
+      ],
+      "inputs": [
+        "lines.json",
+        "{lib}/core/tts/tts_zh.py",
+        "{root}/tools/voz.py",
+        "{root}/tools/cache.py",
+        "{root}/ese.ps1",
+        "{root}/tools/ese.ps1"
+      ],
+      "outputs": [
+        "audio/voice/*.wav",
+        "audio/voice/dur.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/voz.py",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "timeout_seconds": 3600,
+      "cache": {
+        "params": [
+          "voice",
+          "rate",
+          "pitch"
+        ],
+        "env": [
+          "python",
+          "ffmpeg"
+        ],
+        "manifest": [],
+        "deps": [
+          "direction"
+        ]
+      }
+    },
+    {
+      "id": "voice-check",
+      "deps": [
+        "voice"
+      ],
+      "inputs": [
+        "lines.json",
+        "audio/voice/*.wav",
+        "{root}/tools/tecnico.py",
+        "{root}/ese.ps1",
+        "{root}/tools/ese.ps1"
+      ],
+      "outputs": [
+        "validation/takes-asr.json",
+        "audio/voice/words-pt.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/tecnico.py",
+        "voice-check",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "cache": {
+        "params": [
+          "asr_model",
+          "asr_prompt"
+        ],
+        "env": [
+          "python"
+        ],
+        "manifest": []
+      }
+    },
+    {
+      "id": "timeline",
+      "deps": [
+        "voice-check"
+      ],
+      "inputs": [
+        "lines.json",
+        "audio/voice/dur.json",
+        "audio/voice/words-pt.json",
+        "tools/make_timeline.py",
+        "{root}/ese.ps1",
+        "{root}/tools/ese.ps1",
+        "{lib}/.venv/Lib/site-packages/numpy",
+        "{lib}/.venv/Lib/site-packages/scipy",
+        "{lib}/.venv/Lib/site-packages/soundfile.py"
+      ],
+      "outputs": [
+        "timeline.json",
+        "audio/narracao-raw.wav",
+        "outro.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "tools/make_timeline.py"
+      ],
+      "cache": {
+        "params": [
+          "fps",
+          "preferred_duration",
+          "duration_range",
+          "scenes",
+          "outro_duration",
+          "native_width",
+          "native_height"
+        ],
+        "env": [
+          "python",
+          "ffmpeg"
+        ],
+        "manifest": []
+      }
+    },
+    {
+      "id": "events",
+      "deps": [
+        "timeline",
+        "art-v2"
+      ],
+      "inputs": [
+        "index.html",
+        "src",
+        "timeline.json",
+        "outro.json",
+        "{lib}/core/render/*.mjs",
+        "{lib}/core/branding/ese-outro/ese-outro.js",
+        "{lib}/core/branding/ese-outro/ese-outro.config.json",
+        "{root}/ese.ps1",
+        "{root}/tools/ese.ps1",
+        "assets/v2",
+        "src/palette.json",
+        "{lib}/styles/pixel-rpg/demo/px.js",
+        "{lib}/styles/pixel-rpg/demo/font.js",
+        "{lib}/core/branding/ese-outro/ese-outro.js",
+        "{lib}/core/branding/ese-outro/ese-outro.config.json",
+        "{lib}/core/branding/ese-outro/fonts",
+        "{lib}/assets/branding/logo-ese.png"
+      ],
+      "outputs": [
+        "events.json"
+      ],
+      "command": [
+        "{node}",
+        "{lib}/core/render/events.mjs",
+        "{episode}",
+        "--size",
+        "{width}x{height}"
+      ],
+      "cache": {
+        "params": [
+          "width",
+          "height"
+        ],
+        "env": [
+          "node",
+          "browser"
+        ],
+        "manifest": []
+      }
+    },
+    {
+      "id": "audio",
+      "deps": [
+        "events"
+      ],
+      "inputs": [
+        "tools/make_audio.py",
+        "timeline.json",
+        "events.json",
+        "audio/narracao-raw.wav",
+        "{lib}/core/branding/ese-outro/audio",
+        "{root}/ese.ps1",
+        "{root}/tools/ese.ps1",
+        "{lib}/core/audio/sfx.py",
+        "{lib}/core/branding/ese-outro/audio/ese-signature.wav",
+        "{lib}/core/branding/ese-outro/audio/ese-pop.wav",
+        "{lib}/core/branding/ese-outro/audio/ese-glint.wav",
+        "{lib}/.venv/Lib/site-packages/numpy",
+        "{lib}/.venv/Lib/site-packages/scipy",
+        "{lib}/.venv/Lib/site-packages/soundfile.py"
+      ],
+      "outputs": [
+        "audio/narracao.wav",
+        "audio/musica.wav",
+        "audio/efeitos.wav",
+        "audio/ambiencia.wav",
+        "audio/mix.wav",
+        "validation/sound-metrics.json",
+        "audio/score-events.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "tools/make_audio.py"
+      ],
+      "cache": {
+        "params": [],
+        "env": [
+          "python",
+          "ffmpeg"
+        ],
+        "manifest": []
+      }
+    },
+    {
+      "id": "audio-check",
+      "deps": [
+        "audio"
+      ],
+      "inputs": [
+        "timeline.json",
+        "audio/narracao.wav",
+        "audio/musica.wav",
+        "audio/efeitos.wav",
+        "audio/ambiencia.wav",
+        "audio/mix.wav",
+        "{root}/tools/audio_check.py",
+        "{root}/tools/tecnico.py",
+        "{root}/ese.ps1",
+        "{root}/tools/ese.ps1"
+      ],
+      "outputs": [
+        "validation/audio-checks.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/tecnico.py",
+        "audio-check",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "cache": {
+        "params": [],
+        "env": [
+          "python",
+          "ffmpeg"
+        ],
+        "manifest": []
+      }
+    },
+    {
+      "id": "audio-review",
+      "kind": "review",
+      "deps": [
+        "audio-check"
+      ],
+      "inputs": [
+        "validation/audio-checks.json",
+        "audio/narracao.wav",
+        "audio/musica.wav",
+        "audio/efeitos.wav",
+        "audio/ambiencia.wav",
+        "audio/mix.wav",
+        "TREATMENT.md",
+        "validation/audio-review.md",
+        "{root}/ese.ps1",
+        "{root}/tools/ese.ps1",
+        "validation/takes-asr.json",
+        "validation/sound-metrics.json",
+        "audio/score-events.json"
+      ],
+      "outputs": [
+        "validation/audio-review.md"
+      ],
+      "cache": {
+        "params": [],
+        "env": [],
+        "manifest": []
+      }
+    },
+    {
+      "id": "subtitles",
+      "deps": [
+        "timeline"
+      ],
+      "inputs": [
+        "timeline.json",
+        "{root}/tools/tecnico.py",
+        "{root}/ese.ps1",
+        "{root}/tools/ese.ps1"
+      ],
+      "outputs": [
+        "{slug}.srt"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/tecnico.py",
+        "subtitles",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "cache": {
+        "params": [],
+        "env": [
+          "python"
+        ],
+        "manifest": []
+      }
+    },
+    {
+      "id": "readcheck",
+      "deps": [
+        "events",
+        "subtitles"
+      ],
+      "inputs": [
+        "index.html",
+        "src",
+        "timeline.json",
+        "outro.json",
+        "{lib}/core/render/*.mjs",
+        "{root}/tools/tecnico.py",
+        "{root}/ese.ps1",
+        "{root}/tools/ese.ps1",
+        "assets/v2",
+        "src/palette.json",
+        "{lib}/styles/pixel-rpg/demo/px.js",
+        "{lib}/styles/pixel-rpg/demo/font.js",
+        "{lib}/core/branding/ese-outro/ese-outro.js",
+        "{lib}/core/branding/ese-outro/ese-outro.config.json",
+        "{lib}/core/branding/ese-outro/fonts",
+        "{lib}/assets/branding/logo-ese.png"
+      ],
+      "outputs": [
+        "validation/readcheck.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/tecnico.py",
+        "readcheck",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "cache": {
+        "params": [
+          "width",
+          "height"
+        ],
+        "env": [
+          "python",
+          "node",
+          "browser"
+        ],
+        "manifest": []
+      }
+    },
+    {
+      "id": "proof",
+      "deps": [
+        "readcheck",
+        "page-check"
+      ],
+      "inputs": [
+        "index.html",
+        "src",
+        "timeline.json",
+        "tools/proof.py",
+        "{lib}/styles/{style}/poster.jpg",
+        "{root}/ese.ps1",
+        "{root}/tools/ese.ps1",
+        "assets/v2",
+        "src/palette.json",
+        "{lib}/styles/pixel-rpg/demo/px.js",
+        "{lib}/styles/pixel-rpg/demo/font.js",
+        "{lib}/core/branding/ese-outro/ese-outro.js",
+        "{lib}/core/branding/ese-outro/ese-outro.config.json",
+        "{lib}/core/branding/ese-outro/fonts",
+        "{lib}/assets/branding/logo-ese.png",
+        "G:/ese-producao/episodios/buraco-negro-sistema-solar/contact-sheet.jpg",
+        "G:/ese-producao/episodios/oceanos-desaparecessem/contact-sheet.jpg",
+        "{lib}/.venv/Lib/site-packages/PIL"
+      ],
+      "outputs": [
+        "style-proof.jpg",
+        "contact-sheet.jpg",
+        "comparacao.jpg",
+        "strips",
+        "validation/proof-index.json",
+        "stills/mobile-270.png"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "tools/proof.py"
+      ],
+      "cache": {
+        "params": [
+          "width",
+          "height",
+          "fps"
+        ],
+        "env": [
+          "python",
+          "node",
+          "browser"
+        ],
+        "manifest": [
+          "style",
+          "previous_episodes"
+        ]
+      }
+    },
+    {
+      "id": "visual-review",
+      "kind": "review",
+      "deps": [
+        "proof"
+      ],
+      "inputs": [
+        "style-proof.jpg",
+        "contact-sheet.jpg",
+        "comparacao.jpg",
+        "TREATMENT.md",
+        "validation/visual-review.md",
+        "{root}/ese.ps1",
+        "{root}/tools/ese.ps1",
+        "strips",
+        "validation/page-checks.json",
+        "validation/proof-index.json",
+        "stills/mobile-270.png"
+      ],
+      "outputs": [
+        "validation/visual-review.md"
+      ],
+      "cache": {
+        "params": [],
+        "env": [],
+        "manifest": [
+          "style",
+          "previous_episodes"
+        ]
+      }
+    },
+    {
+      "id": "render",
+      "deps": [
+        "visual-review",
+        "audio-review"
+      ],
+      "inputs": [
+        "index.html",
+        "src",
+        "timeline.json",
+        "outro.json",
+        "{lib}/core/render/*.mjs",
+        "{lib}/package-lock.json",
+        "{root}/ese.ps1",
+        "{root}/tools/ese.ps1",
+        "assets/v2",
+        "src/palette.json",
+        "{lib}/styles/pixel-rpg/demo/px.js",
+        "{lib}/styles/pixel-rpg/demo/font.js",
+        "{lib}/core/branding/ese-outro/ese-outro.js",
+        "{lib}/core/branding/ese-outro/ese-outro.config.json",
+        "{lib}/core/branding/ese-outro/fonts",
+        "{lib}/assets/branding/logo-ese.png"
+      ],
+      "outputs": [
+        "video-silent.mp4"
+      ],
+      "command": [
+        "{node}",
+        "{lib}/core/render/video.mjs",
+        "{episode}",
+        "--fps",
+        "{fps}",
+        "--workers",
+        "3",
+        "--size",
+        "{width}x{height}",
+        "--out",
+        "{episode}/video-silent.mp4"
+      ],
+      "timeout_seconds": 7200,
+      "cache": {
+        "params": [
+          "width",
+          "height",
+          "fps"
+        ],
+        "env": [
+          "node",
+          "browser",
+          "ffmpeg"
+        ],
+        "manifest": [],
+        "deps": [
+          "visual-review"
+        ]
+      }
+    },
+    {
+      "id": "master",
+      "deps": [
+        "render",
+        "audio"
+      ],
+      "inputs": [
+        "video-silent.mp4",
+        "audio/mix.wav",
+        "timeline.json",
+        "{root}/tools/tecnico.py",
+        "{root}/config/canal.json",
+        "{root}/ese.ps1",
+        "{root}/tools/ese.ps1"
+      ],
+      "outputs": [
+        "{slug}.mp4",
+        "audio/mix-final-aac.wav"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/tecnico.py",
+        "master",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "cache": {
+        "params": [
+          "width",
+          "height",
+          "fps",
+          "lufs"
+        ],
+        "env": [
+          "python",
+          "ffmpeg"
+        ],
+        "manifest": [
+          "title"
+        ]
+      }
+    },
+    {
+      "id": "final-asr",
+      "deps": [
+        "master"
+      ],
+      "inputs": [
+        "audio/narracao.wav",
+        "audio/mix-final-aac.wav",
+        "timeline.json",
+        "{root}/tools/tecnico.py",
+        "{root}/ese.ps1",
+        "{root}/tools/ese.ps1"
+      ],
+      "outputs": [
+        "validation/full-transcriptions.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/tecnico.py",
+        "final-asr",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "cache": {
+        "params": [
+          "asr_model",
+          "asr_prompt"
+        ],
+        "env": [
+          "python"
+        ],
+        "manifest": []
+      }
+    },
+    {
+      "id": "validate",
+      "deps": [
+        "final-asr",
+        "subtitles",
+        "readcheck"
+      ],
+      "inputs": [
+        "{slug}.mp4",
+        "{slug}.srt",
+        "timeline.json",
+        "events.json",
+        "audio",
+        "validation/full-transcriptions.json",
+        "tools/validate_extra.py",
+        "{lib}/core/branding/ese-outro/tools/*.py",
+        "{lib}/core/branding/ese-outro/tools/*.mjs",
+        "{lib}/core/branding/ese-outro/ese-outro.js",
+        "{root}/tools/tecnico.py",
+        "validation/audio-checks.json",
+        "validation/audio-review.md",
+        "{root}/ese.ps1",
+        "{root}/tools/ese.ps1",
+        "assets/v2",
+        "src/palette.json",
+        "{lib}/styles/pixel-rpg/demo/px.js",
+        "{lib}/styles/pixel-rpg/demo/font.js",
+        "{lib}/core/branding/ese-outro/ese-outro.js",
+        "{lib}/core/branding/ese-outro/ese-outro.config.json",
+        "{lib}/core/branding/ese-outro/fonts",
+        "{lib}/assets/branding/logo-ese.png",
+        "tools/check_page.mjs",
+        "validation/page-checks.json",
+        "tools/validate_style.py",
+        "sources/decisao-estilo-v2.md",
+        "validation/proof-index.json",
+        "validation/visual-review.md",
+        "strips",
+        "{lib}/.venv/Lib/site-packages/numpy",
+        "{lib}/.venv/Lib/site-packages/PIL",
+        "{lib}/.venv/Lib/site-packages/soundfile.py",
+        "sources/decisao-shorts-v3.md",
+        "index.html",
+        "src",
+        "outro.json",
+        "{lib}/core/render/*.mjs",
+        "{lib}/node_modules/playwright-core/package.json",
+        "{lib}/node_modules/playwright-core/lib"
+      ],
+      "outputs": [
+        "validation/technical-checks.json",
+        "poster.jpg",
+        "validation/extra-checks.json",
+        "validation/integration-checks.json",
+        "validation/integration-official.log",
+        "validation/layout-official.json",
+        "validation/layout-official.log",
+        "validation/final-sheet.jpg",
+        "validation/native-decode.log",
+        "stills/final"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "tools/validate_style.py"
+      ],
+      "cache": {
+        "params": [
+          "width",
+          "height",
+          "fps"
+        ],
+        "env": [
+          "python",
+          "node",
+          "browser",
+          "ffmpeg"
+        ],
+        "manifest": [
+          "validation_profile"
+        ]
+      }
+    },
+    {
+      "id": "deliver",
+      "kind": "review",
+      "deps": [
+        "validate",
+        "series-package",
+        "outro-plan"
+      ],
+      "inputs": [
+        "{slug}.mp4",
+        "{slug}.srt",
+        "poster.jpg",
+        "TREATMENT.md",
+        "FACTS.md",
+        "CREDITS",
+        "VALIDATION.md",
+        "REBUILD.md",
+        "validation/technical-checks.json",
+        "validation/final-review.md",
+        "validation/preflight.json",
+        "validation/audio-checks.json",
+        "validation/audio-review.md",
+        "{root}/ese.ps1",
+        "{root}/tools/ese.ps1",
+        "validation/resources-review.md",
+        "../RESUMO-PRODUCAO.md",
+        "../SERIES_BIBLE.md",
+        "../CONTINUIDADE.md",
+        "../PERSONAGENS.md",
+        "../MUNDO.md",
+        "../ESTILO-VISUAL.md",
+        "../RECURSOS-REUTILIZAVEIS.md",
+        "../PLANO-PARTE-2.md",
+        "../PLANO-PARTE-3.md",
+        "CONTINUIDADE-FINAL.md",
+        "sources/series-package",
+        "sources/LICENSE-lemo.txt",
+        "validation/outro-plan.json",
+        "parte-1-shorts.mp4"
+      ],
+      "outputs": [
+        "validation/final-review.md",
+        "VALIDATION.md",
+        "REBUILD.md",
+        "CREDITS"
+      ],
+      "cache": {
+        "params": [],
+        "env": [],
+        "manifest": [
+          "title",
+          "exceptions"
+        ]
+      }
+    },
+    {
+      "id": "outro-plan",
+      "deps": [
+        "timeline"
+      ],
+      "inputs": [
+        "tools/plan_outro.py",
+        "{root}/config/ambiente.local.json",
+        "{lib}/core/branding/ese-outro/tools/plan.mjs",
+        "{lib}/core/branding/ese-outro/ese-outro.js",
+        "{root}/ese.ps1",
+        "{root}/tools/ese.ps1",
+        "timeline.json"
+      ],
+      "outputs": [
+        "validation/outro-plan.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "tools/plan_outro.py"
+      ],
+      "cache": {
+        "params": [
+          "outro_duration"
+        ],
+        "env": [
+          "python",
+          "node",
+          "lemo_root"
+        ],
+        "manifest": []
+      },
+      "runtime_dependencies": [
+        "Python stdlib: json, os, pathlib, subprocess, sys",
+        "Node; official plan.mjs and pure plan function"
+      ]
+    },
+    {
+      "id": "art-v2",
+      "deps": [
+        "direction"
+      ],
+      "inputs": [
+        "tools/build_art_v2.py",
+        "src/palette.json",
+        "{lib}/.venv/Lib/site-packages/PIL",
+        "{root}/ese.ps1",
+        "{root}/tools/ese.ps1"
+      ],
+      "outputs": [
+        "assets/v2"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "tools/build_art_v2.py"
+      ],
+      "cache": {
+        "params": [],
+        "env": [
+          "python"
+        ],
+        "manifest": []
+      }
+    },
+    {
+      "id": "page-check",
+      "deps": [
+        "events"
+      ],
+      "inputs": [
+        "tools/check_page.mjs",
+        "index.html",
+        "src",
+        "assets/v2",
+        "timeline.json",
+        "outro.json",
+        "{lib}/core/render/*.mjs",
+        "{lib}/styles/pixel-rpg/demo/px.js",
+        "{lib}/styles/pixel-rpg/demo/font.js",
+        "{lib}/core/branding/ese-outro/ese-outro.js",
+        "{lib}/core/branding/ese-outro/ese-outro.config.json",
+        "{lib}/core/branding/ese-outro/fonts",
+        "{lib}/assets/branding/logo-ese.png",
+        "{lib}/node_modules/playwright-core/package.json",
+        "{lib}/node_modules/playwright-core/lib"
+      ],
+      "outputs": [
+        "validation/page-checks.json"
+      ],
+      "command": [
+        "{node}",
+        "tools/check_page.mjs",
+        "{episode}"
+      ],
+      "cache": {
+        "params": [
+          "width",
+          "height",
+          "fps"
+        ],
+        "env": [
+          "node",
+          "browser",
+          "lemo_root"
+        ],
+        "manifest": []
+      }
+    },
+    {
+      "id": "series-package",
+      "deps": [
+        "validate"
+      ],
+      "inputs": [
+        "tools/package_series.py",
+        "../SERIES_BIBLE.md",
+        "../CONTINUIDADE.md",
+        "../PERSONAGENS.md",
+        "../MUNDO.md",
+        "../ESTILO-VISUAL.md",
+        "../RECURSOS-REUTILIZAVEIS.md",
+        "../PLANO-PARTE-2.md",
+        "../PLANO-PARTE-3.md",
+        "../RESUMO-PRODUCAO.md",
+        "../README.md",
+        "{root}/config/ambiente.local.json",
+        "{root}/config/canal.json",
+        "{slug}.mp4"
+      ],
+      "outputs": [
+        "sources/series-package",
+        "parte-1-shorts.mp4"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "tools/package_series.py"
+      ],
+      "cache": {
+        "params": [],
+        "env": [
+          "python"
+        ],
+        "manifest": []
+      }
+    }
+  ],
+  "pipeline_revision": 2,
+  "title": "E se World of Warcraft fosse um RPG de 16 bits? — Parte 1: O despertar do herói",
+  "style": "pixel-rpg",
+  "previous_episodes": [
+    {
+      "slug": "buraco-negro-sistema-solar",
+      "style": "blueprint",
+      "record": "G:\\ese-producao\\episodios\\buraco-negro-sistema-solar\\TREATMENT.md",
+      "proof": "G:\\ese-producao\\episodios\\buraco-negro-sistema-solar\\contact-sheet.jpg",
+      "external": false
+    },
+    {
+      "slug": "oceanos-desaparecessem",
+      "style": "teardown",
+      "record": "G:\\ese-producao\\episodios\\oceanos-desaparecessem\\TREATMENT.md",
+      "proof": "G:\\ese-producao\\episodios\\oceanos-desaparecessem\\contact-sheet.jpg",
+      "external": false
+    }
+  ],
+  "exceptions": [
+    {
+      "item": "aspect",
+      "status": "user-directed",
+      "decision": "Usuário corrigiu a entrega para Shorts 1080x1920; framebuffer 180x320 com escala 6, composição vertical própria. Arte v2 preservada."
+    },
+    {
+      "item": "style-cadence-and-audio",
+      "status": "authorized",
+      "decision": "24fps e -14LUFS permanecem conforme prioridade prévia ao estilo; diferenças oficiais registradas."
+    }
+  ],
+  "params": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 24,
+    "voice": "pt-BR-AntonioNeural",
+    "rate": "+0%",
+    "pitch": "-2Hz",
+    "preferred_duration": 64,
+    "duration_range": [
+      60,
+      70
+    ],
+    "scenes": 8,
+    "outro_duration": 3,
+    "lufs": -14,
+    "asr_model": "small",
+    "asr_prompt": "Português brasileiro. World of Warcraft, Nilo, Vila das Eclusas, guerreiro, caçador, xamã, braçadeira, masmorra. E Se.",
+    "native_width": 180,
+    "native_height": 320
+  },
+  "production_status": "v3 Shorts 1080x1920 rendered; technical checks35/35 and official layout3/3; audio subjective review not performed",
+  "series_root": "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia",
+  "dependencies": {
+    "picture": "Original v2 assets; src/portrait.js recomposes viewport180x320 x6 for Shorts1080x1920. Generic FB/font imported read-only.",
+    "assets": "assets/v2/manifest.json: 43 files; original palette, layered environments, rigs, portraits and Fio",
+    "voice": "Shared tools/voz.py, Edge TTS pt-BR-AntonioNeural, 13 measured takes, no paid API",
+    "audio": "Original numpy/scipy/soundfile pulse, triangle and LFSR score/foley; existing official outro audio helpers and three WAVs",
+    "asr": "Shared tools/tecnico.py with faster-whisper small, takes and post-AAC checks",
+    "render": "core/render/*.mjs, Node 24.13.0, playwright-core/Chrome and FFmpeg 9.0.1 from ambiente.local.json",
+    "fonts": "Original pixel font.js MIT plus Portuguese diacritics; official outro Barlow Condensed OFL",
+    "licenses": "sources/LICENSE-lemo.txt and CREDITS",
+    "validation": "User-authorized pixel-rpg-native; unchanged official validators logged including 24fps tail extraction incompatibility; 33 native checks"
+  },
+  "validation_profile": {
+    "id": "pixel-rpg-shorts",
+    "decision": "sources/decisao-shorts-v3.md",
+    "decision_sha256": "a6c037ffe230185e7d7da6aa7f7d733b8a1066cdafb8addbd556d913bfeff63e",
+    "official_compatibility": false
+  },
+  "stage_consumption": {
+    "direction": [
+      "AGENTS/PRODUCAO/DIRECTOR/STYLE and editorial guides declared in step inputs",
+      "user brief and explicit v2 decision",
+      "primary factual web source in FACTS and research-log"
+    ],
+    "visual": [
+      "src/film.js",
+      "assets/v2/*.{px,png,json}",
+      "src/palette.json",
+      "pixel-rpg/demo/px.js generic FB and helpers",
+      "pixel-rpg/demo/font.js generic original font",
+      "core/render/*.mjs, playwright-core, Chrome, Node, FFmpeg",
+      "official outro JS/config/font/logo"
+    ],
+    "audio": [
+      "timeline, measured takes, events",
+      "numpy, scipy, soundfile",
+      "official ese_outro_audio.py, core/audio/sfx.py",
+      "ese-signature.wav, ese-pop.wav, ese-glint.wav"
+    ],
+    "qa": [
+      "actual PNG/JPEG page and MP4 frames",
+      "Pillow, ffprobe, FFmpeg",
+      "unchanged official validators plus local native adapters",
+      "audio and ASR reports with hashes"
+    ]
+  },
+  "retired_steps": {
+    "resources": {
+      "reason": "Arte v1 rejeitada; etapa substituída por art-v2. Histórico e arquivos preservados, sem pendência para regenerar v1.",
+      "definition": {
+        "id": "resources",
+        "deps": [
+          "direction"
+        ],
+        "inputs": [
+          "tools/build_resources.py",
+          "src/palette.json",
+          "{python}",
+          "{lib}/.venv/Lib/site-packages/PIL",
+          "{root}/ese.ps1",
+          "{root}/tools/ese.ps1"
+        ],
+        "outputs": [
+          "assets/asset-manifest.json",
+          "assets/sprites",
+          "assets/portraits.png",
+          "assets/portraits.json",
+          "assets/environments",
+          "assets/ui.png",
+          "assets/effects.png",
+          "assets/effects.json",
+          "assets/model-sheet.png"
+        ],
+        "command": [
+          "{python}",
+          "-B",
+          "tools/build_resources.py"
+        ],
+        "cache": {
+          "params": [],
+          "env": [
+            "python"
+          ],
+          "manifest": []
+        },
+        "runtime_dependencies": [
+          "Python stdlib: pathlib, hashlib, importlib.metadata, json, math, sys",
+          "Pillow: Image, ImageDraw; version and hashes recorded"
+        ]
+      }
+    }
+  }
+}

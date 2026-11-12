@@ -1,0 +1,6 @@
+{
+  "ok": true,
+  "tool": "core/render/readcheck.mjs",
+  "stdout": "OK  s1-Experimento mental at 3.08s   17 chars  need 2.63s  got 3.96s  \"Experimento mental\"\nOK  s2-Linhas de campo: representação científica at 9.16s   37 chars  need 3.97s  got 6.96s  \"Linhas de campo: represe\"\nOK  s2-Experimento mental: não é inversão de polos at 9.96s   37 chars  need 3.97s  got 6.12s  \"Experimento mental: não \"\nOK  s3-Depende da proteção at 20.20s   17 chars  need 2.63s  got 3.16s  \"Depende da proteção\"\nOK  s4-Bússola         at 23.92s    7 chars  need 1.97s  got 2.20s  \"Bússola\"\nOK  s4-GPS             at 26.68s    3 chars  need 1.70s  got 3.20s  \"GPS\"\nOK  s6-Depende de mecanismos físicos at 37.72s   26 chars  need 3.23s  got 3.52s  \"Depende de mecanismos fí\"\nOK  s7-Dia calmo       at 42.40s    8 chars  need 2.03s  got 7.12s  \"Dia calmo\"\nOK  s7-Dia ativo       at 42.60s    8 chars  need 2.03s  got 6.92s  \"Dia ativo\"\nOK  ese-outro-pergunta at 54.44s   49 chars  need 4.77s  got 6.88s  \"E você, imaginava que a \"\n",
+  "stderr": ""
+}

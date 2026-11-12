@@ -1,0 +1,112 @@
+[
+  {
+    "id": "s01",
+    "expected": "A foto nem esfriou. Outra ligação.",
+    "heard": "A foto nem esfriou. Outra ligação.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "fa5bccb34fa1d083aee190f773b9b4158b79b6286beb3c8cd461330dcea8ca4d"
+  },
+  {
+    "id": "s01v",
+    "expected": "Caminhão vermelho. Ponte. Três minutos.",
+    "heard": "Caminhão vermelho, ponte, três minutos.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "2c0c348fe8b156fdb4d558ebfeb9cdcdf78e4830f6b2b6b5d727abbe9f6da79a"
+  },
+  {
+    "id": "s02",
+    "expected": "Beto acelera. A voz já sabia seu caminho.",
+    "heard": "Beto Acelera. A voz já sabia seu caminho.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "20764a6910a650a6e83e77ec60880fab71017eec8b5521f40357c0394a5b9c9a"
+  },
+  {
+    "id": "s03",
+    "expected": "Os Corvos bloqueiam a rua. Ele passa pela brecha.",
+    "heard": "Os corvos bloqueiam a rua. Ele passa pela brecha.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "3129993a710152b34cac5be498ff15200f2bd8cb14aad704e07f4362eae31265"
+  },
+  {
+    "id": "s04",
+    "expected": "Carros suspeitos tentam cercar o conversível.",
+    "heard": "Carros suspeitos tentam ser caro conversível.",
+    "similarity": 0.9743589743589743,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "25908553803d6d5a9ac83b64fe7bc3b57d35a57d3764dbeb8aa06c83dfec4545"
+  },
+  {
+    "id": "s05",
+    "expected": "Na ponte, ele corta a frente do caminhão. Por um segundo.",
+    "heard": "Na ponte, ele corta frente do caminhão, por um segundo.",
+    "similarity": 0.9885057471264368,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "9f244bb0ce35b38889066f3ec0652a8977e1811d82ef7c2f732bb2a1c0511a75"
+  },
+  {
+    "id": "s06",
+    "expected": "Beto abre a carga. Cabos, máquinas... um experimento secreto.",
+    "heard": "Beto abre a carga. Cabos, máquinas, um experimento secreto.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "bb8f25d98bc3513ccce77bd0218b3ab87208ae2f42a15bb71202dcf87da43e75"
+  },
+  {
+    "id": "s07",
+    "expected": "O dispositivo acende: Projeto Oráculo.",
+    "heard": "O dispositivo acente. Projeto Oráculo.",
+    "similarity": 0.96875,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "46e340650a5412af53f7fdc6737066e1f3b0e0243cbd4f8d44fb0f744a29b8dc"
+  },
+  {
+    "id": "s08h",
+    "expected": "Outra previsão: um trem vai explodir.",
+    "heard": "Outra Previsão. Um trem vai explodir.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "0f1111e77be8f8d6eaec8f8ea4cc6894a338da857c42ffd7d88a644dcf667340"
+  },
+  {
+    "id": "s08q",
+    "expected": "Você tentaria mudar esse futuro?",
+    "heard": "Você tentaria mudar esse futuro?",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "287d8dee0cdcb536095a8392b8718056ee14f482ad88897b6846b597136feb81"
+  },
+  {
+    "id": "s08c",
+    "expected": "Inscreva-se no E SE...? e descubra mais cenários incríveis!",
+    "heard": "Inscreva-se no e se descubra mais cenários incríveis.",
+    "similarity": 0.9887640449438202,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "94f83c03c8d992ea16b659b5ba9f2ca9ca1b1aaa86cd48e6fabde60e79e11185"
+  }
+]

@@ -1,0 +1,102 @@
+[
+  {
+    "id": "s01",
+    "expected": "E se GTA 6 tivesse saído em 1995? Um garoto acha um cartucho sem nome.",
+    "heard": "E se GTA 6 tivesse saído em 1995, um garoto acha um cartucho sem nome.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "a57be17f28b87f70bf3bb5b09a41cb7b197c925f92f97ff24d71a853020657e7"
+  },
+  {
+    "id": "s02",
+    "expected": "A etiqueta diz, não jogue à noite. Ele só para o cartucho e a tela liga.",
+    "heard": "A etiqueta diz, não jogue à noite. Ele só para o cartucho e a tela liga.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "60616547e9c79f9150149a5731331b3fd4ebd8f024c26d185d827331a2e95715"
+  },
+  {
+    "id": "s03",
+    "expected": "Surge Porto Coral, uma cidade inventada, com praias, carros e rádio.",
+    "heard": "Surge Porto Coral, uma cidade inventada, com praes, carros e rádio.",
+    "similarity": 0.9719626168224299,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "14cdd8f00f49ef99f9a18f70046b5668dedaf0c4f4a21a46ccf5b588a05bd36b"
+  },
+  {
+    "id": "s04",
+    "expected": "Cartuchos de dezesseis bits tinham, no máximo, uns seis megabytes. Essa cidade parece não ter fim.",
+    "heard": "Cartuchos de dezesseis bits tinham, no máximo, uns seis megabytes. Essa cidade parece não ter fim.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "c82d8ab7a8f1262e36a2e5189f68460158ca44656738a803365ca070400f5ddc"
+  },
+  {
+    "id": "s05",
+    "expected": "Ele dirige pela orla, aceita missões e vê o trânsito andar sozinho.",
+    "heard": "Ele dirige pela Orla, aceita missões e vê o trânsito andar sozinho.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "b1e209b2762d4e4ff1d356cced93f291d55ee6d7db884ac4ff3d04be16622bf8"
+  },
+  {
+    "id": "s06",
+    "expected": "O relógio do jogo marca a hora do quarto dele. E um pescador olha para fora da tela.",
+    "heard": "O relógio do jogo marca a hora do quarto dele. E um pescador olha para fora da tela.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "94f2cda811d4bda724f96a1071af1f7357b3421c39abfcae5538c0de4f1a0f9f"
+  },
+  {
+    "id": "s07",
+    "expected": "No farol, o jogo oferece salvar. Já existe um arquivo com o nome dele, salvo amanhã.",
+    "heard": "No farol, o jogo oferece salvar. Já existe um arquivo com o nome dele, salvo amanhã.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "061b4a32f4bf7dd59089167d4ac0e3fc6a382ccbe74bc1b9ebec4d611b59198e"
+  },
+  {
+    "id": "s08h",
+    "expected": "Porto Coral esconde um segredo maior. Na parte 2, ele vai procurar.",
+    "heard": "Porto Coral esconde um segredo maior. Na parte 2, ele vai procurar.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "deadc3c6620891ffd51bffb25991c2fdd87fc3bbb235e976ed7ceb3a87f8debe"
+  },
+  {
+    "id": "s08q",
+    "expected": "E você, entraria em Porto Coral?",
+    "heard": "E você entraria em Porto Coral?",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "10920d0ac0a7f27560508cc210a13b7b13c946cdef7b22fa0e555712ab3c6093"
+  },
+  {
+    "id": "s08c",
+    "expected": "Inscreva-se no E SE...? e descubra mais cenários incríveis!",
+    "heard": "Inscreva-se no isse e descubra mais cenários incríveis.",
+    "similarity": 0.967032967032967,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "7ab610fa606c03945a396390e5b386d09cbbbe463bbf538e3de36f4f65d5e642"
+  }
+]

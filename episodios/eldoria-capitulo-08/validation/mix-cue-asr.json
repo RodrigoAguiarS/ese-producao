@@ -1,0 +1,162 @@
+[
+  {
+    "id": "l01",
+    "expected": "Depois de conhecer o segredo de Aurin, Kael não conseguia descansar.",
+    "heard": "Depois de conhecer o segredo de Aurin, Kael não conseguia descansar."
+  },
+  {
+    "id": "kael1",
+    "expected": "Se a Chama é ela… o que viemos salvar?",
+    "heard": "Se a chama é ela, o que viemos salvar?"
+  },
+  {
+    "id": "iros1",
+    "expected": "Este nicho tem os glifos da porta!",
+    "heard": "Este nicho tem os glifos da porta."
+  },
+  {
+    "id": "l02",
+    "expected": "Dentro, havia registros antigos dos guardiões.",
+    "heard": "Dentro, havia registros antigos dos guardiões."
+  },
+  {
+    "id": "iros2",
+    "expected": "Lua vermelha, Chama apagada… foi planejado!",
+    "heard": "blua vermelha, chama apagada, foi planejado."
+  },
+  {
+    "id": "l03",
+    "expected": "O apagamento da Chama não tinha sido um acaso.",
+    "heard": "o apagamento da chama não tinha sido um acaso."
+  },
+  {
+    "id": "iros3",
+    "expected": "Os sinais dos guardiões… e este, de centro vazio.",
+    "heard": "os sinais dos guardiões, e este, de centro vazio."
+  },
+  {
+    "id": "nara1",
+    "expected": "É o sol do seu escudo, Thessa.",
+    "heard": "É o Sol do Seu Escudo, Thessa."
+  },
+  {
+    "id": "kael2",
+    "expected": "Sua família era dos guardiões?",
+    "heard": "Sua família era dos guardiões?"
+  },
+  {
+    "id": "thessa1",
+    "expected": "Não.",
+    "heard": "Não."
+  },
+  {
+    "id": "l04",
+    "expected": "Thessa mentiu. E todos perceberam.",
+    "heard": "Thessa mentiu. E todos perceberam."
+  },
+  {
+    "id": "kael3",
+    "expected": "Chega de segredos.",
+    "heard": "Chega de Segredos"
+  },
+  {
+    "id": "thessa2",
+    "expected": "Minha família vem dos guardiões do Santuário.",
+    "heard": "Minha família vem dos Guardiões do Santuário."
+  },
+  {
+    "id": "thessa3",
+    "expected": "Eu escondi. Tive medo de perder a confiança de vocês.",
+    "heard": "eu escondi, tive medo de perder a confiança de vocês."
+  },
+  {
+    "id": "thessa4",
+    "expected": "E tem algo pior. Os meus ajudaram a apagar a Chama.",
+    "heard": "e tem algo pior, os meus ajudaram a apagar a chama."
+  },
+  {
+    "id": "l05",
+    "expected": "Thessa só conhecia pedaços daquela noite.",
+    "heard": "Thessa só conhecia pedaços daquela noite."
+  },
+  {
+    "id": "thessa5",
+    "expected": "Queriam salvar alguém.",
+    "heard": "Queriam salvar alguém."
+  },
+  {
+    "id": "kael4",
+    "expected": "Salvar quem?",
+    "heard": "Salvar quem?"
+  },
+  {
+    "id": "thessa6",
+    "expected": "Eu não sei.",
+    "heard": "Eu não sei."
+  },
+  {
+    "id": "thessa7",
+    "expected": "Eu estava na muralha. Não sei quem foi, nem como.",
+    "heard": "eu estava na muralha, não sei quem foi, nem como."
+  },
+  {
+    "id": "kael5",
+    "expected": "Vocês colocaram Eldoria inteira em perigo!",
+    "heard": "Vocês colocaram Eldoria inteira em perigo."
+  },
+  {
+    "id": "thessa8",
+    "expected": "Nem eu sei o que isso causou, Kael!",
+    "heard": "nem eu sei o que isso causou, Kael."
+  },
+  {
+    "id": "kael6",
+    "expected": "Mas escondeu de nós.",
+    "heard": "mas escondeu de nós."
+  },
+  {
+    "id": "nara2",
+    "expected": "Divididos, somos presa fácil.",
+    "heard": "divididos, somos presa fácil."
+  },
+  {
+    "id": "nara3",
+    "expected": "Desconfiei dela. Mas ela nunca nos deixou cair.",
+    "heard": "Desconfiei dela, mas ela nunca nos deixou cair."
+  },
+  {
+    "id": "iros4",
+    "expected": "Aqui! O último registro é um mapa.",
+    "heard": "Aqui, o último registro é um mapa."
+  },
+  {
+    "id": "iros5",
+    "expected": "As marcas dos guardiões levam ao Santuário de Aurin.",
+    "heard": "as marcas dos guardiões levam ao santuário de Aurin."
+  },
+  {
+    "id": "kael7",
+    "expected": "Lá, vamos ver o que aconteceu.",
+    "heard": "lá, vamos ver o que aconteceu."
+  },
+  {
+    "id": "thessa9",
+    "expected": "Esconder foi escolha minha. Guiar vocês também será.",
+    "heard": "esconder foi escolha minha, guiar vocês também será."
+  },
+  {
+    "id": "kael8",
+    "expected": "Então vá na frente.",
+    "heard": "Então, vá na frente."
+  },
+  {
+    "id": "l06",
+    "expected": "Naquela noite, os quatro partiram rumo às montanhas do norte.",
+    "heard": "naquela noite, os quatro partiram rumo as montanhas do norte."
+  },
+  {
+    "id": "l07",
+    "expected": "E você, perdoaria uma mentira contada por medo?",
+    "heard": "E você, perdoaria uma mentira contada por medo?"
+  }
+]

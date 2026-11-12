@@ -1,0 +1,53 @@
+E se o dia tivesse 48 horas? — canal E SE...?
+Episódio original: roteiro, direção, cidade-miniatura procedural, câmera, animação, trilha e mix feitos para este episódio.
+
+ESTILO
+- Tilt-Shift Miniature (styles/tilt-shift, biblioteca Lemo-Opuscar): gramática do estilo (STYLE.md). Do demo foi estudada
+  apenas a técnica do pós-processo de profundidade de campo com faixa em espaço de tela; src/post.js é uma reescrita própria
+  dessa técnica (originalmente em core/three/post.js da biblioteca). Nenhuma história, plano, adereço, cidade ou música do demo.
+
+FONTES TIPOGRÁFICAS
+- Barlow Condensed SemiBold — Jeremy Tribby, SIL Open Font License 1.1 (assets/fonts/OFL-Barlow.txt; cópia do arquivo já
+  presente em core/branding/ese-outro/fonts). Também usada pela vinheta oficial.
+- JetBrains Mono — JetBrains, SIL Open Font License 1.1 (assets/fonts/OFL-jetbrainsmono.txt; cópia do arquivo já presente em
+  episodios/oceanos-desaparecessem/fonts).
+
+BIBLIOTECAS E FERRAMENTAS
+- three.js r170 (MIT) — node_modules da biblioteca Lemo (somente leitura): WebGLRenderer, EffectComposer, UnrealBloomPass,
+  OutputPass, ShaderPass, BufferGeometryUtils.
+- Ferramentas de render da biblioteca (core/render: still, video, events, readcheck; Playwright/Chromium headless).
+- Ferramentas compartilhadas do produtor (tools/voz.py, tools/tecnico.py, tools/audio_check.py).
+- FFmpeg 9.0.1 (Gyan essentials build), numpy, scipy, soundfile, Pillow, faster-whisper (modelo "small", ASR de verificação).
+
+VOZ
+- Microsoft Edge TTS, voz pt-BR-AntonioNeural (rate +0%, pitch −2 Hz), via edge-tts; uso conforme os termos do serviço.
+
+MÚSICA E SOM
+- Trilha, ambiências e efeitos sintetizados neste episódio (tools/make_audio.py: síntese modal de marimba, vibrafone,
+  glockenspiel, kalimba, sinos e woodblock; ruído filtrado para vento, mar, grilos, pássaros). Nenhuma amostra externa.
+
+IDENTIDADE DO CANAL
+- Vinheta oficial E SE...? (core/branding/ese-outro): componente, fonte Barlow Condensed (OFL) e assinatura sonora por síntese
+  própria (ese_outro_audio.py).
+- Logotipo E SE...? (assets/branding/logo-ese.png) — material do canal; usado sem alteração na vinheta e na thumbnail.jpg
+  (15 % da largura, canto inferior direito).
+
+THUMBNAIL
+- thumbnail.jpg renderizada pela página do episódio (index.html?thumb=1, src/main.js → renderThumb; tools/thumbnail.mjs):
+  mesma cidade, lente e céu do filme; título "E se o dia tivesse 48 horas?" em Barlow Condensed; logo oficial do canal.
+
+CIÊNCIA (fontes em FACTS.md)
+- Stephenson, Morrison & Hohenkerk (2016), Proc. R. Soc. A 472: 20160404.
+- de Winter et al. (2020), Paleoceanography and Paleoclimatology, doi:10.1029/2019PA003723.
+- Czeisler et al. (1999), Science 284: 2177–2181.
+- Dodd et al. (2005), Science 309: 630–633.
+- Gnanaraj, Bao & Schmidt (2025), Weather and Climate Dynamics 6: 489–503.
+- Kleidon & Renner (2017), Earth System Dynamics 8: 849–864.
+- Constantes WGS84 (NIMA TR8350.2).
+
+MAPAS
+- Nenhum mapa, globo ou fronteira real. A cidade, a costa e o deserto são inventados.
+
+Quem publica é responsável pelos materiais usados no vídeo.
+
+Thumbnail v2 (thumbnail.jpg, 2026-11-12; a anterior está em thumbnail-anterior-20261111.jpg): recomposição da cena 7 com recursos do próprio episódio: quadro real da página (index.html, src/, timeline.json, assets/; render(65.2) salvo em stills/thumb-base_65.2.jpg por {lib}/core/render/still.mjs), fonte Barlow Condensed SemiBold (assets/fonts, SIL OFL 1.1), logotipo oficial {lib}/assets/branding/logo-ese.png (somente leitura, não alterado). Nenhuma imagem externa.

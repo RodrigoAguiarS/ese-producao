@@ -1,0 +1,548 @@
+{
+  "s1-hook": [
+    {
+      "word": " E",
+      "start": 0.0,
+      "end": 0.2
+    },
+    {
+      "word": " se",
+      "start": 0.2,
+      "end": 0.28
+    },
+    {
+      "word": " World",
+      "start": 0.28,
+      "end": 0.54
+    },
+    {
+      "word": " of",
+      "start": 0.54,
+      "end": 0.88
+    },
+    {
+      "word": " Warcraft",
+      "start": 0.88,
+      "end": 1.52
+    },
+    {
+      "word": " tivesse",
+      "start": 1.52,
+      "end": 1.9
+    },
+    {
+      "word": " sido",
+      "start": 1.9,
+      "end": 2.22
+    },
+    {
+      "word": " lançado",
+      "start": 2.22,
+      "end": 2.8
+    },
+    {
+      "word": " em",
+      "start": 2.8,
+      "end": 2.9
+    },
+    {
+      "word": " 1995?",
+      "start": 2.9,
+      "end": 3.64
+    }
+  ],
+  "s1-disclaimer": [
+    {
+      "word": " Uma",
+      "start": 0.0,
+      "end": 0.2
+    },
+    {
+      "word": " fantasia",
+      "start": 0.2,
+      "end": 0.8
+    },
+    {
+      "word": " de",
+      "start": 0.8,
+      "end": 0.98
+    },
+    {
+      "word": " 16",
+      "start": 0.98,
+      "end": 1.4
+    },
+    {
+      "word": " bits,",
+      "start": 1.4,
+      "end": 1.76
+    },
+    {
+      "word": " hipotética",
+      "start": 2.14,
+      "end": 2.94
+    },
+    {
+      "word": " e",
+      "start": 2.94,
+      "end": 3.12
+    },
+    {
+      "word": " não",
+      "start": 3.12,
+      "end": 3.26
+    },
+    {
+      "word": " oficial.",
+      "start": 3.26,
+      "end": 3.52
+    }
+  ],
+  "s2-classes": [
+    {
+      "word": " Guerreiro,",
+      "start": 0.0,
+      "end": 0.58
+    },
+    {
+      "word": " caçador",
+      "start": 0.78,
+      "end": 1.24
+    },
+    {
+      "word": " ou",
+      "start": 1.24,
+      "end": 1.46
+    },
+    {
+      "word": " xamã.",
+      "start": 1.46,
+      "end": 1.86
+    }
+  ],
+  "s2-choice": [
+    {
+      "word": " Nilo",
+      "start": 0.0,
+      "end": 0.34
+    },
+    {
+      "word": " será",
+      "start": 0.34,
+      "end": 0.62
+    },
+    {
+      "word": " um",
+      "start": 0.62,
+      "end": 0.76
+    },
+    {
+      "word": " guerreiro.",
+      "start": 0.76,
+      "end": 1.18
+    }
+  ],
+  "s3-quest": [
+    {
+      "word": " Na",
+      "start": 0.0,
+      "end": 0.16
+    },
+    {
+      "word": " Vila",
+      "start": 0.16,
+      "end": 0.46
+    },
+    {
+      "word": " das",
+      "start": 0.46,
+      "end": 0.62
+    },
+    {
+      "word": " Eclusas,",
+      "start": 0.62,
+      "end": 1.2
+    },
+    {
+      "word": " sua",
+      "start": 1.48,
+      "end": 1.62
+    },
+    {
+      "word": " primeira",
+      "start": 1.62,
+      "end": 1.94
+    },
+    {
+      "word": " missão",
+      "start": 1.94,
+      "end": 2.44
+    },
+    {
+      "word": " leva",
+      "start": 2.44,
+      "end": 2.66
+    },
+    {
+      "word": " ao",
+      "start": 2.66,
+      "end": 2.88
+    },
+    {
+      "word": " bosque.",
+      "start": 2.88,
+      "end": 3.32
+    }
+  ],
+  "s4-battle": [
+    {
+      "word": " Criaturas",
+      "start": 0.0,
+      "end": 0.58
+    },
+    {
+      "word": " atacam.",
+      "start": 0.58,
+      "end": 1.16
+    },
+    {
+      "word": " Nilo",
+      "start": 1.72,
+      "end": 2.34
+    },
+    {
+      "word": " aprende",
+      "start": 2.34,
+      "end": 2.8
+    },
+    {
+      "word": " a",
+      "start": 2.8,
+      "end": 2.8
+    },
+    {
+      "word": " defender",
+      "start": 2.8,
+      "end": 3.16
+    },
+    {
+      "word": " e",
+      "start": 3.16,
+      "end": 3.42
+    },
+    {
+      "word": " contra",
+      "start": 3.42,
+      "end": 3.7
+    },
+    {
+      "word": "-atacar.",
+      "start": 3.7,
+      "end": 4.16
+    }
+  ],
+  "s5-loot": [
+    {
+      "word": " Nilo",
+      "start": 0.0,
+      "end": 0.34
+    },
+    {
+      "word": " ganha",
+      "start": 0.34,
+      "end": 0.58
+    },
+    {
+      "word": " experiência,",
+      "start": 0.58,
+      "end": 1.2
+    },
+    {
+      "word": " sobe",
+      "start": 1.5,
+      "end": 1.84
+    },
+    {
+      "word": " de",
+      "start": 1.84,
+      "end": 1.96
+    },
+    {
+      "word": " nível",
+      "start": 1.96,
+      "end": 2.28
+    },
+    {
+      "word": " e",
+      "start": 2.28,
+      "end": 2.48
+    },
+    {
+      "word": " equipa",
+      "start": 2.48,
+      "end": 2.86
+    },
+    {
+      "word": " uma",
+      "start": 2.86,
+      "end": 2.94
+    },
+    {
+      "word": " braçadeira",
+      "start": 2.94,
+      "end": 3.54
+    },
+    {
+      "word": " rara.",
+      "start": 3.54,
+      "end": 3.84
+    }
+  ],
+  "s6-pulse": [
+    {
+      "word": " Então.",
+      "start": 0.0,
+      "end": 0.4
+    },
+    {
+      "word": " O",
+      "start": 0.8,
+      "end": 0.86
+    },
+    {
+      "word": " chão",
+      "start": 0.86,
+      "end": 1.12
+    },
+    {
+      "word": " treme.",
+      "start": 1.12,
+      "end": 1.5
+    },
+    {
+      "word": " A",
+      "start": 2.18,
+      "end": 2.52
+    },
+    {
+      "word": " montanha",
+      "start": 2.52,
+      "end": 3.02
+    },
+    {
+      "word": " acende",
+      "start": 3.02,
+      "end": 3.4
+    },
+    {
+      "word": " em",
+      "start": 3.4,
+      "end": 3.52
+    },
+    {
+      "word": " vermelho.",
+      "start": 3.52,
+      "end": 4.02
+    }
+  ],
+  "s7-warning": [
+    {
+      "word": " Uma",
+      "start": 0.0,
+      "end": 0.18
+    },
+    {
+      "word": " guardiã",
+      "start": 0.18,
+      "end": 0.68
+    },
+    {
+      "word": " avisa,",
+      "start": 0.68,
+      "end": 1.14
+    },
+    {
+      "word": " uma",
+      "start": 1.48,
+      "end": 1.6
+    },
+    {
+      "word": " criatura",
+      "start": 1.6,
+      "end": 2.1
+    },
+    {
+      "word": " ancestral",
+      "start": 2.1,
+      "end": 2.56
+    },
+    {
+      "word": " desperta.",
+      "start": 2.56,
+      "end": 3.16
+    }
+  ],
+  "s7-party": [
+    {
+      "word": " Para",
+      "start": 0.0,
+      "end": 0.18
+    },
+    {
+      "word": " salvar",
+      "start": 0.18,
+      "end": 0.54
+    },
+    {
+      "word": " o",
+      "start": 0.54,
+      "end": 0.72
+    },
+    {
+      "word": " reino,",
+      "start": 0.72,
+      "end": 1.08
+    },
+    {
+      "word": " reúna",
+      "start": 1.3,
+      "end": 1.66
+    },
+    {
+      "word": " aventureiros",
+      "start": 1.66,
+      "end": 2.24
+    },
+    {
+      "word": " e",
+      "start": 2.24,
+      "end": 2.4
+    },
+    {
+      "word": " entre",
+      "start": 2.4,
+      "end": 2.6
+    },
+    {
+      "word": " na",
+      "start": 2.6,
+      "end": 2.76
+    },
+    {
+      "word": " masmorra",
+      "start": 2.76,
+      "end": 3.28
+    },
+    {
+      "word": " esquecida.",
+      "start": 3.28,
+      "end": 3.74
+    }
+  ],
+  "s8-cliffhanger": [
+    {
+      "word": " Mas",
+      "start": 0.0,
+      "end": 0.22
+    },
+    {
+      "word": " o",
+      "start": 0.22,
+      "end": 0.38
+    },
+    {
+      "word": " verdadeiro",
+      "start": 0.38,
+      "end": 0.88
+    },
+    {
+      "word": " desafio",
+      "start": 0.88,
+      "end": 1.34
+    },
+    {
+      "word": " estava",
+      "start": 1.34,
+      "end": 1.56
+    },
+    {
+      "word": " escondido",
+      "start": 1.56,
+      "end": 2.16
+    },
+    {
+      "word": " nas",
+      "start": 2.16,
+      "end": 2.28
+    },
+    {
+      "word": " profundezas",
+      "start": 2.28,
+      "end": 3.06
+    },
+    {
+      "word": " daquela",
+      "start": 3.06,
+      "end": 3.36
+    },
+    {
+      "word": " montanha.",
+      "start": 3.36,
+      "end": 3.9
+    }
+  ],
+  "s8-question": [
+    {
+      "word": " Você",
+      "start": 0.0,
+      "end": 0.26
+    },
+    {
+      "word": " vem",
+      "start": 0.26,
+      "end": 0.48
+    },
+    {
+      "word": " descobrir",
+      "start": 0.48,
+      "end": 0.92
+    },
+    {
+      "word": " na",
+      "start": 0.92,
+      "end": 1.14
+    },
+    {
+      "word": " parte",
+      "start": 1.14,
+      "end": 1.42
+    },
+    {
+      "word": " 2?",
+      "start": 1.42,
+      "end": 1.74
+    }
+  ],
+  "s8-cta": [
+    {
+      "word": " Inscreva",
+      "start": 0.0,
+      "end": 0.58
+    },
+    {
+      "word": "-se",
+      "start": 0.58,
+      "end": 0.7
+    },
+    {
+      "word": " no",
+      "start": 0.7,
+      "end": 0.88
+    },
+    {
+      "word": " IC.",
+      "start": 0.88,
+      "end": 1.04
+    }
+  ]
+}

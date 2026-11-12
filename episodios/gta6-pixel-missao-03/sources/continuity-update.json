@@ -1,0 +1,50 @@
+{
+  "episode": "gta6-pixel-missao-03",
+  "mp4_sha256": "74f58d24cdbf85aef83c02cd8440ad53b6f68568177864ebfc431e7dbcfcb660",
+  "mode": "adições, linhas anteriores mantidas em ordem",
+  "documents": [
+    {
+      "file": "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\SERIES_BIBLE.md",
+      "initial_snapshot": "G:\\ese-producao\\episodios\\gta6-pixel-missao-03\\sources\\continuity\\SERIES_BIBLE.md",
+      "before_sha256": "ac4e77f14d5faeafd977ce88c1167832e439fba34641739d9e1289c4f4f953b9",
+      "after_sha256": "3dbeafed91f5d2777b8a43a2116391603a251717ab9583473065a52a78da8de4",
+      "original_lines_preserved": true,
+      "new_lines": 9
+    },
+    {
+      "file": "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\CONTINUIDADE.md",
+      "initial_snapshot": "G:\\ese-producao\\episodios\\gta6-pixel-missao-03\\sources\\continuity\\CONTINUIDADE.md",
+      "before_sha256": "41c058a4167a9838d135df6b1453ce478f54b36020d3b1f478b2a369db55a991",
+      "after_sha256": "909b238792942233b2c93bf05bdcb3235965469c5e12e57e3cea9bbf1ad78a59",
+      "original_lines_preserved": true,
+      "new_lines": 12
+    },
+    {
+      "file": "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\PERSONAGENS.md",
+      "initial_snapshot": "G:\\ese-producao\\episodios\\gta6-pixel-missao-03\\sources\\continuity\\PERSONAGENS.md",
+      "before_sha256": "9e86907508210cbc90944ee7b6b0e241ee60fe2e0691f3e153fad8ed171e7165",
+      "after_sha256": "4838156d7fe4ed867cf48178327f8291fde9274ef41348d80e413ed9c6d1fdea",
+      "original_lines_preserved": true,
+      "new_lines": 8
+    },
+    {
+      "file": "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\CIDADE.md",
+      "initial_snapshot": "G:\\ese-producao\\episodios\\gta6-pixel-missao-03\\sources\\continuity\\CIDADE.md",
+      "before_sha256": "2857c8c07942b157439ce95bbc55e7e2f0f1895e63ecc859f3b70d114d01346f",
+      "after_sha256": "5900fb8d99dadd547a0dcbef277b5bf1fe68568325acbb2a2b16e2894177201b",
+      "original_lines_preserved": true,
+      "new_lines": 9
+    },
+    {
+      "file": "G:\\ese-producao\\episodios\\gta6-pixel-trilogia\\RECURSOS-REUTILIZAVEIS.md",
+      "initial_snapshot": "G:\\ese-producao\\episodios\\gta6-pixel-missao-03\\sources\\continuity\\RECURSOS-REUTILIZAVEIS.md",
+      "before_sha256": "a2173e6b37f7d2cc148b5a763b509b0cd60f353b82b76a6205b5acd3802d0290",
+      "after_sha256": "a4ef178616e09e02b0e678a59be9cc9218831cf68de771eb38d1e8d950763215",
+      "original_lines_preserved": true,
+      "new_lines": 9
+    }
+  ],
+  "open_items": [
+    "Audição subjetiva e reprodução audiovisual integral com som não efetuadas; deliver permanece pendente."
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "request": "REMOVA A MUSICA DE FUNDO E RUIDO DE TRANSIÇÃO",
+  "policy": "narration-and-official-outro-only",
+  "removed": [
+    "background music",
+    "transition and engraving foley",
+    "background ambience"
+  ],
+  "retained": [
+    "original narration",
+    "official outro sounds"
+  ],
+  "previous_narration_sha256": "dab97235249e52e722fb9030fcb94a99240029c84382c97cc6ea34c74c6ce6fd",
+  "silent_video_sha256": "13fe16645e337022c9cc5ae3b207fe353aa944c3b519d06ae13477660f9f3774",
+  "previous_mp4_sha256": "2ea8e3d78613766116f82738ba035e52aac806210a27f2d041c5e4e3b826d456"
+}

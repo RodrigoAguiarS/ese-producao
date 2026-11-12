@@ -1,0 +1,1299 @@
+{
+  "S01A": [
+    {
+      "word": " e",
+      "start": 0.0,
+      "end": 0.16
+    },
+    {
+      "word": " se",
+      "start": 0.16,
+      "end": 0.26
+    },
+    {
+      "word": " houvesse",
+      "start": 0.26,
+      "end": 0.74
+    },
+    {
+      "word": " duas",
+      "start": 0.74,
+      "end": 0.96
+    },
+    {
+      "word": " luas",
+      "start": 0.96,
+      "end": 1.48
+    },
+    {
+      "word": " no",
+      "start": 1.48,
+      "end": 1.58
+    },
+    {
+      "word": " céu?",
+      "start": 1.58,
+      "end": 1.82
+    }
+  ],
+  "S01B": [
+    {
+      "word": " A",
+      "start": 0.0,
+      "end": 0.12
+    },
+    {
+      "word": " nova",
+      "start": 0.12,
+      "end": 0.36
+    },
+    {
+      "word": " tem",
+      "start": 0.36,
+      "end": 0.6
+    },
+    {
+      "word": " a",
+      "start": 0.6,
+      "end": 0.68
+    },
+    {
+      "word": " massa",
+      "start": 0.68,
+      "end": 0.94
+    },
+    {
+      "word": " da",
+      "start": 0.94,
+      "end": 1.1
+    },
+    {
+      "word": " nossa,",
+      "start": 1.1,
+      "end": 1.42
+    },
+    {
+      "word": " mas",
+      "start": 1.78,
+      "end": 1.9
+    },
+    {
+      "word": " está",
+      "start": 1.9,
+      "end": 2.16
+    },
+    {
+      "word": " mais",
+      "start": 2.16,
+      "end": 2.38
+    },
+    {
+      "word": " perto,",
+      "start": 2.38,
+      "end": 2.68
+    },
+    {
+      "word": " a",
+      "start": 3.08,
+      "end": 3.16
+    },
+    {
+      "word": " 180",
+      "start": 3.16,
+      "end": 3.56
+    },
+    {
+      "word": " mil",
+      "start": 3.56,
+      "end": 4.16
+    },
+    {
+      "word": " quilômetros.",
+      "start": 4.16,
+      "end": 4.76
+    }
+  ],
+  "S02A": [
+    {
+      "word": " A",
+      "start": 0.0,
+      "end": 0.16
+    },
+    {
+      "word": " terra",
+      "start": 0.16,
+      "end": 0.36
+    },
+    {
+      "word": " passa",
+      "start": 0.36,
+      "end": 0.78
+    },
+    {
+      "word": " a",
+      "start": 0.78,
+      "end": 0.94
+    },
+    {
+      "word": " ser",
+      "start": 0.94,
+      "end": 1.06
+    },
+    {
+      "word": " puxada",
+      "start": 1.06,
+      "end": 1.56
+    },
+    {
+      "word": " por",
+      "start": 1.56,
+      "end": 1.76
+    },
+    {
+      "word": " duas",
+      "start": 1.76,
+      "end": 2.04
+    },
+    {
+      "word": " luas.",
+      "start": 2.04,
+      "end": 2.54
+    }
+  ],
+  "S02B": [
+    {
+      "word": " Como",
+      "start": 0.0,
+      "end": 0.18
+    },
+    {
+      "word": " a",
+      "start": 0.18,
+      "end": 0.3
+    },
+    {
+      "word": " força",
+      "start": 0.3,
+      "end": 0.56
+    },
+    {
+      "word": " de",
+      "start": 0.56,
+      "end": 0.74
+    },
+    {
+      "word": " maré",
+      "start": 0.74,
+      "end": 1.04
+    },
+    {
+      "word": " cresce",
+      "start": 1.04,
+      "end": 1.32
+    },
+    {
+      "word": " rápido",
+      "start": 1.32,
+      "end": 1.64
+    },
+    {
+      "word": " com",
+      "start": 1.64,
+      "end": 1.86
+    },
+    {
+      "word": " a",
+      "start": 1.86,
+      "end": 1.94
+    },
+    {
+      "word": " proximidade,",
+      "start": 1.94,
+      "end": 2.64
+    },
+    {
+      "word": " a",
+      "start": 2.9,
+      "end": 3.0
+    },
+    {
+      "word": " nova",
+      "start": 3.0,
+      "end": 3.2
+    },
+    {
+      "word": " puxaria",
+      "start": 3.2,
+      "end": 3.7
+    },
+    {
+      "word": " quase",
+      "start": 3.7,
+      "end": 4.02
+    },
+    {
+      "word": " 10",
+      "start": 4.02,
+      "end": 4.36
+    },
+    {
+      "word": " vezes",
+      "start": 4.36,
+      "end": 4.7
+    },
+    {
+      "word": " mais.",
+      "start": 4.7,
+      "end": 5.0
+    }
+  ],
+  "S03A": [
+    {
+      "word": " O",
+      "start": 0.0,
+      "end": 0.1
+    },
+    {
+      "word": " mar",
+      "start": 0.1,
+      "end": 0.28
+    },
+    {
+      "word": " passaria",
+      "start": 0.28,
+      "end": 0.86
+    },
+    {
+      "word": " a",
+      "start": 0.86,
+      "end": 1.0
+    },
+    {
+      "word": " seguir",
+      "start": 1.0,
+      "end": 1.16
+    },
+    {
+      "word": " a",
+      "start": 1.16,
+      "end": 1.34
+    },
+    {
+      "word": " Lua",
+      "start": 1.34,
+      "end": 1.54
+    },
+    {
+      "word": " nova,",
+      "start": 1.54,
+      "end": 1.86
+    },
+    {
+      "word": " marés",
+      "start": 2.18,
+      "end": 2.58
+    },
+    {
+      "word": " maiores,",
+      "start": 2.58,
+      "end": 3.14
+    },
+    {
+      "word": " a",
+      "start": 3.38,
+      "end": 3.48
+    },
+    {
+      "word": " cada",
+      "start": 3.48,
+      "end": 3.68
+    },
+    {
+      "word": " 13",
+      "start": 3.68,
+      "end": 4.04
+    },
+    {
+      "word": " horas",
+      "start": 4.04,
+      "end": 4.34
+    },
+    {
+      "word": " e",
+      "start": 4.34,
+      "end": 4.54
+    },
+    {
+      "word": " meia",
+      "start": 4.54,
+      "end": 4.82
+    }
+  ],
+  "S03B": [
+    {
+      "word": " com",
+      "start": 0.0,
+      "end": 0.14
+    },
+    {
+      "word": " sol",
+      "start": 0.14,
+      "end": 0.44
+    },
+    {
+      "word": " e",
+      "start": 0.44,
+      "end": 0.62
+    },
+    {
+      "word": " luas",
+      "start": 0.62,
+      "end": 0.9
+    },
+    {
+      "word": " alinhados,",
+      "start": 0.9,
+      "end": 1.44
+    },
+    {
+      "word": " as",
+      "start": 1.76,
+      "end": 1.92
+    },
+    {
+      "word": " marés",
+      "start": 1.92,
+      "end": 2.3
+    },
+    {
+      "word": " se",
+      "start": 2.3,
+      "end": 2.44
+    },
+    {
+      "word": " somam.",
+      "start": 2.44,
+      "end": 2.82
+    }
+  ],
+  "S04A": [
+    {
+      "word": " no",
+      "start": 0.0,
+      "end": 0.18
+    },
+    {
+      "word": " céu,",
+      "start": 0.18,
+      "end": 0.48
+    },
+    {
+      "word": " ela",
+      "start": 0.86,
+      "end": 1.02
+    },
+    {
+      "word": " pareceria",
+      "start": 1.02,
+      "end": 1.6
+    },
+    {
+      "word": " duas",
+      "start": 1.6,
+      "end": 1.9
+    },
+    {
+      "word": " vezes",
+      "start": 1.9,
+      "end": 2.34
+    },
+    {
+      "word": " maior",
+      "start": 2.34,
+      "end": 2.76
+    },
+    {
+      "word": " com",
+      "start": 2.76,
+      "end": 3.24
+    },
+    {
+      "word": " fases",
+      "start": 3.24,
+      "end": 3.72
+    },
+    {
+      "word": " a",
+      "start": 3.72,
+      "end": 3.86
+    },
+    {
+      "word": " cada",
+      "start": 3.86,
+      "end": 4.04
+    },
+    {
+      "word": " nove",
+      "start": 4.04,
+      "end": 4.38
+    },
+    {
+      "word": " dias.",
+      "start": 4.38,
+      "end": 4.74
+    }
+  ],
+  "S04B": [
+    {
+      "word": " Seus",
+      "start": 0.0,
+      "end": 0.34
+    },
+    {
+      "word": " eclipses",
+      "start": 0.34,
+      "end": 0.9
+    },
+    {
+      "word": " do",
+      "start": 0.9,
+      "end": 1.0
+    },
+    {
+      "word": " sol",
+      "start": 1.0,
+      "end": 1.24
+    },
+    {
+      "word": " seriam",
+      "start": 1.24,
+      "end": 1.64
+    },
+    {
+      "word": " sempre",
+      "start": 1.64,
+      "end": 2.02
+    },
+    {
+      "word": " totais.",
+      "start": 2.02,
+      "end": 2.62
+    }
+  ],
+  "S04C": [
+    {
+      "word": " e",
+      "start": 0.0,
+      "end": 0.14
+    },
+    {
+      "word": " ela",
+      "start": 0.14,
+      "end": 0.3
+    },
+    {
+      "word": " poderia",
+      "start": 0.3,
+      "end": 0.66
+    },
+    {
+      "word": " projetar",
+      "start": 0.66,
+      "end": 1.32
+    },
+    {
+      "word": " sua",
+      "start": 1.32,
+      "end": 1.46
+    },
+    {
+      "word": " sombra",
+      "start": 1.46,
+      "end": 1.96
+    },
+    {
+      "word": " sobre",
+      "start": 1.96,
+      "end": 2.22
+    },
+    {
+      "word": " a",
+      "start": 2.22,
+      "end": 2.36
+    },
+    {
+      "word": " outra",
+      "start": 2.36,
+      "end": 2.6
+    },
+    {
+      "word": " lua.",
+      "start": 2.6,
+      "end": 2.98
+    }
+  ],
+  "S05A": [
+    {
+      "word": " cheia,",
+      "start": 0.0,
+      "end": 0.42
+    },
+    {
+      "word": " refletiria",
+      "start": 0.64,
+      "end": 1.28
+    },
+    {
+      "word": " quase",
+      "start": 1.28,
+      "end": 1.52
+    },
+    {
+      "word": " cinco",
+      "start": 1.52,
+      "end": 1.94
+    },
+    {
+      "word": " vezes",
+      "start": 1.94,
+      "end": 2.28
+    },
+    {
+      "word": " mais",
+      "start": 2.28,
+      "end": 2.58
+    },
+    {
+      "word": " luz",
+      "start": 2.58,
+      "end": 2.82
+    },
+    {
+      "word": " que",
+      "start": 2.82,
+      "end": 3.02
+    },
+    {
+      "word": " a",
+      "start": 3.02,
+      "end": 3.12
+    },
+    {
+      "word": " Lua",
+      "start": 3.12,
+      "end": 3.32
+    },
+    {
+      "word": " cheia",
+      "start": 3.32,
+      "end": 3.7
+    },
+    {
+      "word": " de",
+      "start": 3.7,
+      "end": 3.84
+    },
+    {
+      "word": " hoje.",
+      "start": 3.84,
+      "end": 4.08
+    }
+  ],
+  "S05B": [
+    {
+      "word": " Animais",
+      "start": 0.0,
+      "end": 0.46
+    },
+    {
+      "word": " noturnos",
+      "start": 0.46,
+      "end": 1.02
+    },
+    {
+      "word": " caçam",
+      "start": 1.02,
+      "end": 1.48
+    },
+    {
+      "word": " ou",
+      "start": 1.48,
+      "end": 1.6
+    },
+    {
+      "word": " se",
+      "start": 1.6,
+      "end": 1.74
+    },
+    {
+      "word": " escondem",
+      "start": 1.74,
+      "end": 2.14
+    },
+    {
+      "word": " conforme",
+      "start": 2.14,
+      "end": 2.72
+    },
+    {
+      "word": " o",
+      "start": 2.72,
+      "end": 2.78
+    },
+    {
+      "word": " luar,",
+      "start": 2.78,
+      "end": 3.12
+    },
+    {
+      "word": " seus",
+      "start": 3.4,
+      "end": 3.56
+    },
+    {
+      "word": " hábitos",
+      "start": 3.56,
+      "end": 4.1
+    },
+    {
+      "word": " poderiam",
+      "start": 4.1,
+      "end": 4.54
+    },
+    {
+      "word": " mudar.",
+      "start": 4.54,
+      "end": 4.8
+    }
+  ],
+  "S06A": [
+    {
+      "word": " As",
+      "start": 0.0,
+      "end": 0.18
+    },
+    {
+      "word": " duas",
+      "start": 0.18,
+      "end": 0.46
+    },
+    {
+      "word": " luas",
+      "start": 0.46,
+      "end": 0.96
+    },
+    {
+      "word": " também",
+      "start": 0.96,
+      "end": 1.22
+    },
+    {
+      "word": " se",
+      "start": 1.22,
+      "end": 1.5
+    },
+    {
+      "word": " atraem,",
+      "start": 1.5,
+      "end": 1.94
+    },
+    {
+      "word": " e",
+      "start": 2.12,
+      "end": 2.38
+    },
+    {
+      "word": " uma",
+      "start": 2.38,
+      "end": 2.52
+    },
+    {
+      "word": " desvia",
+      "start": 2.52,
+      "end": 2.98
+    },
+    {
+      "word": " levemente",
+      "start": 2.98,
+      "end": 3.6
+    },
+    {
+      "word": " a",
+      "start": 3.6,
+      "end": 3.76
+    },
+    {
+      "word": " órbita",
+      "start": 3.76,
+      "end": 4.16
+    },
+    {
+      "word": " da",
+      "start": 4.16,
+      "end": 4.28
+    },
+    {
+      "word": " outra.",
+      "start": 4.28,
+      "end": 4.56
+    }
+  ],
+  "S06B": [
+    {
+      "word": " A",
+      "start": 0.0,
+      "end": 0.12
+    },
+    {
+      "word": " nova",
+      "start": 0.12,
+      "end": 0.34
+    },
+    {
+      "word": " daria",
+      "start": 0.34,
+      "end": 0.76
+    },
+    {
+      "word": " pouco",
+      "start": 0.76,
+      "end": 0.98
+    },
+    {
+      "word": " mais",
+      "start": 0.98,
+      "end": 1.32
+    },
+    {
+      "word": " de",
+      "start": 1.32,
+      "end": 1.5
+    },
+    {
+      "word": " 3",
+      "start": 1.5,
+      "end": 1.76
+    },
+    {
+      "word": " voltas",
+      "start": 1.76,
+      "end": 2.24
+    },
+    {
+      "word": " para",
+      "start": 2.24,
+      "end": 2.42
+    },
+    {
+      "word": " cada",
+      "start": 2.42,
+      "end": 2.66
+    },
+    {
+      "word": " volta",
+      "start": 2.66,
+      "end": 2.98
+    },
+    {
+      "word": " da",
+      "start": 2.98,
+      "end": 3.16
+    },
+    {
+      "word": " nossa",
+      "start": 3.16,
+      "end": 3.4
+    }
+  ],
+  "S07A": [
+    {
+      "word": " manguezais",
+      "start": 0.0,
+      "end": 0.68
+    },
+    {
+      "word": " e",
+      "start": 0.68,
+      "end": 0.82
+    },
+    {
+      "word": " estuários",
+      "start": 0.82,
+      "end": 1.22
+    },
+    {
+      "word": " teriam",
+      "start": 1.22,
+      "end": 1.6
+    },
+    {
+      "word": " faixas",
+      "start": 1.6,
+      "end": 2.08
+    },
+    {
+      "word": " de",
+      "start": 2.08,
+      "end": 2.18
+    },
+    {
+      "word": " maré",
+      "start": 2.18,
+      "end": 2.46
+    },
+    {
+      "word": " bem",
+      "start": 2.46,
+      "end": 2.64
+    },
+    {
+      "word": " mais",
+      "start": 2.64,
+      "end": 2.94
+    },
+    {
+      "word": " largas.",
+      "start": 2.94,
+      "end": 3.38
+    }
+  ],
+  "S07B": [
+    {
+      "word": " e",
+      "start": 0.0,
+      "end": 0.12
+    },
+    {
+      "word": " o",
+      "start": 0.12,
+      "end": 0.2
+    },
+    {
+      "word": " atrito",
+      "start": 0.2,
+      "end": 0.54
+    },
+    {
+      "word": " das",
+      "start": 0.54,
+      "end": 0.76
+    },
+    {
+      "word": " marés",
+      "start": 0.76,
+      "end": 1.12
+    },
+    {
+      "word": " alongaria",
+      "start": 1.12,
+      "end": 1.62
+    },
+    {
+      "word": " os",
+      "start": 1.62,
+      "end": 1.82
+    },
+    {
+      "word": " dias",
+      "start": 1.82,
+      "end": 2.02
+    },
+    {
+      "word": " bem",
+      "start": 2.02,
+      "end": 2.34
+    },
+    {
+      "word": " mais",
+      "start": 2.34,
+      "end": 2.72
+    },
+    {
+      "word": " depressa.",
+      "start": 2.72,
+      "end": 3.26
+    }
+  ],
+  "S08A": [
+    {
+      "word": " As",
+      "start": 0.0,
+      "end": 0.18
+    },
+    {
+      "word": " marés",
+      "start": 0.18,
+      "end": 0.56
+    },
+    {
+      "word": " afastam",
+      "start": 0.56,
+      "end": 1.1
+    },
+    {
+      "word": " a",
+      "start": 1.1,
+      "end": 1.18
+    },
+    {
+      "word": " Lua",
+      "start": 1.18,
+      "end": 1.4
+    },
+    {
+      "word": " Nova,",
+      "start": 1.4,
+      "end": 1.72
+    },
+    {
+      "word": " em",
+      "start": 2.04,
+      "end": 2.18
+    },
+    {
+      "word": " milhões",
+      "start": 2.18,
+      "end": 2.48
+    },
+    {
+      "word": " de",
+      "start": 2.48,
+      "end": 2.76
+    },
+    {
+      "word": " anos,",
+      "start": 2.76,
+      "end": 3.06
+    },
+    {
+      "word": " ela",
+      "start": 3.32,
+      "end": 3.54
+    },
+    {
+      "word": " chegaria",
+      "start": 3.54,
+      "end": 4.06
+    },
+    {
+      "word": " a",
+      "start": 4.06,
+      "end": 4.14
+    },
+    {
+      "word": " um",
+      "start": 4.14,
+      "end": 4.24
+    },
+    {
+      "word": " ritmo",
+      "start": 4.24,
+      "end": 4.58
+    },
+    {
+      "word": " de",
+      "start": 4.58,
+      "end": 4.7
+    },
+    {
+      "word": " 3",
+      "start": 4.7,
+      "end": 4.96
+    },
+    {
+      "word": " para",
+      "start": 4.96,
+      "end": 5.18
+    },
+    {
+      "word": " 1.",
+      "start": 5.18,
+      "end": 5.38
+    }
+  ],
+  "S08B": [
+    {
+      "word": " Ali,",
+      "start": 0.0,
+      "end": 0.32
+    },
+    {
+      "word": " puxões",
+      "start": 0.66,
+      "end": 1.04
+    },
+    {
+      "word": " repetidos",
+      "start": 1.04,
+      "end": 1.68
+    },
+    {
+      "word": " poderiam",
+      "start": 1.68,
+      "end": 2.12
+    },
+    {
+      "word": " esticar",
+      "start": 2.12,
+      "end": 2.54
+    },
+    {
+      "word": " as",
+      "start": 2.54,
+      "end": 2.74
+    },
+    {
+      "word": " órbitas",
+      "start": 2.74,
+      "end": 3.24
+    },
+    {
+      "word": " e",
+      "start": 3.24,
+      "end": 3.3
+    },
+    {
+      "word": " provocar",
+      "start": 3.3,
+      "end": 3.78
+    },
+    {
+      "word": " encontros",
+      "start": 3.78,
+      "end": 4.26
+    },
+    {
+      "word": " próximos.",
+      "start": 4.26,
+      "end": 4.86
+    }
+  ],
+  "S09A": [
+    {
+      "word": " num",
+      "start": 0.0,
+      "end": 0.16
+    },
+    {
+      "word": " futuro",
+      "start": 0.16,
+      "end": 0.52
+    },
+    {
+      "word": " possível.",
+      "start": 0.52,
+      "end": 1.08
+    },
+    {
+      "word": " As",
+      "start": 1.44,
+      "end": 1.58
+    },
+    {
+      "word": " luas",
+      "start": 1.58,
+      "end": 2.0
+    },
+    {
+      "word": " seguem",
+      "start": 2.0,
+      "end": 2.34
+    },
+    {
+      "word": " estáveis",
+      "start": 2.34,
+      "end": 2.76
+    },
+    {
+      "word": " nesse",
+      "start": 2.76,
+      "end": 3.0
+    },
+    {
+      "word": " compasso.",
+      "start": 3.0,
+      "end": 3.7
+    }
+  ],
+  "S09B": [
+    {
+      "word": " em",
+      "start": 0.0,
+      "end": 0.16
+    },
+    {
+      "word": " outros,",
+      "start": 0.16,
+      "end": 0.44
+    },
+    {
+      "word": " colidem,",
+      "start": 0.8,
+      "end": 1.4
+    },
+    {
+      "word": " ou",
+      "start": 1.54,
+      "end": 1.78
+    },
+    {
+      "word": " uma",
+      "start": 1.78,
+      "end": 1.9
+    },
+    {
+      "word": " é",
+      "start": 1.9,
+      "end": 2.0
+    },
+    {
+      "word": " lançada",
+      "start": 2.0,
+      "end": 2.48
+    },
+    {
+      "word": " para",
+      "start": 2.48,
+      "end": 2.7
+    },
+    {
+      "word": " longe.",
+      "start": 2.7,
+      "end": 3.02
+    },
+    {
+      "word": " Depende",
+      "start": 4.04,
+      "end": 4.56
+    },
+    {
+      "word": " das",
+      "start": 4.56,
+      "end": 4.78
+    },
+    {
+      "word": " órbitas.",
+      "start": 4.78,
+      "end": 5.34
+    }
+  ],
+  "S10A": [
+    {
+      "word": " Vista",
+      "start": 0.0,
+      "end": 0.34
+    },
+    {
+      "word": " do",
+      "start": 0.34,
+      "end": 0.5
+    },
+    {
+      "word": " espaço,",
+      "start": 0.5,
+      "end": 0.94
+    },
+    {
+      "word": " a",
+      "start": 1.3,
+      "end": 1.4
+    },
+    {
+      "word": " terra",
+      "start": 1.4,
+      "end": 1.68
+    },
+    {
+      "word": " seria",
+      "start": 1.68,
+      "end": 1.96
+    },
+    {
+      "word": " mais",
+      "start": 1.96,
+      "end": 2.24
+    },
+    {
+      "word": " bela",
+      "start": 2.24,
+      "end": 2.72
+    },
+    {
+      "word": " e",
+      "start": 2.72,
+      "end": 3.0
+    },
+    {
+      "word": " mais",
+      "start": 3.0,
+      "end": 3.22
+    },
+    {
+      "word": " delicada.",
+      "start": 3.22,
+      "end": 3.78
+    }
+  ],
+  "S10B": [
+    {
+      "word": " Duas",
+      "start": 0.0,
+      "end": 0.4
+    },
+    {
+      "word": " luas",
+      "start": 0.4,
+      "end": 0.78
+    },
+    {
+      "word": " tornaria",
+      "start": 0.78,
+      "end": 1.16
+    },
+    {
+      "word": " o",
+      "start": 1.16,
+      "end": 1.26
+    },
+    {
+      "word": " nosso",
+      "start": 1.26,
+      "end": 1.42
+    },
+    {
+      "word": " planeta",
+      "start": 1.42,
+      "end": 1.84
+    },
+    {
+      "word": " mais",
+      "start": 1.84,
+      "end": 2.2
+    },
+    {
+      "word": " incrível",
+      "start": 2.2,
+      "end": 2.78
+    },
+    {
+      "word": " ou",
+      "start": 2.78,
+      "end": 3.12
+    },
+    {
+      "word": " muito",
+      "start": 3.12,
+      "end": 3.5
+    },
+    {
+      "word": " mais",
+      "start": 3.5,
+      "end": 3.72
+    },
+    {
+      "word": " imprevisível?",
+      "start": 3.72,
+      "end": 4.44
+    }
+  ]
+}

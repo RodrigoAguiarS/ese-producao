@@ -1,0 +1,90 @@
+[
+ {
+  "id": "s01",
+  "text": "Quase meia-noite. Beto sai do farol com uma pergunta: quem criou Porto Coral?",
+  "critical_terms": [
+   "Beto",
+   "farol",
+   "Porto Coral"
+  ]
+ },
+ {
+  "id": "s02",
+  "text": "No fliperama do Centro Velho, uma máquina roda Porto Coral dentro de Porto Coral.",
+  "critical_terms": [
+   "fliperama",
+   "máquina"
+  ]
+ },
+ {
+  "id": "s03",
+  "text": "No Morro da Antena, o rádio lê notícias de uma hora que ainda não chegou. Parece prever.",
+  "critical_terms": [
+   "rádio",
+   "notícias"
+  ]
+ },
+ {
+  "id": "s04",
+  "text": "Quanto mais ele investiga, mais a cidade presta atenção. Até o trânsito vira perseguição.",
+  "critical_terms": [
+   "investiga",
+   "atenção",
+   "perseguição"
+  ]
+ },
+ {
+  "id": "s05",
+  "text": "No porto, um galpão guarda fitas e um crachá: Marina Vaz, do Estúdio Maré Alta.",
+  "critical_terms": [
+   "galpão",
+   "crachá",
+   "Marina"
+  ]
+ },
+ {
+  "id": "s06",
+  "text": "No quarto, começa a chover. No jogo, no mesmo segundo.",
+  "critical_terms": [
+   "chover",
+   "segundo"
+  ]
+ },
+ {
+  "id": "s07",
+  "text": "Na casa de Marina, uma fita diz: a cidade foi feita para esperar alguém.",
+  "critical_terms": [
+   "fita",
+   "esperar"
+  ]
+ },
+ {
+  "id": "s08m",
+  "text": "Beto, termine o jogo antes do amanhecer.",
+  "voice": "pt-BR-FranciscaNeural",
+  "rate": "-4%",
+  "pitch": "-2Hz",
+  "critical_terms": [
+   "termine",
+   "amanhecer"
+  ]
+ },
+ {
+  "id": "s08h",
+  "text": "É a voz de Marina. Na parte três, ele decide.",
+  "asr": "É a voz de Marina. Na parte 3, ele decide.",
+  "critical_terms": [
+   "Marina",
+   "decide"
+  ]
+ },
+ {
+  "id": "s08q",
+  "text": "E você, ouviria a voz que vem do jogo?"
+ },
+ {
+  "id": "s08c",
+  "text": "Inscreva-se no E SE...? e descubra mais cenários incríveis!",
+  "say": "Inscreva-se no E Se, e descubra mais cenários incríveis!"
+ }
+]

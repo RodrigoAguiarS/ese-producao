@@ -1,0 +1,92 @@
+[
+  {
+    "id": "S1",
+    "expected": "Imagine, começa a chover no planeta inteiro. Sozinha, a atmosfera secaria em 8 horas. Aqui, não seca.",
+    "heard": "Imagine, começa a chover no planeta inteiro. Sozinha, a atmosfera secaria em 8 horas. Aqui, não seca.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "c2f3d4c6d5bc678dbc47e8625587d14315556aa0c49d239d5189150eafee9526"
+  },
+  {
+    "id": "S2",
+    "expected": "3 milímetros por hora parece pouco. Mas, em dias, ruas baixas alagam e rios transbordam.",
+    "heard": "3 milímetros por hora parece pouco. Mas, em dias, ruas baixas alagam e rios transbordam.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "8368dc4ac7be559b373f1d910f249188476082cfcd4c9c54ee7c1cff14a9c90b"
+  },
+  {
+    "id": "S3",
+    "expected": "Em semanas, o solo satura. Encharcada, a terra perde firmeza, e encostas começam a deslizar.",
+    "heard": "em semanas, o solo satura, encharcada, a terra perde firmeza e encostas começam a deslizar.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "384510671714b8ad7ec917d1aacf8e8377254f984ad8da3e864100e7d98486f5"
+  },
+  {
+    "id": "S4",
+    "expected": "O planeta não afunda: a água corre para o mar. Mas cidades em planícies alagam, e pontes e estradas cedem.",
+    "heard": "O planeta não afunda, a água corre para o mar. Mais cidades em planícies alagam, e pontes e estradas cedem.",
+    "similarity": 0.9940119760479041,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "756cd214ac62b71adbc906f7c08974326a2d4948a3477486767e939ce7f14259"
+  },
+  {
+    "id": "S5",
+    "expected": "Nas lavouras, raízes sem oxigênio morrem. Sem colheita e sem estrada, a comida falta nos mercados.",
+    "heard": "nas lavouras, raízes sem oxigênio morrem. Sem colheite sem estrada, a comida falta nos mercados.",
+    "similarity": 0.9936305732484076,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "127c731bd917542654d6e1dc8307989321af890626195d77110becc495452d0b"
+  },
+  {
+    "id": "S6",
+    "expected": "Subestações inundadas apagam bairros. Esgoto contamina a água, e doenças como a cólera podem se espalhar.",
+    "heard": "subestações inundadas apagam bairros. Esgoto contamina a água e doenças como a cólera podem se espalhar.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "e7f9df46dbed21602cc87ea4a25445e4512a8e1ac2fd334d5b5670a6572a75e9"
+  },
+  {
+    "id": "S7",
+    "expected": "Meses depois, multidões abandonam as planícies rumo às terras altas, e a crise se torna global.",
+    "heard": "meses depois, multidões abandonam as planícies rumas terras altas e a crise se torna global.",
+    "similarity": 0.9934640522875817,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "5a2bb00f41d57e441cdaa36bb24f95bd8e8f22747b6c653df8a5f3331a5b94a7"
+  },
+  {
+    "id": "S8A",
+    "expected": "1 ano, 26 metros de chuva. Quase o recorde mundial, em todo lugar.",
+    "heard": "1 ano, 26 metros de chuva. Quase o recorde mundial, em todo lugar.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "42821be554d6e614a55cc28894b64738b89f7789dc93ab836c086dd848fb1411"
+  },
+  {
+    "id": "S8B",
+    "expected": "E se o céu nunca mais abrisse, para onde você iria?",
+    "heard": "e se o céu nunca mais abrisse para onde você iria.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "7565ac7abbfd2c2fc142e78daef31778a8481db08ca96eba11d683988371dbc1"
+  }
+]

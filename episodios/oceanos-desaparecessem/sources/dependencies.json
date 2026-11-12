@@ -1,0 +1,73 @@
+{
+  "fonts": [
+    {
+      "file": "fonts\\Inter.ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf",
+      "license": "SIL OFL 1.1",
+      "sha256": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031"
+    },
+    {
+      "file": "fonts\\OFL-inter.txt",
+      "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/inter/OFL.txt",
+      "license": "SIL OFL 1.1",
+      "sha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57"
+    },
+    {
+      "file": "fonts\\JetBrainsMono.ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/jetbrainsmono/JetBrainsMono%5Bwght%5D.ttf",
+      "license": "SIL OFL 1.1",
+      "sha256": "48715a42ec242c21e9f02692891e147d022299a52e48d5e413e1a942193ffeda"
+    },
+    {
+      "file": "fonts\\OFL-jetbrainsmono.txt",
+      "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/jetbrainsmono/OFL.txt",
+      "license": "SIL OFL 1.1",
+      "sha256": "b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d"
+    }
+  ],
+  "versions": {
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "Pillow": "13.0.0",
+    "edge-tts": "7.3.1",
+    "faster-whisper": "1.2.1",
+    "ctranslate2": "4.8.5",
+    "soundfile": "0.14.0",
+    "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+    "ffmpeg": "ffmpeg version 9.0.1-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "node": "v24.13.0",
+    "playwright-core": "1.63.0",
+    "three": "0.170.0"
+  },
+  "model": {
+    "model_status": "esquemático, não é batimetria real",
+    "vertical_exaggeration": 40.0,
+    "target_mean_depth_km": 3.682,
+    "model_mean_depth_km": 3.682,
+    "abyssal_param_km": 5.355,
+    "ridge_top_km": 2.5,
+    "model_max_depth_km": 10.406,
+    "land_fraction": 0.3352,
+    "ocean_fraction": 0.6648,
+    "coast_source": "G:\\lemo-opuscar\\lemo-opuscar\\output\\terra-com-aneis\\src\\coastlines.geojson",
+    "coast_sha256": "851f581ff5ffb844deed8ae1a9ce22e3c4bb3d74fa342cadb5d8e39b41ae7c3c",
+    "textures": {
+      "clouds.png": "a8f6bc06e15ac0182f3971b8fe0d4f5e070175b589e509da38d9a8f63b48b48b",
+      "color.png": "7c7c7f1ba8d1db4e12a797153c997d8d06d8d74a1360dd1b4a9a8c6916c485bb",
+      "height_rg.png": "84d6e373598b29504bae79874e07ca379e705d6ec90af7ceec9c4ff8120c3137",
+      "normal.png": "1b83457cd31194b5d0c88de216d51e94893f5d06c57ef1e360752526d76ef9f8",
+      "plankton.png": "4c4e7203881dac553f82a4fc86bb764f732236e0880f4faaaf69eee7e0f3924a",
+      "water.png": "f9d6098fcbd46758345c505969f931b0fd235f6dd4a65006a2efb549c3593a56"
+    }
+  },
+  "no_shaders": true,
+  "no_external_images": true,
+  "runtime": {
+    "schema_version": 1,
+    "lemo_root": "G:\\lemo-opuscar\\lemo-opuscar",
+    "python": "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+    "node": "C:\\Users\\Rodri\\AppData\\Local\\JetBrains\\IntelliJIdea2026.1\\acp-agents\\.runtimes\\node\\24.13.0\\bin\\node.exe",
+    "ffmpeg": "C:\\Users\\Rodri\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg.Essentials_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.0.1-essentials_build\\bin\\ffmpeg.exe",
+    "browser": ""
+  }
+}

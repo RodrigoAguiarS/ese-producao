@@ -1,0 +1,70 @@
+{
+  "purpose": "Series documents included with episode backup; originals remain in parent series directory.",
+  "canonical_art": "assets/v2",
+  "format": "Shorts 1080x1920; native 180x320 scale6",
+  "video_export": "parte-1-shorts.mp4",
+  "video_sha256": "22d01eacdeb3d0a8dd7f11c7c23882b03f771d93a93862477471011e904c8816",
+  "final_continuity": "../../CONTINUIDADE-FINAL.md",
+  "files": [
+    {
+      "original": "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\SERIES_BIBLE.md",
+      "copy": "SERIES_BIBLE.md",
+      "sha256": "92f14c088c2f6370b838608373173ad0fa51bd31d2a192a2bcef0746a1b071a9"
+    },
+    {
+      "original": "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\CONTINUIDADE.md",
+      "copy": "CONTINUIDADE.md",
+      "sha256": "90202408a37f99fc43f324a668377f24ea11075cec0231f393dcd8a126bd6df8"
+    },
+    {
+      "original": "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\PERSONAGENS.md",
+      "copy": "PERSONAGENS.md",
+      "sha256": "c25385f96b32665b881b979f73a7d68812986776fad1f0595c748fac8b77ed9c"
+    },
+    {
+      "original": "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\MUNDO.md",
+      "copy": "MUNDO.md",
+      "sha256": "254f9341f8f86614be90eb875113e9f2d04fa8b20e703efe3c803df64671f15e"
+    },
+    {
+      "original": "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\ESTILO-VISUAL.md",
+      "copy": "ESTILO-VISUAL.md",
+      "sha256": "1ae283e158facd2b216ec1d99ee2845a1e66fa00f9561f96ef47563aa870486e"
+    },
+    {
+      "original": "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\RECURSOS-REUTILIZAVEIS.md",
+      "copy": "RECURSOS-REUTILIZAVEIS.md",
+      "sha256": "fca196f88fcece7ff8c48980cf4e1863113b09378c2f4f5315b496904b7f315c"
+    },
+    {
+      "original": "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\PLANO-PARTE-2.md",
+      "copy": "PLANO-PARTE-2.md",
+      "sha256": "3e2a4683caaf5d689d0b9c09e12128e79c2053581fc5b051f65bfb211bacf92c"
+    },
+    {
+      "original": "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\PLANO-PARTE-3.md",
+      "copy": "PLANO-PARTE-3.md",
+      "sha256": "24e9a9c22278e78ebdc3398c6f364ece3c722606b95933edbf44d2b45230a76f"
+    },
+    {
+      "original": "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\RESUMO-PRODUCAO.md",
+      "copy": "RESUMO-PRODUCAO.md",
+      "sha256": "a6c4e30cafcf369ce26683bb9cbc2615045964e25a25b3d355924c6d0c393955"
+    },
+    {
+      "original": "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\README.md",
+      "copy": "README.md",
+      "sha256": "d4f1bba9e9b63a1888f642254ed94918193c9cd389c0292fcc64320f505abb37"
+    },
+    {
+      "original": "G:\\ese-producao\\config\\ambiente.local.json",
+      "copy": "producer-config/ambiente.local.json",
+      "sha256": "540c47e8f22a02a052534d833858744cdfd78a50dba09697619be34c2df9323e"
+    },
+    {
+      "original": "G:\\ese-producao\\config\\canal.json",
+      "copy": "producer-config/canal.json",
+      "sha256": "231d4add3be379f2087ff8b524ce92c938dc382b7e13f763a6d82f9b5ef67fdb"
+    }
+  ]
+}

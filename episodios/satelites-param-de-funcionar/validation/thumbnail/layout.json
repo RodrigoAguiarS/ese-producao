@@ -1,0 +1,62 @@
+{
+  "title": "E se todos os satélites artificiais da Terra parassem de funcionar?",
+  "display_text": "E SE TODOS OS SATÉLITES ARTIFICIAIS DA TERRA PARASSEM DE FUNCIONAR?",
+  "text_bounds": [
+    {
+      "text": "E SE",
+      "x0": 429.50000762939453,
+      "x1": 680.25,
+      "y0": 288,
+      "y1": 408,
+      "size": 150
+    },
+    {
+      "text": "TODOS OS SATÉLITES",
+      "x0": 187.6500244140625,
+      "x1": 920.949951171875,
+      "y0": 424,
+      "y1": 528,
+      "size": 100
+    },
+    {
+      "text": "ARTIFICIAIS DA TERRA",
+      "x0": 168.81600952148438,
+      "x1": 913.4079895019531,
+      "y0": 556,
+      "y1": 638,
+      "size": 96
+    },
+    {
+      "text": "PARASSEM DE",
+      "x0": 274.4560241699219,
+      "x1": 826.8239440917969,
+      "y0": 645,
+      "y1": 738,
+      "size": 112
+    },
+    {
+      "text": "FUNCIONAR?",
+      "x0": 255.56002807617188,
+      "x1": 847.7499694824219,
+      "y0": 766,
+      "y1": 873,
+      "size": 130
+    }
+  ],
+  "logo": {
+    "x": 788,
+    "y": 1229,
+    "width": 162,
+    "height": 162
+  },
+  "source_scene": 1,
+  "signal_on": false,
+  "subject": "intact communication satellite; Earth; no beams or explosion",
+  "hero": {
+    "cx": 520,
+    "cy": 1110,
+    "scale": 1.38,
+    "angle": -0.12
+  },
+  "post": "original episode src/post.js, identical movie settings, fixed frame 144"
+}

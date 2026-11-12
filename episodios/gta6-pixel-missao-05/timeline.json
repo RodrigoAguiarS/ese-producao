@@ -1,0 +1,304 @@
+{
+  "duration": 82.0,
+  "fps": 30,
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "A última missão",
+      "t0": 0.0,
+      "t1": 6.0
+    },
+    {
+      "id": "s02",
+      "title": "A infiltração",
+      "t0": 6.0,
+      "t1": 12.3
+    },
+    {
+      "id": "s03",
+      "title": "O arquivo das missões",
+      "t0": 12.3,
+      "t1": 19.2
+    },
+    {
+      "id": "s04",
+      "title": "O rosto por trás das câmeras",
+      "t0": 19.2,
+      "t1": 29.7
+    },
+    {
+      "id": "s05",
+      "title": "A verdade sobre o Oráculo",
+      "t0": 29.7,
+      "t1": 37.8
+    },
+    {
+      "id": "s06",
+      "title": "A fotografia do futuro",
+      "t0": 37.8,
+      "t1": 44.55
+    },
+    {
+      "id": "s07",
+      "title": "O último obstáculo",
+      "t0": 44.55,
+      "t1": 50.55
+    },
+    {
+      "id": "s08",
+      "title": "A previsão final",
+      "t0": 50.55,
+      "t1": 57.15
+    },
+    {
+      "id": "s09",
+      "title": "Quebrando o destino",
+      "t0": 57.15,
+      "t1": 65.85
+    },
+    {
+      "id": "s10",
+      "title": "Um futuro desconhecido",
+      "t0": 65.85,
+      "t1": 82.0
+    }
+  ],
+  "cues": [
+    {
+      "id": "s01",
+      "scene": "s01",
+      "t0": 0.35,
+      "speech_end": 4.22,
+      "t1": 4.82,
+      "text": "Objetivo final: o Centro Oráculo, sob a Torre Meridiana.",
+      "display": "subtitle",
+      "take_duration": 3.9920416666666667,
+      "source_onset": 0.03,
+      "voice_start": 0.32
+    },
+    {
+      "id": "s02",
+      "scene": "s02",
+      "t0": 6.35,
+      "speech_end": 10.1,
+      "t1": 10.7,
+      "text": "Beto desce ao subsolo e atravessa câmeras, lasers e portas.",
+      "display": "subtitle",
+      "take_duration": 3.8794166666666667,
+      "source_onset": 0.03,
+      "voice_start": 6.32
+    },
+    {
+      "id": "s03",
+      "scene": "s03",
+      "t0": 12.65,
+      "speech_end": 18.28,
+      "t1": 18.88,
+      "text": "Nos monitores, tudo foi registrado: a maleta, o caminhão, o trem, a emboscada.",
+      "display": "subtitle",
+      "take_duration": 5.751375,
+      "source_onset": 0.03,
+      "voice_start": 12.62
+    },
+    {
+      "id": "s04a",
+      "scene": "s04",
+      "t0": 19.55,
+      "speech_end": 22.42,
+      "t1": 23.02,
+      "text": "Uma gravação antiga mostra a sala do observador.",
+      "display": "subtitle",
+      "take_duration": 2.978625,
+      "source_onset": 0.03,
+      "voice_start": 19.52
+    },
+    {
+      "id": "s04b",
+      "scene": "s04",
+      "t0": 23.87,
+      "speech_end": 28.78,
+      "t1": 29.38,
+      "text": "Era ele. O amigo que traiu Beto observava cada passo desde o início.",
+      "display": "subtitle",
+      "take_duration": 5.010125,
+      "source_onset": 0.03,
+      "voice_start": 23.84
+    },
+    {
+      "id": "s05",
+      "scene": "s05",
+      "t0": 30.05,
+      "speech_end": 36.92,
+      "t1": 37.52,
+      "text": "O Oráculo não via o futuro. Criava situações para induzir escolhas. Beto era o teste.",
+      "display": "subtitle",
+      "take_duration": 6.996541666666666,
+      "source_onset": 0.03,
+      "voice_start": 30.02
+    },
+    {
+      "id": "s06",
+      "scene": "s06",
+      "t0": 38.15,
+      "speech_end": 43.68,
+      "t1": 44.28,
+      "text": "A fotografia não era profecia. Era uma simulação para fazê-lo acreditar no destino.",
+      "display": "subtitle",
+      "take_duration": 5.640458333333333,
+      "source_onset": 0.03,
+      "voice_start": 38.12
+    },
+    {
+      "id": "s07",
+      "scene": "s07",
+      "t0": 44.9,
+      "speech_end": 48.97,
+      "t1": 49.57,
+      "text": "Alarme. O sistema sabe que Beto descobriu a verdade.",
+      "display": "subtitle",
+      "take_duration": 4.190166666666666,
+      "source_onset": 0.03,
+      "voice_start": 44.87
+    },
+    {
+      "id": "s08",
+      "scene": "s08",
+      "t0": 50.9,
+      "speech_end": 53.82,
+      "t1": 54.42,
+      "text": "No núcleo, o sistema aposta que ele vai desistir.",
+      "display": "subtitle",
+      "take_duration": 3.0472083333333333,
+      "source_onset": 0.03,
+      "voice_start": 50.87
+    },
+    {
+      "id": "s09",
+      "scene": "s09",
+      "t0": 57.5,
+      "speech_end": 62.93,
+      "t1": 63.53,
+      "text": "Beto aperta o botão. O Oráculo se apaga. Previsão inválida.",
+      "display": "subtitle",
+      "take_duration": 5.53925,
+      "source_onset": 0.02,
+      "voice_start": 57.48
+    },
+    {
+      "id": "s10h",
+      "scene": "s10",
+      "t0": 66.37,
+      "speech_end": 71.57,
+      "t1": 72.17,
+      "text": "O futuro nunca esteve escrito. Alguém apenas queria que ele parecesse inevitável.",
+      "display": "subtitle",
+      "take_duration": 5.318,
+      "source_onset": 0.03,
+      "voice_start": 66.34
+    },
+    {
+      "id": "s10q",
+      "scene": "s10",
+      "t0": 72.19,
+      "speech_end": 74.85,
+      "t1": 75.45,
+      "text": "E você, deixaria alguém escolher por você?",
+      "display": "question",
+      "take_duration": 2.7832083333333335,
+      "source_onset": 0.03,
+      "voice_start": 72.16
+    },
+    {
+      "id": "s10c",
+      "scene": "s10",
+      "t0": 75.47,
+      "speech_end": 78.85,
+      "t1": 79.45,
+      "text": "Inscreva-se no E SE...? e descubra mais cenários incríveis!",
+      "display": "subtitle",
+      "take_duration": 3.511791666666667,
+      "source_onset": 0.03,
+      "voice_start": 75.44
+    }
+  ],
+  "outro": {
+    "enabled": true,
+    "duration": 3,
+    "t0": 79.0,
+    "question": "E você, deixaria alguém escolher por você?"
+  },
+  "tempo": {
+    "bpm": 100,
+    "beat": 0.6,
+    "subdivision": 0.15
+  },
+  "sync": {
+    "centro": 1.78,
+    "oraculo1": 2.2,
+    "torre": 3.24,
+    "desceu": 6.74,
+    "cameras": 8.18,
+    "lasers": 8.94,
+    "portas": 9.56,
+    "monitores": 12.8,
+    "registrado": 14.24,
+    "maleta": 15.28,
+    "caminhao": 16.14,
+    "trem": 17.0,
+    "emboscada": 17.62,
+    "gravacao": 19.7,
+    "observador": 21.68,
+    "ele": 24.06,
+    "amigo": 25.46,
+    "traiu": 25.96,
+    "observava": 26.68,
+    "inicio": 28.36,
+    "oraculo5": 30.16,
+    "futuro5": 31.26,
+    "criava": 32.42,
+    "induzir": 33.88,
+    "beto5": 35.72,
+    "teste": 36.48,
+    "fotografia": 38.22,
+    "profecia": 39.28,
+    "simulacao": 41.2,
+    "acreditar": 42.44,
+    "destino": 43.12,
+    "alarme": 44.87,
+    "sistema7": 46.49,
+    "descobriu": 47.81,
+    "verdade": 48.41,
+    "nucleo": 51.03,
+    "sistema8": 51.87,
+    "aposta": 52.21,
+    "desistir": 53.21,
+    "aperta": 57.88,
+    "botao": 58.34,
+    "oraculo9": 59.78,
+    "apaga": 60.44,
+    "previsao": 61.74,
+    "invalida": 62.28,
+    "futuro10": 66.46,
+    "escrito": 67.58,
+    "alguem": 68.92,
+    "inevitavel": 70.96,
+    "fim_pergunta": 74.85
+  },
+  "outro_plan": {
+    "enabled": true,
+    "total": 82,
+    "duration": 3,
+    "k": 1,
+    "t0": 79,
+    "shift": 0,
+    "shiftCap": 0.1500000000000002,
+    "narrativeEnd": 79,
+    "lock": 80,
+    "signatureAt": 79.35,
+    "popAt": 80.62,
+    "glintAt": 81.48,
+    "end": 82,
+    "warnings": []
+  },
+  "narr_end": 65.85
+}

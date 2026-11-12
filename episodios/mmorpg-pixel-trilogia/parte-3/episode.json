@@ -1,0 +1,970 @@
+{
+  "schema_version": 1,
+  "editorial_order": 5,
+  "steps": [
+    {
+      "id": "direction",
+      "kind": "review",
+      "inputs": [
+        "TREATMENT.md",
+        "FACTS.md",
+        "sources/BRIEF.md",
+        "sources/decisao-perfil.md",
+        "ROTEIRO.md",
+        "{root}/AGENTS.md",
+        "{root}/PRODUCAO.md",
+        "{root}/config/canal.json",
+        "{lib}/AGENTS.md",
+        "{lib}/DIRECTOR.md",
+        "{lib}/TECHNIQUE.md",
+        "{lib}/core/README.md",
+        "{lib}/styles/pixel-rpg/STYLE.md",
+        "{lib}/output/QUALITY-GUIDELINES-E-SE.md",
+        "{lib}/output/PROMPT-MESTRE-E-SE.md",
+        "{lib}/core/branding/ese-outro/README.md",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\SERIES_BIBLE.md",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\PERSONAGENS.md",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\MUNDO.md",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\ESTILO-VISUAL.md",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\RECURSOS-REUTILIZAVEIS.md",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\CONTINUIDADE-PARTE-2.md",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-2\\TREATMENT.md",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-2\\CONTINUIDADE-FINAL.md",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-2\\PLANO-PARTE-3-ATUALIZADO.md",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-2\\validation\\final-review.md"
+      ],
+      "outputs": [
+        "TREATMENT.md",
+        "FACTS.md"
+      ],
+      "cache": {
+        "params": [],
+        "env": [],
+        "manifest": [
+          "title",
+          "style",
+          "editorial_order",
+          "previous_episodes",
+          "exceptions"
+        ]
+      }
+    },
+    {
+      "id": "preflight",
+      "deps": [
+        "direction"
+      ],
+      "inputs": [
+        "{root}/tools/preflight.py",
+        "{root}/tools/tecnico.py",
+        "{root}/config/canal.json",
+        "{lib}/styles/{style}/STYLE.md",
+        "{root}/tools/native_preflight.py",
+        "sources/decisao-perfil.md"
+      ],
+      "outputs": [
+        "validation/preflight.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/native_preflight.py",
+        "{root}",
+        "{episode}"
+      ],
+      "cache": {
+        "params": [
+          "width",
+          "height",
+          "fps",
+          "preferred_duration",
+          "scenes",
+          "lufs"
+        ],
+        "env": [
+          "lemo_root",
+          "python",
+          "node",
+          "ffmpeg",
+          "browser"
+        ],
+        "manifest": [
+          "style",
+          "validation_profile"
+        ]
+      }
+    },
+    {
+      "id": "identity",
+      "deps": [
+        "direction"
+      ],
+      "inputs": [
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\recursos\\rpg-core-v2.js",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-1\\assets\\v2\\portraits.px",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-1\\assets\\v2\\fio.px",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-1\\src\\palette.json",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-1\\assets\\v2\\actors\\nilo.px",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-1\\assets\\v2\\actors\\iara.px",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-1\\assets\\v2\\actors\\bren.px",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-1\\assets\\v2\\actors\\ada.px",
+        "tools/build_finale.py"
+      ],
+      "outputs": [
+        "assets/identity",
+        "assets/dungeon",
+        "src/core.js",
+        "src/palette.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "tools/build_finale.py"
+      ],
+      "cache": {
+        "params": [],
+        "env": [
+          "python"
+        ],
+        "manifest": []
+      },
+      "runtime_dependencies": [
+        "Pillow13,numpy,scipy,soundfile;Python3.11.9",
+        "Node24.13,playwright-core/Chrome,FFmpeg9.0.1 where invoked; config/ambiente.local.json"
+      ]
+    },
+    {
+      "id": "voice",
+      "deps": [
+        "direction",
+        "preflight"
+      ],
+      "inputs": [
+        "lines.json",
+        "{lib}/core/tts/tts_zh.py",
+        "{root}/tools/voz.py",
+        "{root}/tools/cache.py"
+      ],
+      "outputs": [
+        "audio/voice/*.wav",
+        "audio/voice/dur.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/voz.py",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "timeout_seconds": 3600,
+      "cache": {
+        "params": [
+          "voice",
+          "rate",
+          "pitch"
+        ],
+        "env": [
+          "python",
+          "ffmpeg"
+        ],
+        "manifest": [],
+        "deps": [
+          "direction"
+        ]
+      }
+    },
+    {
+      "id": "voice-check",
+      "deps": [
+        "voice"
+      ],
+      "inputs": [
+        "lines.json",
+        "audio/voice/*.wav",
+        "{root}/tools/tecnico.py"
+      ],
+      "outputs": [
+        "validation/takes-asr.json",
+        "audio/voice/words-pt.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/tecnico.py",
+        "voice-check",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "cache": {
+        "params": [
+          "asr_model",
+          "asr_prompt"
+        ],
+        "env": [
+          "python"
+        ],
+        "manifest": []
+      }
+    },
+    {
+      "id": "timeline",
+      "deps": [
+        "voice-check"
+      ],
+      "inputs": [
+        "lines.json",
+        "audio/voice",
+        "src/story.json",
+        "{root}/tools/native_timeline.py"
+      ],
+      "outputs": [
+        "timeline.json",
+        "audio/narracao-raw.wav",
+        "outro.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/native_timeline.py",
+        "{episode}"
+      ],
+      "cache": {
+        "params": [
+          "fps",
+          "preferred_duration",
+          "duration_range",
+          "scenes",
+          "outro_duration"
+        ],
+        "env": [
+          "python",
+          "ffmpeg"
+        ],
+        "manifest": []
+      }
+    },
+    {
+      "id": "events",
+      "deps": [
+        "timeline",
+        "identity"
+      ],
+      "inputs": [
+        "index.html",
+        "src",
+        "timeline.json",
+        "outro.json",
+        "{lib}/core/render/*.mjs",
+        "{lib}/core/branding/ese-outro/ese-outro.js",
+        "{lib}/core/branding/ese-outro/ese-outro.config.json",
+        "assets",
+        "{lib}/styles/pixel-rpg/demo/px.js",
+        "{lib}/styles/pixel-rpg/demo/font.js",
+        "{lib}/styles/pixel-rpg/DEMO.md",
+        "{lib}/assets/branding/logo-ese.png",
+        "{lib}/core/branding/ese-outro/fonts",
+        "{lib}/package-lock.json"
+      ],
+      "outputs": [
+        "events.json"
+      ],
+      "command": [
+        "{node}",
+        "{lib}/core/render/events.mjs",
+        "{episode}",
+        "--size",
+        "{width}x{height}"
+      ],
+      "cache": {
+        "params": [
+          "width",
+          "height"
+        ],
+        "env": [
+          "node",
+          "browser"
+        ],
+        "manifest": []
+      }
+    },
+    {
+      "id": "audio",
+      "deps": [
+        "events"
+      ],
+      "inputs": [
+        "tools/make_audio.py",
+        "timeline.json",
+        "events.json",
+        "audio/narracao-raw.wav",
+        "{lib}/core/branding/ese-outro/audio",
+        "{lib}/core/audio/sfx.py",
+        "{lib}/core/branding/ese-outro/ese-outro.config.json",
+        "{root}/tools/chip_audio.py"
+      ],
+      "outputs": [
+        "audio/narracao.wav",
+        "audio/musica.wav",
+        "audio/efeitos.wav",
+        "audio/ambiencia.wav",
+        "audio/mix.wav",
+        "audio/score-events.json",
+        "validation/sound-metrics.json",
+        "audio/foley-events.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "tools/make_audio.py"
+      ],
+      "cache": {
+        "params": [],
+        "env": [
+          "python",
+          "ffmpeg"
+        ],
+        "manifest": []
+      }
+    },
+    {
+      "id": "audio-check",
+      "deps": [
+        "audio"
+      ],
+      "inputs": [
+        "timeline.json",
+        "audio/narracao.wav",
+        "audio/musica.wav",
+        "audio/efeitos.wav",
+        "audio/ambiencia.wav",
+        "audio/mix.wav",
+        "{root}/tools/audio_check.py",
+        "{root}/tools/tecnico.py"
+      ],
+      "outputs": [
+        "validation/audio-checks.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/tecnico.py",
+        "audio-check",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "cache": {
+        "params": [],
+        "env": [
+          "python",
+          "ffmpeg"
+        ],
+        "manifest": []
+      }
+    },
+    {
+      "id": "audio-review",
+      "kind": "review",
+      "deps": [
+        "audio-check"
+      ],
+      "inputs": [
+        "validation/audio-checks.json",
+        "audio/narracao.wav",
+        "audio/musica.wav",
+        "audio/efeitos.wav",
+        "audio/ambiencia.wav",
+        "audio/mix.wav",
+        "TREATMENT.md",
+        "validation/audio-review.md"
+      ],
+      "outputs": [
+        "validation/audio-review.md"
+      ],
+      "cache": {
+        "params": [],
+        "env": [],
+        "manifest": []
+      }
+    },
+    {
+      "id": "subtitles",
+      "deps": [
+        "timeline"
+      ],
+      "inputs": [
+        "timeline.json",
+        "{root}/tools/tecnico.py"
+      ],
+      "outputs": [
+        "{slug}.srt"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/tecnico.py",
+        "subtitles",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "cache": {
+        "params": [],
+        "env": [
+          "python"
+        ],
+        "manifest": []
+      }
+    },
+    {
+      "id": "readcheck",
+      "deps": [
+        "events",
+        "subtitles"
+      ],
+      "inputs": [
+        "index.html",
+        "src",
+        "timeline.json",
+        "outro.json",
+        "{lib}/core/render/*.mjs",
+        "{root}/tools/tecnico.py",
+        "assets",
+        "{lib}/styles/pixel-rpg/demo/px.js",
+        "{lib}/styles/pixel-rpg/demo/font.js",
+        "{lib}/styles/pixel-rpg/DEMO.md",
+        "{lib}/assets/branding/logo-ese.png",
+        "{lib}/core/branding/ese-outro/fonts",
+        "{lib}/package-lock.json"
+      ],
+      "outputs": [
+        "validation/readcheck.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/tecnico.py",
+        "readcheck",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "cache": {
+        "params": [
+          "width",
+          "height"
+        ],
+        "env": [
+          "python",
+          "node",
+          "browser"
+        ],
+        "manifest": []
+      }
+    },
+    {
+      "id": "proof",
+      "deps": [
+        "readcheck",
+        "cue-map"
+      ],
+      "inputs": [
+        "index.html",
+        "src",
+        "timeline.json",
+        "{lib}/styles/{style}/poster.jpg",
+        "assets",
+        "{lib}/styles/pixel-rpg/demo/px.js",
+        "{lib}/styles/pixel-rpg/demo/font.js",
+        "{lib}/styles/pixel-rpg/DEMO.md",
+        "{lib}/assets/branding/logo-ese.png",
+        "{lib}/core/branding/ese-outro/fonts",
+        "{lib}/package-lock.json",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-1\\contact-sheet.jpg",
+        "{root}/tools/native_proof.py",
+        "{root}/tools/native_page_v2.mjs",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-2\\contact-sheet.jpg"
+      ],
+      "outputs": [
+        "style-proof.jpg",
+        "contact-sheet.jpg",
+        "comparacao.jpg",
+        "strips",
+        "validation/page-checks.json",
+        "validation/proof-index.json",
+        "validation/state-samples.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/native_proof.py",
+        "{root}",
+        "{episode}"
+      ],
+      "cache": {
+        "params": [
+          "width",
+          "height",
+          "fps"
+        ],
+        "env": [
+          "python",
+          "node",
+          "browser"
+        ],
+        "manifest": [
+          "style",
+          "previous_episodes"
+        ]
+      },
+      "runtime_dependencies": [
+        "Pillow13,numpy,scipy,soundfile;Python3.11.9",
+        "Node24.13,playwright-core/Chrome,FFmpeg9.0.1 where invoked; config/ambiente.local.json"
+      ]
+    },
+    {
+      "id": "visual-review",
+      "kind": "review",
+      "deps": [
+        "proof"
+      ],
+      "inputs": [
+        "style-proof.jpg",
+        "contact-sheet.jpg",
+        "comparacao.jpg",
+        "TREATMENT.md",
+        "validation/visual-review.md",
+        "assets/dungeon/model-sheet.png"
+      ],
+      "outputs": [
+        "validation/visual-review.md"
+      ],
+      "cache": {
+        "params": [],
+        "env": [],
+        "manifest": [
+          "style",
+          "previous_episodes"
+        ]
+      }
+    },
+    {
+      "id": "render",
+      "deps": [
+        "visual-review",
+        "audio-review"
+      ],
+      "inputs": [
+        "index.html",
+        "src",
+        "timeline.json",
+        "outro.json",
+        "{lib}/core/render/*.mjs",
+        "{lib}/package-lock.json",
+        "assets",
+        "{lib}/styles/pixel-rpg/demo/px.js",
+        "{lib}/styles/pixel-rpg/demo/font.js",
+        "{lib}/styles/pixel-rpg/DEMO.md",
+        "{lib}/assets/branding/logo-ese.png",
+        "{lib}/core/branding/ese-outro/fonts",
+        "{lib}/package-lock.json"
+      ],
+      "outputs": [
+        "video-silent.mp4"
+      ],
+      "command": [
+        "{node}",
+        "{lib}/core/render/video.mjs",
+        "{episode}",
+        "--fps",
+        "{fps}",
+        "--workers",
+        "3",
+        "--size",
+        "{width}x{height}",
+        "--out",
+        "{episode}/video-silent.mp4"
+      ],
+      "timeout_seconds": 7200,
+      "cache": {
+        "params": [
+          "width",
+          "height",
+          "fps"
+        ],
+        "env": [
+          "node",
+          "browser",
+          "ffmpeg"
+        ],
+        "manifest": [],
+        "deps": [
+          "visual-review"
+        ]
+      }
+    },
+    {
+      "id": "master",
+      "deps": [
+        "render",
+        "audio"
+      ],
+      "inputs": [
+        "video-silent.mp4",
+        "audio/mix.wav",
+        "timeline.json",
+        "{root}/tools/tecnico.py",
+        "{root}/config/canal.json"
+      ],
+      "outputs": [
+        "{slug}.mp4",
+        "audio/mix-final-aac.wav"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/tecnico.py",
+        "master",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "cache": {
+        "params": [
+          "width",
+          "height",
+          "fps",
+          "lufs"
+        ],
+        "env": [
+          "python",
+          "ffmpeg"
+        ],
+        "manifest": [
+          "title"
+        ]
+      }
+    },
+    {
+      "id": "final-asr",
+      "deps": [
+        "master"
+      ],
+      "inputs": [
+        "audio/narracao.wav",
+        "audio/mix-final-aac.wav",
+        "timeline.json",
+        "{root}/tools/tecnico.py"
+      ],
+      "outputs": [
+        "validation/full-transcriptions.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/tecnico.py",
+        "final-asr",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "cache": {
+        "params": [
+          "asr_model",
+          "asr_prompt"
+        ],
+        "env": [
+          "python"
+        ],
+        "manifest": []
+      }
+    },
+    {
+      "id": "validate",
+      "deps": [
+        "final-asr",
+        "subtitles",
+        "readcheck"
+      ],
+      "inputs": [
+        "{slug}.mp4",
+        "{slug}.srt",
+        "timeline.json",
+        "events.json",
+        "audio",
+        "validation/full-transcriptions.json",
+        "tools/validate_extra.py",
+        "{lib}/core/branding/ese-outro/tools/*.py",
+        "{lib}/core/branding/ese-outro/tools/*.mjs",
+        "{lib}/core/branding/ese-outro/ese-outro.js",
+        "{root}/tools/tecnico.py",
+        "validation/audio-checks.json",
+        "validation/audio-review.md",
+        "{root}/tools/native_validate.py",
+        "{root}/tools/cache.py",
+        "{root}/tools/pipeline.py",
+        "sources/decisao-perfil.md",
+        "validation/page-checks.json",
+        "validation/proof-index.json",
+        "assets",
+        "{root}/tools/native_extra_v2.py",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-1\\parte-1.mp4",
+        "validation/state-samples.json",
+        "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-2\\parte-2.mp4"
+      ],
+      "outputs": [
+        "validation/technical-checks.json",
+        "poster.jpg",
+        "VALIDATION.md",
+        "validation/extra-checks.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/native_validate.py",
+        "{root}",
+        "{episode}"
+      ],
+      "cache": {
+        "params": [
+          "width",
+          "height",
+          "fps"
+        ],
+        "env": [
+          "python",
+          "node",
+          "browser",
+          "ffmpeg"
+        ],
+        "manifest": [
+          "validation_profile"
+        ]
+      },
+      "runtime_dependencies": [
+        "Pillow13,numpy,scipy,soundfile;Python3.11.9",
+        "Node24.13,playwright-core/Chrome,FFmpeg9.0.1 where invoked; config/ambiente.local.json"
+      ]
+    },
+    {
+      "id": "deliver",
+      "kind": "review",
+      "deps": [
+        "validate",
+        "export-short",
+        "licenses"
+      ],
+      "inputs": [
+        "{slug}.mp4",
+        "{slug}.srt",
+        "poster.jpg",
+        "TREATMENT.md",
+        "FACTS.md",
+        "CREDITS",
+        "VALIDATION.md",
+        "REBUILD.md",
+        "validation/technical-checks.json",
+        "validation/final-review.md",
+        "validation/preflight.json",
+        "validation/audio-checks.json",
+        "validation/audio-review.md",
+        "sources/LICENSE-lemo.txt",
+        "CONTINUIDADE-FINAL.md",
+        "RESUMO-PRODUCAO.md",
+        "parte-3-shorts.mp4",
+        "validation/export.json",
+        "CUE-MAP.md",
+        "validation/voice-diagnosis.md",
+        "sources/OFL-Barlow.txt",
+        "{root}/episodios/mmorpg-pixel-trilogia/CONTINUIDADE-PARTE-3.md"
+      ],
+      "outputs": [
+        "validation/final-review.md",
+        "VALIDATION.md",
+        "REBUILD.md",
+        "CREDITS"
+      ],
+      "cache": {
+        "params": [],
+        "env": [],
+        "manifest": [
+          "title",
+          "exceptions"
+        ]
+      }
+    },
+    {
+      "id": "export-short",
+      "outputs": [
+        "parte-3-shorts.mp4",
+        "validation/export.json"
+      ],
+      "deps": [
+        "validate"
+      ],
+      "cache": {
+        "manifest": [],
+        "env": [
+          "python"
+        ],
+        "params": []
+      },
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/export_short.py",
+        "{episode}"
+      ],
+      "inputs": [
+        "{slug}.mp4",
+        "{root}/tools/export_short.py"
+      ]
+    },
+    {
+      "inputs": [
+        "timeline.json",
+        "events.json",
+        "tools/cue_map.py"
+      ],
+      "id": "cue-map",
+      "deps": [
+        "events"
+      ],
+      "cache": {
+        "env": [
+          "python"
+        ],
+        "manifest": [],
+        "params": []
+      },
+      "outputs": [
+        "CUE-MAP.md"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "tools/cue_map.py"
+      ]
+    },
+    {
+      "cache": {
+        "params": [],
+        "env": [
+          "python",
+          "lemo_root"
+        ],
+        "manifest": []
+      },
+      "id": "licenses",
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/stage_licenses.py",
+        "{root}",
+        "{episode}"
+      ],
+      "outputs": [
+        "sources/LICENSE-lemo.txt",
+        "sources/OFL-Barlow.txt"
+      ],
+      "deps": [
+        "direction"
+      ],
+      "inputs": [
+        "{root}/tools/stage_licenses.py",
+        "{lib}/LICENSE",
+        "{lib}/core/branding/ese-outro/fonts/OFL-Barlow.txt"
+      ]
+    }
+  ],
+  "pipeline_revision": 2,
+  "title": "E se World of Warcraft fosse um RPG de 16 bits? — Parte 3: O terceiro pulso",
+  "style": "pixel-rpg",
+  "previous_episodes": [
+    {
+      "slug": "mmorpg-pixel-trilogia/parte-2",
+      "style": "pixel-rpg",
+      "record": "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-2\\TREATMENT.md",
+      "proof": "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-2\\contact-sheet.jpg",
+      "external": false
+    },
+    {
+      "slug": "mmorpg-pixel-trilogia/parte-1",
+      "style": "pixel-rpg",
+      "record": "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-1\\TREATMENT.md",
+      "proof": "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia\\parte-1\\contact-sheet.jpg",
+      "external": false
+    }
+  ],
+  "exceptions": [
+    {
+      "item": "aspect",
+      "status": "user-directed",
+      "decision": "Usuário corrigiu a entrega para Shorts 1080x1920; framebuffer 180x320 com escala 6, composição vertical própria. Arte v2 preservada."
+    },
+    {
+      "item": "style-cadence-and-audio",
+      "status": "authorized",
+      "decision": "24fps e -14LUFS permanecem conforme prioridade prévia ao estilo; diferenças oficiais registradas."
+    }
+  ],
+  "params": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 24,
+    "voice": "pt-BR-AntonioNeural",
+    "rate": "+0%",
+    "pitch": "-2Hz",
+    "preferred_duration": 64,
+    "duration_range": [
+      60,
+      70
+    ],
+    "scenes": 8,
+    "outro_duration": 3,
+    "lufs": -14,
+    "native_width": 180,
+    "native_height": 320,
+    "asr_model": "small",
+    "asr_prompt": "Português brasileiro. Nilo, Iara, Fio, Bren, Ada, Ressonante, braçadeira, comporta, selo. Canal E Se."
+  },
+  "validation_profile": {
+    "id": "pixel-rpg-shorts",
+    "decision": "sources/decisao-perfil.md",
+    "decision_sha256": "3d0b7842397a9863623a67ad78d1fccd324cfc7a980b28da80f92f44a9cf64f7",
+    "official_compatibility": false
+  },
+  "series_root": "G:\\ese-producao\\episodios\\mmorpg-pixel-trilogia",
+  "dependencies": {
+    "identity": "Nilo/Iara/Bren/Ada/Fio/retratos canônicosv2,P1 somente leitura",
+    "native": "rpg-core-v2.js genérico; FB/font.js oficiais; film.js inteiramente novo",
+    "runtime": "Python3.11.9, Pillow13,numpy,scipy,soundfile,edge-tts,faster-whisper small; Node24.13,playwright-core/Chrome,FFmpeg9.0.1",
+    "fonts": "pixel font.js MIT; Barlow Condensed OFL da vinheta oficial",
+    "audio": "Novo arranjo do motivo, nova síntese foley; chiptune genérico compartilhado e assinatura oficial",
+    "inspection": "Medições, ASR e quadros reais; não equivale a escuta humana"
+  },
+  "stage_consumption": {
+    "direction": "Guias oficiais,STYLE completo,3estruturas,brief,checkpointP2,planos e bíblia",
+    "identity": "4rigs,retratos,Fio/paleta v2;core genérico com Ada;gerador3ambientes novos",
+    "visual": "film.js novo,3placas/6apoios,4estados da água,UI causal;sem shader externo",
+    "audio": "Nova partitura/foley via chip_audio.py;TTS gratuito,ASR small,5stems;vinheta oficial",
+    "qa": "Provas atuais,5tiras,comparaçõesP2/P1/demo;estado realSTATE,FFmpeg/ffprobe,ASR e hashes"
+  },
+  "production_status": "MasterShorts64s entregue localmente;42/42nativos,layout3/3;encerramento narrativo semP4. Escuta humana pendente,ASR lexical preservado.",
+  "authoring_tools": [
+    "{root}/tools/prepare_part3.py: autoria inicial, não é comando de rebuild",
+    "apply_patch/PowerShell/view_image: autoria e inspeção; sem subagentes",
+    "P2/episode.json e tools/proof.py como infraestrutura técnica; nenhuma cena, animação temporal ou partitura anterior copiada",
+    "tools/stage_licenses.py: stage determinístico viaese.ps1;MIT/OFL preservadas",
+    "Ferramentas de leitura das provas: view_image e FFmpeg; sem playback contínuo ou audição alegada"
+  ]
+}

@@ -1,0 +1,429 @@
+{
+  "mp4_sha256": "d81a91f9933ba203af6c919f27eb25669807a989cf819619644c7f0aa5c19244",
+  "checks": [
+    {
+      "name": "Provas correspondem às fontes atuais",
+      "ok": true,
+      "evidence": {
+        "timeline.json": "6d0954c24b5504c6f7b34d54a692947207e307e2d781479142145397e6c5ea2e",
+        "outro.json": "d39d575d49e0df54b5fd2d79bea35e97d15e5f668206204a48a147612fb1885b",
+        "src/main.js": "82867f3d69ee3c7b40a0d1f2dc7913593f94c44873ac127028ed934873d659e5",
+        "src/film.js": "2fead08315219379784572b8d2a73a6851e16022870814c5eba0d51fa3ec5121",
+        "src/engine.js": "e3dd552ee4cbc8892fc681a027d162d55a7f5887d12fa0f051adc22259b521de",
+        "index.html": "c827be8aeb37875a20ab6f14b9ea9c754de8df32dc3442debe20fc8ad8e91edd"
+      }
+    },
+    {
+      "name": "Folhas/tiras correspondem às provas",
+      "ok": true,
+      "evidence": [
+        "contact-sheet.jpg",
+        "style-proof.jpg",
+        "comparacao.jpg",
+        "strips/salto-termico.jpg",
+        "strips/cidade-50c.jpg",
+        "strips/rede-apaga.jpg",
+        "strips/calor-umidade.jpg",
+        "strips/natureza.jpg",
+        "strips/oceano.jpg",
+        "strips/crise-global.jpg",
+        "strips/outro.jpg"
+      ]
+    },
+    {
+      "name": "Exatamente oito cenas contíguas",
+      "ok": true,
+      "evidence": [
+        {
+          "id": "s01",
+          "title": "O PLANETA ESQUENTA",
+          "t0": 0,
+          "t1": 6
+        },
+        {
+          "id": "s02",
+          "title": "O CALOR INSUPORTÁVEL",
+          "t0": 6,
+          "t1": 14
+        },
+        {
+          "id": "s03",
+          "title": "O COLAPSO ELÉTRICO",
+          "t0": 14,
+          "t1": 22
+        },
+        {
+          "id": "s04",
+          "title": "O PERIGO INVISÍVEL",
+          "t0": 22,
+          "t1": 29.5
+        },
+        {
+          "id": "s05",
+          "title": "A NATUREZA SOB PRESSÃO",
+          "t0": 29.5,
+          "t1": 38
+        },
+        {
+          "id": "s06",
+          "title": "OS OCEANOS",
+          "t0": 38,
+          "t1": 47.5
+        },
+        {
+          "id": "s07",
+          "title": "A CRISE GLOBAL",
+          "t0": 47.5,
+          "t1": 55.5
+        },
+        {
+          "id": "s08",
+          "title": "UM NOVO LIMITE",
+          "t0": 55.5,
+          "t1": 64
+        }
+      ]
+    },
+    {
+      "name": "Vinheta oficial nos últimos três segundos da cena 8",
+      "ok": true,
+      "evidence": {
+        "enabled": true,
+        "duration": 3,
+        "t0": 61,
+        "question": "E se o planeta esquentasse vinte graus de uma só vez... quanto tempo conseguiríamos resistir?"
+      }
+    },
+    {
+      "name": "Legendas com cauda após fala",
+      "ok": true,
+      "evidence": [
+        [
+          "S1",
+          0.25,
+          4.41,
+          5.01
+        ],
+        [
+          "S2",
+          6.25,
+          13.58,
+          13.9
+        ],
+        [
+          "S3",
+          14.2,
+          21.33,
+          21.9
+        ],
+        [
+          "S4",
+          22.2,
+          28.63,
+          29.23
+        ],
+        [
+          "S5",
+          29.7,
+          37.55,
+          37.9
+        ],
+        [
+          "S6",
+          38.2,
+          47.05,
+          47.4
+        ],
+        [
+          "S7",
+          47.7,
+          54.52,
+          55.12
+        ],
+        [
+          "S8",
+          55.7,
+          60.23,
+          60.68
+        ]
+      ]
+    },
+    {
+      "name": "Movimento e sistemas implementados",
+      "ok": true,
+      "evidence": [
+        "thermometers:true",
+        "vehicles:true",
+        "people:true",
+        "compressors:true",
+        "gridPulses:true",
+        "relays:true",
+        "humidity:true",
+        "emergency:true",
+        "vegetation:true",
+        "irrigation:true",
+        "localizedFire:true",
+        "oceanLayers:true",
+        "fish:true",
+        "resources:true"
+      ]
+    },
+    {
+      "name": "Separação temporal e científica explícita",
+      "ok": true,
+      "evidence": "Rótulos no código visual"
+    },
+    {
+      "name": "Sem fronteiras políticas ou ebulição instantânea",
+      "ok": true,
+      "evidence": "Busca textual no código visual"
+    },
+    {
+      "name": "Comparações atuais incluem demo e dois anteriores",
+      "ok": true,
+      "evidence": [
+        "G:/lemo-opuscar/lemo-opuscar/styles/iso-infographic/poster.jpg",
+        "G:/ese-producao/episodios/ia-controlasse-todas-cidades/contact-sheet.jpg",
+        "G:/ese-producao/episodios/gta6-pixel-missao-05/contact-sheet.jpg"
+      ]
+    },
+    {
+      "name": "Oito tiras críticas atuais",
+      "ok": true,
+      "evidence": [
+        "salto-termico",
+        "cidade-50c",
+        "rede-apaga",
+        "calor-umidade",
+        "natureza",
+        "oceano",
+        "crise-global",
+        "outro"
+      ]
+    },
+    {
+      "name": "Pesquisa institucional registrada",
+      "ok": true,
+      "evidence": [
+        "https://www.weather.gov/safety/heat-index",
+        "https://www.cdc.gov/heat-health/about/index.html",
+        "https://www.who.int/news-room/fact-sheets/detail/climate-change-heat-and-health",
+        "https://climate.nasa.gov/vital-signs/ocean-warming/",
+        "https://www.climate.gov/news-features/understanding-climate/climate-change-ocean-heat-content"
+      ]
+    },
+    {
+      "name": "Exatamente oito títulos narrativos",
+      "ok": true,
+      "evidence": "SCENE_LABELS"
+    },
+    {
+      "name": "Pergunta final presente antes da vinheta",
+      "ok": true,
+      "evidence": "Texto desenhado na cena 8"
+    },
+    {
+      "name": "Arte sem ativos visuais externos no vídeo",
+      "ok": true,
+      "evidence": "Arte inteiramente procedural; globo diagramático sem fronteiras; nenhuma foto, mapa político, textura, modelo ou footage externo."
+    },
+    {
+      "name": "Globo é diagrama sem mapa político",
+      "ok": true,
+      "evidence": "Desenho procedural sem dataset geográfico"
+    },
+    {
+      "name": "Cadeias causais visuais presentes",
+      "ok": true,
+      "evidence": "energia, corpo, fogo condicionado e persistência"
+    },
+    {
+      "name": "Vinheta inicia em 61 s e pergunta termina antes",
+      "ok": true,
+      "evidence": {
+        "outro": {
+          "enabled": true,
+          "duration": 3,
+          "t0": 61,
+          "question": "E se o planeta esquentasse vinte graus de uma só vez... quanto tempo conseguiríamos resistir?"
+        },
+        "voice_end": 60.23
+      }
+    },
+    {
+      "name": "Todas as fontes de pesquisa aparecem em FACTS",
+      "ok": true,
+      "evidence": [
+        "https://www.weather.gov/safety/heat-index",
+        "https://www.cdc.gov/heat-health/about/index.html",
+        "https://www.who.int/news-room/fact-sheets/detail/climate-change-heat-and-health",
+        "https://climate.nasa.gov/vital-signs/ocean-warming/",
+        "https://www.climate.gov/news-features/understanding-climate/climate-change-ocean-heat-content"
+      ]
+    },
+    {
+      "name": "Originalidade declarada contra anterior imediato",
+      "ok": true,
+      "evidence": [
+        "Repetição de iso-infographic em relação ao episódio imediatamente anterior foi exigida pelo usuário; composição, estrutura, câmera, assinatura e partitura são novas.",
+        "30 fps e -16 LUFS seguem o pedido e o padrão operacional; STYLE.md não fixa outro FPS nem loudness."
+      ]
+    },
+    {
+      "name": "Sem APIs pagas",
+      "ok": true,
+      "evidence": []
+    },
+    {
+      "name": "Globo sem fronteiras nacionais",
+      "ok": true,
+      "evidence": "Sem dataset/cartografia política"
+    },
+    {
+      "name": "Consequência oceânica gradual",
+      "ok": true,
+      "evidence": "Cena 6"
+    },
+    {
+      "name": "Incêndio localizado e condicionado",
+      "ok": true,
+      "evidence": "Cena 5"
+    },
+    {
+      "name": "Infraestrutura declarada no manifesto",
+      "ok": true,
+      "evidence": [
+        "src/engine.js",
+        "src/film.js",
+        "src/main.js",
+        "tools/common.py",
+        "tools/make_timeline.py",
+        "tools/make_audio.py",
+        "tools/proof.py",
+        "tools/validate_extra.py",
+        "tools/write_dependencies.py"
+      ]
+    },
+    {
+      "name": "Formato vertical parametrizado",
+      "ok": true,
+      "evidence": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 30,
+        "voice": "pt-BR-AntonioNeural",
+        "rate": "+0%",
+        "pitch": "-2Hz",
+        "preferred_duration": 64,
+        "duration_range": [
+          60,
+          70
+        ],
+        "scenes": 8,
+        "outro_duration": 3,
+        "lufs": -16,
+        "asr_model": "small",
+        "asr_prompt": "temperatura, graus Celsius, umidade, refrigeração, apagões, vegetação, incêndio, oceanos, ecossistemas, agricultura"
+      }
+    },
+    {
+      "name": "Duração alvo exata na timeline",
+      "ok": true,
+      "evidence": 64.0
+    },
+    {
+      "name": "Sem crédito de demo no quadro narrativo",
+      "ok": true,
+      "evidence": "Busca textual"
+    },
+    {
+      "name": "Técnicas iso específicas implementadas",
+      "ok": true,
+      "evidence": "window.STYLE_TECHNIQUES"
+    },
+    {
+      "name": "Stem atual: narracao",
+      "ok": true,
+      "evidence": "4f6921a84782e5a434c8f3852a88694af2f372e15174020cfaa475d4460a8608"
+    },
+    {
+      "name": "Stem atual: musica",
+      "ok": true,
+      "evidence": "73d0b190c5ba151593609fe3e4f5b3789587ee297a26aaecffa85ebff1cb7fcd"
+    },
+    {
+      "name": "Stem atual: efeitos",
+      "ok": true,
+      "evidence": "fa3152f7b5f65cd11a5edd9b53caf0a035b20b225b842255195badffe6ab6f4e"
+    },
+    {
+      "name": "Stem atual: ambiencia",
+      "ok": true,
+      "evidence": "c9faf03ec04f2b90190ef1dd02e6f401c6ab16642df643117254ca45eb9fadfa"
+    },
+    {
+      "name": "Stem atual: mix",
+      "ok": true,
+      "evidence": "8475f37e61b4ab2306bd21c32e9ec84842502d94bde184dbcb558da551aeadd6"
+    },
+    {
+      "name": "Mix corresponde à soma dos quatro stems",
+      "ok": true,
+      "evidence": 3.5762786865234375e-07
+    },
+    {
+      "name": "ASR atual da voz e mix",
+      "ok": true,
+      "evidence": {
+        "voice": 0.9758120248790602,
+        "mix": 0.975103734439834
+      }
+    },
+    {
+      "name": "ffprobe: 1080×1920, 30 fps, 64 s",
+      "ok": true,
+      "evidence": {
+        "width": 1080,
+        "height": 1920,
+        "fps": "30/1",
+        "duration": "64.000000"
+      }
+    },
+    {
+      "name": "Quadros finais verticais extraídos do MP4",
+      "ok": true,
+      "evidence": [
+        0,
+        4,
+        8,
+        12,
+        16,
+        20,
+        24,
+        28,
+        32,
+        36,
+        40,
+        44,
+        48,
+        52,
+        56,
+        60,
+        61,
+        62,
+        63.95
+      ]
+    },
+    {
+      "name": "Sem crédito de demo no código narrativo",
+      "ok": true,
+      "evidence": "Busca textual"
+    }
+  ],
+  "limits": [
+    "A premissa +20 °C é contrafactual; arte é diagrama ilustrativo, não simulação física.",
+    "ASR e medição não equivalem a audição subjetiva.",
+    "Globo esquemático sem fronteiras; sem fotos, mapas políticos ou APIs pagas.",
+    "Resposta dos oceanos e crise sistêmica são condicionadas à persistência."
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "title": "E se o campo magnético da Terra desaparecesse por 24 horas?",
+  "displayedText": "E SE o campo magnético da Terra desaparecesse por 24 horas?",
+  "titleLines": [
+    "o campo magnético da",
+    "Terra desaparecesse por",
+    "24 horas?"
+  ],
+  "font": "IM Fell English",
+  "fontLoaded": true,
+  "canvasTransform": "translate(-150px, 500px) scale(1.1)",
+  "cardBounds": {
+    "x": 58,
+    "y": 400,
+    "width": 964,
+    "height": 520,
+    "right": 1022,
+    "bottom": 920
+  },
+  "logoBounds": {
+    "x": 788,
+    "y": 1229,
+    "width": 162,
+    "height": 162,
+    "right": 950,
+    "bottom": 1391
+  },
+  "logoSource": "G:\\lemo-opuscar\\lemo-opuscar\\assets\\branding\\logo-ese.png",
+  "logoSourcePx": {
+    "width": 1254,
+    "height": 1254
+  },
+  "subjectBoundsEstimate": {
+    "x": 250,
+    "y": 940,
+    "right": 715,
+    "bottom": 1410
+  },
+  "time": 6.7,
+  "viewport": {
+    "width": 1080,
+    "height": 1920
+  }
+}

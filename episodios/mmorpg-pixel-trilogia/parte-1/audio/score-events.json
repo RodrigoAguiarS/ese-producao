@@ -1,0 +1,1394 @@
+[
+  {
+    "t": 0.8,
+    "note": 62,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 0.8,
+    "note": 38,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 1.05,
+    "note": 69,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 1.3,
+    "note": 72,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 1.55,
+    "note": 76,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 1.8,
+    "note": 74,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 1.8,
+    "note": 38,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 2.05,
+    "note": 69,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 2.3,
+    "note": 65,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 2.55,
+    "note": 69,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 2.8,
+    "note": 62,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 2.8,
+    "note": 38,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 3.05,
+    "note": 67,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 3.3,
+    "note": 72,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 3.55,
+    "note": 69,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 3.8,
+    "note": 64,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 3.8,
+    "note": 38,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 4.05,
+    "note": 69,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 4.3,
+    "note": 72,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 4.55,
+    "note": 73,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 4.8,
+    "note": 62,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 4.8,
+    "note": 41,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 5.05,
+    "note": 69,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 5.3,
+    "note": 72,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 5.55,
+    "note": 76,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 5.8,
+    "note": 74,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 5.8,
+    "note": 41,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 6.05,
+    "note": 69,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 6.3,
+    "note": 65,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 6.55,
+    "note": 69,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 6.8,
+    "note": 62,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 6.8,
+    "note": 41,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 7.05,
+    "note": 67,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 7.3,
+    "note": 72,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 7.55,
+    "note": 69,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 7.8,
+    "note": 64,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 7.8,
+    "note": 41,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 8.05,
+    "note": 69,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 8.3,
+    "note": 72,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 8.55,
+    "note": 73,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 8.8,
+    "note": 62,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 8.8,
+    "note": 43,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 9.05,
+    "note": 69,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 9.3,
+    "note": 72,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 9.55,
+    "note": 76,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 9.8,
+    "note": 74,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 9.8,
+    "note": 43,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 10.05,
+    "note": 69,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 10.3,
+    "note": 65,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 10.55,
+    "note": 69,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 10.8,
+    "note": 62,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 10.8,
+    "note": 43,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 11.05,
+    "note": 67,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 11.3,
+    "note": 72,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 11.55,
+    "note": 69,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 11.8,
+    "note": 64,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 11.8,
+    "note": 43,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 12.05,
+    "note": 69,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 12.3,
+    "note": 72,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 12.55,
+    "note": 73,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 12.8,
+    "note": 62,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 12.8,
+    "note": 45,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 13.05,
+    "note": 69,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 13.3,
+    "note": 72,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 13.55,
+    "note": 76,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 13.8,
+    "note": 74,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 13.8,
+    "note": 45,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 14.05,
+    "note": 69,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 14.3,
+    "note": 65,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 14.55,
+    "note": 69,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 14.8,
+    "note": 62,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 14.8,
+    "note": 45,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 15.05,
+    "note": 67,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 15.3,
+    "note": 72,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 15.55,
+    "note": 69,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 15.8,
+    "note": 64,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 15.8,
+    "note": 45,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 16.05,
+    "note": 69,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 16.3,
+    "note": 72,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 16.55,
+    "note": 73,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 16.8,
+    "note": 62,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 16.8,
+    "note": 38,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 17.05,
+    "note": 69,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 17.3,
+    "note": 72,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 17.55,
+    "note": 76,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 17.8,
+    "note": 74,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 17.8,
+    "note": 38,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 18.05,
+    "note": 69,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 18.3,
+    "note": 65,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 18.55,
+    "note": 69,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 18.8,
+    "note": 62,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 18.8,
+    "note": 38,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 19.05,
+    "note": 67,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 19.3,
+    "note": 72,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 19.55,
+    "note": 69,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 19.8,
+    "note": 64,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 19.8,
+    "note": 38,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 20.05,
+    "note": 69,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 20.3,
+    "note": 72,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 20.55,
+    "note": 73,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 20.8,
+    "note": 62,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 20.8,
+    "note": 41,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 21.05,
+    "note": 69,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 21.3,
+    "note": 72,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 21.55,
+    "note": 76,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 21.8,
+    "note": 74,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 21.8,
+    "note": 41,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 22.05,
+    "note": 69,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 22.3,
+    "note": 65,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 22.55,
+    "note": 69,
+    "duration": 0.16,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 22.8,
+    "note": 62,
+    "duration": 0.16,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 22.8,
+    "note": 41,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 23.05,
+    "note": 67,
+    "duration": 0.16,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 23.3,
+    "note": 72,
+    "duration": 0.16,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 23.55,
+    "note": 69,
+    "duration": 0.16,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 23.8,
+    "note": 64,
+    "duration": 0.16,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 23.8,
+    "note": 41,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 24.05,
+    "note": 69,
+    "duration": 0.16,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 24.3,
+    "note": 72,
+    "duration": 0.16,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 24.55,
+    "note": 73,
+    "duration": 0.16,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 24.8,
+    "note": 62,
+    "duration": 0.16,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 24.8,
+    "note": 43,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 25.05,
+    "note": 69,
+    "duration": 0.16,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 25.3,
+    "note": 72,
+    "duration": 0.16,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 25.55,
+    "note": 76,
+    "duration": 0.16,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 25.8,
+    "note": 74,
+    "duration": 0.16,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 25.8,
+    "note": 43,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 26.05,
+    "note": 69,
+    "duration": 0.16,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 26.3,
+    "note": 65,
+    "duration": 0.16,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 26.55,
+    "note": 69,
+    "duration": 0.16,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 26.8,
+    "note": 62,
+    "duration": 0.16,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 26.8,
+    "note": 43,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 27.05,
+    "note": 67,
+    "duration": 0.16,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 27.3,
+    "note": 72,
+    "duration": 0.16,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 27.55,
+    "note": 69,
+    "duration": 0.16,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 27.8,
+    "note": 64,
+    "duration": 0.16,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 27.8,
+    "note": 43,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 28.05,
+    "note": 69,
+    "duration": 0.16,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 28.3,
+    "note": 72,
+    "duration": 0.16,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 28.55,
+    "note": 73,
+    "duration": 0.16,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 28.8,
+    "note": 62,
+    "duration": 0.16,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 28.8,
+    "note": 45,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 29.05,
+    "note": 69,
+    "duration": 0.16,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 29.3,
+    "note": 72,
+    "duration": 0.16,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 29.55,
+    "note": 76,
+    "duration": 0.16,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 29.8,
+    "note": 74,
+    "duration": 0.16,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 29.8,
+    "note": 45,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 30.05,
+    "note": 69,
+    "duration": 0.16,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 30.3,
+    "note": 65,
+    "duration": 0.16,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 30.55,
+    "note": 69,
+    "duration": 0.16,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 30.8,
+    "note": 62,
+    "duration": 0.16,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 30.8,
+    "note": 45,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 31.05,
+    "note": 67,
+    "duration": 0.16,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 31.3,
+    "note": 72,
+    "duration": 0.16,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 31.55,
+    "note": 69,
+    "duration": 0.16,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 31.8,
+    "note": 64,
+    "duration": 0.16,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 31.8,
+    "note": 45,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 32.05,
+    "note": 69,
+    "duration": 0.16,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 32.3,
+    "note": 72,
+    "duration": 0.16,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 32.55,
+    "note": 73,
+    "duration": 0.16,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 32.8,
+    "note": 62,
+    "duration": 0.16,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 32.8,
+    "note": 38,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 33.05,
+    "note": 69,
+    "duration": 0.16,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 33.3,
+    "note": 72,
+    "duration": 0.16,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 33.55,
+    "note": 76,
+    "duration": 0.16,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 33.8,
+    "note": 74,
+    "duration": 0.16,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 33.8,
+    "note": 38,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 34.05,
+    "note": 69,
+    "duration": 0.16,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 34.3,
+    "note": 65,
+    "duration": 0.16,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 34.55,
+    "note": 69,
+    "duration": 0.16,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 34.8,
+    "note": 62,
+    "duration": 0.16,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 34.8,
+    "note": 38,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 35.05,
+    "note": 67,
+    "duration": 0.16,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 35.3,
+    "note": 72,
+    "duration": 0.16,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 35.8,
+    "note": 52,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 35.8,
+    "note": 38,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 36.8,
+    "note": 50,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 36.8,
+    "note": 41,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 37.8,
+    "note": 62,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 37.8,
+    "note": 41,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 38.8,
+    "note": 50,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 38.8,
+    "note": 41,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 39.8,
+    "note": 52,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 39.8,
+    "note": 41,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 40.8,
+    "note": 50,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 40.8,
+    "note": 43,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 41.8,
+    "note": 62,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 41.8,
+    "note": 43,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 42.8,
+    "note": 50,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 42.8,
+    "note": 43,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 43.8,
+    "note": 52,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 43.8,
+    "note": 43,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 44.8,
+    "note": 50,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 44.8,
+    "note": 45,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 45.8,
+    "note": 62,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 45.8,
+    "note": 45,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 46.8,
+    "note": 50,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 46.8,
+    "note": 45,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 47.8,
+    "note": 52,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 47.8,
+    "note": 45,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 48.8,
+    "note": 50,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 48.8,
+    "note": 38,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 49.8,
+    "note": 62,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 49.8,
+    "note": 38,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 50.8,
+    "note": 50,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 50.8,
+    "note": 38,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 51.8,
+    "note": 52,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 51.8,
+    "note": 38,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 52.8,
+    "note": 50,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 52.8,
+    "note": 41,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 53.8,
+    "note": 62,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 53.8,
+    "note": 41,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 54.8,
+    "note": 50,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 54.8,
+    "note": 41,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 55.8,
+    "note": 52,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 55.8,
+    "note": 41,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 56.8,
+    "note": 50,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 56.8,
+    "note": 43,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 57.8,
+    "note": 62,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 57.8,
+    "note": 43,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 58.8,
+    "note": 50,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 58.8,
+    "note": 43,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 59.8,
+    "note": 52,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 59.8,
+    "note": 43,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 60.8,
+    "note": 50,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 60.8,
+    "note": 45,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 61.8,
+    "note": 62,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 61.8,
+    "note": 45,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 62.8,
+    "note": 50,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 62.8,
+    "note": 45,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  },
+  {
+    "t": 63.8,
+    "note": 52,
+    "duration": 0.28,
+    "instrument": "pulse-12.5/25"
+  },
+  {
+    "t": 63.8,
+    "note": 45,
+    "duration": 0.75,
+    "instrument": "4-bit-triangle"
+  }
+]

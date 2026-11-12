@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "steps": {
+    "thumbnail": {
+      "status": "passed",
+      "fingerprint": "1018fbeba8f27e63e0b46104881ab868ba3b29923098faeadb636b1a62a4af80",
+      "started_at": "2026-11-12T01:53:18.429652+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/thumbnail_stage.py",
+        "G:\\ese-producao\\episodios\\terra-parar-girar-cinco-segundos"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\terra-parar-girar-cinco-segundos\\thumbnail.jpg": "9433c8e17a5bda7d7f5919e4c8059594a2ca8be90b30f329594c29deea585f8c",
+        "G:\\ese-producao\\episodios\\terra-parar-girar-cinco-segundos\\validation\\thumbnail\\browser.json": "baff1f52845c5b8a925d0e6afe4e2588cd1157972929eabb08e034132818a382",
+        "G:\\ese-producao\\episodios\\terra-parar-girar-cinco-segundos\\validation\\thumbnail\\checks.json": "7ed4183e87b979087960645d0ca0eb4da0d32d34c0d5b83f9134d3dd2f01b0c3",
+        "G:\\ese-producao\\episodios\\terra-parar-girar-cinco-segundos\\validation\\thumbnail\\commands.log": "02815d86911245e15ec737b8b894261ba0eca816236164ee19db656235ef642f",
+        "G:\\ese-producao\\episodios\\terra-parar-girar-cinco-segundos\\validation\\thumbnail\\crop-1x1-270.jpg": "efea586f87751a4451531351aaddd9b204b5286e9e0e2a5806572da35c2bb608",
+        "G:\\ese-producao\\episodios\\terra-parar-girar-cinco-segundos\\validation\\thumbnail\\crop-2x3-270.jpg": "dfe4e998d1f5b17ce0bcf648b1fb3efdd6c51f96a2d6c019b79feb438eb68120",
+        "G:\\ese-producao\\episodios\\terra-parar-girar-cinco-segundos\\validation\\thumbnail\\crop-3x4-270.jpg": "0b79bbc3290fd0b6d0502c0562593e6bb33991e5dab15f7cefde3ab7c93d94c5",
+        "G:\\ese-producao\\episodios\\terra-parar-girar-cinco-segundos\\validation\\thumbnail\\layout.json": "727c586775b8ab5bedbc7e9067468e88c48831aa34bbbcd64860b4623c49cc85",
+        "G:\\ese-producao\\episodios\\terra-parar-girar-cinco-segundos\\validation\\thumbnail\\legacy-before.json": "cc24e10f10595f41117ddc0257aefaf67516e86f05c735621554e6482d9cf616",
+        "G:\\ese-producao\\episodios\\terra-parar-girar-cinco-segundos\\validation\\thumbnail\\mp4-15.jpg": "a4e8a09f3f74ea043c6590a061f08efcc84c176b75a22c09e7c4dd24d5afd661",
+        "G:\\ese-producao\\episodios\\terra-parar-girar-cinco-segundos\\validation\\thumbnail\\mp4-23.jpg": "1a3f959772a1e880a3e594df2a63a7aca4dbfeef889fe73ebeabba20d74f8d49",
+        "G:\\ese-producao\\episodios\\terra-parar-girar-cinco-segundos\\validation\\thumbnail\\mp4-30.jpg": "d90687351c955af1822ed35f072bf2d135bed594424bd062f4373b8a7bdf7fec",
+        "G:\\ese-producao\\episodios\\terra-parar-girar-cinco-segundos\\validation\\thumbnail\\mp4-37.jpg": "fa451b5e4b54bdefc670d9e70927d50afda9d6bd2b663a90f6d487d3e0a524bf",
+        "G:\\ese-producao\\episodios\\terra-parar-girar-cinco-segundos\\validation\\thumbnail\\mp4-46.jpg": "c61814d1a75a21ded080183fe69374403382256bc6f2e6def67c826bf594f345",
+        "G:\\ese-producao\\episodios\\terra-parar-girar-cinco-segundos\\validation\\thumbnail\\mp4-6.jpg": "b989f731bf311f0f248cdae5ae581de5d0aba85f9f3ca111efb9dd64b1e68380",
+        "G:\\ese-producao\\episodios\\terra-parar-girar-cinco-segundos\\validation\\thumbnail\\mp4-contact.jpg": "0cd7ed35f715673e2e7e7eda09ce68c9c264d810218faf91d4c18f8cff61e52a",
+        "G:\\ese-producao\\episodios\\terra-parar-girar-cinco-segundos\\validation\\thumbnail\\reduced-270.jpg": "6d089bc125037f7c8d4c8761d0b52333c796621fdc7f4b9dfc11aaff840ed16b",
+        "G:\\ese-producao\\episodios\\terra-parar-girar-cinco-segundos\\validation\\thumbnail\\thumbnail-before-9433c8e17a5b.jpg": "9433c8e17a5bda7d7f5919e4c8059594a2ca8be90b30f329594c29deea585f8c",
+        "G:\\ese-producao\\episodios\\terra-parar-girar-cinco-segundos\\validation\\thumbnail\\thumbnail-before-ac22e1302b29.jpg": "ac22e1302b29ab62fef12157551913acae174dfe46af4bd8a1e47048801cb6ac",
+        "G:\\ese-producao\\episodios\\terra-parar-girar-cinco-segundos\\validation\\thumbnail\\thumbnail-before-ecf3b27323d3.jpg": "ecf3b27323d3a1a131f9515ffa295fc4bf2f6267449fa173ffc506981a77f33c",
+        "G:\\ese-producao\\episodios\\terra-parar-girar-cinco-segundos\\validation\\thumbnail\\video-probe.json": "2b6186fcfc74b733a1faddae9f9b5794403bff4b2446e92d6c5ef69afa2c186e"
+      },
+      "log": "G:\\ese-producao\\episodios\\terra-parar-girar-cinco-segundos\\logs\\thumbnail-93a2851e3a.log",
+      "elapsed_seconds": 2.844,
+      "finished_at": "2026-11-12T01:53:21.350950+00:00"
+    },
+    "thumbnail-publish": {
+      "status": "passed",
+      "fingerprint": "ac2d1cb842b5e6838574107d7b8c4840a263d5a0cc6c6a12dbe9eab5a2d44473",
+      "started_at": "2026-11-12T01:53:24.139828+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/publish_thumbnail.py",
+        "G:\\ese-producao\\episodios\\terra-parar-girar-cinco-segundos"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\terra-parar-girar-cinco-segundos\\validation\\thumbnail-delivery.json": "463ecf3cc8a7b2a94d70eae14543bb0f30ea8db8e6922855e2f2c4e58a5b83b8"
+      },
+      "log": "G:\\ese-producao\\episodios\\terra-parar-girar-cinco-segundos\\logs\\thumbnail-publish-549c71028b.log",
+      "elapsed_seconds": 0.375,
+      "finished_at": "2026-11-12T01:53:24.580985+00:00"
+    }
+  },
+  "updated_at": "2026-11-12T01:53:24.580985+00:00"
+}

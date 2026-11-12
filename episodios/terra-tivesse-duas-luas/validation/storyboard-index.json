@@ -1,0 +1,20 @@
+{
+  "times": [
+    0.2,
+    14.5,
+    24.0,
+    34.2,
+    41.0,
+    54.0,
+    60.0,
+    72.4,
+    83.0,
+    94.0
+  ],
+  "signature_extra": 36.6,
+  "source_hashes": {
+    "src/film.js": "2bbc2df8375205dda71525e799fde3128ffe5ca22cb016237fcb5f1ff1178cc5",
+    "src/geo.js": "8a0824f72b84d9dc5f96a1e63354e0c0a62ac7f50644faf67d072da9053ada35",
+    "timeline.json": "cccb9cf9e568cee7a82070630608a21567e400f94261d187c340152dba6fc318"
+  }
+}

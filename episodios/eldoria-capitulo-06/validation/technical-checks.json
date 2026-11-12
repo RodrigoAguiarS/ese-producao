@@ -1,0 +1,306 @@
+{
+  "ok": true,
+  "official": {
+    "episode": "eldoria-capitulo-06",
+    "duration": 110.0,
+    "checks": [
+      {
+        "check": "vídeo 1080×1920, 30 fps, H.264",
+        "ok": true,
+        "detail": "1080x1920 30/1 h264"
+      },
+      {
+        "check": "áudio AAC 48 kHz",
+        "ok": true,
+        "detail": "aac 48000"
+      },
+      {
+        "check": "duração final = timeline (±0,05 s)",
+        "ok": true,
+        "detail": "110.000 s vs 110.0"
+      },
+      {
+        "check": "duração dentro do padrão do canal (90–120 s)",
+        "ok": true,
+        "detail": "110.00 s"
+      },
+      {
+        "check": "entre 8 e 12 cenas narrativas",
+        "ok": true,
+        "detail": "11 cenas"
+      },
+      {
+        "check": "cenas contíguas e a última termina no fim do vídeo",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "capítulos no MP4 correspondem às cenas",
+        "ok": true,
+        "detail": "11 capítulos para 11 cenas"
+      },
+      {
+        "check": "vinheta ocupa os últimos segundos: t0 = duração − duração da vinheta",
+        "ok": true,
+        "detail": "t0 107.0, dur 3, total 110.0"
+      },
+      {
+        "check": "vinheta não é cena independente (nenhuma cena começa depois de t0)",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "eventos sonoros da vinheta presentes (assinatura, lock, pop, glint)",
+        "ok": true,
+        "detail": "['ese-glint', 'ese-lock', 'ese-pop', 'ese-signature']"
+      },
+      {
+        "check": "eventos da vinheta dentro dos últimos segundos",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "decodificação integral sem erros",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "nenhum quadro preto (blackdetect)",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "loudness integrado ≈ −16 LUFS (−16,6 a −15,4)",
+        "ok": true,
+        "detail": "-16.0 LUFS"
+      },
+      {
+        "check": "true peak ≤ −1 dBTP",
+        "ok": true,
+        "detail": "-1.3 dBTP"
+      },
+      {
+        "check": "pico de amostra ≤ −1 dBFS (sem clipping)",
+        "ok": true,
+        "detail": "-1.30 dBFS"
+      },
+      {
+        "check": "a faixa de narração vai até o fim da última fala (não foi cortada)",
+        "ok": true,
+        "detail": "última amostra audível 105.26 s; fim da fala no roteiro 105.27 s"
+      },
+      {
+        "check": "a narração termina antes da assinatura sonora (folga ≥ 0)",
+        "ok": true,
+        "detail": "folga +2.09 s (assinatura em 107.35, voz até 105.26)"
+      },
+      {
+        "check": "a vinheta não passa do nível da fala (sem picos indesejados)",
+        "ok": true,
+        "detail": "máx. da vinheta -19.4 dBFS (RMS 100 ms) vs fala p95 -13.8 dBFS"
+      },
+      {
+        "check": "a mix final preserva a fala: transcrição da mix ≈ transcrição da voz isolada (≥ 0,95)",
+        "ok": true,
+        "detail": "0.999"
+      },
+      {
+        "check": "a voz isolada reproduz o roteiro (≥ 0,85; o ASR erra nomes e \"E SE\")",
+        "ok": true,
+        "detail": "0.994"
+      },
+      {
+        "check": "a chamada final (convite) aparece inteira na transcrição da mix",
+        "ok": true,
+        "detail": "ira. O que ele quer? E você, encararia uma ameaça que agora tem rosto?"
+      },
+      {
+        "check": "SRT com uma legenda por fala do roteiro",
+        "ok": true,
+        "detail": "28 legendas"
+      },
+      {
+        "check": "tempos do SRT = tempos do roteiro (±1 ms)",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "legendas sem sobreposição",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "a última legenda sai até 0,5 s depois do início da vinheta (limpa o encerramento)",
+        "ok": true,
+        "detail": "105.87 s"
+      },
+      {
+        "check": "legendas sincronizadas com a fala (início audível da voz ≤ 0,08 s do instante da legenda)",
+        "ok": true,
+        "detail": "desvio máx. 0.020 s em 28/28 falas"
+      },
+      {
+        "check": "ASR da mix: o último trecho falado termina junto com a última fala (±0,5 s)",
+        "ok": true,
+        "detail": "ASR 105.20 s; roteiro 105.27 s"
+      },
+      {
+        "check": "a animação termina estável (último quadro ≈ 0,4 s antes)",
+        "ok": true,
+        "detail": "diferença média 1.43/255"
+      },
+      {
+        "check": "logotipo presente no último quadro (contorno azul-elétrico)",
+        "ok": true,
+        "detail": "32273 px"
+      },
+      {
+        "check": "botão vermelho INSCREVA-SE presente no último quadro",
+        "ok": true,
+        "detail": "30619 px"
+      },
+      {
+        "check": "nenhum vermelho/ciano da marca nas áreas de interface do Shorts (topo < 250 px, base > 1440 px) nem vermelho nas margens laterais de 58 px",
+        "ok": true,
+        "detail": "0 px"
+      },
+      {
+        "check": "último quadro não é preto",
+        "ok": true,
+        "detail": "luminância média 36.0"
+      },
+      {
+        "check": "pergunta final visível antes da vinheta (destaque amarelo)",
+        "ok": true,
+        "detail": "9105 px amarelos em t0−0,5 s"
+      }
+    ]
+  },
+  "extra": {
+    "mp4_sha256": "c7cc84849eb4a1b00760b269819a4be812fe13bf7db86652f9ca02702eb0ef93",
+    "checks": [
+      {
+        "name": "formato 1080×1920, 30 fps, H.264",
+        "ok": true,
+        "evidence": "1080x1920 30/1 h264"
+      },
+      {
+        "name": "duração 110 s (±0,1)",
+        "ok": true,
+        "evidence": "110.000"
+      },
+      {
+        "name": "onze cenas contíguas cortadas no meio compasso (1 s a 120 bpm)",
+        "ok": true,
+        "evidence": "[0.0, 9.0, 18.0, 26.0, 34.0, 45.0, 54.0, 66.0, 77.0, 87.0, 97.0]"
+      },
+      {
+        "name": "vinheta dentro da duração (t0 = 107 s, sem avisos)",
+        "ok": true,
+        "evidence": "107.0"
+      },
+      {
+        "name": "stem narracao: 48 kHz, 110 s, finito, sem clipping",
+        "ok": true,
+        "evidence": "pico 0.810"
+      },
+      {
+        "name": "stem musica: 48 kHz, 110 s, finito, sem clipping",
+        "ok": true,
+        "evidence": "pico 0.232"
+      },
+      {
+        "name": "stem efeitos: 48 kHz, 110 s, finito, sem clipping",
+        "ok": true,
+        "evidence": "pico 0.339"
+      },
+      {
+        "name": "stem ambiencia: 48 kHz, 110 s, finito, sem clipping",
+        "ok": true,
+        "evidence": "pico 0.126"
+      },
+      {
+        "name": "stem mix: 48 kHz, 110 s, finito, sem clipping",
+        "ok": true,
+        "evidence": "pico 0.824"
+      },
+      {
+        "name": "legendas sem sobreposição e ≥ 1,8 s",
+        "ok": true,
+        "evidence": "28"
+      },
+      {
+        "name": "silêncio real 68.8–69.6 s (mix < −50 dBFS RMS)",
+        "ok": true,
+        "evidence": "-240.0 dBFS"
+      },
+      {
+        "name": "silêncio real 99.9–102.1 s (mix < −50 dBFS RMS)",
+        "ok": true,
+        "evidence": "-240.0 dBFS"
+      },
+      {
+        "name": "técnicas do estilo presentes no código",
+        "ok": true,
+        "evidence": "{'troca de paleta por tabela em degraus (hora vermelha ECLIPSE_STEPS[n]; céu escurecendo DK[dk])': True, 'revelação do Arauto por tabela numa região (máscara por pixel + revealLut em 4 degraus)': True, 'cor protegida (PROTECT, ouro 38–41) isenta das tabelas de revelação e de escurecimento': True, 'luz por índice: espinhos translúcidos da coroa (LIGHT[LIGHT[c]])': True, 'UI do jogo como narração: relógio do céu, menu sem hesitação, contador, janela de inimigo ?????, caixa muda': True, 'mosaico e redemoinho de encontro': True, 'batalha lateral com mensagens': True, 'caixa de diálogo digitada com ▼ e retratos': True, 'tremor 3–2–1 px': True, 'pós-processamento preserva a interface legível': True}"
+      },
+      {
+        "name": "cenários não usam os índices do ouro (world.js sem goldD/gold/goldL/goldW)",
+        "ok": true,
+        "evidence": "world.js"
+      },
+      {
+        "name": "motor e personagens da série idênticos aos Capítulos 1–5 (hash)",
+        "ok": true,
+        "evidence": "{'px.js': '809d8a93bf98', 'font.js': 'dca3efcdc098', 'ui.js': '51e636207d8f', 'chars.js': 'b17051a4453f', 'sheet.js': '6e44fe443d15', 'grupo.js': '27c68859b124', 'sheet2.js': 'eb9484785323', 'ceu.js': '90b49c370cf7', 'sheet3.js': 'f1c07d0e1ef7', 'muralha.js': 'f12aeec53d38', 'sheet4.js': '6284d99e7442', 'avesso.js': 'cd3134e3f6d2', 'sheet5.js': '49dda010694e'}"
+      },
+      {
+        "name": "cor protegida medida no framebuffer: no geral noturno final, o ouro só está na brasa de Ignira",
+        "ok": true,
+        "evidence": "{'t': 105.0, 'final': {'t': 105, 'count': 1, 'ember': [94, 177], 'sample': [[94, 177, 40]], 'bbox': [94, 177, 94, 177]}}"
+      },
+      {
+        "name": "todas as falas (narrador e personagens) no ROTEIRO-EDITAVEL.md com ORIGINAL, NOVO e PRONÚNCIA",
+        "ok": true,
+        "evidence": "28 falas (20 de personagens)"
+      },
+      {
+        "name": "tiras críticas geradas",
+        "ok": true,
+        "evidence": "['arauto-some.jpg', 'ceu-escurece.jpg', 'cipo-golpe.jpg', 'coluna-coroa.jpg', 'corrida.jpg', 'fendas-em-fila.jpg', 'final-vinheta.jpg', 'forja-vapor.jpg', 'hora-vermelha.jpg', 'inclinacao-vila.jpg', 'menu-decisao.jpg', 'nao-se-desfez.jpg', 'prata-ponte.jpg', 'rasgados-olham.jpg', 'redemoinho.jpg', 'retorno-terreno.jpg', 'revelacao-tabela.jpg', 'silencio-ignira.jpg', 'vale-leitura.jpg']"
+      },
+      {
+        "name": "caixa muda de Ignira fora da legenda e antes da pergunta",
+        "ok": true,
+        "evidence": "[99.79, 102.24]"
+      },
+      {
+        "name": "provas atuais (hash das fontes igual ao índice)",
+        "ok": true,
+        "evidence": "proof-index.json × fontes atuais"
+      },
+      {
+        "name": "determinismo: o mesmo instante gera o mesmo quadro",
+        "ok": true,
+        "evidence": "5b32fc1c0266 / 5b32fc1c0266"
+      },
+      {
+        "name": "nenhum quadro com luma média < 16 (cenas escuras acima do preto)",
+        "ok": true,
+        "evidence": "mínimo 24.7, 3300 quadros"
+      },
+      {
+        "name": "poster extraído do MP4 final (plano-assinatura: o Arauto revelado)",
+        "ok": true,
+        "evidence": "458339"
+      },
+      {
+        "name": "sem thumbnail gerado (pedido do usuário)",
+        "ok": true,
+        "evidence": "thumbnail.png ausente ou adicionado pelo usuário"
+      }
+    ]
+  },
+  "mp4_sha256": "c7cc84849eb4a1b00760b269819a4be812fe13bf7db86652f9ca02702eb0ef93",
+  "note": "Checks técnicos não substituem a revisão cinematográfica e auditiva."
+}

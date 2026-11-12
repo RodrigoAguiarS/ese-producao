@@ -1,0 +1,286 @@
+{
+  "duration": 64.0,
+  "fps": 30,
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "A sentença",
+      "t0": 0.0,
+      "t1": 6.0
+    },
+    {
+      "id": "s02",
+      "title": "A mensagem",
+      "t0": 6.0,
+      "t1": 13.2
+    },
+    {
+      "id": "s03",
+      "title": "O encontro",
+      "t0": 13.2,
+      "t1": 19.65
+    },
+    {
+      "id": "s04",
+      "title": "A traição",
+      "t0": 19.65,
+      "t1": 27.6
+    },
+    {
+      "id": "s05",
+      "title": "A fuga",
+      "t0": 27.6,
+      "t1": 33.45
+    },
+    {
+      "id": "s06",
+      "title": "A perseguição",
+      "t0": 33.45,
+      "t1": 39.75
+    },
+    {
+      "id": "s07",
+      "title": "O terminal roubado",
+      "t0": 39.75,
+      "t1": 44.25
+    },
+    {
+      "id": "s08",
+      "title": "O aviso final",
+      "t0": 44.25,
+      "t1": 64.0
+    }
+  ],
+  "cues": [
+    {
+      "id": "s01",
+      "scene": "s01",
+      "t0": 0.35,
+      "speech_end": 5.08,
+      "t1": 5.68,
+      "text": "Beto relê a previsão: alvo será eliminado. Só resta um aliado.",
+      "display": "subtitle",
+      "take_duration": 4.824416666666667,
+      "source_onset": 0.03,
+      "voice_start": 0.32
+    },
+    {
+      "id": "s02",
+      "scene": "s02",
+      "t0": 6.35,
+      "speech_end": 7.86,
+      "t1": 8.46,
+      "text": "Zeca oferece uma saída.",
+      "display": "subtitle",
+      "take_duration": 1.62625,
+      "source_onset": 0.03,
+      "voice_start": 6.32
+    },
+    {
+      "id": "s02v",
+      "scene": "s02",
+      "t0": 8.48,
+      "speech_end": 12.42,
+      "t1": 13.02,
+      "text": "Conheço uma rota segura. Encontre-me no estacionamento.",
+      "display": "subtitle",
+      "take_duration": 4.068083333333333,
+      "source_onset": 0.03,
+      "voice_start": 8.45
+    },
+    {
+      "id": "s03",
+      "scene": "s03",
+      "t0": 13.55,
+      "speech_end": 18.76,
+      "t1": 19.36,
+      "text": "No subterrâneo, Zeca espera junto ao táxi. Então os portões se fecham.",
+      "display": "subtitle",
+      "take_duration": 5.3276666666666666,
+      "source_onset": 0.03,
+      "voice_start": 13.52
+    },
+    {
+      "id": "s04",
+      "scene": "s04",
+      "t0": 20.0,
+      "speech_end": 21.63,
+      "t1": 22.23,
+      "text": "Homens armados cercam Beto.",
+      "display": "subtitle",
+      "take_duration": 1.7595416666666666,
+      "source_onset": 0.03,
+      "voice_start": 19.97
+    },
+    {
+      "id": "s04v",
+      "scene": "s04",
+      "t0": 22.25,
+      "speech_end": 24.17,
+      "t1": 24.77,
+      "text": "Você nunca esteve no controle.",
+      "display": "subtitle",
+      "take_duration": 2.0420416666666665,
+      "source_onset": 0.03,
+      "voice_start": 22.22
+    },
+    {
+      "id": "s04b",
+      "scene": "s04",
+      "t0": 24.79,
+      "speech_end": 26.68,
+      "t1": 27.28,
+      "text": "O Oráculo manipulou cada missão.",
+      "display": "subtitle",
+      "take_duration": 2.016208333333333,
+      "source_onset": 0.03,
+      "voice_start": 24.76
+    },
+    {
+      "id": "s05",
+      "scene": "s05",
+      "t0": 27.95,
+      "speech_end": 29.65,
+      "t1": 30.25,
+      "text": "Beto escapa e alcança o carro.",
+      "display": "subtitle",
+      "take_duration": 1.8284166666666666,
+      "source_onset": 0.03,
+      "voice_start": 27.92
+    },
+    {
+      "id": "s06",
+      "scene": "s06",
+      "t0": 33.8,
+      "speech_end": 35.43,
+      "t1": 36.03,
+      "text": "A perseguição toma as ruas.",
+      "display": "subtitle",
+      "take_duration": 1.7556666666666667,
+      "source_onset": 0.03,
+      "voice_start": 33.77
+    },
+    {
+      "id": "s07",
+      "scene": "s07",
+      "t0": 40.1,
+      "speech_end": 43.2,
+      "t1": 43.8,
+      "text": "No terminal roubado, o centro de controle do Oráculo.",
+      "display": "subtitle",
+      "take_duration": 3.212833333333333,
+      "source_onset": 0.03,
+      "voice_start": 40.07
+    },
+    {
+      "id": "s08h",
+      "scene": "s08",
+      "t0": 46.43,
+      "speech_end": 48.98,
+      "t1": 49.58,
+      "text": "Sob a Torre Meridiana, o Oráculo espera.",
+      "display": "subtitle",
+      "take_duration": 2.6687083333333335,
+      "source_onset": 0.03,
+      "voice_start": 46.4
+    },
+    {
+      "id": "s08m",
+      "scene": "s08",
+      "t0": 49.6,
+      "speech_end": 53.71,
+      "t1": 54.31,
+      "text": "Você não pode vencer. O sistema já viu o final.",
+      "display": "subtitle",
+      "take_duration": 4.233333333333333,
+      "source_onset": 0.03,
+      "voice_start": 49.57
+    },
+    {
+      "id": "s08q",
+      "scene": "s08",
+      "t0": 54.33,
+      "speech_end": 56.85,
+      "t1": 57.45,
+      "text": "E se até a sua traição já estivesse prevista?",
+      "display": "question",
+      "take_duration": 2.6405833333333333,
+      "source_onset": 0.03,
+      "voice_start": 54.3
+    },
+    {
+      "id": "s08c",
+      "scene": "s08",
+      "t0": 57.47,
+      "speech_end": 60.85,
+      "t1": 61.45,
+      "text": "Inscreva-se no E SE...? e descubra mais cenários incríveis!",
+      "display": "subtitle",
+      "take_duration": 3.511791666666667,
+      "source_onset": 0.03,
+      "voice_start": 57.44
+    }
+  ],
+  "outro": {
+    "enabled": true,
+    "duration": 3,
+    "t0": 61.0,
+    "question": "E se até a sua traição já estivesse prevista?"
+  },
+  "tempo": {
+    "bpm": 100,
+    "beat": 0.6,
+    "subdivision": 0.15
+  },
+  "sync": {
+    "previsao": 1.06,
+    "alvo": 1.82,
+    "eliminado": 2.32,
+    "aliado": 4.6,
+    "zeca2": 6.32,
+    "saida": 7.32,
+    "rota": 9.13,
+    "estacionamento": 11.59,
+    "subterraneo": 13.68,
+    "zeca3": 14.64,
+    "taxi": 15.74,
+    "portoes": 17.7,
+    "homens": 19.97,
+    "cercam": 20.79,
+    "nunca": 22.54,
+    "controle": 23.54,
+    "oraculo4": 24.88,
+    "missao4": 26.1,
+    "escapa": 28.3,
+    "carro": 29.3,
+    "persegue": 33.89,
+    "ruas": 34.97,
+    "terminal": 40.25,
+    "controle7": 42.15,
+    "oraculo7": 42.73,
+    "torre": 46.8,
+    "oraculo8": 48.08,
+    "vencer": 50.45,
+    "sistema": 52.13,
+    "final": 53.33,
+    "traicao": 55.14,
+    "fim_pergunta": 56.85
+  },
+  "outro_plan": {
+    "enabled": true,
+    "total": 64,
+    "duration": 3,
+    "k": 1,
+    "t0": 61,
+    "shift": 0,
+    "shiftCap": 0.1500000000000002,
+    "narrativeEnd": 61,
+    "lock": 62,
+    "signatureAt": 61.35,
+    "popAt": 62.62,
+    "glintAt": 63.48,
+    "end": 64,
+    "warnings": []
+  },
+  "narr_end": 44.25
+}

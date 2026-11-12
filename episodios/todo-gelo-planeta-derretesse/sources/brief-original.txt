@@ -1,0 +1,7 @@
+Pedido do usuário (2026-11-09), resumo fiel:
+Tema: E se todo o gelo do planeta derretesse?  Slug: todo-gelo-planeta-derretesse
+Estilo oficial: Isometric Infographic (iso-infographic).  Duração: 90 segundos (episódio especial).
+Progressão: 1 hipótese e desaparecimento do gelo polar; 2 aumento gradual do nível do mar; 3 inundação de cidades costeiras e ilhas baixas; 4 transformação de mapas e litorais; 5 milhões de deslocados; 6 correntes oceânicas e clima; 7 ecossistemas polares e costeiros; 8 agricultura, infraestrutura, abastecimento; 9 planeta visualmente transformado; 10 pergunta impactante.
+Direção: animações isométricas dinâmicas e progressivas; priorizar mapas costeiros, cidades parcialmente submersas, comparações do nível do mar, deslocamento populacional, impacto climático e ambiental; evitar cenas estáticas com zoom.
+Coerência científica: não tratar derretimento completo como instantâneo; deixar claro que é hipotético extremo; consequência principal é forte elevação do nível do mar e efeitos globais.
+Produção: seguir PRODUCAO.md; "adapte a estrutura do episódio conforme necessário sem alterar os padrões globais do projeto"; Lemo-Opuscar somente leitura; reutilizar componentes; otimizar tokens; salvar em episodios/todo-gelo-planeta-derretesse/; "Execute a produção completa e a validação oficial do projeto, sem solicitar aprovação intermediária."

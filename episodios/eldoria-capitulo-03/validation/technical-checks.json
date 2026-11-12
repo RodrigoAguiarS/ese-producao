@@ -1,0 +1,301 @@
+{
+  "ok": true,
+  "official": {
+    "episode": "eldoria-capitulo-03",
+    "duration": 105.0,
+    "checks": [
+      {
+        "check": "vídeo 1080×1920, 30 fps, H.264",
+        "ok": true,
+        "detail": "1080x1920 30/1 h264"
+      },
+      {
+        "check": "áudio AAC 48 kHz",
+        "ok": true,
+        "detail": "aac 48000"
+      },
+      {
+        "check": "duração final = timeline (±0,05 s)",
+        "ok": true,
+        "detail": "105.000 s vs 105.0"
+      },
+      {
+        "check": "duração dentro do padrão do canal (90–120 s)",
+        "ok": true,
+        "detail": "105.00 s"
+      },
+      {
+        "check": "entre 8 e 12 cenas narrativas",
+        "ok": true,
+        "detail": "10 cenas"
+      },
+      {
+        "check": "cenas contíguas e a última termina no fim do vídeo",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "capítulos no MP4 correspondem às cenas",
+        "ok": true,
+        "detail": "10 capítulos para 10 cenas"
+      },
+      {
+        "check": "vinheta ocupa os últimos segundos: t0 = duração − duração da vinheta",
+        "ok": true,
+        "detail": "t0 102.0, dur 3, total 105.0"
+      },
+      {
+        "check": "vinheta não é cena independente (nenhuma cena começa depois de t0)",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "eventos sonoros da vinheta presentes (assinatura, lock, pop, glint)",
+        "ok": true,
+        "detail": "['ese-glint', 'ese-lock', 'ese-pop', 'ese-signature']"
+      },
+      {
+        "check": "eventos da vinheta dentro dos últimos segundos",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "decodificação integral sem erros",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "nenhum quadro preto (blackdetect)",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "loudness integrado ≈ −16 LUFS (−16,6 a −15,4)",
+        "ok": true,
+        "detail": "-15.9 LUFS"
+      },
+      {
+        "check": "true peak ≤ −1 dBTP",
+        "ok": true,
+        "detail": "-1.0 dBTP"
+      },
+      {
+        "check": "pico de amostra ≤ −1 dBFS (sem clipping)",
+        "ok": true,
+        "detail": "-1.03 dBFS"
+      },
+      {
+        "check": "a faixa de narração vai até o fim da última fala (não foi cortada)",
+        "ok": true,
+        "detail": "última amostra audível 100.84 s; fim da fala no roteiro 100.85 s"
+      },
+      {
+        "check": "a narração termina antes da assinatura sonora (folga ≥ 0)",
+        "ok": true,
+        "detail": "folga +1.51 s (assinatura em 102.35, voz até 100.84)"
+      },
+      {
+        "check": "a vinheta não passa do nível da fala (sem picos indesejados)",
+        "ok": true,
+        "detail": "máx. da vinheta -20.5 dBFS (RMS 100 ms) vs fala p95 -13.4 dBFS"
+      },
+      {
+        "check": "a mix final preserva a fala: transcrição da mix ≈ transcrição da voz isolada (≥ 0,95)",
+        "ok": true,
+        "detail": "0.999"
+      },
+      {
+        "check": "a voz isolada reproduz o roteiro (≥ 0,85; o ASR erra nomes e \"E SE\")",
+        "ok": true,
+        "detail": "0.995"
+      },
+      {
+        "check": "a chamada final (convite) aparece inteira na transcrição da mix",
+        "ok": true,
+        "detail": "esperava por eles. E você, deixaria sua casa para descobrir a verdade?"
+      },
+      {
+        "check": "SRT com uma legenda por fala do roteiro",
+        "ok": true,
+        "detail": "12 legendas"
+      },
+      {
+        "check": "tempos do SRT = tempos do roteiro (±1 ms)",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "legendas sem sobreposição",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "a última legenda sai até 0,5 s depois do início da vinheta (limpa o encerramento)",
+        "ok": true,
+        "detail": "101.45 s"
+      },
+      {
+        "check": "legendas sincronizadas com a fala (início audível da voz ≤ 0,08 s do instante da legenda)",
+        "ok": true,
+        "detail": "desvio máx. 0.050 s em 12/12 falas"
+      },
+      {
+        "check": "ASR da mix: o último trecho falado termina junto com a última fala (±0,5 s)",
+        "ok": true,
+        "detail": "ASR 100.58 s; roteiro 100.85 s"
+      },
+      {
+        "check": "a animação termina estável (último quadro ≈ 0,4 s antes)",
+        "ok": true,
+        "detail": "diferença média 1.50/255"
+      },
+      {
+        "check": "logotipo presente no último quadro (contorno azul-elétrico)",
+        "ok": true,
+        "detail": "32259 px"
+      },
+      {
+        "check": "botão vermelho INSCREVA-SE presente no último quadro",
+        "ok": true,
+        "detail": "30646 px"
+      },
+      {
+        "check": "nenhum vermelho/ciano da marca nas áreas de interface do Shorts (topo < 250 px, base > 1440 px) nem vermelho nas margens laterais de 58 px",
+        "ok": true,
+        "detail": "0 px"
+      },
+      {
+        "check": "último quadro não é preto",
+        "ok": true,
+        "detail": "luminância média 36.0"
+      },
+      {
+        "check": "pergunta final visível antes da vinheta (destaque amarelo)",
+        "ok": true,
+        "detail": "10895 px amarelos em t0−0,5 s"
+      }
+    ]
+  },
+  "extra": {
+    "mp4_sha256": "1cc34ea9dce855a4c6a3ba4a1b557f2f6f7c43887fe2ab07071d3772e549c398",
+    "checks": [
+      {
+        "name": "formato 1080×1920, 30 fps, H.264",
+        "ok": true,
+        "evidence": "1080x1920 30/1 h264"
+      },
+      {
+        "name": "duração 105 s (±0,1)",
+        "ok": true,
+        "evidence": "105.000"
+      },
+      {
+        "name": "dez cenas contíguas cortadas no meio compasso (1 s a 120 bpm)",
+        "ok": true,
+        "evidence": "[0.0, 9.0, 18.0, 27.0, 38.0, 46.0, 56.0, 63.0, 78.0, 88.0]"
+      },
+      {
+        "name": "vinheta dentro da duração (t0 = 102 s, sem avisos)",
+        "ok": true,
+        "evidence": "102.0"
+      },
+      {
+        "name": "stem narracao: 48 kHz, 105 s, finito, sem clipping",
+        "ok": true,
+        "evidence": "pico 0.896"
+      },
+      {
+        "name": "stem musica: 48 kHz, 105 s, finito, sem clipping",
+        "ok": true,
+        "evidence": "pico 0.194"
+      },
+      {
+        "name": "stem efeitos: 48 kHz, 105 s, finito, sem clipping",
+        "ok": true,
+        "evidence": "pico 0.450"
+      },
+      {
+        "name": "stem ambiencia: 48 kHz, 105 s, finito, sem clipping",
+        "ok": true,
+        "evidence": "pico 0.152"
+      },
+      {
+        "name": "stem mix: 48 kHz, 105 s, finito, sem clipping",
+        "ok": true,
+        "evidence": "pico 0.890"
+      },
+      {
+        "name": "legendas sem sobreposição e ≥ 1,8 s",
+        "ok": true,
+        "evidence": "12"
+      },
+      {
+        "name": "silêncio real 48.8–49.3 s (mix < −50 dBFS RMS)",
+        "ok": true,
+        "evidence": "-240.0 dBFS"
+      },
+      {
+        "name": "silêncio real 71.2–71.8 s (mix < −50 dBFS RMS)",
+        "ok": true,
+        "evidence": "-240.0 dBFS"
+      },
+      {
+        "name": "técnicas do estilo presentes no código",
+        "ok": true,
+        "evidence": "{'paleta por tabela: hora do dia (MORNING/GOLDEN), poente (RED[n]) e noite (NIGHT[n])': True, 'cor protegida (PROTECT, ouro 38–41) isenta das tabelas novas': True, 'RELÓGIO DO CÉU como narração (contagem de turnos)': True, 'zoom por mosaico (ocular e mapa)': True, 'encounter swirl': True, 'batalha lateral com turnos e cursor': True, 'caixa de diálogo digitada com ▼ e retratos': True, 'tremor 3–2–1 px': True, 'luz por índice (LIGHT) no cobre, lupa e estrela': True}"
+      },
+      {
+        "name": "cenários não usam os índices do ouro (world.js sem goldD/gold/goldL/goldW)",
+        "ok": true,
+        "evidence": "world.js"
+      },
+      {
+        "name": "motor e personagens da série idênticos aos Capítulos 1 e 2 (hash)",
+        "ok": true,
+        "evidence": "{'px.js': '809d8a93bf98', 'font.js': 'dca3efcdc098', 'ui.js': '51e636207d8f', 'chars.js': 'b17051a4453f', 'sheet.js': '6e44fe443d15', 'grupo.js': '27c68859b124', 'sheet2.js': 'eb9484785323'}"
+      },
+      {
+        "name": "cor protegida medida no framebuffer: no geral noturno final, o ouro só está na brasa de Ignira",
+        "ok": true,
+        "evidence": "{'t': 95.0, 'final': {'t': 95, 'count': 1, 'ember': [126, 160], 'sample': [[126, 160, 40]], 'bbox': [126, 160, 126, 160]}}"
+      },
+      {
+        "name": "falas de texto e narração presentes no ROTEIRO-EDITAVEL.md",
+        "ok": true,
+        "evidence": "4 falas de texto, 12 narradas"
+      },
+      {
+        "name": "tiras críticas geradas",
+        "ok": true,
+        "evidence": "['astrolabio-travas.jpg', 'cupula-fecha.jpg', 'feixe-runa.jpg', 'final-vinheta.jpg', 'flechas-azuis.jpg', 'golpe-1.jpg', 'golpe-dourado.jpg', 'grua-torre.jpg', 'inclinacao-final.jpg', 'iros-escada.jpg', 'lapso-colinas.jpg', 'linhas-mapa.jpg', 'mosaico-ponto.jpg', 'nara-protege.jpg', 'ocular-fora-de-hora.jpg', 'poente-vermelho.jpg', 'por-do-sol-noite.jpg', 'rasgados-surgem.jpg', 'redemoinho.jpg']"
+      },
+      {
+        "name": "provas atuais (hash das fontes igual ao índice)",
+        "ok": true,
+        "evidence": "proof-index.json × fontes atuais"
+      },
+      {
+        "name": "determinismo: o mesmo instante gera o mesmo quadro",
+        "ok": true,
+        "evidence": "8cfb188c6ff6 / 8cfb188c6ff6"
+      },
+      {
+        "name": "nenhum quadro com luma média < 16 (cenas escuras acima do preto)",
+        "ok": true,
+        "evidence": "mínimo 24.7, 3150 quadros"
+      },
+      {
+        "name": "poster extraído do MP4 final (plano-assinatura)",
+        "ok": true,
+        "evidence": "527779"
+      },
+      {
+        "name": "sem thumbnail gerado (pedido do usuário)",
+        "ok": true,
+        "evidence": "thumbnail.png ausente ou adicionado pelo usuário"
+      }
+    ]
+  },
+  "mp4_sha256": "1cc34ea9dce855a4c6a3ba4a1b557f2f6f7c43887fe2ab07071d3772e549c398",
+  "note": "Checks técnicos não substituem a revisão cinematográfica e auditiva."
+}

@@ -1,0 +1,272 @@
+[
+  {
+    "id": "l01",
+    "expected": "No dia seguinte, os quatro seguiram os rastros das fendas.",
+    "heard": "No dia seguinte, os quatro seguiram os rastros das fendas.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "d918bc31c4741bda74e8379ab7c01cc361fb0c5423fe6fc92736247a24e6c4fa"
+  },
+  {
+    "id": "nara1",
+    "expected": "Estas fendas já fecharam.",
+    "heard": "Estas fendas já fecharam.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "2ad42b47bd9a09d66b9b5f373db263017d96881a74c0ff9d15d9d975f21f11fa"
+  },
+  {
+    "id": "thessa1",
+    "expected": "A ruína fica logo adiante.",
+    "heard": "a ruína fica logo adiante.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "21d46d77bce93a9a0686794cd9c62d037dfac8461c8dc11cfef257a180b523a6"
+  },
+  {
+    "id": "l02",
+    "expected": "Entre as ruínas, uma fenda continuava aberta.",
+    "heard": "entre as ruínas, uma fenda continuava aberta.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "cb4ec62d723de2cb9af1c2ee69c4b4abccbc425903b666b8bff762591e0558ff"
+  },
+  {
+    "id": "iros1",
+    "expected": "Esta fenda é diferente.",
+    "heard": "Esta fenda é diferente.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "265d18958edf6bb9c990767823cc0016acc1d3a7b0ee468279253a1e950ba619"
+  },
+  {
+    "id": "iros2",
+    "expected": "Ela leva a outra camada do mundo, aqui mesmo.",
+    "heard": "ela leva a outra camada do mundo, aqui mesmo.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "ec6733e32ac58ffa58528ad805bc342008cefc6805bed527c04c31de21f43677"
+  },
+  {
+    "id": "nara2",
+    "expected": "Outra camada?",
+    "heard": "outra camada.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "395ab954257d696c0282a883c7519cb3921ac2e2d69d34cec8ac33f1cdd41bc6"
+  },
+  {
+    "id": "l03",
+    "expected": "O poente descia, mas a luz de Ignira mostrou o outro lado.",
+    "heard": "o poente descia, mas a luz de Ignira mostrou o outro lado.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "982e90392e01d2a9101ac9e38f0e419734afba089d81d97f0ca9fe0d85e93ffe"
+  },
+  {
+    "id": "ignira1",
+    "expected": "Há um mundo do outro lado.",
+    "heard": "a um mundo do outro lado.",
+    "similarity": 0.9743589743589743,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "0656444b2c621c29d080eb03e7cf3246891043248feef75be879bf3496c2dca0"
+  },
+  {
+    "id": "kael1",
+    "expected": "Vamos descobrir o que está acontecendo.",
+    "heard": "Vamos descobrir o que está acontecendo.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "cefe496ec792dc3d598e5e4d17a596d9163dd42f7d01b8cec99273379cdd271a"
+  },
+  {
+    "id": "thessa2",
+    "expected": "Eu fico por último.",
+    "heard": "eu fico por último.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "70fd51f14d2eb6684202a32dffa52ba85ffa58a3371cec31e84265108c33df9d"
+  },
+  {
+    "id": "l04",
+    "expected": "Do outro lado, o mundo era o mesmo… e completamente outro.",
+    "heard": "do outro lado, o mundo era o mesmo, e completamente outro.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "ca55831df65dac20131a8b2c05a9f20947c28d187314b1037749fa4eda313030"
+  },
+  {
+    "id": "ignira2",
+    "expected": "Este é o Avesso.",
+    "heard": "Este é o avesso.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "bfca07dd9b2d1f8d8661e9ac87a1b39c86830c5ec828c1d4b36a68b524a93b17"
+  },
+  {
+    "id": "iros3",
+    "expected": "Não há vento. Nem estrelas.",
+    "heard": "não-avento, nem estrelas.",
+    "similarity": 0.975609756097561,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "9c05bc5e96abf92985be05d0e0b22ec3a2c60afd128be1f22b6534281b980dbd"
+  },
+  {
+    "id": "nara3",
+    "expected": "Sem folhas. Sem sons.",
+    "heard": "sem folhas, sem sons.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "96edd75f3ac2a8b3dd8fc924ad1cad2324a0b3bad1ae8aae3286a41fe77fdee7"
+  },
+  {
+    "id": "thessa3",
+    "expected": "Aquela é a minha muralha… torcida.",
+    "heard": "Aquela é a minha muralha, torcida.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "b7a2410574f9ece498428b898a24569272fae0b86e267dc35777a59bd4258b27"
+  },
+  {
+    "id": "l05",
+    "expected": "Então, os espectros se levantaram do chão.",
+    "heard": "então, os espectros se levantaram do chão.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "107b23c9043eeca866f98bac27a00fc8177c1d30ca83c4ccdeeb6f1b5a5fd53c"
+  },
+  {
+    "id": "thessa4",
+    "expected": "Formação! Atrás de mim!",
+    "heard": "Formação Atrás de mim",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "19f37c69e305fed8294256f93d6ace8b1467bddaaa08af532fd25fd069c1774b"
+  },
+  {
+    "id": "nara4",
+    "expected": "Pisem onde a seiva brilhar!",
+    "heard": "Pisa em onde a seiva brilhar",
+    "similarity": 0.9777777777777777,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "fa39fb22ded571857d5515de93e1672572e131b3724fdb417e95d0bb5181a292"
+  },
+  {
+    "id": "ignira3",
+    "expected": "Fiquem na minha luz.",
+    "heard": "Fiquei na minha luz.",
+    "similarity": 0.9375,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "7ee5f07717aba2e49f879543f48f2e67ee20b430878a5bc3f753180fc6614393"
+  },
+  {
+    "id": "iros4",
+    "expected": "Lá fora, a luz vermelha está acabando!",
+    "heard": "lá fora, a luz vermelha está acabando.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "922c62f81574328a20d8e86217854a69d3267089657e35cc23b5e36f71ea3f88"
+  },
+  {
+    "id": "thessa5",
+    "expected": "Todos de volta! Agora!",
+    "heard": "todos de volta, agora.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "1bca844e6e5ea633b956304d51141ac541f3c9b91abbb1e00aba33aeec8eb411"
+  },
+  {
+    "id": "kael2",
+    "expected": "Rápido! Até a fenda!",
+    "heard": "Rápido, até a fenda.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "a862f5f5c29e95ef02fcfb5baddd41daa3e19d29fae30b0c93530cb4edb78f4d"
+  },
+  {
+    "id": "l06",
+    "expected": "E, de repente, estavam de volta a Eldoria.",
+    "heard": "e, de repente, estavam de volta a Eldoria.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "0ab3a10d20da768926fe466cbaae659308e7dd0352d1b6105bfe43b372b298a2"
+  },
+  {
+    "id": "iros5",
+    "expected": "O Avesso ocupa o mesmo lugar que Eldoria.",
+    "heard": "o avesso ocupa o mesmo lugar que é Eldoria.",
+    "similarity": 0.9850746268656716,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "6467685c2ed97352167888b3585224ce29551b0c2779916cf8ecfbf9d2b35acd"
+  },
+  {
+    "id": "iros6",
+    "expected": "E a parede entre eles está fina.",
+    "heard": "e a parede entre eles está fina.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "846fdf45c75ef027ae42c2ed751b26ac0ce090edb655b8a0935632ed60bb4b94"
+  },
+  {
+    "id": "l07",
+    "expected": "E você, entraria no avesso do seu próprio mundo?",
+    "heard": "e você, entraria no avesso do seu próprio mundo?",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "391044a20587979b750245a23429d55b641f371915968f415ea4417cff0141ab"
+  }
+]

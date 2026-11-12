@@ -1,0 +1,18 @@
+[
+  {"id":"S1A","text":"E se todo o gelo do planeta derretesse?","rate":"+4%"},
+  {"id":"S1B","text":"Não seria num dia: levaria milhares de anos. É um cenário hipotético e extremo.","rate":"+6%"},
+  {"id":"S2A","text":"O gelo que já flutua quase não eleva o mar. O que conta é o gelo sobre a terra.","rate":"+6%"},
+  {"id":"S2B","text":"Antártida, Groenlândia e geleiras somam cerca de sessenta e cinco metros. Uns vinte e dois andares.","asr":"Antártida, Groenlândia e geleiras somam cerca de 65 metros. Uns 22 andares.","rate":"+6%"},
+  {"id":"S3A","text":"Primeiro somem as ilhas baixas. Depois, o mar entra nos portos.","rate":"+6%"},
+  {"id":"S3B","text":"Avenidas viram canais, e só os andares altos ficam acima da água.","rate":"+6%"},
+  {"id":"S4A","text":"O mapa muda: a Amazônia e a bacia do Paraguai viram braços do Atlântico.","rate":"+6%"},
+  {"id":"S4B","text":"A Flórida desaparece. Londres e Veneza ficam debaixo d'água.","rate":"+4%"},
+  {"id":"S5A","text":"Hoje, cerca de seiscentos e oitenta milhões de pessoas vivem em costas baixas.","asr":"Hoje, cerca de 680 milhões de pessoas vivem em costas baixas.","rate":"+6%"},
+  {"id":"S5B","text":"Geração após geração, centenas de milhões poderiam ter de recuar para o interior.","rate":"+6%"},
+  {"id":"S6A","text":"Sem gelo branco, o oceano escuro absorveria mais luz do Sol, e o calor cresceria.","rate":"+6%"},
+  {"id":"S6B","text":"Mais água doce poderia enfraquecer correntes do Atlântico, mudando chuvas e estações.","rate":"+6%"},
+  {"id":"S7A","text":"Ursos-polares e pinguins perderiam o chão de gelo; manguezais ficariam sem espaço.","rate":"+6%"},
+  {"id":"S7B","text":"Deltas agrícolas salinizam, portos afundam, e rios de montanha perdem suas geleiras.","rate":"+6%"},
+  {"id":"S8A","text":"No fim, um planeta mais azul, com outros litorais e outro clima.","rate":"+4%"},
+  {"id":"S8B","text":"E a sua casa... ficaria acima do mar?","asr":"E a sua casa ficaria acima do mar?","rate":"+0%"}
+]

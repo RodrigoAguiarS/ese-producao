@@ -1,0 +1,202 @@
+[
+  {
+    "id": "S01A",
+    "expected": "E se o dia tivesse 48 horas?",
+    "heard": "e se o dia tivesse 48 horas.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "411f63c09e19d0ea592992841576dfd625286173452663c39e03159a573dcc45"
+  },
+  {
+    "id": "S01B",
+    "expected": "Imagine uma Terra que sempre girou assim: duas vezes mais devagar.",
+    "heard": "Imagine uma terra que sempre girou assim, duas vezes mais devagar.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "50180f20f7ffaa50498fd554ad2555772c69255c83f1bf5ceb5c463b28742d6f"
+  },
+  {
+    "id": "S02A",
+    "expected": "No equador, o Sol levaria cerca de 24 horas para cruzar o céu.",
+    "heard": "No Equador, o sol levaria cerca de 24 horas para cruzar o céu.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "f2897b01523ff018cc40c85bd089614eb01736e0e4c77c0569b65b644e00e163"
+  },
+  {
+    "id": "S02B",
+    "expected": "E depois viriam outras 24 horas de noite.",
+    "heard": "e depois viriam outras 24 horas de noite.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "71e4bb0e1e35c45a5fcee4bb0992b613ffb20e0d3f98c6f2ccaf0e87149fbb0d"
+  },
+  {
+    "id": "S03A",
+    "expected": "Com mais tempo para esquentar e esfriar, as tardes seriam mais quentes, e as madrugadas, mais frias.",
+    "heard": "Com mais tempo para esquentar e esfriar, as tardes seriam mais quentes, e as madrugadas, mais frias.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "b1b663f9a1e4edb698c6c9b7047ad6985cd840f6e47298d683d7b9dd052597c9"
+  },
+  {
+    "id": "S03B",
+    "expected": "No interior dos continentes, mais. Perto do mar, que guarda calor, menos.",
+    "heard": "no interior dos continentes, mas, perto do mar, que guarda calor, menos.",
+    "similarity": 0.9911504424778761,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "eb9a79458ecfbccd311b107f2266a97d269fb5bb7b1db9c2c91bff612bf5aa08"
+  },
+  {
+    "id": "S04A",
+    "expected": "Girando mais devagar, o planeta também seria menos achatado.",
+    "heard": "Girando mais devagar, o planeta também seria menos achatado.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "e8a8157491d7fc54638fb778eff4478ca78fdb0f0606c977855196f08d45b8cb"
+  },
+  {
+    "id": "S04B",
+    "expected": "Hoje, o raio do equador tem 21 quilômetros a mais que o dos polos. Aqui, seriam uns 5.",
+    "heard": "Hoje, o raio do Equador tem 21 quilômetros a mais que o dos polos. Aqui, seriam uns 5.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "cd747b2dbf2bc78cb7e88fedbc137011c357f5e94ff0cf692a14566d02eb3d74"
+  },
+  {
+    "id": "S05A",
+    "expected": "A força de Coriolis, que curva os ventos, cairia pela metade.",
+    "heard": "a força de Coriolis, que curva os ventos, cairia pela metade.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "0613b6f65ed6003d96bdac2f955414eab37f0936658f4b957934e60fca3feb2f"
+  },
+  {
+    "id": "S05B",
+    "expected": "Modelos indicam que a circulação tropical se estenderia mais, e os redemoinhos do tempo ficariam maiores.",
+    "heard": "modelos indicam que a circulação tropical se estenderia mais e os redemoinhos do tempo ficariam maiores.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "1d12f34e42fdce96d612c0ac8cbadb4dd811eb9cd64c7e8142abeb4dcba151fa"
+  },
+  {
+    "id": "S06A",
+    "expected": "A maré alta viria a cada 26 horas, e não a cada 12 e meia.",
+    "heard": "a maré alta viria cada 26 horas e não a cada 12 e meia.",
+    "similarity": 0.9879518072289156,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "d7fcf1a81cd7b124126d297e4f1cb81af824299bda67c7cbc450374c97c61391"
+  },
+  {
+    "id": "S06B",
+    "expected": "Um mês lunar duraria menos de 15 dias, e um ano, cerca de 182.",
+    "heard": "um mês lunar duraria menos de 15 dias e um ano, cerca de 182.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "72730cd128faebf6b1345d5f7082cccd0baaea7584be135fa6b8dcc38ad45c92"
+  },
+  {
+    "id": "S07A",
+    "expected": "Na noite longa, o calor escaparia por mais tempo, e a geada seria mais comum.",
+    "heard": "Na noite longa, o calor escaparia por mais tempo, e a geada seria mais comum.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "16dc4425edfb7c4df8483079ddb9a4c1650215c37d0c8eacacf706793810ddaf"
+  },
+  {
+    "id": "S08A",
+    "expected": "Plantas e animais têm relógios internos afinados com o dia.",
+    "heard": "plantas e animais têm relógios internos afinados com o dia.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "752c7def1a714eecb29f748758b14dc78d854d29ed0bc0275c0c412f07d66751"
+  },
+  {
+    "id": "S08B",
+    "expected": "Em experimentos, plantas com o relógio combinado com a luz crescem mais e sobrevivem melhor.",
+    "heard": "em experimentos, plantas com relógio combinado com a luz crescem mais e sobrevivem melhor.",
+    "similarity": 0.9933774834437086,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "ba90ca8cd19185b08fb731d91b8d96165a5211b499855b260c68f6086873da7f"
+  },
+  {
+    "id": "S09A",
+    "expected": "O nosso relógio marca cerca de 24 horas e 11 minutos.",
+    "heard": "O nosso relógio marca cerca de 24 horas e 11 minutos.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "46ccddd45dfe371eb1a627e345801a3047dddd9d9024738430035500d29b85a4"
+  },
+  {
+    "id": "S09B",
+    "expected": "Isolados em cavernas, alguns voluntários chegaram a ciclos de quase 48 horas, mas só por períodos.",
+    "heard": "Isolados em cavernas, alguns voluntários chegaram a ciclos de quase 48 horas, mas só por períodos.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "267ccb2f1c61813f9a3dee1d7d04a120f80abe6f3e23f1fe38da5c2094d58871"
+  },
+  {
+    "id": "S10A",
+    "expected": "E o nosso dia cresce de verdade: no fim da era dos dinossauros, tinha 23 horas e meia.",
+    "heard": "e o nosso dia cresce de verdade, no fim da era dos dinossauros, tinha 23 horas e meia.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "35f34e6248571d8faef9482825fc1862e611edbb29388d67fe133887449399ca"
+  },
+  {
+    "id": "S10B",
+    "expected": "No ritmo atual, chegar a 48 levaria uns 5 bilhões de anos.",
+    "heard": "No ritmo atual, chegar a 48 levaria uns 5 bilhões de anos.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "e48891fe685a3e2e8d3ba921fb68186fe7efa0f4e042b0c6faa0758d6bbf8d37"
+  },
+  {
+    "id": "S10C",
+    "expected": "24 horas de sol, 24 de noite... você se adaptaria?",
+    "heard": "24 horas de sol, 24 de noite. Você se adaptaria?",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "966a0b72f8ca81e129778fc5522759ab464a93d4a3b330d3b7364d47400eb38a"
+  }
+]

@@ -1,0 +1,49 @@
+{
+  "method": "RMS coincidente t0..speech_end; ASR não é audição",
+  "stems_during_speech_db": {
+    "music": -20.500000000000004,
+    "effects": -15.5,
+    "ambience": -22.5
+  },
+  "silences": [
+    {
+      "t0": 33.19,
+      "t1": 33.73,
+      "peak": 0.0
+    },
+    {
+      "t0": 41.87,
+      "t1": 42.40999999999999,
+      "peak": 0.0
+    }
+  ],
+  "voice_peak": 0.6832560432262325,
+  "mix_peak": 0.7878613952211287,
+  "score_events": 86,
+  "foley_events": 46,
+  "outro_events": [
+    {
+      "t": 61.35,
+      "type": "ese-signature"
+    },
+    {
+      "t": 62,
+      "type": "ese-lock"
+    },
+    {
+      "t": 62.62,
+      "type": "ese-pop"
+    },
+    {
+      "t": 63.48,
+      "type": "ese-glint"
+    }
+  ],
+  "audio_sha256": {
+    "narracao": "3341a2089c7c2a0df6fb16205cd112ea1cf65d1e74d5e214f00c0a5c45d46da9",
+    "musica": "c95ff2c9de99c603a516024dfb7ac1898c9b606241de36ae8789f6e8d8fe4e5e",
+    "efeitos": "a9d5fbb82dce4b06f3d8f3f0fb98fb43dd1abd178b881101b27caff5b58d6eef",
+    "ambiencia": "8fc967bb8dba5c6623a4b0fc08097bae42136318d05d475ddb757090cb44b10f",
+    "mix": "3091ab7eb7e4d8849ef68b284d91d40b1fc77021b2110abe1cff6581a360fb78"
+  }
+}

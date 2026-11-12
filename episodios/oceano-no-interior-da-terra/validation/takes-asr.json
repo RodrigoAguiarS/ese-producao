@@ -1,0 +1,92 @@
+[
+  {
+    "id": "s01",
+    "expected": "E se houvesse outro oceano dentro da Terra? Mas sem uma única onda.",
+    "heard": "E se houvesse outro oceano dentro da terra? Mas sem uma única onda.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "9368834208a212f892eef5602ce558910ce9814d5630aecc43fd5a7db105351f"
+  },
+  {
+    "id": "s02",
+    "expected": "Entre 410 e 660 quilômetros, minerais podem armazenar água.",
+    "heard": "Entre 410 e 660 quilômetros, minerais podem armazenar água.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "260d8f2551512e7169b7a2ca248f0b8cfaf162acfc9694e8558bb3e4aabd0efe"
+  },
+  {
+    "id": "s03",
+    "expected": "Na ringwoodita, hidrogênio fica ligado à estrutura cristalina. Não são cavernas inundadas.",
+    "heard": "Na ringwoodita, hidrogênio fica ligado à estrutura cristalina. Não são cavernas inundadas.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "a68d0c3db0603a4d467b3f3e9e4602a8f3fdc282d2fa97c452d3df88fa48bec1"
+  },
+  {
+    "id": "s04",
+    "expected": "Um diamante brasileiro revelou esse mineral hidratado. Evidência local, não um mapa global.",
+    "heard": "Um diamante brasileiro revelou esse mineral hidratado. Evidência local, não um mapa global.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "dfad2f5fd92c555f9429a3a56107af1acba7edee6ad357692a342e51314499a5"
+  },
+  {
+    "id": "s05",
+    "expected": "A capacidade pode equivaler a vários oceanos. A quantidade real ainda é incerta.",
+    "heard": "A capacidade pode equivaler a vários oceanos. A quantidade real ainda é incerta.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "ea39a5be5cfeae7a6790c26b4b946e89a6e81a8ac2b256b2aa2840151764694c"
+  },
+  {
+    "id": "s06",
+    "expected": "Mudanças nos minerais podem liberar água e favorecer fusão parcial.",
+    "heard": "Mudanças dos minerais podem liberar água e favorecer fusão parcial.",
+    "similarity": 0.9824561403508771,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "7f81fc8d130afda0b28cfdc90a88dfc6cfe37c0449a93e54673276741e531ec4"
+  },
+  {
+    "id": "s07",
+    "expected": "Mas fazê-la subir toda de repente é ficção. Não há previsão de dilúvio.",
+    "heard": "Mas fazê-la subir toda de repente é ficção. Não há previsão de dilúvio.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "d75a68a20d9b49f9da149cae3400109c42bb515de745fe3587a6d95beb75986c"
+  },
+  {
+    "id": "s08q",
+    "expected": "Que segredos cabem numa pedra?",
+    "heard": "Que segredos cabem numa pedra?",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "9d1cab8e022b1e6839d55e038a3534b9ff7b443f1791354d3d9d44c596e38e0d"
+  },
+  {
+    "id": "s08c",
+    "expected": "Inscreva-se no E SE...? e descubra mais cenários incríveis!",
+    "heard": "Inscreva-se no isse e descubra mais cenários incríveis.",
+    "similarity": 0.967032967032967,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "7ab610fa606c03945a396390e5b386d09cbbbe463bbf538e3de36f4f65d5e642"
+  }
+]

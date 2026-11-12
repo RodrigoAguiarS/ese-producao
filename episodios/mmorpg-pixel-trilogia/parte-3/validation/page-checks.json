@@ -1,0 +1,693 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "name": "determinismo em ordem inversa, incluindo vinheta",
+      "ok": true
+    },
+    {
+      "name": "cada pixel narrativo ocupa bloco inteiro 6x6",
+      "ok": true
+    },
+    {
+      "name": "paleta visível <=32 cores narrativas",
+      "ok": true
+    },
+    {
+      "name": "textos nas zonas seguras de Shorts",
+      "ok": true
+    },
+    {
+      "name": "estado final real da página e limites dos recursos",
+      "ok": true
+    }
+  ],
+  "outro_layout": {
+    "logo": {
+      "x0": 170,
+      "y0": 282,
+      "x1": 910,
+      "y1": 1022
+    },
+    "button": {
+      "x0": 190,
+      "y0": 1172,
+      "x1": 790,
+      "y1": 1308
+    },
+    "bell": {
+      "x0": 794,
+      "y0": 1166,
+      "x1": 942,
+      "y1": 1314
+    }
+  },
+  "samples": [
+    {
+      "t": 0,
+      "integer_scale": true,
+      "color_count": 23,
+      "profile": {
+        "version": "parte3-shorts",
+        "native": [
+          180,
+          320
+        ],
+        "scale": 6,
+        "fps": 24,
+        "palette": 32,
+        "protected": [
+          33,
+          34
+        ],
+        "identity": "v2",
+        "environments": "new-dungeon"
+      },
+      "texts": [
+        {
+          "id": "title-a",
+          "text": "TERCEIRO",
+          "x0": 90,
+          "y0": 276,
+          "x1": 648,
+          "y1": 414
+        },
+        {
+          "id": "title-b",
+          "text": "PULSO",
+          "x0": 90,
+          "y0": 402,
+          "x1": 456,
+          "y1": 540
+        },
+        {
+          "id": "fiction",
+          "text": "FICÇÃO NÃO OFICIAL",
+          "x0": 96,
+          "y0": 588,
+          "x1": 678,
+          "y1": 666
+        }
+      ]
+    },
+    {
+      "t": 4.96,
+      "integer_scale": true,
+      "color_count": 24,
+      "profile": {
+        "version": "parte3-shorts",
+        "native": [
+          180,
+          320
+        ],
+        "scale": 6,
+        "fps": 24,
+        "palette": 32,
+        "protected": [
+          33,
+          34
+        ],
+        "identity": "v2",
+        "environments": "new-dungeon"
+      },
+      "texts": [
+        {
+          "id": "heading",
+          "text": "O GOLPE RETORNA",
+          "x0": 96,
+          "y0": 282,
+          "x1": 606,
+          "y1": 360
+        },
+        {
+          "id": "fiction",
+          "text": "FICÇÃO NÃO OFICIAL",
+          "x0": 96,
+          "y0": 588,
+          "x1": 678,
+          "y1": 666
+        },
+        {
+          "id": "p3_02",
+          "text": "Nilo golpeia. A montanha devolve o impacto.",
+          "x0": 312,
+          "y0": 1086,
+          "x1": 936,
+          "y1": 1422
+        }
+      ]
+    },
+    {
+      "t": 13.27,
+      "integer_scale": true,
+      "color_count": 24,
+      "profile": {
+        "version": "parte3-shorts",
+        "native": [
+          180,
+          320
+        ],
+        "scale": 6,
+        "fps": 24,
+        "palette": 32,
+        "protected": [
+          33,
+          34
+        ],
+        "identity": "v2",
+        "environments": "new-dungeon"
+      },
+      "texts": [
+        {
+          "id": "heading",
+          "text": "O RESSONANTE",
+          "x0": 96,
+          "y0": 282,
+          "x1": 516,
+          "y1": 360
+        },
+        {
+          "id": "p3_04",
+          "text": "É preciso devolver água aos canais.",
+          "x0": 312,
+          "y0": 1086,
+          "x1": 936,
+          "y1": 1422
+        }
+      ]
+    },
+    {
+      "t": 20.84,
+      "integer_scale": true,
+      "color_count": 21,
+      "profile": {
+        "version": "parte3-shorts",
+        "native": [
+          180,
+          320
+        ],
+        "scale": 6,
+        "fps": 24,
+        "palette": 32,
+        "protected": [
+          33,
+          34
+        ],
+        "identity": "v2",
+        "environments": "new-dungeon"
+      },
+      "texts": [
+        {
+          "id": "heading",
+          "text": "A VIA ELEVADA",
+          "x0": 96,
+          "y0": 282,
+          "x1": 522,
+          "y1": 360
+        },
+        {
+          "id": "p3_06",
+          "text": "Uma flecha libera o canal elevado.",
+          "x0": 312,
+          "y0": 1086,
+          "x1": 936,
+          "y1": 1422
+        }
+      ]
+    },
+    {
+      "t": 27.22,
+      "integer_scale": true,
+      "color_count": 25,
+      "profile": {
+        "version": "parte3-shorts",
+        "native": [
+          180,
+          320
+        ],
+        "scale": 6,
+        "fps": 24,
+        "palette": 32,
+        "protected": [
+          33,
+          34
+        ],
+        "identity": "v2",
+        "environments": "new-dungeon"
+      },
+      "texts": [
+        {
+          "id": "heading",
+          "text": "PROTEGER",
+          "x0": 96,
+          "y0": 282,
+          "x1": 390,
+          "y1": 360
+        },
+        {
+          "id": "stat-name",
+          "text": "NILO NV3",
+          "x0": 102,
+          "y0": 468,
+          "x1": 366,
+          "y1": 546
+        },
+        {
+          "id": "stat-hp",
+          "text": "HP",
+          "x0": 102,
+          "y0": 546,
+          "x1": 180,
+          "y1": 624
+        },
+        {
+          "id": "stat-resource",
+          "text": "VG",
+          "x0": 102,
+          "y0": 624,
+          "x1": 180,
+          "y1": 702
+        },
+        {
+          "id": "p3_07",
+          "text": "Nilo protege o grupo com a braçadeira.",
+          "x0": 312,
+          "y0": 1086,
+          "x1": 936,
+          "y1": 1422
+        }
+      ]
+    },
+    {
+      "t": 33.84,
+      "integer_scale": true,
+      "color_count": 24,
+      "profile": {
+        "version": "parte3-shorts",
+        "native": [
+          180,
+          320
+        ],
+        "scale": 6,
+        "fps": 24,
+        "palette": 32,
+        "protected": [
+          33,
+          34
+        ],
+        "identity": "v2",
+        "environments": "new-dungeon"
+      },
+      "texts": [
+        {
+          "id": "heading",
+          "text": "LIGAR E CURAR",
+          "x0": 96,
+          "y0": 282,
+          "x1": 522,
+          "y1": 360
+        },
+        {
+          "id": "stat-name",
+          "text": "BREN NV3",
+          "x0": 102,
+          "y0": 468,
+          "x1": 378,
+          "y1": 546
+        },
+        {
+          "id": "stat-hp",
+          "text": "HP",
+          "x0": 102,
+          "y0": 546,
+          "x1": 180,
+          "y1": 624
+        },
+        {
+          "id": "stat-resource",
+          "text": "MA",
+          "x0": 102,
+          "y0": 624,
+          "x1": 180,
+          "y1": 702
+        },
+        {
+          "id": "heal",
+          "text": "+12 HP",
+          "x0": 468,
+          "y0": 744,
+          "x1": 648,
+          "y1": 822
+        },
+        {
+          "id": "p3_09",
+          "text": "E cura Nilo entre os pulsos.",
+          "x0": 312,
+          "y0": 1086,
+          "x1": 936,
+          "y1": 1422
+        }
+      ]
+    },
+    {
+      "t": 41.46,
+      "integer_scale": true,
+      "color_count": 21,
+      "profile": {
+        "version": "parte3-shorts",
+        "native": [
+          180,
+          320
+        ],
+        "scale": 6,
+        "fps": 24,
+        "palette": 32,
+        "protected": [
+          33,
+          34
+        ],
+        "identity": "v2",
+        "environments": "new-dungeon"
+      },
+      "texts": [
+        {
+          "id": "heading",
+          "text": "TRÊS COMANDOS",
+          "x0": 96,
+          "y0": 282,
+          "x1": 552,
+          "y1": 360
+        },
+        {
+          "id": "p3_11",
+          "text": "A água retorna. O selo se estabiliza.",
+          "x0": 312,
+          "y0": 1086,
+          "x1": 936,
+          "y1": 1422
+        }
+      ]
+    },
+    {
+      "t": 48.84,
+      "integer_scale": true,
+      "color_count": 27,
+      "profile": {
+        "version": "parte3-shorts",
+        "native": [
+          180,
+          320
+        ],
+        "scale": 6,
+        "fps": 24,
+        "palette": 32,
+        "protected": [
+          33,
+          34
+        ],
+        "identity": "v2",
+        "environments": "new-dungeon"
+      },
+      "texts": [
+        {
+          "id": "heading",
+          "text": "VARDÉLIA EM PAZ",
+          "x0": 96,
+          "y0": 282,
+          "x1": 594,
+          "y1": 360
+        },
+        {
+          "id": "p3_13",
+          "text": "Na vila, Nilo devolve a chave a Ada.",
+          "x0": 312,
+          "y0": 1086,
+          "x1": 936,
+          "y1": 1422
+        }
+      ]
+    },
+    {
+      "t": 57.39,
+      "integer_scale": true,
+      "color_count": 26,
+      "profile": {
+        "version": "parte3-shorts",
+        "native": [
+          180,
+          320
+        ],
+        "scale": 6,
+        "fps": 24,
+        "palette": 32,
+        "protected": [
+          33,
+          34
+        ],
+        "identity": "v2",
+        "environments": "new-dungeon"
+      },
+      "texts": [
+        {
+          "id": "heading",
+          "text": "AVENTURA CONCLUÍDA",
+          "x0": 96,
+          "y0": 282,
+          "x1": 720,
+          "y1": 360
+        },
+        {
+          "id": "archive-nilo",
+          "text": "NILO",
+          "x0": 120,
+          "y0": 696,
+          "x1": 258,
+          "y1": 774
+        },
+        {
+          "id": "level-nilo",
+          "text": "NV3",
+          "x0": 132,
+          "y0": 762,
+          "x1": 246,
+          "y1": 840
+        },
+        {
+          "id": "hp-nilo",
+          "text": "HP50",
+          "x0": 120,
+          "y0": 828,
+          "x1": 270,
+          "y1": 906
+        },
+        {
+          "id": "archive-iara",
+          "text": "IARA",
+          "x0": 402,
+          "y0": 696,
+          "x1": 540,
+          "y1": 774
+        },
+        {
+          "id": "level-iara",
+          "text": "NV3",
+          "x0": 414,
+          "y0": 762,
+          "x1": 528,
+          "y1": 840
+        },
+        {
+          "id": "hp-iara",
+          "text": "HP46",
+          "x0": 402,
+          "y0": 828,
+          "x1": 552,
+          "y1": 906
+        },
+        {
+          "id": "archive-bren",
+          "text": "BREN",
+          "x0": 684,
+          "y0": 696,
+          "x1": 834,
+          "y1": 774
+        },
+        {
+          "id": "level-bren",
+          "text": "NV3",
+          "x0": 696,
+          "y0": 762,
+          "x1": 810,
+          "y1": 840
+        },
+        {
+          "id": "hp-bren",
+          "text": "HP40",
+          "x0": 684,
+          "y0": 828,
+          "x1": 834,
+          "y1": 906
+        },
+        {
+          "id": "resources-final",
+          "text": "VG23   FO20   MA22",
+          "x0": 102,
+          "y0": 906,
+          "x1": 648,
+          "y1": 984
+        },
+        {
+          "id": "key-returned",
+          "text": "CHAVE DEVOLVIDA",
+          "x0": 102,
+          "y0": 972,
+          "x1": 618,
+          "y1": 1050
+        },
+        {
+          "id": "saved",
+          "text": "PROGRESSO SALVO",
+          "x0": 162,
+          "y0": 414,
+          "x1": 690,
+          "y1": 492
+        },
+        {
+          "id": "p3_15",
+          "text": "Inscreva-se no E SE...?",
+          "x0": 312,
+          "y0": 1086,
+          "x1": 936,
+          "y1": 1422
+        }
+      ]
+    },
+    {
+      "t": 63.95,
+      "integer_scale": true,
+      "color_count": 26,
+      "profile": {
+        "version": "parte3-shorts",
+        "native": [
+          180,
+          320
+        ],
+        "scale": 6,
+        "fps": 24,
+        "palette": 32,
+        "protected": [
+          33,
+          34
+        ],
+        "identity": "v2",
+        "environments": "new-dungeon"
+      },
+      "texts": [
+        {
+          "id": "heading",
+          "text": "AVENTURA CONCLUÍDA",
+          "x0": 96,
+          "y0": 282,
+          "x1": 720,
+          "y1": 360
+        },
+        {
+          "id": "archive-nilo",
+          "text": "NILO",
+          "x0": 120,
+          "y0": 696,
+          "x1": 258,
+          "y1": 774
+        },
+        {
+          "id": "level-nilo",
+          "text": "NV3",
+          "x0": 132,
+          "y0": 762,
+          "x1": 246,
+          "y1": 840
+        },
+        {
+          "id": "hp-nilo",
+          "text": "HP50",
+          "x0": 120,
+          "y0": 828,
+          "x1": 270,
+          "y1": 906
+        },
+        {
+          "id": "archive-iara",
+          "text": "IARA",
+          "x0": 402,
+          "y0": 696,
+          "x1": 540,
+          "y1": 774
+        },
+        {
+          "id": "level-iara",
+          "text": "NV3",
+          "x0": 414,
+          "y0": 762,
+          "x1": 528,
+          "y1": 840
+        },
+        {
+          "id": "hp-iara",
+          "text": "HP46",
+          "x0": 402,
+          "y0": 828,
+          "x1": 552,
+          "y1": 906
+        },
+        {
+          "id": "archive-bren",
+          "text": "BREN",
+          "x0": 684,
+          "y0": 696,
+          "x1": 834,
+          "y1": 774
+        },
+        {
+          "id": "level-bren",
+          "text": "NV3",
+          "x0": 696,
+          "y0": 762,
+          "x1": 810,
+          "y1": 840
+        },
+        {
+          "id": "hp-bren",
+          "text": "HP40",
+          "x0": 684,
+          "y0": 828,
+          "x1": 834,
+          "y1": 906
+        },
+        {
+          "id": "resources-final",
+          "text": "VG23   FO20   MA22",
+          "x0": 102,
+          "y0": 906,
+          "x1": 648,
+          "y1": 984
+        },
+        {
+          "id": "key-returned",
+          "text": "CHAVE DEVOLVIDA",
+          "x0": 102,
+          "y0": 972,
+          "x1": 618,
+          "y1": 1050
+        },
+        {
+          "id": "saved",
+          "text": "PROGRESSO SALVO",
+          "x0": 162,
+          "y0": 414,
+          "x1": 690,
+          "y1": 492
+        }
+      ]
+    }
+  ]
+}

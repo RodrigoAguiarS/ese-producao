@@ -1,0 +1,1542 @@
+{
+  "voice": {
+    "text": "Quase meia noite. Beto sai do farol com uma pergunta. Quem criou Porto Coral? No fliperama do Centro Velho, uma máquina roda Porto Coral dentro de Porto Coral. No Morro da Antena, o rádio lê notícias de uma hora que ainda não chegou. Parece previr. Quanto mais ele investiga, mais a cidade presta atenção. Até o trânsito vira perseguição. No Porto, um galpão guarda fitas e um crachá. Marina Vaz, do Estúdio Maré Alta. No Quarto, começa a chover. No jogo, no mesmo segundo. Na casa de Marina, uma fita diz, a cidade foi feita para esperar alguém. Beto, termine o jogo antes do amanhecer. É a voz de Marina. Na parte três, ele decide. E você, ouviria voz que vem do jogo? Inscreva-se no IC e descubra mais cenários incríveis.",
+    "segments": [
+      {
+        "t0": 0.0,
+        "t1": 5.68,
+        "text": " Quase meia noite. Beto sai do farol com uma pergunta. Quem criou Porto Coral?",
+        "words": [
+          {
+            "w": " Quase",
+            "t0": 0.0,
+            "t1": 0.62
+          },
+          {
+            "w": " meia",
+            "t0": 0.62,
+            "t1": 0.92
+          },
+          {
+            "w": " noite.",
+            "t0": 0.92,
+            "t1": 1.16
+          },
+          {
+            "w": " Beto",
+            "t0": 2.1,
+            "t1": 2.66
+          },
+          {
+            "w": " sai",
+            "t0": 2.66,
+            "t1": 2.84
+          },
+          {
+            "w": " do",
+            "t0": 2.84,
+            "t1": 3.0
+          },
+          {
+            "w": " farol",
+            "t0": 3.0,
+            "t1": 3.3
+          },
+          {
+            "w": " com",
+            "t0": 3.3,
+            "t1": 3.48
+          },
+          {
+            "w": " uma",
+            "t0": 3.48,
+            "t1": 3.64
+          },
+          {
+            "w": " pergunta.",
+            "t0": 3.64,
+            "t1": 4.1
+          },
+          {
+            "w": " Quem",
+            "t0": 4.52,
+            "t1": 4.6
+          },
+          {
+            "w": " criou",
+            "t0": 4.6,
+            "t1": 4.98
+          },
+          {
+            "w": " Porto",
+            "t0": 4.98,
+            "t1": 5.36
+          },
+          {
+            "w": " Coral?",
+            "t0": 5.36,
+            "t1": 5.68
+          }
+        ]
+      },
+      {
+        "t0": 6.7,
+        "t1": 11.72,
+        "text": " No fliperama do Centro Velho, uma máquina roda Porto Coral dentro de Porto Coral.",
+        "words": [
+          {
+            "w": " No",
+            "t0": 6.7,
+            "t1": 7.08
+          },
+          {
+            "w": " fliperama",
+            "t0": 7.08,
+            "t1": 7.6
+          },
+          {
+            "w": " do",
+            "t0": 7.6,
+            "t1": 7.76
+          },
+          {
+            "w": " Centro",
+            "t0": 7.76,
+            "t1": 8.08
+          },
+          {
+            "w": " Velho,",
+            "t0": 8.08,
+            "t1": 8.48
+          },
+          {
+            "w": " uma",
+            "t0": 8.74,
+            "t1": 8.92
+          },
+          {
+            "w": " máquina",
+            "t0": 8.92,
+            "t1": 9.26
+          },
+          {
+            "w": " roda",
+            "t0": 9.26,
+            "t1": 9.62
+          },
+          {
+            "w": " Porto",
+            "t0": 9.62,
+            "t1": 10.06
+          },
+          {
+            "w": " Coral",
+            "t0": 10.06,
+            "t1": 10.38
+          },
+          {
+            "w": " dentro",
+            "t0": 10.38,
+            "t1": 10.68
+          },
+          {
+            "w": " de",
+            "t0": 10.68,
+            "t1": 10.9
+          },
+          {
+            "w": " Porto",
+            "t0": 10.9,
+            "t1": 11.3
+          },
+          {
+            "w": " Coral.",
+            "t0": 11.3,
+            "t1": 11.72
+          }
+        ]
+      },
+      {
+        "t0": 12.48,
+        "t1": 18.74,
+        "text": " No Morro da Antena, o rádio lê notícias de uma hora que ainda não chegou. Parece previr.",
+        "words": [
+          {
+            "w": " No",
+            "t0": 12.48,
+            "t1": 13.08
+          },
+          {
+            "w": " Morro",
+            "t0": 13.08,
+            "t1": 13.42
+          },
+          {
+            "w": " da",
+            "t0": 13.42,
+            "t1": 13.54
+          },
+          {
+            "w": " Antena,",
+            "t0": 13.54,
+            "t1": 13.9
+          },
+          {
+            "w": " o",
+            "t0": 14.32,
+            "t1": 14.42
+          },
+          {
+            "w": " rádio",
+            "t0": 14.42,
+            "t1": 14.76
+          },
+          {
+            "w": " lê",
+            "t0": 14.76,
+            "t1": 14.88
+          },
+          {
+            "w": " notícias",
+            "t0": 14.88,
+            "t1": 15.26
+          },
+          {
+            "w": " de",
+            "t0": 15.26,
+            "t1": 15.44
+          },
+          {
+            "w": " uma",
+            "t0": 15.44,
+            "t1": 15.6
+          },
+          {
+            "w": " hora",
+            "t0": 15.6,
+            "t1": 15.86
+          },
+          {
+            "w": " que",
+            "t0": 15.86,
+            "t1": 16.04
+          },
+          {
+            "w": " ainda",
+            "t0": 16.04,
+            "t1": 16.32
+          },
+          {
+            "w": " não",
+            "t0": 16.32,
+            "t1": 16.58
+          },
+          {
+            "w": " chegou.",
+            "t0": 16.58,
+            "t1": 16.88
+          },
+          {
+            "w": " Parece",
+            "t0": 17.84,
+            "t1": 18.26
+          },
+          {
+            "w": " previr.",
+            "t0": 18.26,
+            "t1": 18.74
+          }
+        ]
+      },
+      {
+        "t0": 20.02,
+        "t1": 26.12,
+        "text": " Quanto mais ele investiga, mais a cidade presta atenção. Até o trânsito vira perseguição.",
+        "words": [
+          {
+            "w": " Quanto",
+            "t0": 20.02,
+            "t1": 20.4
+          },
+          {
+            "w": " mais",
+            "t0": 20.4,
+            "t1": 20.7
+          },
+          {
+            "w": " ele",
+            "t0": 20.7,
+            "t1": 20.88
+          },
+          {
+            "w": " investiga,",
+            "t0": 20.88,
+            "t1": 21.54
+          },
+          {
+            "w": " mais",
+            "t0": 21.8,
+            "t1": 21.94
+          },
+          {
+            "w": " a",
+            "t0": 21.94,
+            "t1": 22.14
+          },
+          {
+            "w": " cidade",
+            "t0": 22.14,
+            "t1": 22.38
+          },
+          {
+            "w": " presta",
+            "t0": 22.38,
+            "t1": 22.84
+          },
+          {
+            "w": " atenção.",
+            "t0": 22.84,
+            "t1": 23.28
+          },
+          {
+            "w": " Até",
+            "t0": 24.22,
+            "t1": 24.54
+          },
+          {
+            "w": " o",
+            "t0": 24.54,
+            "t1": 24.72
+          },
+          {
+            "w": " trânsito",
+            "t0": 24.72,
+            "t1": 25.14
+          },
+          {
+            "w": " vira",
+            "t0": 25.14,
+            "t1": 25.5
+          },
+          {
+            "w": " perseguição.",
+            "t0": 25.5,
+            "t1": 26.12
+          }
+        ]
+      },
+      {
+        "t0": 26.12,
+        "t1": 32.76,
+        "text": " No Porto, um galpão guarda fitas e um crachá. Marina Vaz, do Estúdio Maré Alta.",
+        "words": [
+          {
+            "w": " No",
+            "t0": 26.12,
+            "t1": 26.66
+          },
+          {
+            "w": " Porto,",
+            "t0": 26.66,
+            "t1": 28.14
+          },
+          {
+            "w": " um",
+            "t0": 28.34,
+            "t1": 28.48
+          },
+          {
+            "w": " galpão",
+            "t0": 28.48,
+            "t1": 28.8
+          },
+          {
+            "w": " guarda",
+            "t0": 28.8,
+            "t1": 29.22
+          },
+          {
+            "w": " fitas",
+            "t0": 29.22,
+            "t1": 29.62
+          },
+          {
+            "w": " e",
+            "t0": 29.62,
+            "t1": 29.7
+          },
+          {
+            "w": " um",
+            "t0": 29.7,
+            "t1": 29.78
+          },
+          {
+            "w": " crachá.",
+            "t0": 29.78,
+            "t1": 30.2
+          },
+          {
+            "w": " Marina",
+            "t0": 30.52,
+            "t1": 30.74
+          },
+          {
+            "w": " Vaz,",
+            "t0": 30.74,
+            "t1": 31.22
+          },
+          {
+            "w": " do",
+            "t0": 31.54,
+            "t1": 31.64
+          },
+          {
+            "w": " Estúdio",
+            "t0": 31.64,
+            "t1": 32.1
+          },
+          {
+            "w": " Maré",
+            "t0": 32.1,
+            "t1": 32.42
+          },
+          {
+            "w": " Alta.",
+            "t0": 32.42,
+            "t1": 32.76
+          }
+        ]
+      },
+      {
+        "t0": 33.94,
+        "t1": 38.62,
+        "text": " No Quarto, começa a chover. No jogo, no mesmo segundo.",
+        "words": [
+          {
+            "w": " No",
+            "t0": 33.94,
+            "t1": 34.24
+          },
+          {
+            "w": " Quarto,",
+            "t0": 34.24,
+            "t1": 34.66
+          },
+          {
+            "w": " começa",
+            "t0": 35.02,
+            "t1": 35.34
+          },
+          {
+            "w": " a",
+            "t0": 35.34,
+            "t1": 35.6
+          },
+          {
+            "w": " chover.",
+            "t0": 35.6,
+            "t1": 35.92
+          },
+          {
+            "w": " No",
+            "t0": 36.7,
+            "t1": 36.98
+          },
+          {
+            "w": " jogo,",
+            "t0": 36.98,
+            "t1": 37.34
+          },
+          {
+            "w": " no",
+            "t0": 37.7,
+            "t1": 37.84
+          },
+          {
+            "w": " mesmo",
+            "t0": 37.84,
+            "t1": 38.08
+          },
+          {
+            "w": " segundo.",
+            "t0": 38.08,
+            "t1": 38.62
+          }
+        ]
+      },
+      {
+        "t0": 39.86,
+        "t1": 44.26,
+        "text": " Na casa de Marina, uma fita diz, a cidade foi feita para esperar alguém.",
+        "words": [
+          {
+            "w": " Na",
+            "t0": 39.86,
+            "t1": 40.1
+          },
+          {
+            "w": " casa",
+            "t0": 40.1,
+            "t1": 40.4
+          },
+          {
+            "w": " de",
+            "t0": 40.4,
+            "t1": 40.56
+          },
+          {
+            "w": " Marina,",
+            "t0": 40.56,
+            "t1": 40.82
+          },
+          {
+            "w": " uma",
+            "t0": 41.28,
+            "t1": 41.44
+          },
+          {
+            "w": " fita",
+            "t0": 41.44,
+            "t1": 41.72
+          },
+          {
+            "w": " diz,",
+            "t0": 41.72,
+            "t1": 42.04
+          },
+          {
+            "w": " a",
+            "t0": 42.38,
+            "t1": 42.52
+          },
+          {
+            "w": " cidade",
+            "t0": 42.52,
+            "t1": 42.78
+          },
+          {
+            "w": " foi",
+            "t0": 42.78,
+            "t1": 43.1
+          },
+          {
+            "w": " feita",
+            "t0": 43.1,
+            "t1": 43.44
+          },
+          {
+            "w": " para",
+            "t0": 43.44,
+            "t1": 43.64
+          },
+          {
+            "w": " esperar",
+            "t0": 43.64,
+            "t1": 43.94
+          },
+          {
+            "w": " alguém.",
+            "t0": 43.94,
+            "t1": 44.26
+          }
+        ]
+      },
+      {
+        "t0": 46.42,
+        "t1": 49.08,
+        "text": " Beto, termine o jogo antes do amanhecer.",
+        "words": [
+          {
+            "w": " Beto,",
+            "t0": 46.42,
+            "t1": 47.06
+          },
+          {
+            "w": " termine",
+            "t0": 47.08,
+            "t1": 47.42
+          },
+          {
+            "w": " o",
+            "t0": 47.42,
+            "t1": 47.56
+          },
+          {
+            "w": " jogo",
+            "t0": 47.56,
+            "t1": 47.86
+          },
+          {
+            "w": " antes",
+            "t0": 47.86,
+            "t1": 48.26
+          },
+          {
+            "w": " do",
+            "t0": 48.26,
+            "t1": 48.48
+          },
+          {
+            "w": " amanhecer.",
+            "t0": 48.48,
+            "t1": 49.08
+          }
+        ]
+      },
+      {
+        "t0": 49.08,
+        "t1": 56.76,
+        "text": " É a voz de Marina. Na parte três, ele decide. E você, ouviria voz que vem do jogo?",
+        "words": [
+          {
+            "w": " É",
+            "t0": 49.08,
+            "t1": 49.88
+          },
+          {
+            "w": " a",
+            "t0": 49.88,
+            "t1": 50.0
+          },
+          {
+            "w": " voz",
+            "t0": 50.0,
+            "t1": 50.24
+          },
+          {
+            "w": " de",
+            "t0": 50.24,
+            "t1": 50.44
+          },
+          {
+            "w": " Marina.",
+            "t0": 50.44,
+            "t1": 50.76
+          },
+          {
+            "w": " Na",
+            "t0": 51.74,
+            "t1": 51.96
+          },
+          {
+            "w": " parte",
+            "t0": 51.96,
+            "t1": 52.26
+          },
+          {
+            "w": " três,",
+            "t0": 52.26,
+            "t1": 52.68
+          },
+          {
+            "w": " ele",
+            "t0": 53.0,
+            "t1": 53.2
+          },
+          {
+            "w": " decide.",
+            "t0": 53.2,
+            "t1": 53.62
+          },
+          {
+            "w": " E",
+            "t0": 54.3,
+            "t1": 54.48
+          },
+          {
+            "w": " você,",
+            "t0": 54.48,
+            "t1": 54.82
+          },
+          {
+            "w": " ouviria",
+            "t0": 55.16,
+            "t1": 55.64
+          },
+          {
+            "w": " voz",
+            "t0": 55.64,
+            "t1": 55.88
+          },
+          {
+            "w": " que",
+            "t0": 55.88,
+            "t1": 56.12
+          },
+          {
+            "w": " vem",
+            "t0": 56.12,
+            "t1": 56.28
+          },
+          {
+            "w": " do",
+            "t0": 56.28,
+            "t1": 56.44
+          },
+          {
+            "w": " jogo?",
+            "t0": 56.44,
+            "t1": 56.76
+          }
+        ]
+      },
+      {
+        "t0": 57.38,
+        "t1": 60.7,
+        "text": " Inscreva-se no IC e descubra mais cenários incríveis.",
+        "words": [
+          {
+            "w": " Inscreva",
+            "t0": 57.38,
+            "t1": 57.98
+          },
+          {
+            "w": "-se",
+            "t0": 57.98,
+            "t1": 58.12
+          },
+          {
+            "w": " no",
+            "t0": 58.12,
+            "t1": 58.28
+          },
+          {
+            "w": " IC",
+            "t0": 58.28,
+            "t1": 58.42
+          },
+          {
+            "w": " e",
+            "t0": 58.42,
+            "t1": 58.86
+          },
+          {
+            "w": " descubra",
+            "t0": 58.86,
+            "t1": 59.4
+          },
+          {
+            "w": " mais",
+            "t0": 59.4,
+            "t1": 59.68
+          },
+          {
+            "w": " cenários",
+            "t0": 59.68,
+            "t1": 60.06
+          },
+          {
+            "w": " incríveis.",
+            "t0": 60.06,
+            "t1": 60.7
+          }
+        ]
+      }
+    ],
+    "audio_sha256": "07b481903ca9bd0de577bfa70051c1501940c851312224f7f76fcc2855b7f1a0",
+    "settings": {
+      "model": "small",
+      "options": {
+        "language": "pt",
+        "beam_size": 5,
+        "word_timestamps": true,
+        "initial_prompt": "Português brasileiro. Porto Coral, fliperama, Centro Velho, Morro da Antena, rádio, notícias, trânsito, galpão, crachá, Marina Vaz, Estúdio Maré Alta, fita, amanhecer, parte três. Canal E Se."
+      },
+      "faster_whisper": "1.2.1",
+      "compute_type": "int8",
+      "ctranslate2": "4.8.5",
+      "adapter": "7e73b3d4b87f55873a588326934b6cd85dfad89d5a8638b00f7cc5fc3521b412"
+    },
+    "similarity": 0.9929078014184397
+  },
+  "mix": {
+    "text": "Quase meia noite. Beto sai do farol com uma pergunta. Quem criou Porto Coral? No fliperama do Centro Velho, uma máquina roda Porto Coral dentro de Porto Coral. No Morro da Antena, o rádio lê notícias de uma hora que ainda não chegou. Parece prever. Quanto mais ele investida, mais a cidade presta atenção. Até o trânsito vira perseguição. No Porto, um galpão guarda fitas e um crachá. Marina Vaz, do Estúdio Maré Alta. No Quarto, começa a chover. No jogo, no mesmo segundo. Na casa de Marina, uma fita diz, a cidade foi feita para esperar alguém. Beto, termine o jogo antes do amanhecer. É a voz de Marina. Na parte Três, ele decide. E você, ouviria a voz que vem do jogo? Inscreva-se no isse e descubra mais cenários incríveis.",
+    "segments": [
+      {
+        "t0": 0.0,
+        "t1": 1.2,
+        "text": " Quase meia noite.",
+        "words": [
+          {
+            "w": " Quase",
+            "t0": 0.0,
+            "t1": 0.62
+          },
+          {
+            "w": " meia",
+            "t0": 0.62,
+            "t1": 0.92
+          },
+          {
+            "w": " noite.",
+            "t0": 0.92,
+            "t1": 1.2
+          }
+        ]
+      },
+      {
+        "t0": 2.18,
+        "t1": 5.66,
+        "text": " Beto sai do farol com uma pergunta. Quem criou Porto Coral?",
+        "words": [
+          {
+            "w": " Beto",
+            "t0": 2.18,
+            "t1": 2.66
+          },
+          {
+            "w": " sai",
+            "t0": 2.66,
+            "t1": 2.84
+          },
+          {
+            "w": " do",
+            "t0": 2.84,
+            "t1": 2.98
+          },
+          {
+            "w": " farol",
+            "t0": 2.98,
+            "t1": 3.3
+          },
+          {
+            "w": " com",
+            "t0": 3.3,
+            "t1": 3.48
+          },
+          {
+            "w": " uma",
+            "t0": 3.48,
+            "t1": 3.64
+          },
+          {
+            "w": " pergunta.",
+            "t0": 3.64,
+            "t1": 4.1
+          },
+          {
+            "w": " Quem",
+            "t0": 4.52,
+            "t1": 4.62
+          },
+          {
+            "w": " criou",
+            "t0": 4.62,
+            "t1": 4.98
+          },
+          {
+            "w": " Porto",
+            "t0": 4.98,
+            "t1": 5.36
+          },
+          {
+            "w": " Coral?",
+            "t0": 5.36,
+            "t1": 5.66
+          }
+        ]
+      },
+      {
+        "t0": 6.42,
+        "t1": 11.7,
+        "text": " No fliperama do Centro Velho, uma máquina roda Porto Coral dentro de Porto Coral.",
+        "words": [
+          {
+            "w": " No",
+            "t0": 6.42,
+            "t1": 7.08
+          },
+          {
+            "w": " fliperama",
+            "t0": 7.08,
+            "t1": 7.6
+          },
+          {
+            "w": " do",
+            "t0": 7.6,
+            "t1": 7.76
+          },
+          {
+            "w": " Centro",
+            "t0": 7.76,
+            "t1": 8.08
+          },
+          {
+            "w": " Velho,",
+            "t0": 8.08,
+            "t1": 8.48
+          },
+          {
+            "w": " uma",
+            "t0": 8.72,
+            "t1": 8.9
+          },
+          {
+            "w": " máquina",
+            "t0": 8.9,
+            "t1": 9.26
+          },
+          {
+            "w": " roda",
+            "t0": 9.26,
+            "t1": 9.62
+          },
+          {
+            "w": " Porto",
+            "t0": 9.62,
+            "t1": 10.06
+          },
+          {
+            "w": " Coral",
+            "t0": 10.06,
+            "t1": 10.38
+          },
+          {
+            "w": " dentro",
+            "t0": 10.38,
+            "t1": 10.66
+          },
+          {
+            "w": " de",
+            "t0": 10.66,
+            "t1": 10.9
+          },
+          {
+            "w": " Porto",
+            "t0": 10.9,
+            "t1": 11.3
+          },
+          {
+            "w": " Coral.",
+            "t0": 11.3,
+            "t1": 11.7
+          }
+        ]
+      },
+      {
+        "t0": 12.48,
+        "t1": 16.88,
+        "text": " No Morro da Antena, o rádio lê notícias de uma hora que ainda não chegou.",
+        "words": [
+          {
+            "w": " No",
+            "t0": 12.48,
+            "t1": 13.08
+          },
+          {
+            "w": " Morro",
+            "t0": 13.08,
+            "t1": 13.42
+          },
+          {
+            "w": " da",
+            "t0": 13.42,
+            "t1": 13.54
+          },
+          {
+            "w": " Antena,",
+            "t0": 13.54,
+            "t1": 13.9
+          },
+          {
+            "w": " o",
+            "t0": 14.3,
+            "t1": 14.42
+          },
+          {
+            "w": " rádio",
+            "t0": 14.42,
+            "t1": 14.74
+          },
+          {
+            "w": " lê",
+            "t0": 14.74,
+            "t1": 14.88
+          },
+          {
+            "w": " notícias",
+            "t0": 14.88,
+            "t1": 15.26
+          },
+          {
+            "w": " de",
+            "t0": 15.26,
+            "t1": 15.44
+          },
+          {
+            "w": " uma",
+            "t0": 15.44,
+            "t1": 15.6
+          },
+          {
+            "w": " hora",
+            "t0": 15.6,
+            "t1": 15.86
+          },
+          {
+            "w": " que",
+            "t0": 15.86,
+            "t1": 16.04
+          },
+          {
+            "w": " ainda",
+            "t0": 16.04,
+            "t1": 16.32
+          },
+          {
+            "w": " não",
+            "t0": 16.32,
+            "t1": 16.56
+          },
+          {
+            "w": " chegou.",
+            "t0": 16.56,
+            "t1": 16.88
+          }
+        ]
+      },
+      {
+        "t0": 17.62,
+        "t1": 18.74,
+        "text": " Parece prever.",
+        "words": [
+          {
+            "w": " Parece",
+            "t0": 17.62,
+            "t1": 18.28
+          },
+          {
+            "w": " prever.",
+            "t0": 18.28,
+            "t1": 18.74
+          }
+        ]
+      },
+      {
+        "t0": 20.1,
+        "t1": 23.28,
+        "text": " Quanto mais ele investida, mais a cidade presta atenção.",
+        "words": [
+          {
+            "w": " Quanto",
+            "t0": 20.1,
+            "t1": 20.4
+          },
+          {
+            "w": " mais",
+            "t0": 20.4,
+            "t1": 20.7
+          },
+          {
+            "w": " ele",
+            "t0": 20.7,
+            "t1": 20.88
+          },
+          {
+            "w": " investida,",
+            "t0": 20.88,
+            "t1": 21.52
+          },
+          {
+            "w": " mais",
+            "t0": 21.8,
+            "t1": 21.94
+          },
+          {
+            "w": " a",
+            "t0": 21.94,
+            "t1": 22.14
+          },
+          {
+            "w": " cidade",
+            "t0": 22.14,
+            "t1": 22.38
+          },
+          {
+            "w": " presta",
+            "t0": 22.38,
+            "t1": 22.84
+          },
+          {
+            "w": " atenção.",
+            "t0": 22.84,
+            "t1": 23.28
+          }
+        ]
+      },
+      {
+        "t0": 24.18,
+        "t1": 26.12,
+        "text": " Até o trânsito vira perseguição.",
+        "words": [
+          {
+            "w": " Até",
+            "t0": 24.18,
+            "t1": 24.54
+          },
+          {
+            "w": " o",
+            "t0": 24.54,
+            "t1": 24.7
+          },
+          {
+            "w": " trânsito",
+            "t0": 24.7,
+            "t1": 25.14
+          },
+          {
+            "w": " vira",
+            "t0": 25.14,
+            "t1": 25.5
+          },
+          {
+            "w": " perseguição.",
+            "t0": 25.5,
+            "t1": 26.12
+          }
+        ]
+      },
+      {
+        "t0": 26.96,
+        "t1": 32.74,
+        "text": " No Porto, um galpão guarda fitas e um crachá. Marina Vaz, do Estúdio Maré Alta.",
+        "words": [
+          {
+            "w": " No",
+            "t0": 26.96,
+            "t1": 27.6
+          },
+          {
+            "w": " Porto,",
+            "t0": 27.6,
+            "t1": 28.2
+          },
+          {
+            "w": " um",
+            "t0": 28.3,
+            "t1": 28.48
+          },
+          {
+            "w": " galpão",
+            "t0": 28.48,
+            "t1": 28.8
+          },
+          {
+            "w": " guarda",
+            "t0": 28.8,
+            "t1": 29.2
+          },
+          {
+            "w": " fitas",
+            "t0": 29.2,
+            "t1": 29.62
+          },
+          {
+            "w": " e",
+            "t0": 29.62,
+            "t1": 29.7
+          },
+          {
+            "w": " um",
+            "t0": 29.7,
+            "t1": 29.8
+          },
+          {
+            "w": " crachá.",
+            "t0": 29.8,
+            "t1": 30.18
+          },
+          {
+            "w": " Marina",
+            "t0": 30.5,
+            "t1": 30.74
+          },
+          {
+            "w": " Vaz,",
+            "t0": 30.74,
+            "t1": 31.22
+          },
+          {
+            "w": " do",
+            "t0": 31.54,
+            "t1": 31.66
+          },
+          {
+            "w": " Estúdio",
+            "t0": 31.66,
+            "t1": 32.1
+          },
+          {
+            "w": " Maré",
+            "t0": 32.1,
+            "t1": 32.42
+          },
+          {
+            "w": " Alta.",
+            "t0": 32.42,
+            "t1": 32.74
+          }
+        ]
+      },
+      {
+        "t0": 33.6,
+        "t1": 38.62,
+        "text": " No Quarto, começa a chover. No jogo, no mesmo segundo.",
+        "words": [
+          {
+            "w": " No",
+            "t0": 33.6,
+            "t1": 34.24
+          },
+          {
+            "w": " Quarto,",
+            "t0": 34.24,
+            "t1": 34.66
+          },
+          {
+            "w": " começa",
+            "t0": 34.94,
+            "t1": 35.34
+          },
+          {
+            "w": " a",
+            "t0": 35.34,
+            "t1": 35.6
+          },
+          {
+            "w": " chover.",
+            "t0": 35.6,
+            "t1": 35.92
+          },
+          {
+            "w": " No",
+            "t0": 36.64,
+            "t1": 36.98
+          },
+          {
+            "w": " jogo,",
+            "t0": 36.98,
+            "t1": 37.34
+          },
+          {
+            "w": " no",
+            "t0": 37.7,
+            "t1": 37.82
+          },
+          {
+            "w": " mesmo",
+            "t0": 37.82,
+            "t1": 38.08
+          },
+          {
+            "w": " segundo.",
+            "t0": 38.08,
+            "t1": 38.62
+          }
+        ]
+      },
+      {
+        "t0": 39.9,
+        "t1": 44.24,
+        "text": " Na casa de Marina, uma fita diz, a cidade foi feita para esperar alguém.",
+        "words": [
+          {
+            "w": " Na",
+            "t0": 39.9,
+            "t1": 40.1
+          },
+          {
+            "w": " casa",
+            "t0": 40.1,
+            "t1": 40.38
+          },
+          {
+            "w": " de",
+            "t0": 40.38,
+            "t1": 40.56
+          },
+          {
+            "w": " Marina,",
+            "t0": 40.56,
+            "t1": 40.84
+          },
+          {
+            "w": " uma",
+            "t0": 41.28,
+            "t1": 41.46
+          },
+          {
+            "w": " fita",
+            "t0": 41.46,
+            "t1": 41.74
+          },
+          {
+            "w": " diz,",
+            "t0": 41.74,
+            "t1": 42.06
+          },
+          {
+            "w": " a",
+            "t0": 42.38,
+            "t1": 42.5
+          },
+          {
+            "w": " cidade",
+            "t0": 42.5,
+            "t1": 42.8
+          },
+          {
+            "w": " foi",
+            "t0": 42.8,
+            "t1": 43.1
+          },
+          {
+            "w": " feita",
+            "t0": 43.1,
+            "t1": 43.44
+          },
+          {
+            "w": " para",
+            "t0": 43.44,
+            "t1": 43.64
+          },
+          {
+            "w": " esperar",
+            "t0": 43.64,
+            "t1": 43.94
+          },
+          {
+            "w": " alguém.",
+            "t0": 43.94,
+            "t1": 44.24
+          }
+        ]
+      },
+      {
+        "t0": 46.32,
+        "t1": 49.04,
+        "text": " Beto, termine o jogo antes do amanhecer.",
+        "words": [
+          {
+            "w": " Beto,",
+            "t0": 46.32,
+            "t1": 46.96
+          },
+          {
+            "w": " termine",
+            "t0": 47.06,
+            "t1": 47.42
+          },
+          {
+            "w": " o",
+            "t0": 47.42,
+            "t1": 47.54
+          },
+          {
+            "w": " jogo",
+            "t0": 47.54,
+            "t1": 47.86
+          },
+          {
+            "w": " antes",
+            "t0": 47.86,
+            "t1": 48.24
+          },
+          {
+            "w": " do",
+            "t0": 48.24,
+            "t1": 48.48
+          },
+          {
+            "w": " amanhecer.",
+            "t0": 48.48,
+            "t1": 49.04
+          }
+        ]
+      },
+      {
+        "t0": 49.66,
+        "t1": 50.66,
+        "text": " É a voz de Marina.",
+        "words": [
+          {
+            "w": " É",
+            "t0": 49.66,
+            "t1": 49.9
+          },
+          {
+            "w": " a",
+            "t0": 49.9,
+            "t1": 50.0
+          },
+          {
+            "w": " voz",
+            "t0": 50.0,
+            "t1": 50.22
+          },
+          {
+            "w": " de",
+            "t0": 50.22,
+            "t1": 50.42
+          },
+          {
+            "w": " Marina.",
+            "t0": 50.42,
+            "t1": 50.66
+          }
+        ]
+      },
+      {
+        "t0": 50.66,
+        "t1": 53.64,
+        "text": " Na parte Três, ele decide.",
+        "words": [
+          {
+            "w": " Na",
+            "t0": 50.66,
+            "t1": 51.92
+          },
+          {
+            "w": " parte",
+            "t0": 51.92,
+            "t1": 52.26
+          },
+          {
+            "w": " Três,",
+            "t0": 52.26,
+            "t1": 52.78
+          },
+          {
+            "w": " ele",
+            "t0": 53.04,
+            "t1": 53.2
+          },
+          {
+            "w": " decide.",
+            "t0": 53.2,
+            "t1": 53.64
+          }
+        ]
+      },
+      {
+        "t0": 54.32,
+        "t1": 56.76,
+        "text": " E você, ouviria a voz que vem do jogo?",
+        "words": [
+          {
+            "w": " E",
+            "t0": 54.32,
+            "t1": 54.48
+          },
+          {
+            "w": " você,",
+            "t0": 54.48,
+            "t1": 54.82
+          },
+          {
+            "w": " ouviria",
+            "t0": 55.16,
+            "t1": 55.66
+          },
+          {
+            "w": " a",
+            "t0": 55.66,
+            "t1": 55.72
+          },
+          {
+            "w": " voz",
+            "t0": 55.72,
+            "t1": 55.9
+          },
+          {
+            "w": " que",
+            "t0": 55.9,
+            "t1": 56.12
+          },
+          {
+            "w": " vem",
+            "t0": 56.12,
+            "t1": 56.3
+          },
+          {
+            "w": " do",
+            "t0": 56.3,
+            "t1": 56.44
+          },
+          {
+            "w": " jogo?",
+            "t0": 56.44,
+            "t1": 56.76
+          }
+        ]
+      },
+      {
+        "t0": 57.34,
+        "t1": 60.7,
+        "text": " Inscreva-se no isse e descubra mais cenários incríveis.",
+        "words": [
+          {
+            "w": " Inscreva",
+            "t0": 57.34,
+            "t1": 57.98
+          },
+          {
+            "w": "-se",
+            "t0": 57.98,
+            "t1": 58.12
+          },
+          {
+            "w": " no",
+            "t0": 58.12,
+            "t1": 58.28
+          },
+          {
+            "w": " isse",
+            "t0": 58.28,
+            "t1": 58.52
+          },
+          {
+            "w": " e",
+            "t0": 58.52,
+            "t1": 58.84
+          },
+          {
+            "w": " descubra",
+            "t0": 58.84,
+            "t1": 59.4
+          },
+          {
+            "w": " mais",
+            "t0": 59.4,
+            "t1": 59.66
+          },
+          {
+            "w": " cenários",
+            "t0": 59.66,
+            "t1": 60.06
+          },
+          {
+            "w": " incríveis.",
+            "t0": 60.06,
+            "t1": 60.7
+          }
+        ]
+      }
+    ],
+    "audio_sha256": "536871dd1321f58e043f9055bf043b3cbeceb782a584cc5d7a8d3e7d58656d64",
+    "settings": {
+      "model": "small",
+      "options": {
+        "language": "pt",
+        "beam_size": 5,
+        "word_timestamps": true,
+        "initial_prompt": "Português brasileiro. Porto Coral, fliperama, Centro Velho, Morro da Antena, rádio, notícias, trânsito, galpão, crachá, Marina Vaz, Estúdio Maré Alta, fita, amanhecer, parte três. Canal E Se."
+      },
+      "faster_whisper": "1.2.1",
+      "compute_type": "int8",
+      "ctranslate2": "4.8.5",
+      "adapter": "7e73b3d4b87f55873a588326934b6cd85dfad89d5a8638b00f7cc5fc3521b412"
+    },
+    "similarity": 0.995579133510168
+  }
+}

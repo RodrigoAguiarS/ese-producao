@@ -1,0 +1,1250 @@
+{
+  "voice": {
+    "text": "Beto, relay a previsão, alvo será eliminado, só resta um aliado. Zeca oferece uma saída. Conheço uma rota segura. Encontre-me no estacionamento. No subterrâneo, Zeca espera junta ao táxi. Então os portões se fecham. Homens armados cercam Beto. Você nunca esteve no controle. O Oráculo manipulou cada missão. Beto escapa e alcança o carro. A perseguição toma as ruas. No terminal roubado, o centro de controle do Oráculo. Sob a Torre Meridiana, o Oráculo espera. Você não pode vencer. O sistema já viu o final. E se até a sua traição já estivesse prevista? Inscreva-se no IC e descubra mais cenários incríveis.",
+    "segments": [
+      {
+        "t0": 0.0,
+        "t1": 7.8,
+        "text": " Beto, relay a previsão, alvo será eliminado, só resta um aliado. Zeca oferece uma saída.",
+        "words": [
+          {
+            "w": " Beto,",
+            "t0": 0.0,
+            "t1": 0.72
+          },
+          {
+            "w": " relay",
+            "t0": 0.76,
+            "t1": 0.96
+          },
+          {
+            "w": " a",
+            "t0": 0.96,
+            "t1": 1.1
+          },
+          {
+            "w": " previsão,",
+            "t0": 1.1,
+            "t1": 1.52
+          },
+          {
+            "w": " alvo",
+            "t0": 1.84,
+            "t1": 2.08
+          },
+          {
+            "w": " será",
+            "t0": 2.08,
+            "t1": 2.34
+          },
+          {
+            "w": " eliminado,",
+            "t0": 2.34,
+            "t1": 2.96
+          },
+          {
+            "w": " só",
+            "t0": 3.74,
+            "t1": 4.12
+          },
+          {
+            "w": " resta",
+            "t0": 4.12,
+            "t1": 4.48
+          },
+          {
+            "w": " um",
+            "t0": 4.48,
+            "t1": 4.6
+          },
+          {
+            "w": " aliado.",
+            "t0": 4.6,
+            "t1": 5.04
+          },
+          {
+            "w": " Zeca",
+            "t0": 5.98,
+            "t1": 6.66
+          },
+          {
+            "w": " oferece",
+            "t0": 6.66,
+            "t1": 7.14
+          },
+          {
+            "w": " uma",
+            "t0": 7.14,
+            "t1": 7.32
+          },
+          {
+            "w": " saída.",
+            "t0": 7.32,
+            "t1": 7.8
+          }
+        ]
+      },
+      {
+        "t0": 8.42,
+        "t1": 12.24,
+        "text": " Conheço uma rota segura. Encontre-me no estacionamento.",
+        "words": [
+          {
+            "w": " Conheço",
+            "t0": 8.42,
+            "t1": 8.96
+          },
+          {
+            "w": " uma",
+            "t0": 8.96,
+            "t1": 9.14
+          },
+          {
+            "w": " rota",
+            "t0": 9.14,
+            "t1": 9.44
+          },
+          {
+            "w": " segura.",
+            "t0": 9.44,
+            "t1": 9.88
+          },
+          {
+            "w": " Encontre",
+            "t0": 10.8,
+            "t1": 11.36
+          },
+          {
+            "w": "-me",
+            "t0": 11.36,
+            "t1": 11.46
+          },
+          {
+            "w": " no",
+            "t0": 11.46,
+            "t1": 11.6
+          },
+          {
+            "w": " estacionamento.",
+            "t0": 11.6,
+            "t1": 12.24
+          }
+        ]
+      },
+      {
+        "t0": 13.4,
+        "t1": 18.74,
+        "text": " No subterrâneo, Zeca espera junta ao táxi. Então os portões se fecham.",
+        "words": [
+          {
+            "w": " No",
+            "t0": 13.4,
+            "t1": 13.68
+          },
+          {
+            "w": " subterrâneo,",
+            "t0": 13.68,
+            "t1": 14.4
+          },
+          {
+            "w": " Zeca",
+            "t0": 14.72,
+            "t1": 14.96
+          },
+          {
+            "w": " espera",
+            "t0": 14.96,
+            "t1": 15.26
+          },
+          {
+            "w": " junta",
+            "t0": 15.26,
+            "t1": 15.62
+          },
+          {
+            "w": " ao",
+            "t0": 15.62,
+            "t1": 15.76
+          },
+          {
+            "w": " táxi.",
+            "t0": 15.76,
+            "t1": 16.1
+          },
+          {
+            "w": " Então",
+            "t0": 16.94,
+            "t1": 17.4
+          },
+          {
+            "w": " os",
+            "t0": 17.4,
+            "t1": 17.68
+          },
+          {
+            "w": " portões",
+            "t0": 17.68,
+            "t1": 18.12
+          },
+          {
+            "w": " se",
+            "t0": 18.12,
+            "t1": 18.34
+          },
+          {
+            "w": " fecham.",
+            "t0": 18.34,
+            "t1": 18.74
+          }
+        ]
+      },
+      {
+        "t0": 19.96,
+        "t1": 23.96,
+        "text": " Homens armados cercam Beto. Você nunca esteve no controle.",
+        "words": [
+          {
+            "w": " Homens",
+            "t0": 19.96,
+            "t1": 20.26
+          },
+          {
+            "w": " armados",
+            "t0": 20.26,
+            "t1": 20.8
+          },
+          {
+            "w": " cercam",
+            "t0": 20.8,
+            "t1": 21.22
+          },
+          {
+            "w": " Beto.",
+            "t0": 21.22,
+            "t1": 21.7
+          },
+          {
+            "w": " Você",
+            "t0": 22.16,
+            "t1": 22.54
+          },
+          {
+            "w": " nunca",
+            "t0": 22.54,
+            "t1": 22.94
+          },
+          {
+            "w": " esteve",
+            "t0": 22.94,
+            "t1": 23.4
+          },
+          {
+            "w": " no",
+            "t0": 23.4,
+            "t1": 23.56
+          },
+          {
+            "w": " controle.",
+            "t0": 23.56,
+            "t1": 23.96
+          }
+        ]
+      },
+      {
+        "t0": 23.96,
+        "t1": 26.68,
+        "text": " O Oráculo manipulou cada missão.",
+        "words": [
+          {
+            "w": " O",
+            "t0": 23.96,
+            "t1": 24.88
+          },
+          {
+            "w": " Oráculo",
+            "t0": 24.88,
+            "t1": 25.3
+          },
+          {
+            "w": " manipulou",
+            "t0": 25.3,
+            "t1": 25.86
+          },
+          {
+            "w": " cada",
+            "t0": 25.86,
+            "t1": 26.12
+          },
+          {
+            "w": " missão.",
+            "t0": 26.12,
+            "t1": 26.68
+          }
+        ]
+      },
+      {
+        "t0": 27.44,
+        "t1": 29.6,
+        "text": " Beto escapa e alcança o carro.",
+        "words": [
+          {
+            "w": " Beto",
+            "t0": 27.44,
+            "t1": 28.28
+          },
+          {
+            "w": " escapa",
+            "t0": 28.28,
+            "t1": 28.68
+          },
+          {
+            "w": " e",
+            "t0": 28.68,
+            "t1": 28.78
+          },
+          {
+            "w": " alcança",
+            "t0": 28.78,
+            "t1": 29.2
+          },
+          {
+            "w": " o",
+            "t0": 29.2,
+            "t1": 29.34
+          },
+          {
+            "w": " carro.",
+            "t0": 29.34,
+            "t1": 29.6
+          }
+        ]
+      },
+      {
+        "t0": 33.040000000000006,
+        "t1": 35.38,
+        "text": " A perseguição toma as ruas.",
+        "words": [
+          {
+            "w": " A",
+            "t0": 33.040000000000006,
+            "t1": 33.88
+          },
+          {
+            "w": " perseguição",
+            "t0": 33.88,
+            "t1": 34.52
+          },
+          {
+            "w": " toma",
+            "t0": 34.52,
+            "t1": 34.8
+          },
+          {
+            "w": " as",
+            "t0": 34.8,
+            "t1": 35.0
+          },
+          {
+            "w": " ruas.",
+            "t0": 35.0,
+            "t1": 35.38
+          }
+        ]
+      },
+      {
+        "t0": 39.400000000000006,
+        "t1": 43.16,
+        "text": " No terminal roubado, o centro de controle do Oráculo.",
+        "words": [
+          {
+            "w": " No",
+            "t0": 39.400000000000006,
+            "t1": 40.24
+          },
+          {
+            "w": " terminal",
+            "t0": 40.24,
+            "t1": 40.66
+          },
+          {
+            "w": " roubado,",
+            "t0": 40.66,
+            "t1": 41.16
+          },
+          {
+            "w": " o",
+            "t0": 41.54,
+            "t1": 41.6
+          },
+          {
+            "w": " centro",
+            "t0": 41.6,
+            "t1": 41.96
+          },
+          {
+            "w": " de",
+            "t0": 41.96,
+            "t1": 42.16
+          },
+          {
+            "w": " controle",
+            "t0": 42.16,
+            "t1": 42.52
+          },
+          {
+            "w": " do",
+            "t0": 42.52,
+            "t1": 42.72
+          },
+          {
+            "w": " Oráculo.",
+            "t0": 42.72,
+            "t1": 43.16
+          }
+        ]
+      },
+      {
+        "t0": 45.84,
+        "t1": 48.84,
+        "text": " Sob a Torre Meridiana, o Oráculo espera.",
+        "words": [
+          {
+            "w": " Sob",
+            "t0": 45.84,
+            "t1": 46.68
+          },
+          {
+            "w": " a",
+            "t0": 46.68,
+            "t1": 46.8
+          },
+          {
+            "w": " Torre",
+            "t0": 46.8,
+            "t1": 47.1
+          },
+          {
+            "w": " Meridiana,",
+            "t0": 47.1,
+            "t1": 47.7
+          },
+          {
+            "w": " o",
+            "t0": 48.0,
+            "t1": 48.08
+          },
+          {
+            "w": " Oráculo",
+            "t0": 48.08,
+            "t1": 48.5
+          },
+          {
+            "w": " espera.",
+            "t0": 48.5,
+            "t1": 48.84
+          }
+        ]
+      },
+      {
+        "t0": 48.84,
+        "t1": 53.52,
+        "text": " Você não pode vencer. O sistema já viu o final.",
+        "words": [
+          {
+            "w": " Você",
+            "t0": 48.84,
+            "t1": 49.86
+          },
+          {
+            "w": " não",
+            "t0": 49.86,
+            "t1": 50.08
+          },
+          {
+            "w": " pode",
+            "t0": 50.08,
+            "t1": 50.46
+          },
+          {
+            "w": " vencer.",
+            "t0": 50.46,
+            "t1": 51.02
+          },
+          {
+            "w": " O",
+            "t0": 52.02,
+            "t1": 52.14
+          },
+          {
+            "w": " sistema",
+            "t0": 52.14,
+            "t1": 52.6
+          },
+          {
+            "w": " já",
+            "t0": 52.6,
+            "t1": 52.92
+          },
+          {
+            "w": " viu",
+            "t0": 52.92,
+            "t1": 53.2
+          },
+          {
+            "w": " o",
+            "t0": 53.2,
+            "t1": 53.36
+          },
+          {
+            "w": " final.",
+            "t0": 53.36,
+            "t1": 53.52
+          }
+        ]
+      },
+      {
+        "t0": 54.18,
+        "t1": 60.7,
+        "text": " E se até a sua traição já estivesse prevista? Inscreva-se no IC e descubra mais cenários incríveis.",
+        "words": [
+          {
+            "w": " E",
+            "t0": 54.18,
+            "t1": 54.5
+          },
+          {
+            "w": " se",
+            "t0": 54.5,
+            "t1": 54.58
+          },
+          {
+            "w": " até",
+            "t0": 54.58,
+            "t1": 54.82
+          },
+          {
+            "w": " a",
+            "t0": 54.82,
+            "t1": 54.96
+          },
+          {
+            "w": " sua",
+            "t0": 54.96,
+            "t1": 55.14
+          },
+          {
+            "w": " traição",
+            "t0": 55.14,
+            "t1": 55.56
+          },
+          {
+            "w": " já",
+            "t0": 55.56,
+            "t1": 55.78
+          },
+          {
+            "w": " estivesse",
+            "t0": 55.78,
+            "t1": 56.14
+          },
+          {
+            "w": " prevista?",
+            "t0": 56.14,
+            "t1": 56.78
+          },
+          {
+            "w": " Inscreva",
+            "t0": 57.4,
+            "t1": 57.98
+          },
+          {
+            "w": "-se",
+            "t0": 57.98,
+            "t1": 58.12
+          },
+          {
+            "w": " no",
+            "t0": 58.12,
+            "t1": 58.28
+          },
+          {
+            "w": " IC",
+            "t0": 58.28,
+            "t1": 58.42
+          },
+          {
+            "w": " e",
+            "t0": 58.42,
+            "t1": 58.84
+          },
+          {
+            "w": " descubra",
+            "t0": 58.84,
+            "t1": 59.4
+          },
+          {
+            "w": " mais",
+            "t0": 59.4,
+            "t1": 59.66
+          },
+          {
+            "w": " cenários",
+            "t0": 59.66,
+            "t1": 60.06
+          },
+          {
+            "w": " incríveis.",
+            "t0": 60.06,
+            "t1": 60.7
+          }
+        ]
+      }
+    ],
+    "audio_sha256": "0fcf38d156029536c3af0776661b547875c102bdf2f1992d6cd25bd0be36a2c1",
+    "settings": {
+      "model": "small",
+      "options": {
+        "language": "pt",
+        "beam_size": 5,
+        "word_timestamps": true,
+        "initial_prompt": "Português brasileiro. Beto, previsão, alvo será eliminado, aliado, Zeca, rota segura, estacionamento subterrâneo, táxi, portões, agentes, Oráculo, missão, emboscada, perseguição, terminal roubado, centro de controle, arranha-céu, traição. Canal E Se."
+      },
+      "faster_whisper": "1.2.1",
+      "compute_type": "int8",
+      "ctranslate2": "4.8.5",
+      "adapter": "7e73b3d4b87f55873a588326934b6cd85dfad89d5a8638b00f7cc5fc3521b412"
+    },
+    "similarity": 0.989648033126294
+  },
+  "mix": {
+    "text": "Beto, relay a previsão, alvo será eliminado, só resta um aliado. Zeca oferece uma saída. Conheço uma rota segura. Encontre-me no estacionamento. No subterrâneo, Zeca espera junto ao táxi. Então os portões se fecham. Homens armados cercam Beto. Você nunca esteve no controle. O Oráculo manipulou cada missão. Beto escapa e alcança o carro. A perseguição toma as ruas. No terminal roubado, o centro de controle do Oráculo. Sob a Torre Meridiana, o Oráculo espera. Você não pode vencer. O sistema já viu o final. E se até a sua traição já estivesse prevista, Inscreva-se no isse e descubra mais cenários incríveis.",
+    "segments": [
+      {
+        "t0": 0.0,
+        "t1": 7.8,
+        "text": " Beto, relay a previsão, alvo será eliminado, só resta um aliado. Zeca oferece uma saída.",
+        "words": [
+          {
+            "w": " Beto,",
+            "t0": 0.0,
+            "t1": 0.74
+          },
+          {
+            "w": " relay",
+            "t0": 0.76,
+            "t1": 0.96
+          },
+          {
+            "w": " a",
+            "t0": 0.96,
+            "t1": 1.1
+          },
+          {
+            "w": " previsão,",
+            "t0": 1.1,
+            "t1": 1.5
+          },
+          {
+            "w": " alvo",
+            "t0": 1.84,
+            "t1": 2.08
+          },
+          {
+            "w": " será",
+            "t0": 2.08,
+            "t1": 2.34
+          },
+          {
+            "w": " eliminado,",
+            "t0": 2.34,
+            "t1": 2.96
+          },
+          {
+            "w": " só",
+            "t0": 3.32,
+            "t1": 4.12
+          },
+          {
+            "w": " resta",
+            "t0": 4.12,
+            "t1": 4.5
+          },
+          {
+            "w": " um",
+            "t0": 4.5,
+            "t1": 4.6
+          },
+          {
+            "w": " aliado.",
+            "t0": 4.6,
+            "t1": 5.04
+          },
+          {
+            "w": " Zeca",
+            "t0": 5.86,
+            "t1": 6.66
+          },
+          {
+            "w": " oferece",
+            "t0": 6.66,
+            "t1": 7.14
+          },
+          {
+            "w": " uma",
+            "t0": 7.14,
+            "t1": 7.32
+          },
+          {
+            "w": " saída.",
+            "t0": 7.32,
+            "t1": 7.8
+          }
+        ]
+      },
+      {
+        "t0": 8.4,
+        "t1": 12.24,
+        "text": " Conheço uma rota segura. Encontre-me no estacionamento.",
+        "words": [
+          {
+            "w": " Conheço",
+            "t0": 8.4,
+            "t1": 8.96
+          },
+          {
+            "w": " uma",
+            "t0": 8.96,
+            "t1": 9.14
+          },
+          {
+            "w": " rota",
+            "t0": 9.14,
+            "t1": 9.42
+          },
+          {
+            "w": " segura.",
+            "t0": 9.42,
+            "t1": 9.88
+          },
+          {
+            "w": " Encontre",
+            "t0": 10.76,
+            "t1": 11.36
+          },
+          {
+            "w": "-me",
+            "t0": 11.36,
+            "t1": 11.46
+          },
+          {
+            "w": " no",
+            "t0": 11.46,
+            "t1": 11.6
+          },
+          {
+            "w": " estacionamento.",
+            "t0": 11.6,
+            "t1": 12.24
+          }
+        ]
+      },
+      {
+        "t0": 13.14,
+        "t1": 18.74,
+        "text": " No subterrâneo, Zeca espera junto ao táxi. Então os portões se fecham.",
+        "words": [
+          {
+            "w": " No",
+            "t0": 13.14,
+            "t1": 13.68
+          },
+          {
+            "w": " subterrâneo,",
+            "t0": 13.68,
+            "t1": 14.38
+          },
+          {
+            "w": " Zeca",
+            "t0": 14.74,
+            "t1": 14.96
+          },
+          {
+            "w": " espera",
+            "t0": 14.96,
+            "t1": 15.26
+          },
+          {
+            "w": " junto",
+            "t0": 15.26,
+            "t1": 15.48
+          },
+          {
+            "w": " ao",
+            "t0": 15.48,
+            "t1": 15.74
+          },
+          {
+            "w": " táxi.",
+            "t0": 15.74,
+            "t1": 16.12
+          },
+          {
+            "w": " Então",
+            "t0": 16.86,
+            "t1": 17.4
+          },
+          {
+            "w": " os",
+            "t0": 17.4,
+            "t1": 17.7
+          },
+          {
+            "w": " portões",
+            "t0": 17.7,
+            "t1": 18.1
+          },
+          {
+            "w": " se",
+            "t0": 18.1,
+            "t1": 18.34
+          },
+          {
+            "w": " fecham.",
+            "t0": 18.34,
+            "t1": 18.74
+          }
+        ]
+      },
+      {
+        "t0": 19.98,
+        "t1": 23.98,
+        "text": " Homens armados cercam Beto. Você nunca esteve no controle.",
+        "words": [
+          {
+            "w": " Homens",
+            "t0": 19.98,
+            "t1": 20.26
+          },
+          {
+            "w": " armados",
+            "t0": 20.26,
+            "t1": 20.8
+          },
+          {
+            "w": " cercam",
+            "t0": 20.8,
+            "t1": 21.22
+          },
+          {
+            "w": " Beto.",
+            "t0": 21.22,
+            "t1": 21.72
+          },
+          {
+            "w": " Você",
+            "t0": 22.18,
+            "t1": 22.56
+          },
+          {
+            "w": " nunca",
+            "t0": 22.56,
+            "t1": 22.96
+          },
+          {
+            "w": " esteve",
+            "t0": 22.96,
+            "t1": 23.4
+          },
+          {
+            "w": " no",
+            "t0": 23.4,
+            "t1": 23.56
+          },
+          {
+            "w": " controle.",
+            "t0": 23.56,
+            "t1": 23.98
+          }
+        ]
+      },
+      {
+        "t0": 23.98,
+        "t1": 26.68,
+        "text": " O Oráculo manipulou cada missão.",
+        "words": [
+          {
+            "w": " O",
+            "t0": 23.98,
+            "t1": 24.88
+          },
+          {
+            "w": " Oráculo",
+            "t0": 24.88,
+            "t1": 25.3
+          },
+          {
+            "w": " manipulou",
+            "t0": 25.3,
+            "t1": 25.86
+          },
+          {
+            "w": " cada",
+            "t0": 25.86,
+            "t1": 26.12
+          },
+          {
+            "w": " missão.",
+            "t0": 26.12,
+            "t1": 26.68
+          }
+        ]
+      },
+      {
+        "t0": 27.44,
+        "t1": 29.6,
+        "text": " Beto escapa e alcança o carro.",
+        "words": [
+          {
+            "w": " Beto",
+            "t0": 27.44,
+            "t1": 28.28
+          },
+          {
+            "w": " escapa",
+            "t0": 28.28,
+            "t1": 28.7
+          },
+          {
+            "w": " e",
+            "t0": 28.7,
+            "t1": 28.78
+          },
+          {
+            "w": " alcança",
+            "t0": 28.78,
+            "t1": 29.2
+          },
+          {
+            "w": " o",
+            "t0": 29.2,
+            "t1": 29.34
+          },
+          {
+            "w": " carro.",
+            "t0": 29.34,
+            "t1": 29.6
+          }
+        ]
+      },
+      {
+        "t0": 33.040000000000006,
+        "t1": 35.36,
+        "text": " A perseguição toma as ruas.",
+        "words": [
+          {
+            "w": " A",
+            "t0": 33.040000000000006,
+            "t1": 33.88
+          },
+          {
+            "w": " perseguição",
+            "t0": 33.88,
+            "t1": 34.52
+          },
+          {
+            "w": " toma",
+            "t0": 34.52,
+            "t1": 34.8
+          },
+          {
+            "w": " as",
+            "t0": 34.8,
+            "t1": 35.0
+          },
+          {
+            "w": " ruas.",
+            "t0": 35.0,
+            "t1": 35.36
+          }
+        ]
+      },
+      {
+        "t0": 39.38,
+        "t1": 43.16,
+        "text": " No terminal roubado, o centro de controle do Oráculo.",
+        "words": [
+          {
+            "w": " No",
+            "t0": 39.38,
+            "t1": 40.22
+          },
+          {
+            "w": " terminal",
+            "t0": 40.22,
+            "t1": 40.64
+          },
+          {
+            "w": " roubado,",
+            "t0": 40.64,
+            "t1": 41.16
+          },
+          {
+            "w": " o",
+            "t0": 41.54,
+            "t1": 41.62
+          },
+          {
+            "w": " centro",
+            "t0": 41.62,
+            "t1": 41.96
+          },
+          {
+            "w": " de",
+            "t0": 41.96,
+            "t1": 42.16
+          },
+          {
+            "w": " controle",
+            "t0": 42.16,
+            "t1": 42.52
+          },
+          {
+            "w": " do",
+            "t0": 42.52,
+            "t1": 42.72
+          },
+          {
+            "w": " Oráculo.",
+            "t0": 42.72,
+            "t1": 43.16
+          }
+        ]
+      },
+      {
+        "t0": 45.84,
+        "t1": 48.84,
+        "text": " Sob a Torre Meridiana, o Oráculo espera.",
+        "words": [
+          {
+            "w": " Sob",
+            "t0": 45.84,
+            "t1": 46.68
+          },
+          {
+            "w": " a",
+            "t0": 46.68,
+            "t1": 46.8
+          },
+          {
+            "w": " Torre",
+            "t0": 46.8,
+            "t1": 47.1
+          },
+          {
+            "w": " Meridiana,",
+            "t0": 47.1,
+            "t1": 47.7
+          },
+          {
+            "w": " o",
+            "t0": 48.0,
+            "t1": 48.1
+          },
+          {
+            "w": " Oráculo",
+            "t0": 48.1,
+            "t1": 48.52
+          },
+          {
+            "w": " espera.",
+            "t0": 48.52,
+            "t1": 48.84
+          }
+        ]
+      },
+      {
+        "t0": 49.56,
+        "t1": 50.98,
+        "text": " Você não pode vencer.",
+        "words": [
+          {
+            "w": " Você",
+            "t0": 49.56,
+            "t1": 49.88
+          },
+          {
+            "w": " não",
+            "t0": 49.88,
+            "t1": 50.1
+          },
+          {
+            "w": " pode",
+            "t0": 50.1,
+            "t1": 50.48
+          },
+          {
+            "w": " vencer.",
+            "t0": 50.48,
+            "t1": 50.98
+          }
+        ]
+      },
+      {
+        "t0": 50.98,
+        "t1": 53.56,
+        "text": " O sistema já viu o final.",
+        "words": [
+          {
+            "w": " O",
+            "t0": 50.98,
+            "t1": 52.12
+          },
+          {
+            "w": " sistema",
+            "t0": 52.12,
+            "t1": 52.58
+          },
+          {
+            "w": " já",
+            "t0": 52.58,
+            "t1": 52.92
+          },
+          {
+            "w": " viu",
+            "t0": 52.92,
+            "t1": 53.2
+          },
+          {
+            "w": " o",
+            "t0": 53.2,
+            "t1": 53.36
+          },
+          {
+            "w": " final.",
+            "t0": 53.36,
+            "t1": 53.56
+          }
+        ]
+      },
+      {
+        "t0": 54.14,
+        "t1": 56.8,
+        "text": " E se até a sua traição já estivesse prevista,",
+        "words": [
+          {
+            "w": " E",
+            "t0": 54.14,
+            "t1": 54.48
+          },
+          {
+            "w": " se",
+            "t0": 54.48,
+            "t1": 54.58
+          },
+          {
+            "w": " até",
+            "t0": 54.58,
+            "t1": 54.82
+          },
+          {
+            "w": " a",
+            "t0": 54.82,
+            "t1": 54.96
+          },
+          {
+            "w": " sua",
+            "t0": 54.96,
+            "t1": 55.14
+          },
+          {
+            "w": " traição",
+            "t0": 55.14,
+            "t1": 55.56
+          },
+          {
+            "w": " já",
+            "t0": 55.56,
+            "t1": 55.78
+          },
+          {
+            "w": " estivesse",
+            "t0": 55.78,
+            "t1": 56.16
+          },
+          {
+            "w": " prevista,",
+            "t0": 56.16,
+            "t1": 56.8
+          }
+        ]
+      },
+      {
+        "t0": 57.48,
+        "t1": 60.72,
+        "text": " Inscreva-se no isse e descubra mais cenários incríveis.",
+        "words": [
+          {
+            "w": " Inscreva",
+            "t0": 57.48,
+            "t1": 57.98
+          },
+          {
+            "w": "-se",
+            "t0": 57.98,
+            "t1": 58.12
+          },
+          {
+            "w": " no",
+            "t0": 58.12,
+            "t1": 58.28
+          },
+          {
+            "w": " isse",
+            "t0": 58.28,
+            "t1": 58.52
+          },
+          {
+            "w": " e",
+            "t0": 58.52,
+            "t1": 58.84
+          },
+          {
+            "w": " descubra",
+            "t0": 58.84,
+            "t1": 59.4
+          },
+          {
+            "w": " mais",
+            "t0": 59.4,
+            "t1": 59.66
+          },
+          {
+            "w": " cenários",
+            "t0": 59.66,
+            "t1": 60.06
+          },
+          {
+            "w": " incríveis.",
+            "t0": 60.06,
+            "t1": 60.72
+          }
+        ]
+      }
+    ],
+    "audio_sha256": "6eef0024867ea6ad2ee5d134145e2938a16610d8b696af4a2255786c1930d96c",
+    "settings": {
+      "model": "small",
+      "options": {
+        "language": "pt",
+        "beam_size": 5,
+        "word_timestamps": true,
+        "initial_prompt": "Português brasileiro. Beto, previsão, alvo será eliminado, aliado, Zeca, rota segura, estacionamento subterrâneo, táxi, portões, agentes, Oráculo, missão, emboscada, perseguição, terminal roubado, centro de controle, arranha-céu, traição. Canal E Se."
+      },
+      "faster_whisper": "1.2.1",
+      "compute_type": "int8",
+      "ctranslate2": "4.8.5",
+      "adapter": "7e73b3d4b87f55873a588326934b6cd85dfad89d5a8638b00f7cc5fc3521b412"
+    },
+    "similarity": 0.993801652892562
+  }
+}

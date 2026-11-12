@@ -1,0 +1,132 @@
+[
+  {
+    "id": "s1-hook",
+    "expected": "E se World of Warcraft tivesse sido lançado em 1995?",
+    "heard": "E se World of Warcraft tivesse sido lançado em 1995?",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "2028d9a9b3fcfe5e59bb8d58dc952afd2fe04ec427e55c6dff07c6a20d549b5c"
+  },
+  {
+    "id": "s1-disclaimer",
+    "expected": "Uma fantasia de 16 bits, hipotética e não oficial.",
+    "heard": "Uma fantasia de 16 bits, hipotética e não oficial.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "0663903ec8cbe32a480cb14156d77c62ce161717b0cdd38ee0134c9ca8908a39"
+  },
+  {
+    "id": "s2-classes",
+    "expected": "Guerreiro, caçador ou xamã?",
+    "heard": "Guerreiro, caçador ou xamã.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "20065a1052dc6b5f0fd13720b7a94be71bb6aa48269aece216bdbd201e607eff"
+  },
+  {
+    "id": "s2-choice",
+    "expected": "Nilo será um guerreiro.",
+    "heard": "Nilo será um guerreiro.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "3960cb8fdde10920d7c66731e13fc05ad5bb95b393d1843593a851ddcf513010"
+  },
+  {
+    "id": "s3-quest",
+    "expected": "Na Vila das Eclusas, sua primeira missão leva ao bosque.",
+    "heard": "Na Vila das Eclusas, sua primeira missão leva ao bosque.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "b0a431a3f40dd84bc5d2e54fcdb8dfedaaec65c3ab2a047f2ee3bd5e12f28e23"
+  },
+  {
+    "id": "s4-battle",
+    "expected": "Criaturas atacam. Nilo aprende a defender e contra-atacar.",
+    "heard": "Criaturas atacam. Nilo aprende a defender e contra-atacar.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "fa718996514bb103684c297c2d6c41b80ac0f9e75edabe25ea4875b11e454ec8"
+  },
+  {
+    "id": "s5-loot",
+    "expected": "Nilo ganha experiência, sobe de nível e equipa uma braçadeira rara.",
+    "heard": "Nilo ganha experiência, sobe de nível e equipa uma braçadeira rara.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "7fab16bee4801a540369bfb82c9a7b8cb8395b398c092716764e970f9e304e40"
+  },
+  {
+    "id": "s6-pulse",
+    "expected": "Então, o chão treme. A montanha acende em vermelho.",
+    "heard": "Então. O chão treme. A montanha acende em vermelho.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "3a6db23939f89b7879b6a422ee18bf2eff788f83831c413492ecf385b7662969"
+  },
+  {
+    "id": "s7-warning",
+    "expected": "Uma guardiã avisa: uma criatura ancestral desperta.",
+    "heard": "Uma guardiã avisa, uma criatura ancestral desperta.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "7180d8665ceca9aa0dcc469adc636e162d7a0563f3dcfd35fcf25441a02c8d96"
+  },
+  {
+    "id": "s7-party",
+    "expected": "Para salvar o reino, reúna aventureiros e entre na masmorra esquecida.",
+    "heard": "Para salvar o reino, reúna aventureiros e entre na masmorra esquecida.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "4203d45c53da605d2c37cc05b535a4f101febfbb912d887a5a8483259676074d"
+  },
+  {
+    "id": "s8-cliffhanger",
+    "expected": "Mas o verdadeiro desafio estava escondido nas profundezas daquela montanha...",
+    "heard": "Mas o verdadeiro desafio estava escondido nas profundezas daquela montanha.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "3dd2a4fbe27a03923ebf5056e71d3baf87d7877b752001e0876c617ad4c5b83f"
+  },
+  {
+    "id": "s8-question",
+    "expected": "Você vem descobrir na Parte 2?",
+    "heard": "Você vem descobrir na parte 2?",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "4b2197bba55a358c5c7ff059c66ddaabe1ae121620d4e2ba9f24d6f00009fe24"
+  },
+  {
+    "id": "s8-cta",
+    "expected": "Inscreva-se no IC.",
+    "heard": "Inscreva-se no IC.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "1fe6018278192c44a57067bcae90fc85058f84563307f76e94a5c00b5e18407e"
+  }
+]

@@ -1,0 +1,1041 @@
+{
+  "duration": 64.0,
+  "fps": 30,
+  "voice": "pt-BR-AntonioNeural",
+  "scenes": [
+    {
+      "id": 1,
+      "title": "O escudo invisível",
+      "t0": 0.0,
+      "t1": 8.0234
+    },
+    {
+      "id": 2,
+      "title": "O desaparecimento",
+      "t0": 8.0234,
+      "t1": 15.7409
+    },
+    {
+      "id": 3,
+      "title": "Satélites em risco",
+      "t0": 15.7409,
+      "t1": 22.9252
+    },
+    {
+      "id": 4,
+      "title": "Navegação e bússolas",
+      "t0": 22.9252,
+      "t1": 29.1629
+    },
+    {
+      "id": 5,
+      "title": "A radiação espacial",
+      "t0": 29.1629,
+      "t1": 36.488
+    },
+    {
+      "id": 6,
+      "title": "As auroras",
+      "t0": 36.488,
+      "t1": 40.8106
+    },
+    {
+      "id": 7,
+      "title": "As 24 horas sem proteção",
+      "t0": 40.8106,
+      "t1": 48.5058
+    },
+    {
+      "id": 8,
+      "title": "O retorno do campo",
+      "t0": 48.5058,
+      "t1": 64.0
+    }
+  ],
+  "cues": [
+    {
+      "id": "c1",
+      "scene": 1,
+      "t0": 0.12,
+      "speech_end": 7.3919,
+      "t1": 7.9919,
+      "text": "E se o campo magnético da Terra desaparecesse por 24 horas? Esse escudo invisível ajuda a desviar partículas carregadas.",
+      "duration": 7.2719,
+      "takes": [
+        "s01_1",
+        "s01_2"
+      ]
+    },
+    {
+      "id": "c2",
+      "scene": 2,
+      "t0": 8.4234,
+      "speech_end": 15.4494,
+      "t1": 16.0494,
+      "text": "Imagine-o sumindo. Não é inversão de polos. O vento solar poderia agir bem mais perto da Terra.",
+      "duration": 7.026,
+      "takes": [
+        "s02_1",
+        "s02_2"
+      ]
+    },
+    {
+      "id": "c3",
+      "scene": 3,
+      "t0": 16.1409,
+      "speech_end": 22.6337,
+      "t1": 23.2337,
+      "text": "Satélites ficariam mais expostos a partículas energéticas. Alguns poderiam falhar, dependendo da proteção.",
+      "duration": 6.4928,
+      "takes": [
+        "s03_1",
+        "s03_2"
+      ]
+    },
+    {
+      "id": "c4",
+      "scene": 4,
+      "t0": 23.3252,
+      "speech_end": 28.8915,
+      "t1": 29.4915,
+      "text": "Bússolas perderiam sua referência magnética. Já o GPS usa sinais de rádio de satélites.",
+      "duration": 5.5663,
+      "takes": [
+        "s04_1",
+        "s04_2"
+      ]
+    },
+    {
+      "id": "c5",
+      "scene": 5,
+      "t0": 29.5629,
+      "speech_end": 36.2165,
+      "t1": 36.8165,
+      "text": "Partículas energéticas atingiriam a alta atmosfera. Mas a atmosfera ainda protegeria boa parte da vida na superfície.",
+      "duration": 6.6536,
+      "takes": [
+        "s05_1",
+        "s05_2"
+      ]
+    },
+    {
+      "id": "c6",
+      "scene": 6,
+      "t0": 36.888,
+      "speech_end": 40.5191,
+      "t1": 41.1191,
+      "text": "As auroras poderiam mudar, mas não seriam globais automaticamente.",
+      "duration": 3.6311,
+      "takes": [
+        "s06_1"
+      ]
+    },
+    {
+      "id": "c7",
+      "scene": 7,
+      "t0": 41.2106,
+      "speech_end": 48.2344,
+      "t1": 48.8344,
+      "text": "Cientistas monitorariam o Sol por 24 horas. Satélites, aviação e energia dependeriam da atividade solar.",
+      "duration": 7.0238,
+      "takes": [
+        "s07_1",
+        "s07_2"
+      ]
+    },
+    {
+      "id": "c8",
+      "scene": 8,
+      "t0": 48.9058,
+      "speech_end": 53.9601,
+      "t1": 54.5601,
+      "text": "O campo voltaria. Por escalas longas, ele ajuda a manter a Terra habitável.",
+      "duration": 5.0543,
+      "takes": [
+        "s08_1"
+      ]
+    },
+    {
+      "id": "c9",
+      "scene": 8,
+      "t0": 57.7525,
+      "speech_end": 61.1,
+      "t1": 61.3,
+      "text": "Inscreva-se no E SE...? e descubra mais cenários incríveis!",
+      "duration": 3.3475,
+      "takes": [
+        "s08_3"
+      ]
+    }
+  ],
+  "takes": [
+    {
+      "id": "s01_1",
+      "scene": 1,
+      "t0": 0.12,
+      "speech_end": 3.7857,
+      "text": "E se o campo magnético da Terra desaparecesse por 24 horas?",
+      "duration": 3.665667,
+      "wav": "audio/voice/s01_1.wav",
+      "words": [
+        {
+          "w": "E",
+          "t0": 0.12,
+          "t1": 0.3
+        },
+        {
+          "w": "se",
+          "t0": 0.3,
+          "t1": 0.38
+        },
+        {
+          "w": "o",
+          "t0": 0.38,
+          "t1": 0.46
+        },
+        {
+          "w": "campo",
+          "t0": 0.46,
+          "t1": 0.7
+        },
+        {
+          "w": "magnético",
+          "t0": 0.7,
+          "t1": 1.36
+        },
+        {
+          "w": "da",
+          "t0": 1.36,
+          "t1": 1.5
+        },
+        {
+          "w": "Terra",
+          "t0": 1.5,
+          "t1": 1.74
+        },
+        {
+          "w": "desaparecesse",
+          "t0": 1.74,
+          "t1": 2.52
+        },
+        {
+          "w": "por",
+          "t0": 2.52,
+          "t1": 2.7
+        },
+        {
+          "w": "24",
+          "t0": 2.7,
+          "t1": 3.06
+        },
+        {
+          "w": "horas?",
+          "t0": 3.06,
+          "t1": 3.52
+        }
+      ]
+    },
+    {
+      "id": "s01_2",
+      "scene": 1,
+      "t0": 3.9457,
+      "speech_end": 7.3919,
+      "text": "Esse escudo invisível ajuda a desviar partículas carregadas.",
+      "duration": 3.44625,
+      "wav": "audio/voice/s01_2.wav",
+      "words": [
+        {
+          "w": "Esse",
+          "t0": 3.946,
+          "t1": 4.186
+        },
+        {
+          "w": "escudo",
+          "t0": 4.186,
+          "t1": 4.566
+        },
+        {
+          "w": "invisível",
+          "t0": 4.566,
+          "t1": 5.126
+        },
+        {
+          "w": "ajuda",
+          "t0": 5.126,
+          "t1": 5.426
+        },
+        {
+          "w": "a",
+          "t0": 5.426,
+          "t1": 5.586
+        },
+        {
+          "w": "desviar",
+          "t0": 5.586,
+          "t1": 6.006
+        },
+        {
+          "w": "partículas",
+          "t0": 6.006,
+          "t1": 6.626
+        },
+        {
+          "w": "carregadas.",
+          "t0": 6.626,
+          "t1": 7.146
+        }
+      ]
+    },
+    {
+      "id": "s02_1",
+      "scene": 2,
+      "t0": 8.4234,
+      "speech_end": 12.368,
+      "text": "Imagine-o sumindo. Não é inversão de polos.",
+      "duration": 3.944583,
+      "wav": "audio/voice/s02_1.wav",
+      "words": [
+        {
+          "w": "Imagine",
+          "t0": 8.423,
+          "t1": 8.883
+        },
+        {
+          "w": "o",
+          "t0": 8.883,
+          "t1": 9.063
+        },
+        {
+          "w": "sumindo.",
+          "t0": 9.063,
+          "t1": 9.483
+        },
+        {
+          "w": "Não",
+          "t0": 10.223,
+          "t1": 10.603
+        },
+        {
+          "w": "é",
+          "t0": 10.603,
+          "t1": 10.863
+        },
+        {
+          "w": "inversão",
+          "t0": 10.863,
+          "t1": 11.683
+        },
+        {
+          "w": "de",
+          "t0": 11.683,
+          "t1": 11.803
+        },
+        {
+          "w": "polos.",
+          "t0": 11.803,
+          "t1": 12.203
+        }
+      ]
+    },
+    {
+      "id": "s02_2",
+      "scene": 2,
+      "t0": 12.528,
+      "speech_end": 15.4494,
+      "text": "O vento solar poderia agir bem mais perto da Terra.",
+      "duration": 2.921417,
+      "wav": "audio/voice/s02_2.wav",
+      "words": [
+        {
+          "w": "O",
+          "t0": 12.528,
+          "t1": 12.648
+        },
+        {
+          "w": "vento",
+          "t0": 12.648,
+          "t1": 13.008
+        },
+        {
+          "w": "solar",
+          "t0": 13.008,
+          "t1": 13.288
+        },
+        {
+          "w": "poderia",
+          "t0": 13.288,
+          "t1": 13.708
+        },
+        {
+          "w": "agir",
+          "t0": 13.708,
+          "t1": 14.048
+        },
+        {
+          "w": "bem",
+          "t0": 14.048,
+          "t1": 14.208
+        },
+        {
+          "w": "mais",
+          "t0": 14.208,
+          "t1": 14.488
+        },
+        {
+          "w": "perto",
+          "t0": 14.488,
+          "t1": 14.768
+        },
+        {
+          "w": "da",
+          "t0": 14.768,
+          "t1": 14.988
+        },
+        {
+          "w": "Terra.",
+          "t0": 14.988,
+          "t1": 15.228
+        }
+      ]
+    },
+    {
+      "id": "s03_1",
+      "scene": 3,
+      "t0": 16.1409,
+      "speech_end": 19.6032,
+      "text": "Satélites ficariam mais expostos a partículas energéticas.",
+      "duration": 3.462333,
+      "wav": "audio/voice/s03_1.wav",
+      "words": [
+        {
+          "w": "Satélites",
+          "t0": 16.141,
+          "t1": 16.801
+        },
+        {
+          "w": "ficariam",
+          "t0": 16.801,
+          "t1": 17.221
+        },
+        {
+          "w": "mais",
+          "t0": 17.221,
+          "t1": 17.441
+        },
+        {
+          "w": "expostos",
+          "t0": 17.441,
+          "t1": 18.081
+        },
+        {
+          "w": "a",
+          "t0": 18.081,
+          "t1": 18.161
+        },
+        {
+          "w": "partículas",
+          "t0": 18.161,
+          "t1": 18.741
+        },
+        {
+          "w": "energéticas.",
+          "t0": 18.741,
+          "t1": 19.361
+        }
+      ]
+    },
+    {
+      "id": "s03_2",
+      "scene": 3,
+      "t0": 19.7632,
+      "speech_end": 22.6337,
+      "text": "Alguns poderiam falhar, dependendo da proteção.",
+      "duration": 2.870542,
+      "wav": "audio/voice/s03_2.wav",
+      "words": [
+        {
+          "w": "Alguns",
+          "t0": 19.763,
+          "t1": 20.183
+        },
+        {
+          "w": "poderiam",
+          "t0": 20.183,
+          "t1": 20.543
+        },
+        {
+          "w": "falhar,",
+          "t0": 20.543,
+          "t1": 21.043
+        },
+        {
+          "w": "dependendo",
+          "t0": 21.223,
+          "t1": 21.843
+        },
+        {
+          "w": "da",
+          "t0": 21.843,
+          "t1": 21.983
+        },
+        {
+          "w": "proteção.",
+          "t0": 21.983,
+          "t1": 22.463
+        }
+      ]
+    },
+    {
+      "id": "s04_1",
+      "scene": 4,
+      "t0": 23.3252,
+      "speech_end": 25.8235,
+      "text": "Bússolas perderiam sua referência magnética.",
+      "duration": 2.49825,
+      "wav": "audio/voice/s04_1.wav",
+      "words": [
+        {
+          "w": "Bússolas",
+          "t0": 23.325,
+          "t1": 23.785
+        },
+        {
+          "w": "perderiam",
+          "t0": 23.785,
+          "t1": 24.285
+        },
+        {
+          "w": "sua",
+          "t0": 24.285,
+          "t1": 24.465
+        },
+        {
+          "w": "referência",
+          "t0": 24.465,
+          "t1": 25.025
+        },
+        {
+          "w": "magnética.",
+          "t0": 25.025,
+          "t1": 25.625
+        }
+      ]
+    },
+    {
+      "id": "s04_2",
+      "scene": 4,
+      "t0": 25.9835,
+      "speech_end": 28.8915,
+      "text": "Já o GPS usa sinais de rádio de satélites.",
+      "duration": 2.908,
+      "wav": "audio/voice/s04_2.wav",
+      "words": [
+        {
+          "w": "Já",
+          "t0": 25.983,
+          "t1": 26.163
+        },
+        {
+          "w": "o",
+          "t0": 26.163,
+          "t1": 26.283
+        },
+        {
+          "w": "GPS",
+          "t0": 26.283,
+          "t1": 26.603
+        },
+        {
+          "w": "usa",
+          "t0": 26.603,
+          "t1": 27.023
+        },
+        {
+          "w": "sinais",
+          "t0": 27.023,
+          "t1": 27.523
+        },
+        {
+          "w": "de",
+          "t0": 27.523,
+          "t1": 27.603
+        },
+        {
+          "w": "rádio",
+          "t0": 27.603,
+          "t1": 27.963
+        },
+        {
+          "w": "de",
+          "t0": 27.963,
+          "t1": 28.043
+        },
+        {
+          "w": "satélites.",
+          "t0": 28.043,
+          "t1": 28.623
+        }
+      ]
+    },
+    {
+      "id": "s05_1",
+      "scene": 5,
+      "t0": 29.5629,
+      "speech_end": 32.5114,
+      "text": "Partículas energéticas atingiriam a alta atmosfera.",
+      "duration": 2.948458,
+      "wav": "audio/voice/s05_1.wav",
+      "words": [
+        {
+          "w": "Partículas",
+          "t0": 29.563,
+          "t1": 30.143
+        },
+        {
+          "w": "energéticas",
+          "t0": 30.143,
+          "t1": 30.823
+        },
+        {
+          "w": "atingiriam",
+          "t0": 30.823,
+          "t1": 31.423
+        },
+        {
+          "w": "a",
+          "t0": 31.423,
+          "t1": 31.523
+        },
+        {
+          "w": "alta",
+          "t0": 31.523,
+          "t1": 31.743
+        },
+        {
+          "w": "atmosfera.",
+          "t0": 31.743,
+          "t1": 32.323
+        }
+      ]
+    },
+    {
+      "id": "s05_2",
+      "scene": 5,
+      "t0": 32.6714,
+      "speech_end": 36.2165,
+      "text": "Mas a atmosfera ainda protegeria boa parte da vida na superfície.",
+      "duration": 3.545125,
+      "wav": "audio/voice/s05_2.wav",
+      "words": [
+        {
+          "w": "Mas",
+          "t0": 32.671,
+          "t1": 32.851
+        },
+        {
+          "w": "a",
+          "t0": 32.851,
+          "t1": 33.011
+        },
+        {
+          "w": "atmosfera",
+          "t0": 33.011,
+          "t1": 33.491
+        },
+        {
+          "w": "ainda",
+          "t0": 33.491,
+          "t1": 33.691
+        },
+        {
+          "w": "protegeria",
+          "t0": 33.691,
+          "t1": 34.331
+        },
+        {
+          "w": "boa",
+          "t0": 34.331,
+          "t1": 34.551
+        },
+        {
+          "w": "parte",
+          "t0": 34.551,
+          "t1": 34.871
+        },
+        {
+          "w": "da",
+          "t0": 34.871,
+          "t1": 35.071
+        },
+        {
+          "w": "vida",
+          "t0": 35.071,
+          "t1": 35.291
+        },
+        {
+          "w": "na",
+          "t0": 35.291,
+          "t1": 35.431
+        },
+        {
+          "w": "superfície.",
+          "t0": 35.431,
+          "t1": 36.071
+        }
+      ]
+    },
+    {
+      "id": "s06_1",
+      "scene": 6,
+      "t0": 36.888,
+      "speech_end": 40.5191,
+      "text": "As auroras poderiam mudar, mas não seriam globais automaticamente.",
+      "duration": 3.631125,
+      "wav": "audio/voice/s06_1.wav",
+      "words": [
+        {
+          "w": "As",
+          "t0": 36.888,
+          "t1": 37.048
+        },
+        {
+          "w": "auroras",
+          "t0": 37.048,
+          "t1": 37.508
+        },
+        {
+          "w": "poderiam",
+          "t0": 37.508,
+          "t1": 37.908
+        },
+        {
+          "w": "mudar,",
+          "t0": 37.908,
+          "t1": 38.188
+        },
+        {
+          "w": "mas",
+          "t0": 38.508,
+          "t1": 38.688
+        },
+        {
+          "w": "não",
+          "t0": 38.688,
+          "t1": 38.848
+        },
+        {
+          "w": "seriam",
+          "t0": 38.848,
+          "t1": 39.148
+        },
+        {
+          "w": "globais",
+          "t0": 39.148,
+          "t1": 39.568
+        },
+        {
+          "w": "automaticamente.",
+          "t0": 39.568,
+          "t1": 40.328
+        }
+      ]
+    },
+    {
+      "id": "s07_1",
+      "scene": 7,
+      "t0": 41.2106,
+      "speech_end": 44.219,
+      "text": "Cientistas monitorariam o Sol por 24 horas.",
+      "duration": 3.008375,
+      "wav": "audio/voice/s07_1.wav",
+      "words": [
+        {
+          "w": "Cientistas",
+          "t0": 41.211,
+          "t1": 41.871
+        },
+        {
+          "w": "monitorariam",
+          "t0": 41.871,
+          "t1": 42.591
+        },
+        {
+          "w": "o",
+          "t0": 42.591,
+          "t1": 42.671
+        },
+        {
+          "w": "Sol",
+          "t0": 42.671,
+          "t1": 42.871
+        },
+        {
+          "w": "por",
+          "t0": 42.871,
+          "t1": 43.111
+        },
+        {
+          "w": "24",
+          "t0": 43.111,
+          "t1": 43.431
+        },
+        {
+          "w": "horas.",
+          "t0": 43.431,
+          "t1": 43.911
+        }
+      ]
+    },
+    {
+      "id": "s07_2",
+      "scene": 7,
+      "t0": 44.379,
+      "speech_end": 48.2344,
+      "text": "Satélites, aviação e energia dependeriam da atividade solar.",
+      "duration": 3.855375,
+      "wav": "audio/voice/s07_2.wav",
+      "words": [
+        {
+          "w": "Satélites.",
+          "t0": 44.379,
+          "t1": 45.139
+        },
+        {
+          "w": "Aviação",
+          "t0": 45.379,
+          "t1": 45.939
+        },
+        {
+          "w": "e",
+          "t0": 45.939,
+          "t1": 46.039
+        },
+        {
+          "w": "energia",
+          "t0": 46.039,
+          "t1": 46.439
+        },
+        {
+          "w": "dependeriam",
+          "t0": 46.439,
+          "t1": 47.079
+        },
+        {
+          "w": "da",
+          "t0": 47.079,
+          "t1": 47.199
+        },
+        {
+          "w": "atividade",
+          "t0": 47.199,
+          "t1": 47.639
+        },
+        {
+          "w": "solar.",
+          "t0": 47.639,
+          "t1": 47.939
+        }
+      ]
+    },
+    {
+      "id": "s08_1",
+      "scene": 8,
+      "t0": 48.9058,
+      "speech_end": 53.9601,
+      "text": "O campo voltaria. Por escalas longas, ele ajuda a manter a Terra habitável.",
+      "duration": 5.05425,
+      "wav": "audio/voice/s08_1.wav",
+      "words": [
+        {
+          "w": "O",
+          "t0": 48.906,
+          "t1": 49.006
+        },
+        {
+          "w": "campo",
+          "t0": 49.006,
+          "t1": 49.286
+        },
+        {
+          "w": "voltaria.",
+          "t0": 49.286,
+          "t1": 49.886
+        },
+        {
+          "w": "Por",
+          "t0": 50.626,
+          "t1": 50.906
+        },
+        {
+          "w": "escalas",
+          "t0": 50.906,
+          "t1": 51.406
+        },
+        {
+          "w": "longas,",
+          "t0": 51.406,
+          "t1": 51.886
+        },
+        {
+          "w": "ele",
+          "t0": 52.106,
+          "t1": 52.246
+        },
+        {
+          "w": "ajuda",
+          "t0": 52.246,
+          "t1": 52.546
+        },
+        {
+          "w": "a",
+          "t0": 52.546,
+          "t1": 52.666
+        },
+        {
+          "w": "manter",
+          "t0": 52.666,
+          "t1": 52.926
+        },
+        {
+          "w": "a",
+          "t0": 52.926,
+          "t1": 53.106
+        },
+        {
+          "w": "terra",
+          "t0": 53.106,
+          "t1": 53.266
+        },
+        {
+          "w": "habitável.",
+          "t0": 53.266,
+          "t1": 53.826
+        }
+      ]
+    },
+    {
+      "id": "s08_2",
+      "scene": 8,
+      "t0": 54.1201,
+      "speech_end": 57.5925,
+      "text": "E você, imaginava que a Terra possuía um escudo invisível?",
+      "duration": 3.472375,
+      "wav": "audio/voice/s08_2.wav",
+      "words": [
+        {
+          "w": "E",
+          "t0": 54.12,
+          "t1": 54.22
+        },
+        {
+          "w": "você,",
+          "t0": 54.22,
+          "t1": 54.52
+        },
+        {
+          "w": "imaginava",
+          "t0": 54.78,
+          "t1": 55.52
+        },
+        {
+          "w": "que",
+          "t0": 55.52,
+          "t1": 55.68
+        },
+        {
+          "w": "a",
+          "t0": 55.68,
+          "t1": 55.78
+        },
+        {
+          "w": "Terra",
+          "t0": 55.78,
+          "t1": 55.94
+        },
+        {
+          "w": "possuía",
+          "t0": 55.94,
+          "t1": 56.46
+        },
+        {
+          "w": "um",
+          "t0": 56.46,
+          "t1": 56.54
+        },
+        {
+          "w": "escudo",
+          "t0": 56.54,
+          "t1": 56.92
+        },
+        {
+          "w": "invisível?",
+          "t0": 56.92,
+          "t1": 57.44
+        }
+      ]
+    },
+    {
+      "id": "s08_3",
+      "scene": 8,
+      "t0": 57.7525,
+      "speech_end": 61.1,
+      "text": "Inscreva-se no E SE...? e descubra mais cenários incríveis!",
+      "duration": 3.347542,
+      "wav": "audio/voice/s08_3.wav",
+      "words": [
+        {
+          "w": "Inscreva",
+          "t0": 57.752,
+          "t1": 58.272
+        },
+        {
+          "w": "-se",
+          "t0": 58.272,
+          "t1": 58.392
+        },
+        {
+          "w": "no",
+          "t0": 58.392,
+          "t1": 58.532
+        },
+        {
+          "w": "IC",
+          "t0": 58.532,
+          "t1": 58.692
+        },
+        {
+          "w": "e",
+          "t0": 58.692,
+          "t1": 59.072
+        },
+        {
+          "w": "descubra",
+          "t0": 59.072,
+          "t1": 59.632
+        },
+        {
+          "w": "mais",
+          "t0": 59.632,
+          "t1": 59.852
+        },
+        {
+          "w": "cenários",
+          "t0": 59.852,
+          "t1": 60.272
+        },
+        {
+          "w": "incríveis.",
+          "t0": 60.272,
+          "t1": 60.872
+        }
+      ]
+    }
+  ],
+  "outro": {
+    "enabled": true,
+    "duration": 3.0,
+    "t0": 61,
+    "narrative_end": 61,
+    "question": "E você, imaginava que a Terra possuía um escudo invisível?"
+  }
+}

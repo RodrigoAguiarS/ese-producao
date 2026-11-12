@@ -1,0 +1,201 @@
+{
+  "silences": [
+    {
+      "t": [
+        68.8,
+        69.6
+      ],
+      "peak": {
+        "narracao": 0.0,
+        "musica": 0.0,
+        "efeitos": 0.0,
+        "ambiencia": 0.0,
+        "mix": 0.0
+      }
+    },
+    {
+      "t": [
+        99.89,
+        102.13999999999999
+      ],
+      "peak": {
+        "narracao": 0.0,
+        "musica": 0.0,
+        "efeitos": 0.0,
+        "ambiencia": 0.0,
+        "mix": 0.0
+      }
+    }
+  ],
+  "cues": [
+    {
+      "id": "l01",
+      "musica": -21.7,
+      "efeitos": -21.4,
+      "ambiencia": -30.5
+    },
+    {
+      "id": "nara1",
+      "musica": -22.7,
+      "efeitos": -25.2,
+      "ambiencia": -28.7
+    },
+    {
+      "id": "iros1",
+      "musica": -24.3,
+      "efeitos": -18.3,
+      "ambiencia": -21.0
+    },
+    {
+      "id": "l02",
+      "musica": -22.8,
+      "efeitos": -17.8,
+      "ambiencia": -31.1
+    },
+    {
+      "id": "iros2",
+      "musica": -21.8,
+      "efeitos": -21.2,
+      "ambiencia": -31.5
+    },
+    {
+      "id": "kael1",
+      "musica": -20.9,
+      "efeitos": -27.7,
+      "ambiencia": -25.9
+    },
+    {
+      "id": "kael2",
+      "musica": -22.0,
+      "efeitos": -19.4,
+      "ambiencia": -27.9
+    },
+    {
+      "id": "nara2",
+      "musica": -19.2,
+      "efeitos": -24.5,
+      "ambiencia": -21.4
+    },
+    {
+      "id": "thessa1",
+      "musica": -20.1,
+      "efeitos": -27.5,
+      "ambiencia": -33.3
+    },
+    {
+      "id": "l03",
+      "musica": -19.9,
+      "efeitos": -31.2,
+      "ambiencia": -21.0
+    },
+    {
+      "id": "kael3",
+      "musica": -22.9,
+      "efeitos": -24.5,
+      "ambiencia": -21.0
+    },
+    {
+      "id": "thessa2",
+      "musica": -18.8,
+      "efeitos": -21.1,
+      "ambiencia": -21.0
+    },
+    {
+      "id": "nara3",
+      "musica": -25.0,
+      "efeitos": -21.6,
+      "ambiencia": -21.0
+    },
+    {
+      "id": "iros3",
+      "musica": -23.7,
+      "efeitos": -16.0,
+      "ambiencia": -29.0
+    },
+    {
+      "id": "thessa3",
+      "musica": -20.5,
+      "efeitos": -14.9,
+      "ambiencia": -29.7
+    },
+    {
+      "id": "kael4",
+      "musica": -20.5,
+      "efeitos": -16.0,
+      "ambiencia": -26.5
+    },
+    {
+      "id": "l04",
+      "musica": -20.5,
+      "efeitos": -14.3,
+      "ambiencia": -28.9
+    },
+    {
+      "id": "l05",
+      "musica": -21.1,
+      "efeitos": -16.0,
+      "ambiencia": -26.1
+    },
+    {
+      "id": "l06",
+      "musica": -21.7,
+      "efeitos": -16.6,
+      "ambiencia": -23.2
+    },
+    {
+      "id": "iros4",
+      "musica": -23.0,
+      "efeitos": -22.6,
+      "ambiencia": -21.1
+    },
+    {
+      "id": "nara4",
+      "musica": -20.5,
+      "efeitos": -22.4,
+      "ambiencia": -28.0
+    },
+    {
+      "id": "kael5",
+      "musica": -19.0,
+      "efeitos": -16.0,
+      "ambiencia": -32.8
+    },
+    {
+      "id": "kael6",
+      "musica": -22.5,
+      "efeitos": -26.9,
+      "ambiencia": -32.6
+    },
+    {
+      "id": "l07",
+      "musica": -27.7,
+      "efeitos": -14.1,
+      "ambiencia": -33.1
+    },
+    {
+      "id": "iros5",
+      "musica": -27.0,
+      "efeitos": -16.0,
+      "ambiencia": -24.9
+    },
+    {
+      "id": "thessa4",
+      "musica": -27.4,
+      "efeitos": -25.9,
+      "ambiencia": -26.8
+    },
+    {
+      "id": "kael7",
+      "musica": -24.4,
+      "efeitos": -24.6,
+      "ambiencia": -27.3
+    },
+    {
+      "id": "l08",
+      "musica": -20.5,
+      "efeitos": -31.8,
+      "ambiencia": -23.3
+    }
+  ],
+  "band_300_600_after_question": -71.0538957058168
+}

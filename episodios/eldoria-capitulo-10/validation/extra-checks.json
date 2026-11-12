@@ -1,0 +1,125 @@
+{
+  "mp4_sha256": "1c0735e4bacadbe6349f15f70a7dbbd38478d281bf287bfa28284dc30f20d1b6",
+  "checks": [
+    {
+      "name": "formato 1080×1920, 30 fps, H.264",
+      "ok": true,
+      "evidence": "1080x1920 30/1 h264"
+    },
+    {
+      "name": "duração 120 s (±0,1)",
+      "ok": true,
+      "evidence": "120.000"
+    },
+    {
+      "name": "doze cenas contíguas cortadas no meio compasso (1 s a 120 bpm)",
+      "ok": true,
+      "evidence": "[0.0, 8.0, 17.0, 29.0, 35.0, 46.0, 55.0, 63.0, 79.0, 88.0, 100.0, 108.0]"
+    },
+    {
+      "name": "vinheta dentro da duração (t0 = 117 s, sem avisos)",
+      "ok": true,
+      "evidence": "117.0"
+    },
+    {
+      "name": "stem narracao: 48 kHz, 120 s, finito, sem clipping",
+      "ok": true,
+      "evidence": "pico 0.522"
+    },
+    {
+      "name": "stem musica: 48 kHz, 120 s, finito, sem clipping",
+      "ok": true,
+      "evidence": "pico 0.175"
+    },
+    {
+      "name": "stem efeitos: 48 kHz, 120 s, finito, sem clipping",
+      "ok": true,
+      "evidence": "pico 0.505"
+    },
+    {
+      "name": "stem ambiencia: 48 kHz, 120 s, finito, sem clipping",
+      "ok": true,
+      "evidence": "pico 0.139"
+    },
+    {
+      "name": "stem mix: 48 kHz, 120 s, finito, sem clipping",
+      "ok": true,
+      "evidence": "pico 0.607"
+    },
+    {
+      "name": "legendas sem sobreposição e ≥ 1,8 s",
+      "ok": true,
+      "evidence": "28"
+    },
+    {
+      "name": "silêncio real 31.9–32.4 s (mix < −50 dBFS RMS)",
+      "ok": true,
+      "evidence": "-240.0 dBFS"
+    },
+    {
+      "name": "silêncio real 90.6–91.3 s (mix < −50 dBFS RMS)",
+      "ok": true,
+      "evidence": "-240.0 dBFS"
+    },
+    {
+      "name": "técnicas do estilo presentes no código",
+      "ok": true,
+      "evidence": "{'duas tabelas por pixel (a luz da janela dividida) com a interface na tabela normal': True, 'segurar o quadro enquanto a paleta muda: o salão desce à tabela de eclipse por degraus': True, 'interface como narração: o menu REACENDER · LIBERTAR volta e é cancelado (bip de erro)': True, 'janela de ITENS com miniaturas por mosaico': True, 'janela de inimigo ARAUTO RUBRO → REFLEXO DE AURIN': True, 'match cut da cor protegida: a brasa desliza pela lâmina; o anel aceso': True, 'mensagens REPELIDOS/FENDAS COBERTAS/SOMBRA PRESA/CAMINHO ABERTO e tremor 3–2–1 px': True, 'inclinações (cenas 4 e 7 ↑, 11 ↓), visão de cima (6) e de costas no limiar (12)': True, 'retrato grande de 64 px numa janela (cena 2)': True, 'caixa digitada com ▼; Aurin só em texto, retrato na paleta cheia, moldura de pedra': True, 'o reflexo: o Arauto repete o gesto de Aurin com atraso e se parte': True}"
+    },
+    {
+      "name": "cenários não usam os índices do ouro (world.js sem C.gold)",
+      "ok": true,
+      "evidence": "world.js"
+    },
+    {
+      "name": "motor e personagens da série idênticos aos Capítulos 1–9 (hash)",
+      "ok": true,
+      "evidence": "{'px.js': '809d8a93bf98', 'font.js': 'dca3efcdc098', 'ui.js': '51e636207d8f', 'chars.js': 'b17051a4453f', 'sheet.js': '6e44fe443d15', 'grupo.js': '27c68859b124', 'sheet2.js': 'eb9484785323', 'ceu.js': '90b49c370cf7', 'sheet3.js': 'f1c07d0e1ef7', 'muralha.js': 'f12aeec53d38', 'sheet4.js': '6284d99e7442', 'avesso.js': 'cd3134e3f6d2', 'sheet5.js': '49dda010694e', 'coroa.js': 'e94c64f64cb0', 'sheet6.js': '83628e2c68b3', 'aurin.js': '6b8752a8e51b', 'sheet7.js': '7d24ce5ae9b5', 'registros.js': '8d97f4f53d26', 'sheet8.js': '2ca2e5724fdf', 'santuario.js': 'b31dacfd6070', 'sheet9.js': 'a65c8c305ae5'}"
+    },
+    {
+      "name": "cor protegida medida no framebuffer: depois que a brasa sai de Ignira, o amanhecer não tem ouro (close 109 s e pergunta 115 s)",
+      "ok": true,
+      "evidence": "{'t': [109.0, 115.0], 'contagem': [0, 0]}"
+    },
+    {
+      "name": "todas as falas (narrador, personagens e as de texto de Aurin) no ROTEIRO-EDITAVEL.md com ORIGINAL, NOVO e PRONÚNCIA, tempos reais",
+      "ok": true,
+      "evidence": "28 falas faladas (22 de personagens) + 2 de texto"
+    },
+    {
+      "name": "Ignira fala duas vezes, curto; nenhum personagem diz o nome do Arauto; Kael não diz brasa",
+      "ok": true,
+      "evidence": "['Aurin estava sozinha.', 'Estou pronta, Kael.']"
+    },
+    {
+      "name": "tiras críticas geradas",
+      "ok": true,
+      "evidence": "['amanhecer.jpg', 'anel-acende.jpg', 'brasa-desliza.jpg', 'cipos-cobrem.jpg', 'estrelas-runa.jpg', 'final-vinheta.jpg', 'fronteira-arauto.jpg', 'gesto-reflexo.jpg', 'inundacao-recolhe.jpg', 'itens-mosaico.jpg', 'menu-recusado.jpg', 'nome-troca.jpg', 'pan-consequencias.jpg', 'prata-repele.jpg', 'retrato-dilema.jpg', 'silencio-aurin.jpg', 'silencio-brasa.jpg', 'subida-kael.jpg', 'traco-do-anel.jpg', 'vidro-se-parte.jpg']"
+    },
+    {
+      "name": "provas atuais (hash das fontes igual ao índice)",
+      "ok": true,
+      "evidence": "proof-index.json × fontes atuais"
+    },
+    {
+      "name": "determinismo: o mesmo instante gera o mesmo quadro",
+      "ok": true,
+      "evidence": "85a049838624 / 85a049838624"
+    },
+    {
+      "name": "nenhum quadro com luma média < 16 (cenas escuras acima do preto)",
+      "ok": true,
+      "evidence": "mínimo 25.4, 3600 quadros"
+    },
+    {
+      "name": "poster extraído do MP4 final (plano-assinatura: o gesto de Aurin e o reflexo)",
+      "ok": true,
+      "evidence": "461923"
+    },
+    {
+      "name": "sem thumbnail gerado (pedido do usuário)",
+      "ok": true,
+      "evidence": "thumbnail.png ausente ou adicionado pelo usuário"
+    }
+  ]
+}

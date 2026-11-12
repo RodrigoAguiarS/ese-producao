@@ -1,0 +1,102 @@
+{
+  "bpm": 120,
+  "key": "dó♯ dórico (dominante Sol♯)",
+  "form": "música em espelho: motivo → inversão (Avesso) → retrógrado (volta) → motivo",
+  "motif": "C#-E-F#-G# · B-G# (série, transposto); inversão C#-B♭..: 73,70,68,66,63,66; retrógrado 80,83,80,78,76,73",
+  "silences": [
+    [
+      42.2,
+      42.9
+    ],
+    [
+      92.0,
+      92.8
+    ]
+  ],
+  "muffled": [
+    44.0,
+    91.9
+  ],
+  "sections": [
+    [
+      0,
+      10,
+      "baixo; motivo em pulso 25 % (Kael) no compasso 3; staccato de Nara; arpejo de Iros espaçado"
+    ],
+    [
+      10,
+      20,
+      "motivo aberto em pulso 50 % com eco; pedal sob o título; tom suspenso na fenda"
+    ],
+    [
+      20,
+      29,
+      "motivo e inversão em cânone; uníssono na palavra COINCIDEM"
+    ],
+    [
+      29,
+      37,
+      "baixo cresce; nota longa de Ignira; motivo suspenso na dominante"
+    ],
+    [
+      37,
+      42.2,
+      "subida"
+    ],
+    [
+      42.2,
+      42.9,
+      "silêncio total (troca de paleta)"
+    ],
+    [
+      44.1,
+      55,
+      "motivo em inversão, abafado; sem baixo"
+    ],
+    [
+      55,
+      65,
+      "pulso lento; trompa de Thessa"
+    ],
+    [
+      65,
+      77,
+      "batalha em inversão; voz de Ignira na cúpula"
+    ],
+    [
+      77,
+      78.6,
+      "corte seco: baixo"
+    ],
+    [
+      78,
+      86,
+      "inversão acelerando; marcha"
+    ],
+    [
+      86,
+      92,
+      "corrida; retrógrado"
+    ],
+    [
+      92,
+      92.8,
+      "silêncio total (a fenda estala)"
+    ],
+    [
+      92.8,
+      97,
+      "baixo; caixa de música"
+    ],
+    [
+      97.2,
+      101.8,
+      "motivo para frente; termina em Sol♯ (dominante)"
+    ],
+    [
+      100.2,
+      110,
+      "pad grave passa-baixa 260 Hz"
+    ]
+  ]
+}

@@ -1,0 +1,501 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "name": "determinismo em ordem inversa, incluindo vinheta",
+      "ok": true
+    },
+    {
+      "name": "cada pixel narrativo ocupa bloco inteiro 6x6",
+      "ok": true
+    },
+    {
+      "name": "paleta visível <=32 cores narrativas",
+      "ok": true
+    },
+    {
+      "name": "textos nas zonas seguras de Shorts",
+      "ok": true
+    }
+  ],
+  "outro_layout": {
+    "logo": {
+      "x0": 170,
+      "y0": 282,
+      "x1": 910,
+      "y1": 1022
+    },
+    "button": {
+      "x0": 190,
+      "y0": 1172,
+      "x1": 790,
+      "y1": 1308
+    },
+    "bell": {
+      "x0": 794,
+      "y0": 1166,
+      "x1": 942,
+      "y1": 1314
+    }
+  },
+  "samples": [
+    {
+      "t": 0,
+      "integer_scale": true,
+      "color_count": 21,
+      "profile": {
+        "version": "v3-shorts",
+        "art": "v2",
+        "native": [
+          180,
+          320
+        ],
+        "scale": 6,
+        "fps": 24,
+        "palette": 35,
+        "protected": [
+          33,
+          34
+        ]
+      },
+      "texts": []
+    },
+    {
+      "t": 6.3549999999999995,
+      "integer_scale": true,
+      "color_count": 22,
+      "profile": {
+        "version": "v3-shorts",
+        "art": "v2",
+        "native": [
+          180,
+          320
+        ],
+        "scale": 6,
+        "fps": 24,
+        "palette": 35,
+        "protected": [
+          33,
+          34
+        ]
+      },
+      "texts": [
+        {
+          "id": "world-title",
+          "text": "VARDÉLIA",
+          "x0": 252,
+          "y0": 300,
+          "x1": 810,
+          "y1": 438
+        },
+        {
+          "id": "world-sub",
+          "text": "O PULSO DA MONTANHA",
+          "x0": 96,
+          "y0": 450,
+          "x1": 948,
+          "y1": 528
+        },
+        {
+          "id": "disclaimer",
+          "text": "HIPÓTESE NÃO OFICIAL",
+          "x0": 96,
+          "y0": 690,
+          "x1": 948,
+          "y1": 768
+        },
+        {
+          "id": "s1-disclaimer",
+          "text": "Uma fantasia de 16 bits, hipotética e não oficial.",
+          "x0": 312,
+          "y0": 1086,
+          "x1": 936,
+          "y1": 1422
+        }
+      ]
+    },
+    {
+      "t": 14.125,
+      "integer_scale": true,
+      "color_count": 24,
+      "profile": {
+        "version": "v3-shorts",
+        "art": "v2",
+        "native": [
+          180,
+          320
+        ],
+        "scale": 6,
+        "fps": 24,
+        "palette": 35,
+        "protected": [
+          33,
+          34
+        ]
+      },
+      "texts": [
+        {
+          "id": "class-title",
+          "text": "ESCOLHA SUA CLASSE",
+          "x0": 96,
+          "y0": 270,
+          "x1": 948,
+          "y1": 348
+        },
+        {
+          "id": "class-0",
+          "text": "GUERREIRO",
+          "x0": 564,
+          "y0": 480,
+          "x1": 882,
+          "y1": 558
+        },
+        {
+          "id": "class-desc-0",
+          "text": "Espada/escudo",
+          "x0": 534,
+          "y0": 546,
+          "x1": 924,
+          "y1": 624
+        },
+        {
+          "id": "class-1",
+          "text": "CAÇADOR",
+          "x0": 564,
+          "y0": 648,
+          "x1": 822,
+          "y1": 726
+        },
+        {
+          "id": "class-desc-1",
+          "text": "Arco + animal",
+          "x0": 534,
+          "y0": 714,
+          "x1": 870,
+          "y1": 792
+        },
+        {
+          "id": "class-2",
+          "text": "XAMÃ",
+          "x0": 564,
+          "y0": 816,
+          "x1": 714,
+          "y1": 894
+        },
+        {
+          "id": "class-desc-2",
+          "text": "Raio + cura",
+          "x0": 534,
+          "y0": 882,
+          "x1": 816,
+          "y1": 960
+        },
+        {
+          "id": "s2-choice",
+          "text": "Nilo será um guerreiro.",
+          "x0": 312,
+          "y0": 1086,
+          "x1": 936,
+          "y1": 1422
+        }
+      ]
+    },
+    {
+      "t": 20.22,
+      "integer_scale": true,
+      "color_count": 22,
+      "profile": {
+        "version": "v3-shorts",
+        "art": "v2",
+        "native": [
+          180,
+          320
+        ],
+        "scale": 6,
+        "fps": 24,
+        "palette": 35,
+        "protected": [
+          33,
+          34
+        ]
+      },
+      "texts": [
+        {
+          "id": "village-name",
+          "text": "VILA DAS ECLUSAS",
+          "x0": 96,
+          "y0": 270,
+          "x1": 948,
+          "y1": 348
+        },
+        {
+          "id": "quest-title",
+          "text": "PRIMEIRA MISSÃO",
+          "x0": 108,
+          "y0": 492,
+          "x1": 600,
+          "y1": 570
+        },
+        {
+          "id": "quest-a",
+          "text": "Recupere a chave",
+          "x0": 108,
+          "y0": 570,
+          "x1": 564,
+          "y1": 648
+        },
+        {
+          "id": "quest-b",
+          "text": "no bosque a leste.",
+          "x0": 108,
+          "y0": 636,
+          "x1": 570,
+          "y1": 714
+        },
+        {
+          "id": "s3-quest",
+          "text": "Na Vila das Eclusas, sua primeira missão leva ao bosque.",
+          "x0": 312,
+          "y0": 1086,
+          "x1": 936,
+          "y1": 1422
+        }
+      ]
+    },
+    {
+      "t": 26.22,
+      "integer_scale": true,
+      "color_count": 22,
+      "profile": {
+        "version": "v3-shorts",
+        "art": "v2",
+        "native": [
+          180,
+          320
+        ],
+        "scale": 6,
+        "fps": 24,
+        "palette": 35,
+        "protected": [
+          33,
+          34
+        ]
+      },
+      "texts": [
+        {
+          "id": "enemy-name",
+          "text": "TALUDIM",
+          "x0": 558,
+          "y0": 474,
+          "x1": 804,
+          "y1": 552
+        },
+        {
+          "id": "forest-name",
+          "text": "BOSQUE DAS NERVURAS",
+          "x0": 96,
+          "y0": 270,
+          "x1": 948,
+          "y1": 348
+        },
+        {
+          "id": "s4-battle",
+          "text": "Criaturas atacam. Nilo aprende a defender e contra-atacar.",
+          "x0": 312,
+          "y0": 1086,
+          "x1": 936,
+          "y1": 1422
+        }
+      ]
+    },
+    {
+      "t": 32.84,
+      "integer_scale": true,
+      "color_count": 22,
+      "profile": {
+        "version": "v3-shorts",
+        "art": "v2",
+        "native": [
+          180,
+          320
+        ],
+        "scale": 6,
+        "fps": 24,
+        "palette": 35,
+        "protected": [
+          33,
+          34
+        ]
+      },
+      "texts": [
+        {
+          "id": "reward",
+          "text": "NÍVEL 2 / DEF +2",
+          "x0": 96,
+          "y0": 270,
+          "x1": 948,
+          "y1": 348
+        },
+        {
+          "id": "inventory-title",
+          "text": "INVENTÁRIO",
+          "x0": 534,
+          "y0": 492,
+          "x1": 876,
+          "y1": 570
+        },
+        {
+          "id": "rare-name",
+          "text": "Braçadeira de Âmbar",
+          "x0": 534,
+          "y0": 888,
+          "x1": 948,
+          "y1": 1044
+        },
+        {
+          "id": "s5-loot",
+          "text": "Nilo ganha experiência, sobe de nível e equipa uma braçadeira rara.",
+          "x0": 312,
+          "y0": 1086,
+          "x1": 936,
+          "y1": 1422
+        }
+      ]
+    },
+    {
+      "t": 39.22,
+      "integer_scale": true,
+      "color_count": 22,
+      "profile": {
+        "version": "v3-shorts",
+        "art": "v2",
+        "native": [
+          180,
+          320
+        ],
+        "scale": 6,
+        "fps": 24,
+        "palette": 35,
+        "protected": [
+          33,
+          34
+        ]
+      },
+      "texts": [
+        {
+          "id": "s6-pulse",
+          "text": "Então, o chão treme. A montanha acende em vermelho.",
+          "x0": 312,
+          "y0": 1086,
+          "x1": 936,
+          "y1": 1422
+        }
+      ]
+    },
+    {
+      "t": 47.855,
+      "integer_scale": true,
+      "color_count": 27,
+      "profile": {
+        "version": "v3-shorts",
+        "art": "v2",
+        "native": [
+          180,
+          320
+        ],
+        "scale": 6,
+        "fps": 24,
+        "palette": 35,
+        "protected": [
+          33,
+          34
+        ]
+      },
+      "texts": [
+        {
+          "id": "salvia-name",
+          "text": "SÁLVIA, A GUARDIÃ",
+          "x0": 96,
+          "y0": 270,
+          "x1": 948,
+          "y1": 348
+        },
+        {
+          "id": "group-title",
+          "text": "GRUPO",
+          "x0": 630,
+          "y0": 504,
+          "x1": 816,
+          "y1": 582
+        },
+        {
+          "id": "s7-party",
+          "text": "Para salvar o reino, reúna aventureiros e entre na masmorra esquecida.",
+          "x0": 312,
+          "y0": 1086,
+          "x1": 936,
+          "y1": 1422
+        }
+      ]
+    },
+    {
+      "t": 59.81,
+      "integer_scale": true,
+      "color_count": 21,
+      "profile": {
+        "version": "v3-shorts",
+        "art": "v2",
+        "native": [
+          180,
+          320
+        ],
+        "scale": 6,
+        "fps": 24,
+        "palette": 35,
+        "protected": [
+          33,
+          34
+        ]
+      },
+      "texts": [
+        {
+          "id": "gate-name",
+          "text": "TERCEIRO PULSO",
+          "x0": 96,
+          "y0": 270,
+          "x1": 948,
+          "y1": 348
+        },
+        {
+          "id": "s8-question",
+          "text": "Você vem descobrir na Parte 2?",
+          "x0": 312,
+          "y0": 1086,
+          "x1": 936,
+          "y1": 1422
+        }
+      ]
+    },
+    {
+      "t": 67.7,
+      "integer_scale": true,
+      "color_count": 19,
+      "profile": {
+        "version": "v3-shorts",
+        "art": "v2",
+        "native": [
+          180,
+          320
+        ],
+        "scale": 6,
+        "fps": 24,
+        "palette": 35,
+        "protected": [
+          33,
+          34
+        ]
+      },
+      "texts": []
+    }
+  ]
+}

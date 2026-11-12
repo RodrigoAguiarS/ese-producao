@@ -1,0 +1,83 @@
+{
+  "method": "RMS nas janelas t0..speech_end de cada fala, relativo à voz",
+  "voice_rms_dbfs": -17.393324630099876,
+  "stems_during_speech_db": {
+    "music": -20.5,
+    "effects": -15.5,
+    "ambience": -22.5
+  },
+  "silences": [
+    {
+      "t0": 36.4,
+      "t1": 37.2,
+      "music_peak": 0.0,
+      "fx_peak": 0.0,
+      "ambience_peak": 0.0,
+      "voice_peak": 0.0,
+      "mix_peak": 0.0
+    }
+  ],
+  "first_sound_after_silence": [
+    {
+      "t": 37.2,
+      "what": "bit-drop do primeiro degrau do colapso e a banda reduzida (baixo e pulsos)"
+    }
+  ],
+  "collapse": {
+    "bitdrops": [
+      37.2,
+      37.5,
+      37.8,
+      38.1
+    ],
+    "flood": [
+      38.4,
+      39.6
+    ],
+    "resolution_E7": 57.6,
+    "am_final": 60.0
+  },
+  "organic_sound": {
+    "what": "assopro de Beto no cartucho (ruído filtrado, sem crush)",
+    "t": [
+      51.82
+    ]
+  },
+  "radio_voice": {
+    "cue": "s04m",
+    "t0": 22.05,
+    "speech_end": 24.49,
+    "processing": "banda 350–3400 Hz, taxa reduzida, chiado e eco curto"
+  },
+  "score_events": 193,
+  "foley_events": 57,
+  "voice_peak": 0.7024374014998352,
+  "mix_peak": 0.7376685640885773,
+  "music_peak": 0.07911541539269522,
+  "effects_peak": 0.36391558670515584,
+  "outro_events": [
+    {
+      "t": 61.35,
+      "type": "ese-signature"
+    },
+    {
+      "t": 62,
+      "type": "ese-lock"
+    },
+    {
+      "t": 62.62,
+      "type": "ese-pop"
+    },
+    {
+      "t": 63.48,
+      "type": "ese-glint"
+    }
+  ],
+  "audio_sha256": {
+    "narracao": "9437a6594a9c4c4de8ed58276ff8dc26bf07bace8e496b98fff174601171be8e",
+    "musica": "25220655bba52751db03e89d3a77974d7718f686aeb397c3a2d658168274660c",
+    "efeitos": "9e2fdd4cb9c9058686ea048ad852cc8aba961d0b118a85bdccbcd91f1c850927",
+    "ambiencia": "c5bb7ca650eff57010caf22d8a3940e8d264a8b0462cb568cf455e253a0541ee",
+    "mix": "486f0f2dc2e9441b7767bcfef46f08842d439bb532a709a990a9a94472a41992"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "thumbnail_sha256": "d8713ffc440140fd44cdf3edce246fdf2d34d84e9b07589d0d91ab9ca815e03f",
+  "checks": [
+    {
+      "name": "resolução e proporção iguais às do vídeo e a params",
+      "ok": true,
+      "evidence": "thumbnail 1080x1920; MP4 1080x1920; params 1080x1920"
+    },
+    {
+      "name": "formato JPEG",
+      "ok": true,
+      "evidence": "format=JPEG; quality=95 (tools/thumbnail.mjs)"
+    },
+    {
+      "name": "logo com 15% da largura, proporção preservada",
+      "ok": true,
+      "evidence": "162x162 px (15% de 1080 = 162.0); PNG original 1254x1254"
+    },
+    {
+      "name": "posição do logo: x = W − tamanho − 12% W; y = 64% H",
+      "ok": true,
+      "evidence": "x=788 y=1229; área visível [797, 1239, 939, 1381]; margem direita 141 px (mín. 5% = 54)"
+    },
+    {
+      "name": "logo inteiro na faixa y=250–1440",
+      "ok": true,
+      "evidence": "y 1239–1381"
+    },
+    {
+      "name": "logo inteiro no recorte central 2:3",
+      "ok": true,
+      "evidence": "recorte x=0 y=150 1080x1620; logo [797, 1239, 939, 1381]; prévia 270 px em validation/thumb-crop-2x3.jpg"
+    },
+    {
+      "name": "logo inteiro no recorte central 3:4",
+      "ok": true,
+      "evidence": "recorte x=0 y=240 1080x1440; logo [797, 1239, 939, 1381]; prévia 270 px em validation/thumb-crop-3x4.jpg"
+    },
+    {
+      "name": "logo inteiro no recorte central 1:1",
+      "ok": true,
+      "evidence": "recorte x=0 y=420 1080x1080; logo [797, 1239, 939, 1381]; prévia 270 px em validation/thumb-crop-1x1.jpg"
+    },
+    {
+      "name": "texto = \"E SE\" + título de episode.json (sem reescrever)",
+      "ok": true,
+      "evidence": "título \"E se um asteroide estivesse vindo em direção à Terra — daria para desviá-lo a tempo?\"; renderizado: E SE | um asteroide | estivesse vindo em | direção à Terra — | daria para desviá-lo | a tempo?"
+    },
+    {
+      "name": "assunto dentro de y=250–1440",
+      "ok": true,
+      "evidence": "recorte do quadro x 134–700, y 1012–1428"
+    },
+    {
+      "name": "logo não cobre o assunto principal (fica à direita do recorte)",
+      "ok": true,
+      "evidence": "logo x 797–939; recorte termina em x=700"
+    },
+    {
+      "name": "contraste do texto reduzido a 270 px (max(p99 − p50, p50 − p1) da luma ≥ 80; giz claro sobre ardósia)",
+      "ok": true,
+      "evidence": "contraste = 184"
+    },
+    {
+      "name": "sem quadro vazio/preto",
+      "ok": true,
+      "evidence": "luminância média 42.4, desvio 41.1, máx 251"
+    },
+    {
+      "name": "coerência com o episódio",
+      "ok": true,
+      "evidence": "cena 4 (a apagada e o DESVIAR): a rocha, o empurrão laranja, a rota de colisão tracejada e a rota desviada passando acima da Terra; estilo chalkboard (ardósia verde, giz branco, empurrão em giz laranja, fonte EMS Tech do filme); sem imagem externa; conferido por inspeção visual a 1080 e 270 px"
+    }
+  ]
+}

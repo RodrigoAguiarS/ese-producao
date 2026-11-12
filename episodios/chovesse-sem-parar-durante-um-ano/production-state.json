@@ -1,0 +1,384 @@
+{
+  "schema_version": 1,
+  "steps": {
+    "direction": {
+      "status": "passed",
+      "fingerprint": "a4cdb6f12e7a0555ee24e2e830a9c9a7e4b2af40c5ca943a89f91a595af2f9a8",
+      "outputs": {
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\TREATMENT.md": "02a7249bc538d7b82f35a67b2ff3f91506bbcc9ba589bf2c5a8925c9070ff0ac",
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\FACTS.md": "40203dbad50718d5e2bf3b51c36f10a38e0c49ed2fea63a1fd987a93debb5471"
+      },
+      "note": "Revisado: grafia alternativa ASR de S8A diagnosticada em FACTS.md; roteiro e ciência inalterados.",
+      "approved_at": "2026-11-09T06:51:29.284892+00:00"
+    },
+    "preflight": {
+      "status": "passed",
+      "fingerprint": "961a6233488bdc8d7309d19ec2c8ad5066760e48a4d2b0cc3446fa008ff3103d",
+      "started_at": "2026-11-09T06:51:29.494468+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/tecnico.py",
+        "preflight",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\validation\\preflight.json": "14745ed9a62e72f5441b95d9db25d10026387eff622a8bfe9e614d179f767888"
+      },
+      "log": "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\logs\\preflight-b0bdb0894b.log",
+      "elapsed_seconds": 0.343,
+      "finished_at": "2026-11-09T06:51:29.879104+00:00"
+    },
+    "voice": {
+      "status": "passed",
+      "fingerprint": "58a6f3eaca5b97b038276404b3bf1b723ab602e69731cc6b47325faba07ffded",
+      "started_at": "2026-11-09T06:51:30.019532+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/voz.py",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\audio\\voice\\S1.wav": "c2f3d4c6d5bc678dbc47e8625587d14315556aa0c49d239d5189150eafee9526",
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\audio\\voice\\S2.wav": "8368dc4ac7be559b373f1d910f249188476082cfcd4c9c54ee7c1cff14a9c90b",
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\audio\\voice\\S3.wav": "384510671714b8ad7ec917d1aacf8e8377254f984ad8da3e864100e7d98486f5",
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\audio\\voice\\S4.wav": "756cd214ac62b71adbc906f7c08974326a2d4948a3477486767e939ce7f14259",
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\audio\\voice\\S5.wav": "127c731bd917542654d6e1dc8307989321af890626195d77110becc495452d0b",
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\audio\\voice\\S6.wav": "e7f9df46dbed21602cc87ea4a25445e4512a8e1ac2fd334d5b5670a6572a75e9",
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\audio\\voice\\S7.wav": "5a2bb00f41d57e441cdaa36bb24f95bd8e8f22747b6c653df8a5f3331a5b94a7",
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\audio\\voice\\S8A.wav": "42821be554d6e614a55cc28894b64738b89f7789dc93ab836c086dd848fb1411",
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\audio\\voice\\S8B.wav": "7565ac7abbfd2c2fc142e78daef31778a8481db08ca96eba11d683988371dbc1",
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\audio\\voice\\dur.json": "cd7cfd1622815b1bb2db96fd22a2d4767ff07bde966fc43ca0e7c62738976a54"
+      },
+      "log": "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\logs\\voice-cb5443aa78.log",
+      "elapsed_seconds": 0.25,
+      "finished_at": "2026-11-09T06:51:30.316799+00:00"
+    },
+    "voice-check": {
+      "status": "passed",
+      "fingerprint": "3f3be2289ebe30acb3ccc318dbe70adaa0ef0ad533acb6b73987ae9823cac4ec",
+      "started_at": "2026-11-09T06:51:30.469358+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/tecnico.py",
+        "voice-check",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\validation\\takes-asr.json": "0c03485d0c726ffdbbefb0beca8e8dcd4b549718baec48a2d250802ef4eb7395",
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\audio\\voice\\words-pt.json": "abad24f05fd5af966b1b8e95e9a57ac1dabcf75c51a5d5edc66ac82d047525c2"
+      },
+      "log": "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\logs\\voice-check-7202c56ef8.log",
+      "elapsed_seconds": 0.547,
+      "finished_at": "2026-11-09T06:51:31.035802+00:00"
+    },
+    "timeline": {
+      "status": "passed",
+      "fingerprint": "3b116afd78759bb74200ddbc09e502c4e74daaa778cf1762c32166cad739c858",
+      "started_at": "2026-11-09T06:51:31.185015+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "tools/make_timeline.py"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\timeline.json": "96fe3e55a8a9751698bad96e29c1e0816a5a4b92fa0048381331057f9f611793",
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\audio\\narracao-raw.wav": "717176ef1c3e116b3efe591efb5255181dcb91df469104cd18e07f51b1e74e42",
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\outro.json": "850f6836d1d96b6e53be577aaa8889b2e42588c57c6d5e54df38a901336e310d"
+      },
+      "log": "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\logs\\timeline-8f9291ed4f.log",
+      "elapsed_seconds": 1.484,
+      "finished_at": "2026-11-09T06:51:32.680952+00:00"
+    },
+    "events": {
+      "status": "passed",
+      "fingerprint": "9c3c6507a049b0ba54cf273fdd39b57fe22cb613f48e617f0dd98d9007be1f93",
+      "started_at": "2026-11-09T06:56:52.143010+00:00",
+      "command": [
+        "C:\\Users\\Rodri\\AppData\\Local\\JetBrains\\IntelliJIdea2026.1\\acp-agents\\.runtimes\\node\\24.13.0\\bin\\node.exe",
+        "G:\\lemo-opuscar\\lemo-opuscar/core/render/events.mjs",
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano",
+        "--size",
+        "1080x1920"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\events.json": "e6d51aae581efe99f57968bdbc93e77ad270d118f80bc5c093605b3122850e9b"
+      },
+      "log": "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\logs\\events-8121d39ec5.log",
+      "elapsed_seconds": 1.187,
+      "finished_at": "2026-11-09T06:56:53.385391+00:00"
+    },
+    "audio": {
+      "status": "passed",
+      "fingerprint": "54c57de7869eba9b08ecf922092ba6be45f25f74caf3c3ec79370c4c71d905e1",
+      "started_at": "2026-11-09T06:58:52.100100+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "tools/make_audio.py"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\audio\\narracao.wav": "0a9675b4df2d06993944c88a01d5a8eb99e3492d9027b521269acc4a5982e94d",
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\audio\\musica.wav": "1533e49ba158e91fd081c2eaac6954efaab41e086f59918e57ce82410b988642",
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\audio\\efeitos.wav": "00d107a908376ad9e557eefd85fa22ff139d07f50e3c7d01d38f54663925a506",
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\audio\\ambiencia.wav": "4daa2b677825d077c664fd0187a5a41ce641204a38182f40e1801617d1a60f79",
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\audio\\mix.wav": "b5e161105b635a938ab70330ef0d8d12da9432980295b8e42e2ac9e2779a9889"
+      },
+      "log": "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\logs\\audio-996aa82f1d.log",
+      "elapsed_seconds": 5.125,
+      "finished_at": "2026-11-09T06:58:57.252444+00:00"
+    },
+    "audio-check": {
+      "status": "passed",
+      "fingerprint": "7dc90f3391be7a06a59d0bbf0efc0a7aea4281ea1d75482178b28a7e1b71cd2e",
+      "started_at": "2026-11-09T06:58:57.856441+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/tecnico.py",
+        "audio-check",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\validation\\audio-checks.json": "1d60cf544884cd57b8d66819f4008eaf61600298d77be2b6ff4b65333acd7e3a"
+      },
+      "log": "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\logs\\audio-check-75fa99d49d.log",
+      "elapsed_seconds": 2.25,
+      "finished_at": "2026-11-09T06:59:00.133346+00:00"
+    },
+    "subtitles": {
+      "status": "passed",
+      "fingerprint": "4a5012fcbb09a0c7594d6cf2b785437aad38adb1714a7efd9629d189e38f66e2",
+      "started_at": "2026-11-09T06:51:34.236999+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/tecnico.py",
+        "subtitles",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\chovesse-sem-parar-durante-um-ano.srt": "7d37fa419cb5d9b468b5c0c2e2e399ee8830c381307334fbb8a63461ddc2997e"
+      },
+      "log": "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\logs\\subtitles-7bba72b5bb.log",
+      "elapsed_seconds": 0.188,
+      "finished_at": "2026-11-09T06:51:34.432048+00:00"
+    },
+    "readcheck": {
+      "status": "passed",
+      "fingerprint": "ddf2f81b65ef3aaba410b6fd7bb8f7fc0eb324ed762176af11210e265c6c4287",
+      "started_at": "2026-11-09T06:56:53.687813+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/tecnico.py",
+        "readcheck",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\validation\\readcheck.json": "ef9b88c72f2bc89216be04d3a29df90da8c85fa9b1afde3ef959cce50bbd9a29"
+      },
+      "log": "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\logs\\readcheck-c1b1eeb2d6.log",
+      "elapsed_seconds": 78.047,
+      "finished_at": "2026-11-09T06:58:11.782703+00:00"
+    },
+    "proof": {
+      "status": "passed",
+      "fingerprint": "6a032a0ea4a8cfd73ff723b7c88d167e457775f3960334160c4b472717f6d7b9",
+      "started_at": "2026-11-09T06:58:11.967352+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "tools/proof.py"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\style-proof.jpg": "15bd03d9e5aec12fa57bc75c7b2077c09af90f07836f63356ce58c94f0d1be6b",
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\contact-sheet.jpg": "79cd3da3c2aa4b46fb0025fa739f0b31d9e76adc0820e0cd9847a5c47bb9cc60",
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\comparacao.jpg": "76b221b8dfd53010a9f4f42739d06c86e39ca894f367660319e17a02466895e5"
+      },
+      "log": "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\logs\\proof-14e8f93784.log",
+      "elapsed_seconds": 27.36,
+      "finished_at": "2026-11-09T06:58:39.539641+00:00"
+    },
+    "visual-review": {
+      "status": "passed",
+      "fingerprint": "90bb03b4854027b4bfc28de037edf1aaf0b6a5523972d1bda6916b048bff2746",
+      "outputs": {
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\validation\\visual-review.md": "b50b38680e229d0651ae8c0ea7827d776345d4721f9eeeba64238e7d21ab68b0"
+      },
+      "note": "Provas, tiras e comparação inspecionadas por quadros; resultado e limitações em validation/visual-review.md.",
+      "approved_at": "2026-11-09T07:00:33.591340+00:00"
+    },
+    "audio-review": {
+      "status": "passed",
+      "fingerprint": "8933c8cdcb8502c97693181c5f3a45d632eb5ae06d97db1345b17cc0cac9c70e",
+      "outputs": {
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\validation\\audio-review.md": "d7fc2a544043805122b331a338f73964bbcf998653dfb7238102b4feda7cbe32"
+      },
+      "note": "Medições, ASR e espectrograma examinados; sem audição; limitações em validation/audio-review.md.",
+      "approved_at": "2026-11-09T07:00:34.125075+00:00"
+    },
+    "render": {
+      "status": "passed",
+      "fingerprint": "3981acd2075ce7c04fb093cef458b5ff081186c7c5ff4ff0597f47c082a7e74a",
+      "started_at": "2026-11-09T07:00:42.921646+00:00",
+      "command": [
+        "C:\\Users\\Rodri\\AppData\\Local\\JetBrains\\IntelliJIdea2026.1\\acp-agents\\.runtimes\\node\\24.13.0\\bin\\node.exe",
+        "G:\\lemo-opuscar\\lemo-opuscar/core/render/video.mjs",
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano",
+        "--fps",
+        "30",
+        "--workers",
+        "3",
+        "--size",
+        "1080x1920",
+        "--out",
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano/video-silent.mp4"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\video-silent.mp4": "1cb05c106a12210632d6aa35759d932303ffed9a6f8ced46ce87df55c2eec858"
+      },
+      "log": "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\logs\\render-ee7c505ab4.log",
+      "elapsed_seconds": 90.281,
+      "finished_at": "2026-11-09T07:02:13.223804+00:00"
+    },
+    "master": {
+      "status": "passed",
+      "fingerprint": "ce8f3e94d2398af122aecb45354e4e07f94b988cc1ce80e73cffd7a1af61ebb4",
+      "started_at": "2026-11-09T07:02:14.048270+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/tecnico.py",
+        "master",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\chovesse-sem-parar-durante-um-ano.mp4": "f160aa3a1f916743e7b65c112421a08aa511d3e75c376022f3e4c9358e3ee73b",
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\audio\\mix-final-aac.wav": "1ae83667972e6b1406b580dbb9f73f0cbaab4a6a9e48fd9c4bc6fd691107cefc"
+      },
+      "log": "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\logs\\master-9a8899cabd.log",
+      "elapsed_seconds": 3.485,
+      "finished_at": "2026-11-09T07:02:17.528533+00:00"
+    },
+    "final-asr": {
+      "status": "passed",
+      "fingerprint": "3c4098128fc66fb7dc41fd0b11168f334d943d219cfa746b3e43433a9c8c3691",
+      "started_at": "2026-11-09T07:02:18.504609+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/tecnico.py",
+        "final-asr",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\validation\\full-transcriptions.json": "fb30dfa19d3abae8cd289a7982c641320ae5b8168761b66a81762a2075e14fa7"
+      },
+      "log": "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\logs\\final-asr-d5ea7be890.log",
+      "elapsed_seconds": 36.563,
+      "finished_at": "2026-11-09T07:02:55.086809+00:00"
+    },
+    "validate": {
+      "status": "passed",
+      "fingerprint": "9c32d226211b7551eb767264a68a788b58b2294df5eddfa61a5067f3d2ee84b8",
+      "started_at": "2026-11-09T07:02:56.630076+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/tecnico.py",
+        "validate",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\validation\\technical-checks.json": "a2bf5ab4c6366bafea5bd49d54532a710b65dc51b529843de938c3daff4367a2",
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\poster.jpg": "cac74023a9cebe258283f85e60cff74191c679627093416aaea70fb891a7757b",
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\VALIDATION.md": "0879bdb1352927c971af6d440efec64c19a0ecf159da4542bcd39b324c7fac6a",
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\validation\\extra-checks.json": "88c721c02f8747bc18c0cec583d40ca1ea93e0fd925b7e135a61ab4ab85b061c"
+      },
+      "log": "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\logs\\validate-b43066fea2.log",
+      "elapsed_seconds": 18.156,
+      "finished_at": "2026-11-09T07:03:14.797582+00:00"
+    },
+    "deliver": {
+      "status": "passed",
+      "fingerprint": "f5c76a5fc4ebaf7864cf48b7bb2649b6cd9973e063aace227c3792201e11982e",
+      "outputs": {
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\validation\\final-review.md": "7ba1f9d9f559e76beb2b501a1989d3df9bc0986607375b644b69bfbb0580a90d",
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\VALIDATION.md": "0879bdb1352927c971af6d440efec64c19a0ecf159da4542bcd39b324c7fac6a",
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\REBUILD.md": "4b3515329befa9c7abc1cc5b74fb597d7afaf17388e0d1a5653429d08e8e0244",
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\CREDITS": "3d114b2e84971eb1af6f7cbbe5e0dfdc1b2b93f15e56f7836ad4b76c8aa977e0"
+      },
+      "note": "Revisão final documentada com quadros do MP4, checks oficiais 34/34, complementares 35/35 e limitações; sem audição humana.",
+      "approved_at": "2026-11-09T07:03:56.814944+00:00"
+    },
+    "thumbnail": {
+      "status": "passed",
+      "fingerprint": "b06a2f382c65df27bd32227496e09c55a1e81966112dc77aee737a983be4a952",
+      "started_at": "2026-11-12T03:08:43.443212+00:00",
+      "command": [
+        "C:\\Users\\Rodri\\AppData\\Local\\JetBrains\\IntelliJIdea2026.1\\acp-agents\\.runtimes\\node\\24.13.0\\bin\\node.exe",
+        "tools/thumbnail.mjs",
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\thumbnail.jpg": "33a6a544b45e7db64f7347a6f37ed58b86717f3511952de1e5749e30e8674c2b",
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\stills\\thumb-base_14.02.jpg": "56a40a4a1d8da0dfa8558f76f59d840993ea2ee7eb0b46a5f2d3c474767f8902",
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\validation\\thumbnail-layout.json": "765ce0cb6ba18a7b3f1706c1799c178fe827c325762d62a21ec344216b27fc84"
+      },
+      "log": "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\logs\\thumbnail-c6ccf305ba.log",
+      "elapsed_seconds": 2.687,
+      "finished_at": "2026-11-12T03:08:46.390953+00:00"
+    },
+    "thumbnail-check": {
+      "status": "passed",
+      "fingerprint": "193cbafba971dd8c4eaf45b7b7f022d7e57db79930a40b65ce07d91010786fa6",
+      "started_at": "2026-11-12T03:08:46.761750+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "tools/thumbnail_check.py"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\validation\\thumbnail-checks.json": "043b0c6556f73ac6603ec8459f3410c6903b250dd669fe1356071cc8ab8f9f50",
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\validation\\thumb-270.jpg": "cdecfa1117a4b271ed326796bdd47ceee75d7e8c1fb016ef212747849bd53adb",
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\validation\\thumb-crop-2x3.jpg": "6bff3355322e9f2f44c7b0be4600e90950806911316664ac21985a17c3937a37",
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\validation\\thumb-crop-3x4.jpg": "94a93e6af385d69fc44c4a3715dfffb82b7c396cc67387f86dea5288bc0d53fe",
+        "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\validation\\thumb-crop-1x1.jpg": "14d04b43afe008ffd07ccdc20d9bdf06922a9f27058be9a990451763aa1c4ccc"
+      },
+      "log": "G:\\ese-producao\\episodios\\chovesse-sem-parar-durante-um-ano\\logs\\thumbnail-check-04cefa9419.log",
+      "elapsed_seconds": 0.578,
+      "finished_at": "2026-11-12T03:08:47.379971+00:00"
+    }
+  },
+  "updated_at": "2026-11-12T03:08:47.379971+00:00"
+}

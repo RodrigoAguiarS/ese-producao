@@ -1,0 +1,596 @@
+{
+  "s01": [
+    {
+      "word": " Beto",
+      "start": 0.0,
+      "end": 0.4
+    },
+    {
+      "word": " recebe",
+      "start": 0.4,
+      "end": 0.8
+    },
+    {
+      "word": " uma",
+      "start": 0.8,
+      "end": 0.9
+    },
+    {
+      "word": " ligação",
+      "start": 0.9,
+      "end": 1.34
+    },
+    {
+      "word": " misteriosa",
+      "start": 1.34,
+      "end": 2.0
+    },
+    {
+      "word": " sobre",
+      "start": 2.0,
+      "end": 2.28
+    },
+    {
+      "word": " um",
+      "start": 2.28,
+      "end": 2.42
+    },
+    {
+      "word": " carro",
+      "start": 2.42,
+      "end": 2.68
+    },
+    {
+      "word": " escondido",
+      "start": 2.68,
+      "end": 3.28
+    },
+    {
+      "word": " no",
+      "start": 3.28,
+      "end": 3.4
+    },
+    {
+      "word": " Porto.",
+      "start": 3.4,
+      "end": 3.88
+    }
+  ],
+  "s01v": [
+    {
+      "word": " Tem",
+      "start": 0.0,
+      "end": 0.18
+    },
+    {
+      "word": " um",
+      "start": 0.18,
+      "end": 0.3
+    },
+    {
+      "word": " carro",
+      "start": 0.3,
+      "end": 0.7
+    },
+    {
+      "word": " no",
+      "start": 0.7,
+      "end": 0.84
+    },
+    {
+      "word": " Porto.",
+      "start": 0.84,
+      "end": 1.52
+    },
+    {
+      "word": " Troga",
+      "start": 1.66,
+      "end": 2.1
+    },
+    {
+      "word": " a",
+      "start": 2.1,
+      "end": 2.32
+    },
+    {
+      "word": " maleta.",
+      "start": 2.32,
+      "end": 2.7
+    }
+  ],
+  "s02": [
+    {
+      "word": " Beto",
+      "start": 0.0,
+      "end": 0.42
+    },
+    {
+      "word": " pega",
+      "start": 0.42,
+      "end": 0.6
+    },
+    {
+      "word": " o",
+      "start": 0.6,
+      "end": 0.74
+    },
+    {
+      "word": " conversível",
+      "start": 0.74,
+      "end": 1.34
+    },
+    {
+      "word": " e",
+      "start": 1.34,
+      "end": 1.5
+    },
+    {
+      "word": " cruza",
+      "start": 1.5,
+      "end": 1.84
+    },
+    {
+      "word": " a",
+      "start": 1.84,
+      "end": 1.94
+    },
+    {
+      "word": " cidade",
+      "start": 1.94,
+      "end": 2.14
+    },
+    {
+      "word": " rumo",
+      "start": 2.14,
+      "end": 2.64
+    },
+    {
+      "word": " ao",
+      "start": 2.64,
+      "end": 2.72
+    },
+    {
+      "word": " Porto.",
+      "start": 2.72,
+      "end": 3.14
+    }
+  ],
+  "s03": [
+    {
+      "word": " Entre",
+      "start": 0.0,
+      "end": 0.24
+    },
+    {
+      "word": " os",
+      "start": 0.24,
+      "end": 0.38
+    },
+    {
+      "word": " contêineres,",
+      "start": 0.38,
+      "end": 1.04
+    },
+    {
+      "word": " um",
+      "start": 1.3,
+      "end": 1.42
+    },
+    {
+      "word": " carro",
+      "start": 1.42,
+      "end": 1.74
+    },
+    {
+      "word": " abandonado",
+      "start": 1.74,
+      "end": 2.28
+    },
+    {
+      "word": " guarda",
+      "start": 2.28,
+      "end": 2.7
+    },
+    {
+      "word": " uma",
+      "start": 2.7,
+      "end": 2.8
+    },
+    {
+      "word": " maleta.",
+      "start": 2.8,
+      "end": 3.24
+    }
+  ],
+  "s04": [
+    {
+      "word": " Então",
+      "start": 0.0,
+      "end": 0.32
+    },
+    {
+      "word": " criminosos",
+      "start": 0.32,
+      "end": 1.0
+    },
+    {
+      "word": " chegam",
+      "start": 1.0,
+      "end": 1.36
+    },
+    {
+      "word": " para",
+      "start": 1.36,
+      "end": 1.5
+    },
+    {
+      "word": " buscar",
+      "start": 1.5,
+      "end": 1.86
+    },
+    {
+      "word": " a",
+      "start": 1.86,
+      "end": 2.04
+    },
+    {
+      "word": " carga.",
+      "start": 2.04,
+      "end": 2.4
+    },
+    {
+      "word": " Beto",
+      "start": 3.12,
+      "end": 3.74
+    },
+    {
+      "word": " precisa",
+      "start": 3.74,
+      "end": 4.04
+    },
+    {
+      "word": " fugir.",
+      "start": 4.04,
+      "end": 4.6
+    }
+  ],
+  "s05": [
+    {
+      "word": " Começa",
+      "start": 0.0,
+      "end": 0.44
+    },
+    {
+      "word": " uma",
+      "start": 0.44,
+      "end": 0.56
+    },
+    {
+      "word": " perseguição",
+      "start": 0.56,
+      "end": 1.24
+    },
+    {
+      "word": " pelas",
+      "start": 1.24,
+      "end": 1.62
+    },
+    {
+      "word": " ruas",
+      "start": 1.62,
+      "end": 1.94
+    },
+    {
+      "word": " de",
+      "start": 1.94,
+      "end": 2.04
+    },
+    {
+      "word": " Porto",
+      "start": 2.04,
+      "end": 2.44
+    },
+    {
+      "word": " Coral.",
+      "start": 2.44,
+      "end": 2.76
+    }
+  ],
+  "s06": [
+    {
+      "word": " Por",
+      "start": 0.0,
+      "end": 0.18
+    },
+    {
+      "word": " Vielas,",
+      "start": 0.18,
+      "end": 0.78
+    },
+    {
+      "word": " ruas",
+      "start": 1.0,
+      "end": 1.36
+    },
+    {
+      "word": " estreitas",
+      "start": 1.36,
+      "end": 1.96
+    },
+    {
+      "word": " e",
+      "start": 1.96,
+      "end": 2.1
+    },
+    {
+      "word": " área",
+      "start": 2.1,
+      "end": 2.26
+    },
+    {
+      "word": " industrial,",
+      "start": 2.26,
+      "end": 2.72
+    },
+    {
+      "word": " Beto",
+      "start": 3.18,
+      "end": 3.52
+    },
+    {
+      "word": " escapa.",
+      "start": 3.52,
+      "end": 3.92
+    }
+  ],
+  "s07": [
+    {
+      "word": " No",
+      "start": 0.0,
+      "end": 0.14
+    },
+    {
+      "word": " estacionamento",
+      "start": 0.14,
+      "end": 0.74
+    },
+    {
+      "word": " abandonado,",
+      "start": 0.74,
+      "end": 1.44
+    },
+    {
+      "word": " a",
+      "start": 1.68,
+      "end": 1.74
+    },
+    {
+      "word": " missão",
+      "start": 1.74,
+      "end": 2.12
+    },
+    {
+      "word": " parece",
+      "start": 2.12,
+      "end": 2.4
+    },
+    {
+      "word": " terminada,",
+      "start": 2.4,
+      "end": 3.14
+    },
+    {
+      "word": " então",
+      "start": 3.92,
+      "end": 4.38
+    },
+    {
+      "word": " Beto",
+      "start": 4.38,
+      "end": 4.94
+    },
+    {
+      "word": " abre",
+      "start": 4.94,
+      "end": 5.16
+    },
+    {
+      "word": " a",
+      "start": 5.16,
+      "end": 5.26
+    },
+    {
+      "word": " maleta.",
+      "start": 5.26,
+      "end": 5.66
+    }
+  ],
+  "s08h": [
+    {
+      "word": " Dentro,",
+      "start": 0.0,
+      "end": 0.48
+    },
+    {
+      "word": " uma",
+      "start": 0.68,
+      "end": 0.88
+    },
+    {
+      "word": " fotografia",
+      "start": 0.88,
+      "end": 1.58
+    },
+    {
+      "word": " dele",
+      "start": 1.58,
+      "end": 1.76
+    },
+    {
+      "word": " mesmo,",
+      "start": 1.76,
+      "end": 2.1
+    },
+    {
+      "word": " num",
+      "start": 2.34,
+      "end": 2.52
+    },
+    {
+      "word": " dia",
+      "start": 2.52,
+      "end": 2.82
+    },
+    {
+      "word": " que",
+      "start": 2.82,
+      "end": 2.98
+    },
+    {
+      "word": " ainda",
+      "start": 2.98,
+      "end": 3.2
+    },
+    {
+      "word": " não",
+      "start": 3.2,
+      "end": 3.48
+    },
+    {
+      "word": " aconteceu.",
+      "start": 3.48,
+      "end": 3.9
+    }
+  ],
+  "s08m": [
+    {
+      "word": " Nós",
+      "start": 0.0,
+      "end": 0.22
+    },
+    {
+      "word": " sabemos",
+      "start": 0.22,
+      "end": 0.7
+    },
+    {
+      "word": " o",
+      "start": 0.7,
+      "end": 0.94
+    },
+    {
+      "word": " que",
+      "start": 0.94,
+      "end": 0.98
+    },
+    {
+      "word": " você",
+      "start": 0.98,
+      "end": 1.22
+    },
+    {
+      "word": " vai",
+      "start": 1.22,
+      "end": 1.34
+    },
+    {
+      "word": " fazer.",
+      "start": 1.34,
+      "end": 1.66
+    }
+  ],
+  "s08q": [
+    {
+      "word": " E",
+      "start": 0.0,
+      "end": 0.14
+    },
+    {
+      "word": " se",
+      "start": 0.14,
+      "end": 0.26
+    },
+    {
+      "word": " alguém",
+      "start": 0.26,
+      "end": 0.5
+    },
+    {
+      "word": " soubesse",
+      "start": 0.5,
+      "end": 1.08
+    },
+    {
+      "word": " todas",
+      "start": 1.08,
+      "end": 1.3
+    },
+    {
+      "word": " as",
+      "start": 1.3,
+      "end": 1.58
+    },
+    {
+      "word": " suas",
+      "start": 1.58,
+      "end": 1.72
+    },
+    {
+      "word": " próximas",
+      "start": 1.72,
+      "end": 2.32
+    },
+    {
+      "word": " decisões?",
+      "start": 2.32,
+      "end": 2.86
+    }
+  ],
+  "s08c": [
+    {
+      "word": " Inscreva",
+      "start": 0.0,
+      "end": 0.54
+    },
+    {
+      "word": "-se",
+      "start": 0.54,
+      "end": 0.68
+    },
+    {
+      "word": " no",
+      "start": 0.68,
+      "end": 0.82
+    },
+    {
+      "word": " isse",
+      "start": 0.82,
+      "end": 1.1
+    },
+    {
+      "word": " e",
+      "start": 1.1,
+      "end": 1.38
+    },
+    {
+      "word": " descubra",
+      "start": 1.38,
+      "end": 1.98
+    },
+    {
+      "word": " mais",
+      "start": 1.98,
+      "end": 2.22
+    },
+    {
+      "word": " cenários",
+      "start": 2.22,
+      "end": 2.64
+    },
+    {
+      "word": " incríveis.",
+      "start": 2.64,
+      "end": 3.26
+    }
+  ]
+}

@@ -1,0 +1,255 @@
+{
+  "duration": 64.0,
+  "fps": 30,
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "O mito",
+      "t0": 0.0,
+      "t1": 7.8125
+    },
+    {
+      "id": "s02",
+      "title": "Mesma gravidade",
+      "t0": 7.8125,
+      "t1": 17.8125
+    },
+    {
+      "id": "s03",
+      "title": "Passagem distante",
+      "t0": 17.8125,
+      "t1": 24.6875
+    },
+    {
+      "id": "s04",
+      "title": "Passagem intermediária",
+      "t0": 24.6875,
+      "t1": 30.625
+    },
+    {
+      "id": "s05",
+      "title": "Céu e equilíbrio",
+      "t0": 30.625,
+      "t1": 36.875
+    },
+    {
+      "id": "s06",
+      "title": "Marés e escala",
+      "t0": 36.875,
+      "t1": 46.71875
+    },
+    {
+      "id": "s07",
+      "title": "O invisível",
+      "t0": 46.71875,
+      "t1": 53.59375
+    },
+    {
+      "id": "s08",
+      "title": "Pergunta e vinheta",
+      "t0": 53.59375,
+      "t1": 64.0
+    }
+  ],
+  "cues": [
+    {
+      "id": "s01a",
+      "scene": "s01",
+      "t0": 0.4375,
+      "speech_end": 3.0675,
+      "t1": 3.7175,
+      "text": "E se um buraco negro atravessasse o Sistema Solar?",
+      "display": "subtitle",
+      "take_duration": 2.7529166666666667,
+      "source_onset": 0.03,
+      "voice_start": 0.4075
+    },
+    {
+      "id": "s01b",
+      "scene": "s01",
+      "t0": 3.7675,
+      "speech_end": 6.8475,
+      "t1": 7.4975,
+      "text": "Ao contrário do mito, ele não seria um aspirador cósmico.",
+      "display": "subtitle",
+      "take_duration": 3.195375,
+      "source_onset": 0.03,
+      "voice_start": 3.7375
+    },
+    {
+      "id": "s02a",
+      "scene": "s02",
+      "t0": 8.25,
+      "speech_end": 11.9,
+      "t1": 12.55,
+      "text": "De longe, sua gravidade é a de qualquer objeto de mesma massa.",
+      "display": "subtitle",
+      "take_duration": 3.7755833333333335,
+      "source_onset": 0.03,
+      "voice_start": 8.22
+    },
+    {
+      "id": "s02b",
+      "scene": "s02",
+      "t0": 12.6,
+      "speech_end": 16.78,
+      "t1": 17.43,
+      "text": "O efeito depende de massa, velocidade, trajetória e distância.",
+      "display": "subtitle",
+      "take_duration": 4.2804166666666665,
+      "source_onset": 0.03,
+      "voice_start": 12.57
+    },
+    {
+      "id": "s03",
+      "scene": "s03",
+      "t0": 18.25,
+      "speech_end": 23.21,
+      "t1": 23.86,
+      "text": "Passando longe, o primeiro sinal seria sutil: órbitas alteradas por algo invisível.",
+      "display": "subtitle",
+      "take_duration": 5.081958333333334,
+      "source_onset": 0.03,
+      "voice_start": 18.22
+    },
+    {
+      "id": "s04",
+      "scene": "s04",
+      "t0": 25.125,
+      "speech_end": 29.555,
+      "t1": 30.205,
+      "text": "Mais perto, cometas seriam desviados e a órbita da Terra poderia mudar.",
+      "display": "subtitle",
+      "take_duration": 4.553458333333333,
+      "source_onset": 0.03,
+      "voice_start": 25.095
+    },
+    {
+      "id": "s05",
+      "scene": "s05",
+      "t0": 31.0625,
+      "speech_end": 35.3225,
+      "t1": 35.9725,
+      "text": "O céu mudaria, e o equilíbrio do Sistema Solar deixaria de ser estável.",
+      "display": "subtitle",
+      "take_duration": 4.384625,
+      "source_onset": 0.03,
+      "voice_start": 31.0325
+    },
+    {
+      "id": "s06a",
+      "scene": "s06",
+      "t0": 37.3125,
+      "speech_end": 40.6025,
+      "t1": 41.2525,
+      "text": "Perto demais, as forças de maré seriam devastadoras.",
+      "display": "subtitle",
+      "take_duration": 3.415583333333333,
+      "source_onset": 0.03,
+      "voice_start": 37.2825
+    },
+    {
+      "id": "s06b",
+      "scene": "s06",
+      "t0": 41.3025,
+      "speech_end": 45.6325,
+      "t1": 46.2825,
+      "text": "Mesmo assim, o Sol não seria engolido, nem os planetas sumiriam de uma vez.",
+      "display": "subtitle",
+      "take_duration": 4.454875,
+      "source_onset": 0.03,
+      "voice_start": 41.2725
+    },
+    {
+      "id": "s07",
+      "scene": "s07",
+      "t0": 47.15625,
+      "speech_end": 51.79625,
+      "t1": 52.44625,
+      "text": "Isolado, ele seria quase invisível: notaríamos seus efeitos antes de vê-lo.",
+      "display": "subtitle",
+      "take_duration": 4.742,
+      "source_onset": 0.03,
+      "voice_start": 47.12625
+    },
+    {
+      "id": "s08q",
+      "scene": "s08",
+      "t0": 53.94375,
+      "speech_end": 56.99375,
+      "t1": 57.24175,
+      "text": "E você imaginaria a Terra na rota de um objeto invisível?",
+      "display": "question",
+      "take_duration": 3.163,
+      "source_onset": 0.03,
+      "voice_start": 53.91375
+    },
+    {
+      "id": "s08c",
+      "scene": "s08",
+      "t0": 57.24375,
+      "speech_end": 60.62375,
+      "t1": 61.27375,
+      "text": "Inscreva-se no E SE...? e descubra mais cenários incríveis!",
+      "display": "subtitle",
+      "take_duration": 3.511791666666667,
+      "source_onset": 0.03,
+      "voice_start": 57.21375
+    }
+  ],
+  "outro": {
+    "enabled": true,
+    "duration": 3,
+    "t0": 61,
+    "question": "E você imaginaria a Terra na rota de um objeto invisível?"
+  },
+  "tempo": {
+    "bpm": 96,
+    "beat": 0.625,
+    "subdivision": 0.15625
+  },
+  "sync": {
+    "buraco": 0.748,
+    "aspirador": 5.738,
+    "aspirador_fim": 6.218,
+    "longe": 8.42,
+    "mesma": 11.14,
+    "massa": 13.65,
+    "velocidade": 14.33,
+    "trajetoria": 15.29,
+    "distancia": 16.13,
+    "sutil": 20.36,
+    "orbitas": 21.02,
+    "invisivel": 22.56,
+    "cometas": 26.115,
+    "terra": 28.375,
+    "ceu": 31.152,
+    "equilibrio": 32.432,
+    "mare": 39.122,
+    "devastadoras": 39.682,
+    "sol": 42.332,
+    "engolido": 42.912,
+    "planetas": 43.973,
+    "isolado": 47.126,
+    "invisivel7": 48.386,
+    "efeitos": 50.486,
+    "velo": 51.486,
+    "fim_pergunta": 56.994
+  },
+  "outro_plan": {
+    "enabled": true,
+    "total": 64,
+    "duration": 3,
+    "k": 1,
+    "t0": 61,
+    "shift": 0,
+    "shiftCap": 0.1500000000000002,
+    "narrativeEnd": 61,
+    "lock": 62,
+    "signatureAt": 61.35,
+    "popAt": 62.62,
+    "glintAt": 63.48,
+    "end": 64,
+    "warnings": []
+  }
+}

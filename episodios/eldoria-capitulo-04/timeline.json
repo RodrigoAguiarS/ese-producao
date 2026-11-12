@@ -1,0 +1,1221 @@
+{
+  "duration": 105.0,
+  "fps": 30,
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "A ESTRADA VERMELHA",
+      "t0": 0.0,
+      "t1": 9.0
+    },
+    {
+      "id": "s02",
+      "title": "PEDRARRUBRA",
+      "t0": 9.0,
+      "t1": 19.0
+    },
+    {
+      "id": "s03",
+      "title": "O ALERTA",
+      "t0": 19.0,
+      "t1": 27.0
+    },
+    {
+      "id": "s04",
+      "title": "THESSA",
+      "t0": 27.0,
+      "t1": 39.0
+    },
+    {
+      "id": "s05",
+      "title": "ELA RECONHECE IGNIRA",
+      "t0": 39.0,
+      "t1": 48.0
+    },
+    {
+      "id": "s06",
+      "title": "A LUZ VERMELHA",
+      "t0": 48.0,
+      "t1": 56.0
+    },
+    {
+      "id": "s07",
+      "title": "O ATAQUE",
+      "t0": 56.0,
+      "t1": 64.0
+    },
+    {
+      "id": "s08",
+      "title": "A BATALHA DA MURALHA",
+      "t0": 64.0,
+      "t1": 80.0
+    },
+    {
+      "id": "s09",
+      "title": "O SÍMBOLO",
+      "t0": 80.0,
+      "t1": 89.0
+    },
+    {
+      "id": "s10",
+      "title": "OS QUATRO",
+      "t0": 89.0,
+      "t1": 105.0
+    }
+  ],
+  "cues": [
+    {
+      "id": "l01",
+      "scene": "s01",
+      "t0": 1.8,
+      "speech_end": 5.87,
+      "t1": 6.47,
+      "text": "Seguindo a pista de Céu-Alto, os três chegaram às terras de pedra vermelha.",
+      "speaker": "narrador",
+      "offscreen": false,
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " Seguindo",
+          "start": 0.0,
+          "end": 0.48
+        },
+        {
+          "word": " a",
+          "start": 0.48,
+          "end": 0.58
+        },
+        {
+          "word": " pista",
+          "start": 0.58,
+          "end": 0.84
+        },
+        {
+          "word": " de",
+          "start": 0.84,
+          "end": 1.02
+        },
+        {
+          "word": " Céu",
+          "start": 1.02,
+          "end": 1.32
+        },
+        {
+          "word": "-Alto,",
+          "start": 1.32,
+          "end": 1.6
+        },
+        {
+          "word": " os",
+          "start": 1.86,
+          "end": 2.0
+        },
+        {
+          "word": " três",
+          "start": 2.0,
+          "end": 2.2
+        },
+        {
+          "word": " chegaram",
+          "start": 2.2,
+          "end": 2.66
+        },
+        {
+          "word": " às",
+          "start": 2.66,
+          "end": 2.8
+        },
+        {
+          "word": " terras",
+          "start": 2.8,
+          "end": 3.16
+        },
+        {
+          "word": " de",
+          "start": 3.16,
+          "end": 3.26
+        },
+        {
+          "word": " Pedra",
+          "start": 3.26,
+          "end": 3.62
+        },
+        {
+          "word": " Vermelha.",
+          "start": 3.62,
+          "end": 4.1
+        }
+      ]
+    },
+    {
+      "id": "iros1",
+      "scene": "s01",
+      "t0": 6.7,
+      "speech_end": 8.4,
+      "t1": 8.95,
+      "text": "O ponto fica além da muralha!",
+      "speaker": "iros",
+      "offscreen": false,
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " O",
+          "start": 0.0,
+          "end": 0.12
+        },
+        {
+          "word": " ponto",
+          "start": 0.12,
+          "end": 0.44
+        },
+        {
+          "word": " fica",
+          "start": 0.44,
+          "end": 0.8
+        },
+        {
+          "word": " além",
+          "start": 0.8,
+          "end": 1.1
+        },
+        {
+          "word": " da",
+          "start": 1.1,
+          "end": 1.22
+        },
+        {
+          "word": " muralha.",
+          "start": 1.22,
+          "end": 1.7
+        }
+      ]
+    },
+    {
+      "id": "l02",
+      "scene": "s02",
+      "t0": 9.4,
+      "speech_end": 13.5,
+      "t1": 14.1,
+      "text": "Ali se erguia a Muralha de Pedrarrubra, que guarda as fronteiras de Eldoria.",
+      "speaker": "narrador",
+      "offscreen": false,
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " Ali,",
+          "start": 0.0,
+          "end": 0.3
+        },
+        {
+          "word": " Sergui,",
+          "start": 0.36,
+          "end": 0.8
+        },
+        {
+          "word": " a",
+          "start": 0.84,
+          "end": 0.88
+        },
+        {
+          "word": " muralha",
+          "start": 0.88,
+          "end": 1.28
+        },
+        {
+          "word": " de",
+          "start": 1.28,
+          "end": 1.38
+        },
+        {
+          "word": " Pedrarrubra,",
+          "start": 1.38,
+          "end": 2.04
+        },
+        {
+          "word": " que",
+          "start": 2.28,
+          "end": 2.42
+        },
+        {
+          "word": " guarda",
+          "start": 2.42,
+          "end": 2.84
+        },
+        {
+          "word": " as",
+          "start": 2.84,
+          "end": 2.94
+        },
+        {
+          "word": " fronteiras",
+          "start": 2.94,
+          "end": 3.46
+        },
+        {
+          "word": " de",
+          "start": 3.46,
+          "end": 3.56
+        },
+        {
+          "word": " Eldoria.",
+          "start": 3.56,
+          "end": 3.98
+        }
+      ]
+    },
+    {
+      "id": "l03",
+      "scene": "s03",
+      "t0": 19.3,
+      "speech_end": 23.1,
+      "t1": 23.7,
+      "text": "O entardecer se aproximava, e a fortaleza inteira entrou em alerta.",
+      "speaker": "narrador",
+      "offscreen": false,
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " o",
+          "start": 0.0,
+          "end": 0.12
+        },
+        {
+          "word": " entardecer",
+          "start": 0.12,
+          "end": 0.76
+        },
+        {
+          "word": " se",
+          "start": 0.76,
+          "end": 0.88
+        },
+        {
+          "word": " aproximava",
+          "start": 0.88,
+          "end": 1.52
+        },
+        {
+          "word": " e",
+          "start": 1.52,
+          "end": 1.88
+        },
+        {
+          "word": " a",
+          "start": 1.88,
+          "end": 1.96
+        },
+        {
+          "word": " fortaleza",
+          "start": 1.96,
+          "end": 2.56
+        },
+        {
+          "word": " inteira",
+          "start": 2.56,
+          "end": 2.96
+        },
+        {
+          "word": " entrou",
+          "start": 2.96,
+          "end": 3.24
+        },
+        {
+          "word": " em",
+          "start": 3.24,
+          "end": 3.34
+        },
+        {
+          "word": " alerta.",
+          "start": 3.34,
+          "end": 3.82
+        }
+      ]
+    },
+    {
+      "id": "thessa1",
+      "scene": "s03",
+      "t0": 23.8,
+      "speech_end": 25.65,
+      "t1": 26.25,
+      "text": "Guardas, apaguem as brasas!",
+      "speaker": "thessa",
+      "offscreen": true,
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " Guardas,",
+          "start": 0.0,
+          "end": 0.56
+        },
+        {
+          "word": " apaguem",
+          "start": 0.72,
+          "end": 1.12
+        },
+        {
+          "word": " as",
+          "start": 1.12,
+          "end": 1.2
+        },
+        {
+          "word": " brasas",
+          "start": 1.2,
+          "end": 1.74
+        }
+      ]
+    },
+    {
+      "id": "thessa2",
+      "scene": "s04",
+      "t0": 30.8,
+      "speech_end": 33.17,
+      "t1": 33.77,
+      "text": "Ninguém sobe na muralha ao entardecer.",
+      "speaker": "thessa",
+      "offscreen": false,
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " Ninguém",
+          "start": 0.0,
+          "end": 0.34
+        },
+        {
+          "word": " sobe",
+          "start": 0.34,
+          "end": 0.86
+        },
+        {
+          "word": " na",
+          "start": 0.86,
+          "end": 1.0
+        },
+        {
+          "word": " muralha",
+          "start": 1.0,
+          "end": 1.52
+        },
+        {
+          "word": " ao",
+          "start": 1.52,
+          "end": 1.62
+        },
+        {
+          "word": " entardecer.",
+          "start": 1.62,
+          "end": 2.26
+        }
+      ]
+    },
+    {
+      "id": "kael1",
+      "scene": "s04",
+      "t0": 33.9,
+      "speech_end": 35.08,
+      "t1": 35.8,
+      "text": "Viemos ajudar.",
+      "speaker": "kael",
+      "offscreen": false,
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " VIEMOS",
+          "start": 0.0,
+          "end": 0.64
+        },
+        {
+          "word": " AJUDAR",
+          "start": 0.64,
+          "end": 1.16
+        }
+      ]
+    },
+    {
+      "id": "thessa3",
+      "scene": "s04",
+      "t0": 35.9,
+      "speech_end": 37.77,
+      "t1": 38.37,
+      "text": "Então fiquem atrás do meu escudo.",
+      "speaker": "thessa",
+      "offscreen": false,
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " Então",
+          "start": 0.0,
+          "end": 0.28
+        },
+        {
+          "word": " fiquem",
+          "start": 0.28,
+          "end": 0.66
+        },
+        {
+          "word": " atrás",
+          "start": 0.66,
+          "end": 0.92
+        },
+        {
+          "word": " do",
+          "start": 0.92,
+          "end": 1.2
+        },
+        {
+          "word": " meu",
+          "start": 1.2,
+          "end": 1.32
+        },
+        {
+          "word": " escudo.",
+          "start": 1.32,
+          "end": 1.84
+        }
+      ]
+    },
+    {
+      "id": "thessa4",
+      "scene": "s05",
+      "t0": 39.65,
+      "speech_end": 42.1,
+      "t1": 42.45,
+      "text": "Essa brasa… Onde achou essa espada?",
+      "speaker": "thessa",
+      "offscreen": false,
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " Essa",
+          "start": 0.0,
+          "end": 0.22
+        },
+        {
+          "word": " brasa,",
+          "start": 0.22,
+          "end": 0.78
+        },
+        {
+          "word": " onde",
+          "start": 1.14,
+          "end": 1.34
+        },
+        {
+          "word": " achou",
+          "start": 1.34,
+          "end": 1.7
+        },
+        {
+          "word": " essa",
+          "start": 1.7,
+          "end": 1.88
+        },
+        {
+          "word": " espada?",
+          "start": 1.88,
+          "end": 2.4
+        }
+      ]
+    },
+    {
+      "id": "kael2",
+      "scene": "s05",
+      "t0": 42.5,
+      "speech_end": 45.57,
+      "t1": 45.9,
+      "text": "Num templo em ruínas. Você a conhece?",
+      "speaker": "kael",
+      "offscreen": false,
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " num",
+          "start": 0.0,
+          "end": 0.16
+        },
+        {
+          "word": " templo",
+          "start": 0.16,
+          "end": 0.72
+        },
+        {
+          "word": " em",
+          "start": 0.72,
+          "end": 0.82
+        },
+        {
+          "word": " ruínas.",
+          "start": 0.82,
+          "end": 1.46
+        },
+        {
+          "word": " Você",
+          "start": 1.8,
+          "end": 2.24
+        },
+        {
+          "word": " a",
+          "start": 2.24,
+          "end": 2.46
+        },
+        {
+          "word": " conhece?",
+          "start": 2.46,
+          "end": 3.02
+        }
+      ]
+    },
+    {
+      "id": "thessa5",
+      "scene": "s05",
+      "t0": 45.95,
+      "speech_end": 47.45,
+      "t1": 47.95,
+      "text": "Conheço histórias.",
+      "speaker": "thessa",
+      "offscreen": false,
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " Conheço",
+          "start": 0.0,
+          "end": 0.6
+        },
+        {
+          "word": " histórias",
+          "start": 0.6,
+          "end": 1.38
+        }
+      ]
+    },
+    {
+      "id": "l04",
+      "scene": "s06",
+      "t0": 48.3,
+      "speech_end": 51.49,
+      "t1": 51.85,
+      "text": "Ao sol vermelho, Iros viu onde a luz tocaria primeiro.",
+      "speaker": "narrador",
+      "offscreen": false,
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " ao",
+          "start": 0.0,
+          "end": 0.16
+        },
+        {
+          "word": " sol",
+          "start": 0.16,
+          "end": 0.38
+        },
+        {
+          "word": " vermelho.",
+          "start": 0.38,
+          "end": 1.02
+        },
+        {
+          "word": " Iros",
+          "start": 1.16,
+          "end": 1.46
+        },
+        {
+          "word": " viu",
+          "start": 1.46,
+          "end": 1.68
+        },
+        {
+          "word": " onde",
+          "start": 1.68,
+          "end": 1.98
+        },
+        {
+          "word": " a",
+          "start": 1.98,
+          "end": 2.08
+        },
+        {
+          "word": " luz",
+          "start": 2.08,
+          "end": 2.24
+        },
+        {
+          "word": " tocaria",
+          "start": 2.24,
+          "end": 2.76
+        },
+        {
+          "word": " primeiro.",
+          "start": 2.76,
+          "end": 3.04
+        }
+      ]
+    },
+    {
+      "id": "iros2",
+      "scene": "s06",
+      "t0": 51.9,
+      "speech_end": 54.9,
+      "t1": 55.5,
+      "text": "Três pontos! É ali que as fendas vão abrir!",
+      "speaker": "iros",
+      "offscreen": false,
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " Três",
+          "start": 0.0,
+          "end": 0.3
+        },
+        {
+          "word": " pontos.",
+          "start": 0.3,
+          "end": 0.7
+        },
+        {
+          "word": " É",
+          "start": 1.16,
+          "end": 1.42
+        },
+        {
+          "word": " ali",
+          "start": 1.42,
+          "end": 1.66
+        },
+        {
+          "word": " que",
+          "start": 1.66,
+          "end": 1.86
+        },
+        {
+          "word": " as",
+          "start": 1.86,
+          "end": 2.02
+        },
+        {
+          "word": " fendas",
+          "start": 2.02,
+          "end": 2.36
+        },
+        {
+          "word": " vão",
+          "start": 2.36,
+          "end": 2.58
+        },
+        {
+          "word": " abrir.",
+          "start": 2.58,
+          "end": 2.84
+        }
+      ]
+    },
+    {
+      "id": "l05",
+      "scene": "s07",
+      "t0": 56.3,
+      "speech_end": 60.03,
+      "t1": 60.63,
+      "text": "As fendas se abriram, e os espectros avançaram contra a muralha.",
+      "speaker": "narrador",
+      "offscreen": false,
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " As",
+          "start": 0.0,
+          "end": 0.18
+        },
+        {
+          "word": " fendas",
+          "start": 0.18,
+          "end": 0.52
+        },
+        {
+          "word": " se",
+          "start": 0.52,
+          "end": 0.7
+        },
+        {
+          "word": " abriram",
+          "start": 0.7,
+          "end": 1.12
+        },
+        {
+          "word": " e",
+          "start": 1.12,
+          "end": 1.54
+        },
+        {
+          "word": " os",
+          "start": 1.54,
+          "end": 1.66
+        },
+        {
+          "word": " espectros",
+          "start": 1.66,
+          "end": 2.28
+        },
+        {
+          "word": " avançaram",
+          "start": 2.28,
+          "end": 2.86
+        },
+        {
+          "word": " contra",
+          "start": 2.86,
+          "end": 3.22
+        },
+        {
+          "word": " a",
+          "start": 3.22,
+          "end": 3.34
+        },
+        {
+          "word": " muralha.",
+          "start": 3.34,
+          "end": 3.74
+        }
+      ]
+    },
+    {
+      "id": "thessa6",
+      "scene": "s07",
+      "t0": 60.9,
+      "speech_end": 62.09,
+      "t1": 62.8,
+      "text": "Escudos à frente!",
+      "speaker": "thessa",
+      "offscreen": false,
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " escudos",
+          "start": 0.0,
+          "end": 0.44
+        },
+        {
+          "word": " à",
+          "start": 0.44,
+          "end": 0.62
+        },
+        {
+          "word": " frente",
+          "start": 0.62,
+          "end": 0.88
+        }
+      ]
+    },
+    {
+      "id": "l06",
+      "scene": "s08",
+      "t0": 64.4,
+      "speech_end": 66.56,
+      "t1": 67.16,
+      "text": "Armas comuns atravessavam as sombras.",
+      "speaker": "narrador",
+      "offscreen": false,
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " armas",
+          "start": 0.0,
+          "end": 0.24
+        },
+        {
+          "word": " comuns",
+          "start": 0.24,
+          "end": 0.8
+        },
+        {
+          "word": " atravessavam",
+          "start": 0.8,
+          "end": 1.46
+        },
+        {
+          "word": " as",
+          "start": 1.46,
+          "end": 1.62
+        },
+        {
+          "word": " sombras.",
+          "start": 1.62,
+          "end": 2.04
+        }
+      ]
+    },
+    {
+      "id": "iros3",
+      "scene": "s08",
+      "t0": 72.4,
+      "speech_end": 74.84,
+      "t1": 75.44,
+      "text": "Última luz! Agora, Kael!",
+      "speaker": "iros",
+      "offscreen": false,
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " Última",
+          "start": 0.0,
+          "end": 0.38
+        },
+        {
+          "word": " luz.",
+          "start": 0.38,
+          "end": 0.6
+        },
+        {
+          "word": " Agora,",
+          "start": 1.14,
+          "end": 1.62
+        },
+        {
+          "word": " Kael.",
+          "start": 2.02,
+          "end": 2.4
+        }
+      ]
+    },
+    {
+      "id": "l07",
+      "scene": "s08",
+      "t0": 75.6,
+      "speech_end": 78.31,
+      "t1": 78.91,
+      "text": "Só a luz dourada de Ignira podia desfazê-los.",
+      "speaker": "narrador",
+      "offscreen": false,
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " Só",
+          "start": 0.0,
+          "end": 0.26
+        },
+        {
+          "word": " a",
+          "start": 0.26,
+          "end": 0.38
+        },
+        {
+          "word": " luz",
+          "start": 0.38,
+          "end": 0.52
+        },
+        {
+          "word": " dourada",
+          "start": 0.52,
+          "end": 1.02
+        },
+        {
+          "word": " de",
+          "start": 1.02,
+          "end": 1.18
+        },
+        {
+          "word": " Ignira",
+          "start": 1.18,
+          "end": 1.54
+        },
+        {
+          "word": " podia",
+          "start": 1.54,
+          "end": 1.84
+        },
+        {
+          "word": " desfazê",
+          "start": 1.84,
+          "end": 2.48
+        },
+        {
+          "word": "-los.",
+          "start": 2.48,
+          "end": 2.56
+        }
+      ]
+    },
+    {
+      "id": "iros4",
+      "scene": "s09",
+      "t0": 82.4,
+      "speech_end": 84.66,
+      "t1": 85.26,
+      "text": "Esse é o sinal dos guardiões do Santuário!",
+      "speaker": "iros",
+      "offscreen": false,
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " Esse",
+          "start": 0.0,
+          "end": 0.26
+        },
+        {
+          "word": " é",
+          "start": 0.26,
+          "end": 0.38
+        },
+        {
+          "word": " o",
+          "start": 0.38,
+          "end": 0.42
+        },
+        {
+          "word": " sinal",
+          "start": 0.42,
+          "end": 0.76
+        },
+        {
+          "word": " dos",
+          "start": 0.76,
+          "end": 0.92
+        },
+        {
+          "word": " Guardiões",
+          "start": 0.92,
+          "end": 1.5
+        },
+        {
+          "word": " do",
+          "start": 1.5,
+          "end": 1.64
+        },
+        {
+          "word": " Santuário.",
+          "start": 1.64,
+          "end": 2.22
+        }
+      ]
+    },
+    {
+      "id": "nara1",
+      "scene": "s09",
+      "t0": 86.4,
+      "speech_end": 87.96,
+      "t1": 88.56,
+      "text": "Ela sabe mais do que diz.",
+      "speaker": "nara",
+      "offscreen": false,
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " Ela",
+          "start": 0.0,
+          "end": 0.2
+        },
+        {
+          "word": " sabe",
+          "start": 0.2,
+          "end": 0.54
+        },
+        {
+          "word": " mais",
+          "start": 0.54,
+          "end": 0.9
+        },
+        {
+          "word": " do",
+          "start": 0.9,
+          "end": 1.08
+        },
+        {
+          "word": " que",
+          "start": 1.08,
+          "end": 1.18
+        },
+        {
+          "word": " diz.",
+          "start": 1.18,
+          "end": 1.44
+        }
+      ]
+    },
+    {
+      "id": "thessa7",
+      "scene": "s10",
+      "t0": 89.3,
+      "speech_end": 92.48,
+      "t1": 93.08,
+      "text": "Essa ameaça não vai parar aqui. Eu vou com vocês.",
+      "speaker": "thessa",
+      "offscreen": false,
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " Essa",
+          "start": 0.0,
+          "end": 0.24
+        },
+        {
+          "word": " ameaça",
+          "start": 0.24,
+          "end": 0.74
+        },
+        {
+          "word": " não",
+          "start": 0.74,
+          "end": 0.92
+        },
+        {
+          "word": " vai",
+          "start": 0.92,
+          "end": 1.1
+        },
+        {
+          "word": " parar",
+          "start": 1.1,
+          "end": 1.38
+        },
+        {
+          "word": " aqui.",
+          "start": 1.38,
+          "end": 1.74
+        },
+        {
+          "word": " Eu",
+          "start": 2.14,
+          "end": 2.26
+        },
+        {
+          "word": " vou",
+          "start": 2.26,
+          "end": 2.4
+        },
+        {
+          "word": " com",
+          "start": 2.4,
+          "end": 2.58
+        },
+        {
+          "word": " vocês.",
+          "start": 2.58,
+          "end": 2.94
+        }
+      ]
+    },
+    {
+      "id": "l08",
+      "scene": "s10",
+      "t0": 94.9,
+      "speech_end": 97.55,
+      "t1": 97.91,
+      "text": "No horizonte, a escuridão começava a subir.",
+      "speaker": "narrador",
+      "offscreen": false,
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " no",
+          "start": 0.0,
+          "end": 0.16
+        },
+        {
+          "word": " horizonte,",
+          "start": 0.16,
+          "end": 0.72
+        },
+        {
+          "word": " a",
+          "start": 1.02,
+          "end": 1.1
+        },
+        {
+          "word": " escuridão",
+          "start": 1.1,
+          "end": 1.62
+        },
+        {
+          "word": " começava",
+          "start": 1.62,
+          "end": 2.2
+        },
+        {
+          "word": " a",
+          "start": 2.2,
+          "end": 2.28
+        },
+        {
+          "word": " subir.",
+          "start": 2.28,
+          "end": 2.48
+        }
+      ]
+    },
+    {
+      "id": "l09",
+      "scene": "s10",
+      "t0": 97.96,
+      "speech_end": 100.6,
+      "t1": 101.2,
+      "text": "E você, confiaria em quem guarda segredos?",
+      "speaker": "narrador",
+      "offscreen": false,
+      "display": "question",
+      "words": [
+        {
+          "word": " E",
+          "start": 0.0,
+          "end": 0.12
+        },
+        {
+          "word": " você,",
+          "start": 0.12,
+          "end": 0.44
+        },
+        {
+          "word": " confiaria",
+          "start": 0.66,
+          "end": 1.4
+        },
+        {
+          "word": " em",
+          "start": 1.4,
+          "end": 1.48
+        },
+        {
+          "word": " quem",
+          "start": 1.48,
+          "end": 1.62
+        },
+        {
+          "word": " guarda",
+          "start": 1.62,
+          "end": 2.08
+        },
+        {
+          "word": " segredos?",
+          "start": 2.08,
+          "end": 2.62
+        }
+      ]
+    }
+  ],
+  "outro": {
+    "enabled": true,
+    "duration": 3,
+    "t0": 102.0,
+    "question": "E você, confiaria em quem guarda segredos?"
+  },
+  "outro_plan": {
+    "enabled": true,
+    "total": 105,
+    "duration": 3,
+    "k": 1,
+    "t0": 102,
+    "shift": 0,
+    "shiftCap": 0.1500000000000002,
+    "narrativeEnd": 102,
+    "lock": 103,
+    "signatureAt": 102.35,
+    "popAt": 103.62,
+    "glintAt": 104.48,
+    "end": 105,
+    "warnings": []
+  },
+  "tempo": {
+    "bpm": 120,
+    "bar": 2.0,
+    "beat": 0.5,
+    "grid_zero": 0.0
+  },
+  "asr_words_present": true
+}

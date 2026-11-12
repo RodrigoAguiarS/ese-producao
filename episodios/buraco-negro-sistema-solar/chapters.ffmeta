@@ -1,0 +1,42 @@
+;FFMETADATA1
+title=E se um buraco negro atravessasse o Sistema Solar?
+[CHAPTER]
+TIMEBASE=1/1000
+START=0
+END=7812
+title=O mito
+[CHAPTER]
+TIMEBASE=1/1000
+START=7812
+END=17812
+title=Mesma gravidade
+[CHAPTER]
+TIMEBASE=1/1000
+START=17812
+END=24688
+title=Passagem distante
+[CHAPTER]
+TIMEBASE=1/1000
+START=24688
+END=30625
+title=Passagem intermediária
+[CHAPTER]
+TIMEBASE=1/1000
+START=30625
+END=36875
+title=Céu e equilíbrio
+[CHAPTER]
+TIMEBASE=1/1000
+START=36875
+END=46719
+title=Marés e escala
+[CHAPTER]
+TIMEBASE=1/1000
+START=46719
+END=53594
+title=O invisível
+[CHAPTER]
+TIMEBASE=1/1000
+START=53594
+END=64000
+title=Pergunta e vinheta

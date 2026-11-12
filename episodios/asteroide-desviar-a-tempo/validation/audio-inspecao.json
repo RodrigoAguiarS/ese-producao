@@ -1,0 +1,205 @@
+{
+  "por_cena": {
+    "s01": {
+      "narracao": -19.4,
+      "musica": -240.0,
+      "efeitos": -36.8,
+      "ambiencia": -46.7,
+      "mix": -19.4
+    },
+    "s02": {
+      "narracao": -20.5,
+      "musica": -43.2,
+      "efeitos": -37.0,
+      "ambiencia": -41.4,
+      "mix": -20.4
+    },
+    "s03": {
+      "narracao": -20.5,
+      "musica": -39.6,
+      "efeitos": -33.6,
+      "ambiencia": -46.5,
+      "mix": -20.2
+    },
+    "s04": {
+      "narracao": -19.7,
+      "musica": -44.4,
+      "efeitos": -37.4,
+      "ambiencia": -46.7,
+      "mix": -19.6
+    },
+    "s05": {
+      "narracao": -20.5,
+      "musica": -37.1,
+      "efeitos": -38.0,
+      "ambiencia": -46.8,
+      "mix": -20.4
+    },
+    "s06": {
+      "narracao": -19.7,
+      "musica": -42.7,
+      "efeitos": -30.3,
+      "ambiencia": -46.8,
+      "mix": -19.3
+    },
+    "s07": {
+      "narracao": -20.1,
+      "musica": -38.1,
+      "efeitos": -37.0,
+      "ambiencia": -46.7,
+      "mix": -19.9
+    },
+    "s08": {
+      "narracao": -20.0,
+      "musica": -47.4,
+      "efeitos": -36.7,
+      "ambiencia": -46.7,
+      "mix": -19.9
+    },
+    "s09": {
+      "narracao": -19.5,
+      "musica": -36.9,
+      "efeitos": -37.3,
+      "ambiencia": -46.7,
+      "mix": -19.4
+    },
+    "s10": {
+      "narracao": -20.0,
+      "musica": -36.8,
+      "efeitos": -36.1,
+      "ambiencia": -46.6,
+      "mix": -19.8
+    },
+    "s11": {
+      "narracao": -21.0,
+      "musica": -38.7,
+      "efeitos": -39.5,
+      "ambiencia": -47.3,
+      "mix": -20.8
+    }
+  },
+  "fala_vs_trilha": [
+    {
+      "id": "S01A",
+      "voz": -18.8,
+      "musica": -221.2,
+      "efeitos": -19.2,
+      "ambiencia": -27.9
+    },
+    {
+      "id": "S02A",
+      "voz": -20.1,
+      "musica": -22.7,
+      "efeitos": -16.4,
+      "ambiencia": -21.1
+    },
+    {
+      "id": "S03A",
+      "voz": -19.9,
+      "musica": -19.2,
+      "efeitos": -15.0,
+      "ambiencia": -26.8
+    },
+    {
+      "id": "S04A",
+      "voz": -18.6,
+      "musica": -23.5,
+      "efeitos": -21.2,
+      "ambiencia": -28.0
+    },
+    {
+      "id": "S04B",
+      "voz": -19.4,
+      "musica": -36.2,
+      "efeitos": -18.3,
+      "ambiencia": -27.3
+    },
+    {
+      "id": "S05A",
+      "voz": -19.8,
+      "musica": -16.5,
+      "efeitos": -17.4,
+      "ambiencia": -27.0
+    },
+    {
+      "id": "S06A",
+      "voz": -19.5,
+      "musica": -26.3,
+      "efeitos": -9.4,
+      "ambiencia": -27.2
+    },
+    {
+      "id": "S06B",
+      "voz": -18.9,
+      "musica": -20.6,
+      "efeitos": -22.1,
+      "ambiencia": -27.9
+    },
+    {
+      "id": "S07A",
+      "voz": -19.6,
+      "musica": -20.0,
+      "efeitos": -17.0,
+      "ambiencia": -27.1
+    },
+    {
+      "id": "S08A",
+      "voz": -19.3,
+      "musica": -30.1,
+      "efeitos": -16.4,
+      "ambiencia": -27.4
+    },
+    {
+      "id": "S08B",
+      "voz": -19.5,
+      "musica": -33.9,
+      "efeitos": -17.5,
+      "ambiencia": -27.3
+    },
+    {
+      "id": "S09A",
+      "voz": -19.1,
+      "musica": -18.1,
+      "efeitos": -17.7,
+      "ambiencia": -27.6
+    },
+    {
+      "id": "S10A",
+      "voz": -19.7,
+      "musica": -17.5,
+      "efeitos": -16.1,
+      "ambiencia": -27.0
+    },
+    {
+      "id": "S10B",
+      "voz": -18.8,
+      "musica": -18.0,
+      "efeitos": -16.3,
+      "ambiencia": -27.7
+    },
+    {
+      "id": "S11A",
+      "voz": -19.7,
+      "musica": -25.4,
+      "efeitos": -20.0,
+      "ambiencia": -27.0
+    },
+    {
+      "id": "S11B",
+      "voz": -17.8,
+      "musica": -27.7,
+      "efeitos": -17.6,
+      "ambiencia": -29.0
+    },
+    {
+      "id": "S11C",
+      "voz": -18.8,
+      "musica": -17.8,
+      "efeitos": -221.2,
+      "ambiencia": -28.0
+    }
+  ],
+  "silencio_24.6_25.55": 0.24008280038833618,
+  "silencio_74.58_75.86": 0.01680123805999756,
+  "musica_pos_pergunta_faixa_voz_vs_total_db": -61.3
+}

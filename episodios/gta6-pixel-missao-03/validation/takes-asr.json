@@ -1,0 +1,102 @@
+[
+  {
+    "id": "s01",
+    "expected": "Depois do Farol, outra previsão: o trem sete explode à meia-noite.",
+    "heard": "Depois do farol, outra previsão, o trem sete explode à meia-noite.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "9b7b94eff14f9770b9ff75eb9d3a3a046610f715b5c1769a666e55f7ae8ff8b4"
+  },
+  {
+    "id": "s02",
+    "expected": "Beto pega a moto e dispara rumo aos trilhos.",
+    "heard": "Beto pega moto e dispara rumo aos trilhos.",
+    "similarity": 0.9855072463768116,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "3363676f4f8a862e46ec5cdd7139da69675d4d8770998d211783487e7c5c4d66"
+  },
+  {
+    "id": "s03",
+    "expected": "O trem cruza as fábricas. Ele precisa alcançar o vagão.",
+    "heard": "O trem cruza as fábricas. Ele precisa alcançar o vagão.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "bb0148637a8b355bdbf3ed7f941704c0e16c88f00f70c398bf65f11615b4d9d8"
+  },
+  {
+    "id": "s04",
+    "expected": "Beto salta a bordo. A moto fica para trás.",
+    "heard": "Beto salta a bordo. A moto fica para trás.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "024ad5f50e27f5de69b199859edd67dcdfd7e4ae83d07886f86927309b4b2b61"
+  },
+  {
+    "id": "s05",
+    "expected": "Projeto Oráculo. Servidores com previsões sobre milhares de pessoas.",
+    "heard": "Projeto Oráculo. Servidores com previsões sobre milhares de pessoas.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "6bd07671d953a3181f160ec93b345fd6c7ae14d77c199567c3a7d629408efee6"
+  },
+  {
+    "id": "s06",
+    "expected": "Humberto Aragão. Seu nome. Todas as missões foram registradas.",
+    "heard": "Humberto Aragão. Seu nome. Todas as missões foram registradas.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "f29e6a579c30cf507affcffeaa32e23836099574198a75dfea0bdf18c8db662c"
+  },
+  {
+    "id": "s07",
+    "expected": "Previsão três: Beto será eliminado na próxima missão.",
+    "heard": "Previsão três, Beto será eliminado na próxima missão.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "f0d1bb2d9e16f473a1a5048f641217e62dd9a50f9e2401e5d072a6d832a3c075"
+  },
+  {
+    "id": "s08h",
+    "expected": "Alguém observa cada passo.",
+    "heard": "Alguém observa cada passo.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "25188395e431293e568fab6903f95ede2b9e1638469f8d45d1a5da5ee0256112"
+  },
+  {
+    "id": "s08q",
+    "expected": "E se alguém já soubesse como sua história termina?",
+    "heard": "E se alguém já soubesse como sua história termina?",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "23cbcfa4a71cc28677b64ff6968b543b3ac2fb84a9830c1c0facc80506ef27b7"
+  },
+  {
+    "id": "s08c",
+    "expected": "Inscreva-se no E SE...? e descubra mais cenários incríveis!",
+    "heard": "Inscreva-se no e se descubra mais cenários incríveis.",
+    "similarity": 0.9887640449438202,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "94f83c03c8d992ea16b659b5ba9f2ca9ca1b1aaa86cd48e6fabde60e79e11185"
+  }
+]

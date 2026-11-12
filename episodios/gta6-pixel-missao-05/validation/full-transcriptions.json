@@ -1,0 +1,1692 @@
+{
+  "voice": {
+    "text": "Objetivo final, O Centro Oráculo, Sob a Torre Meridiana. Beto desceu subsolo e atravessa câmeras, lasers e portas. Nos monitores, tudo foi registrado, a maleta, o caminhão, o trem, a emboscada. Uma gravação antiga mostra a sala do observador. Era ele. O amigo que traiu Beto observava cada passo desde o início. O Oráculo não via o futuro. Criava situações para induzir escolhas. Beto era o teste. A fotografia não era profecia. Era uma simulação para fazê-lo acreditar no destino. Alarme. O sistema sabe que Beto descobriu a verdade. No núcleo, o sistema aposta que ele vai desistir. Beto aperta o botão. O Oráculo se apaga. Previsão inválida. O futuro nunca esteve escrito. Alguém apenas queria que ele parecesse inevitável. E você, deixaria alguém escolher por você? Inscreva-se no IC e descubra mais cenários incríveis.",
+    "segments": [
+      {
+        "t0": 0.0,
+        "t1": 4.16,
+        "text": " Objetivo final, O Centro Oráculo, Sob a Torre Meridiana.",
+        "words": [
+          {
+            "w": " Objetivo",
+            "t0": 0.0,
+            "t1": 0.98
+          },
+          {
+            "w": " final,",
+            "t0": 0.98,
+            "t1": 1.24
+          },
+          {
+            "w": " O",
+            "t0": 1.72,
+            "t1": 1.78
+          },
+          {
+            "w": " Centro",
+            "t0": 1.78,
+            "t1": 2.18
+          },
+          {
+            "w": " Oráculo,",
+            "t0": 2.18,
+            "t1": 2.54
+          },
+          {
+            "w": " Sob",
+            "t0": 2.84,
+            "t1": 3.1
+          },
+          {
+            "w": " a",
+            "t0": 3.1,
+            "t1": 3.2
+          },
+          {
+            "w": " Torre",
+            "t0": 3.2,
+            "t1": 3.54
+          },
+          {
+            "w": " Meridiana.",
+            "t0": 3.54,
+            "t1": 4.16
+          }
+        ]
+      },
+      {
+        "t0": 6.040000000000001,
+        "t1": 10.08,
+        "text": " Beto desceu subsolo e atravessa câmeras, lasers e portas.",
+        "words": [
+          {
+            "w": " Beto",
+            "t0": 6.040000000000001,
+            "t1": 6.76
+          },
+          {
+            "w": " desceu",
+            "t0": 6.76,
+            "t1": 6.96
+          },
+          {
+            "w": " subsolo",
+            "t0": 6.96,
+            "t1": 7.6
+          },
+          {
+            "w": " e",
+            "t0": 7.6,
+            "t1": 7.74
+          },
+          {
+            "w": " atravessa",
+            "t0": 7.74,
+            "t1": 8.16
+          },
+          {
+            "w": " câmeras,",
+            "t0": 8.16,
+            "t1": 8.74
+          },
+          {
+            "w": " lasers",
+            "t0": 9.04,
+            "t1": 9.34
+          },
+          {
+            "w": " e",
+            "t0": 9.34,
+            "t1": 9.56
+          },
+          {
+            "w": " portas.",
+            "t0": 9.56,
+            "t1": 10.08
+          }
+        ]
+      },
+      {
+        "t0": 12.16,
+        "t1": 18.22,
+        "text": " Nos monitores, tudo foi registrado, a maleta, o caminhão, o trem, a emboscada.",
+        "words": [
+          {
+            "w": " Nos",
+            "t0": 12.16,
+            "t1": 12.82
+          },
+          {
+            "w": " monitores,",
+            "t0": 12.82,
+            "t1": 13.44
+          },
+          {
+            "w": " tudo",
+            "t0": 13.82,
+            "t1": 13.98
+          },
+          {
+            "w": " foi",
+            "t0": 13.98,
+            "t1": 14.24
+          },
+          {
+            "w": " registrado,",
+            "t0": 14.24,
+            "t1": 14.84
+          },
+          {
+            "w": " a",
+            "t0": 15.2,
+            "t1": 15.3
+          },
+          {
+            "w": " maleta,",
+            "t0": 15.3,
+            "t1": 15.74
+          },
+          {
+            "w": " o",
+            "t0": 16.1,
+            "t1": 16.18
+          },
+          {
+            "w": " caminhão,",
+            "t0": 16.18,
+            "t1": 16.58
+          },
+          {
+            "w": " o",
+            "t0": 16.96,
+            "t1": 17.02
+          },
+          {
+            "w": " trem,",
+            "t0": 17.02,
+            "t1": 17.24
+          },
+          {
+            "w": " a",
+            "t0": 17.54,
+            "t1": 17.62
+          },
+          {
+            "w": " emboscada.",
+            "t0": 17.62,
+            "t1": 18.22
+          }
+        ]
+      },
+      {
+        "t0": 19.5,
+        "t1": 22.34,
+        "text": " Uma gravação antiga mostra a sala do observador.",
+        "words": [
+          {
+            "w": " Uma",
+            "t0": 19.5,
+            "t1": 19.7
+          },
+          {
+            "w": " gravação",
+            "t0": 19.7,
+            "t1": 20.3
+          },
+          {
+            "w": " antiga",
+            "t0": 20.3,
+            "t1": 20.68
+          },
+          {
+            "w": " mostra",
+            "t0": 20.68,
+            "t1": 20.94
+          },
+          {
+            "w": " a",
+            "t0": 20.94,
+            "t1": 21.32
+          },
+          {
+            "w": " sala",
+            "t0": 21.32,
+            "t1": 21.52
+          },
+          {
+            "w": " do",
+            "t0": 21.52,
+            "t1": 21.7
+          },
+          {
+            "w": " observador.",
+            "t0": 21.7,
+            "t1": 22.34
+          }
+        ]
+      },
+      {
+        "t0": 23.68,
+        "t1": 24.38,
+        "text": " Era ele.",
+        "words": [
+          {
+            "w": " Era",
+            "t0": 23.68,
+            "t1": 24.06
+          },
+          {
+            "w": " ele.",
+            "t0": 24.06,
+            "t1": 24.38
+          }
+        ]
+      },
+      {
+        "t0": 25.28,
+        "t1": 28.6,
+        "text": " O amigo que traiu Beto observava cada passo desde o início.",
+        "words": [
+          {
+            "w": " O",
+            "t0": 25.28,
+            "t1": 25.48
+          },
+          {
+            "w": " amigo",
+            "t0": 25.48,
+            "t1": 25.72
+          },
+          {
+            "w": " que",
+            "t0": 25.72,
+            "t1": 25.96
+          },
+          {
+            "w": " traiu",
+            "t0": 25.96,
+            "t1": 26.26
+          },
+          {
+            "w": " Beto",
+            "t0": 26.26,
+            "t1": 26.66
+          },
+          {
+            "w": " observava",
+            "t0": 26.66,
+            "t1": 27.2
+          },
+          {
+            "w": " cada",
+            "t0": 27.2,
+            "t1": 27.44
+          },
+          {
+            "w": " passo",
+            "t0": 27.44,
+            "t1": 27.84
+          },
+          {
+            "w": " desde",
+            "t0": 27.84,
+            "t1": 28.16
+          },
+          {
+            "w": " o",
+            "t0": 28.16,
+            "t1": 28.38
+          },
+          {
+            "w": " início.",
+            "t0": 28.38,
+            "t1": 28.6
+          }
+        ]
+      },
+      {
+        "t0": 30.0,
+        "t1": 31.62,
+        "text": " O Oráculo não via o futuro.",
+        "words": [
+          {
+            "w": " O",
+            "t0": 30.0,
+            "t1": 30.16
+          },
+          {
+            "w": " Oráculo",
+            "t0": 30.16,
+            "t1": 30.6
+          },
+          {
+            "w": " não",
+            "t0": 30.6,
+            "t1": 30.8
+          },
+          {
+            "w": " via",
+            "t0": 30.8,
+            "t1": 31.12
+          },
+          {
+            "w": " o",
+            "t0": 31.12,
+            "t1": 31.26
+          },
+          {
+            "w": " futuro.",
+            "t0": 31.26,
+            "t1": 31.62
+          }
+        ]
+      },
+      {
+        "t0": 33.0,
+        "t1": 34.86,
+        "text": " Criava situações para induzir escolhas.",
+        "words": [
+          {
+            "w": " Criava",
+            "t0": 32.660000000000004,
+            "t1": 33.02
+          },
+          {
+            "w": " situações",
+            "t0": 33.02,
+            "t1": 33.64
+          },
+          {
+            "w": " para",
+            "t0": 33.64,
+            "t1": 33.88
+          },
+          {
+            "w": " induzir",
+            "t0": 33.88,
+            "t1": 34.32
+          },
+          {
+            "w": " escolhas.",
+            "t0": 34.32,
+            "t1": 34.86
+          }
+        ]
+      },
+      {
+        "t0": 35.72,
+        "t1": 36.78,
+        "text": " Beto era o teste.",
+        "words": [
+          {
+            "w": " Beto",
+            "t0": 35.72,
+            "t1": 36.28
+          },
+          {
+            "w": " era",
+            "t0": 36.28,
+            "t1": 36.38
+          },
+          {
+            "w": " o",
+            "t0": 36.38,
+            "t1": 36.5
+          },
+          {
+            "w": " teste.",
+            "t0": 36.5,
+            "t1": 36.78
+          }
+        ]
+      },
+      {
+        "t0": 38.14,
+        "t1": 39.92,
+        "text": " A fotografia não era profecia.",
+        "words": [
+          {
+            "w": " A",
+            "t0": 38.14,
+            "t1": 38.22
+          },
+          {
+            "w": " fotografia",
+            "t0": 38.22,
+            "t1": 38.88
+          },
+          {
+            "w": " não",
+            "t0": 38.88,
+            "t1": 39.06
+          },
+          {
+            "w": " era",
+            "t0": 39.06,
+            "t1": 39.28
+          },
+          {
+            "w": " profecia.",
+            "t0": 39.28,
+            "t1": 39.92
+          }
+        ]
+      },
+      {
+        "t0": 40.84,
+        "t1": 43.64,
+        "text": " Era uma simulação para fazê-lo acreditar no destino.",
+        "words": [
+          {
+            "w": " Era",
+            "t0": 40.84,
+            "t1": 41.06
+          },
+          {
+            "w": " uma",
+            "t0": 41.06,
+            "t1": 41.2
+          },
+          {
+            "w": " simulação",
+            "t0": 41.2,
+            "t1": 41.84
+          },
+          {
+            "w": " para",
+            "t0": 41.84,
+            "t1": 42.02
+          },
+          {
+            "w": " fazê",
+            "t0": 42.02,
+            "t1": 42.38
+          },
+          {
+            "w": "-lo",
+            "t0": 42.38,
+            "t1": 42.44
+          },
+          {
+            "w": " acreditar",
+            "t0": 42.44,
+            "t1": 42.92
+          },
+          {
+            "w": " no",
+            "t0": 42.92,
+            "t1": 43.12
+          },
+          {
+            "w": " destino.",
+            "t0": 43.12,
+            "t1": 43.64
+          }
+        ]
+      },
+      {
+        "t0": 44.86,
+        "t1": 45.36,
+        "text": " Alarme.",
+        "words": [
+          {
+            "w": " Alarme.",
+            "t0": 44.86,
+            "t1": 45.36
+          }
+        ]
+      },
+      {
+        "t0": 46.44,
+        "t1": 48.78,
+        "text": " O sistema sabe que Beto descobriu a verdade.",
+        "words": [
+          {
+            "w": " O",
+            "t0": 46.44,
+            "t1": 46.5
+          },
+          {
+            "w": " sistema",
+            "t0": 46.5,
+            "t1": 46.84
+          },
+          {
+            "w": " sabe",
+            "t0": 46.84,
+            "t1": 47.26
+          },
+          {
+            "w": " que",
+            "t0": 47.26,
+            "t1": 47.42
+          },
+          {
+            "w": " Beto",
+            "t0": 47.42,
+            "t1": 47.82
+          },
+          {
+            "w": " descobriu",
+            "t0": 47.82,
+            "t1": 48.36
+          },
+          {
+            "w": " a",
+            "t0": 48.36,
+            "t1": 48.44
+          },
+          {
+            "w": " verdade.",
+            "t0": 48.44,
+            "t1": 48.78
+          }
+        ]
+      },
+      {
+        "t0": 50.64,
+        "t1": 53.84,
+        "text": " No núcleo, o sistema aposta que ele vai desistir.",
+        "words": [
+          {
+            "w": " No",
+            "t0": 50.64,
+            "t1": 51.04
+          },
+          {
+            "w": " núcleo,",
+            "t0": 51.04,
+            "t1": 51.48
+          },
+          {
+            "w": " o",
+            "t0": 51.76,
+            "t1": 51.9
+          },
+          {
+            "w": " sistema",
+            "t0": 51.9,
+            "t1": 52.22
+          },
+          {
+            "w": " aposta",
+            "t0": 52.22,
+            "t1": 52.68
+          },
+          {
+            "w": " que",
+            "t0": 52.68,
+            "t1": 52.92
+          },
+          {
+            "w": " ele",
+            "t0": 52.92,
+            "t1": 53.04
+          },
+          {
+            "w": " vai",
+            "t0": 53.04,
+            "t1": 53.2
+          },
+          {
+            "w": " desistir.",
+            "t0": 53.2,
+            "t1": 53.84
+          }
+        ]
+      },
+      {
+        "t0": 57.14,
+        "t1": 58.66,
+        "text": " Beto aperta o botão.",
+        "words": [
+          {
+            "w": " Beto",
+            "t0": 57.14,
+            "t1": 57.86
+          },
+          {
+            "w": " aperta",
+            "t0": 57.86,
+            "t1": 58.22
+          },
+          {
+            "w": " o",
+            "t0": 58.22,
+            "t1": 58.34
+          },
+          {
+            "w": " botão.",
+            "t0": 58.34,
+            "t1": 58.66
+          }
+        ]
+      },
+      {
+        "t0": 60.0,
+        "t1": 60.82,
+        "text": " O Oráculo se apaga.",
+        "words": [
+          {
+            "w": " O",
+            "t0": 60.0,
+            "t1": 60.0
+          },
+          {
+            "w": " Oráculo",
+            "t0": 60.0,
+            "t1": 60.24
+          },
+          {
+            "w": " se",
+            "t0": 60.24,
+            "t1": 60.44
+          },
+          {
+            "w": " apaga.",
+            "t0": 60.44,
+            "t1": 60.82
+          }
+        ]
+      },
+      {
+        "t0": 61.64,
+        "t1": 62.9,
+        "text": " Previsão inválida.",
+        "words": [
+          {
+            "w": " Previsão",
+            "t0": 61.64,
+            "t1": 62.28
+          },
+          {
+            "w": " inválida.",
+            "t0": 62.28,
+            "t1": 62.9
+          }
+        ]
+      },
+      {
+        "t0": 65.64,
+        "t1": 67.9,
+        "text": " O futuro nunca esteve escrito.",
+        "words": [
+          {
+            "w": " O",
+            "t0": 65.64,
+            "t1": 66.46
+          },
+          {
+            "w": " futuro",
+            "t0": 66.46,
+            "t1": 66.82
+          },
+          {
+            "w": " nunca",
+            "t0": 66.82,
+            "t1": 67.14
+          },
+          {
+            "w": " esteve",
+            "t0": 67.14,
+            "t1": 67.58
+          },
+          {
+            "w": " escrito.",
+            "t0": 67.58,
+            "t1": 67.9
+          }
+        ]
+      },
+      {
+        "t0": 68.9,
+        "t1": 71.54,
+        "text": " Alguém apenas queria que ele parecesse inevitável.",
+        "words": [
+          {
+            "w": " Alguém",
+            "t0": 68.9,
+            "t1": 69.26
+          },
+          {
+            "w": " apenas",
+            "t0": 69.26,
+            "t1": 69.68
+          },
+          {
+            "w": " queria",
+            "t0": 69.68,
+            "t1": 70.0
+          },
+          {
+            "w": " que",
+            "t0": 70.0,
+            "t1": 70.26
+          },
+          {
+            "w": " ele",
+            "t0": 70.26,
+            "t1": 70.36
+          },
+          {
+            "w": " parecesse",
+            "t0": 70.36,
+            "t1": 70.94
+          },
+          {
+            "w": " inevitável.",
+            "t0": 70.94,
+            "t1": 71.54
+          }
+        ]
+      },
+      {
+        "t0": 72.1,
+        "t1": 74.8,
+        "text": " E você, deixaria alguém escolher por você?",
+        "words": [
+          {
+            "w": " E",
+            "t0": 72.1,
+            "t1": 72.28
+          },
+          {
+            "w": " você,",
+            "t0": 72.28,
+            "t1": 72.6
+          },
+          {
+            "w": " deixaria",
+            "t0": 72.98,
+            "t1": 73.48
+          },
+          {
+            "w": " alguém",
+            "t0": 73.48,
+            "t1": 73.72
+          },
+          {
+            "w": " escolher",
+            "t0": 73.72,
+            "t1": 74.16
+          },
+          {
+            "w": " por",
+            "t0": 74.16,
+            "t1": 74.38
+          },
+          {
+            "w": " você?",
+            "t0": 74.38,
+            "t1": 74.8
+          }
+        ]
+      },
+      {
+        "t0": 75.36,
+        "t1": 78.68,
+        "text": " Inscreva-se no IC e descubra mais cenários incríveis.",
+        "words": [
+          {
+            "w": " Inscreva",
+            "t0": 75.36,
+            "t1": 75.98
+          },
+          {
+            "w": "-se",
+            "t0": 75.98,
+            "t1": 76.12
+          },
+          {
+            "w": " no",
+            "t0": 76.12,
+            "t1": 76.28
+          },
+          {
+            "w": " IC",
+            "t0": 76.28,
+            "t1": 76.42
+          },
+          {
+            "w": " e",
+            "t0": 76.42,
+            "t1": 76.84
+          },
+          {
+            "w": " descubra",
+            "t0": 76.84,
+            "t1": 77.4
+          },
+          {
+            "w": " mais",
+            "t0": 77.4,
+            "t1": 77.66
+          },
+          {
+            "w": " cenários",
+            "t0": 77.66,
+            "t1": 78.06
+          },
+          {
+            "w": " incríveis.",
+            "t0": 78.06,
+            "t1": 78.68
+          }
+        ]
+      }
+    ],
+    "audio_sha256": "4133569574dd10d834e03f9dd4f2285448f529e75db6404eec0520b72a32212c",
+    "settings": {
+      "model": "small",
+      "options": {
+        "language": "pt",
+        "beam_size": 5,
+        "word_timestamps": true,
+        "initial_prompt": "Português brasileiro. Beto, Oráculo, Centro Oráculo, Torre Meridiana, subsolo, monitores, maleta, caminhão, trem, emboscada, gravação, observador, Zeca, supervisor, experimento, previsão, escolhas, fotografia, simulação, botão, desligamento, previsão inválida. Canal E Se."
+      },
+      "faster_whisper": "1.2.1",
+      "compute_type": "int8",
+      "ctranslate2": "4.8.5",
+      "adapter": "d8e97bfe9fb532d28ec0c03b2a6ea64138e0d9d75890f21f53b09c99363b4d5e"
+    },
+    "similarity": 0.9939117199391172
+  },
+  "mix": {
+    "text": "Objetivo final. O Centro Oráculo, sob a Torre Meridiana. Beto desceu subsolo e atravessa câmeras, lasers e portas. Nos monitores, tudo foi registrado. A maleta, o caminhão, o trem, a emboscada. Uma gravação antiga mostra a sala do observador. Era ele. O amigo que traiu Beto observava cada passo desde o início. O Oráculo não via o futuro. Criava situações para induzir escolhas. Beto era o teste. A fotografia não era profecia. Era uma simulação para fazê-lo acreditar no destino. Alarme. O sistema sabe que Beto descobriu a verdade. No núcleo, o sistema aposta que ele vai desistir. Beto aperta o botão. O Oráculo se apaga. Previsão inválida. O futuro nunca esteve escrito. Alguém apenas queria que ele parecesse ineditável. E você, deixaria alguém escolher por você? Inscreva-se no ICI e descubra mais cenários incríveis.",
+    "segments": [
+      {
+        "t0": 0.0,
+        "t1": 4.14,
+        "text": " Objetivo final. O Centro Oráculo, sob a Torre Meridiana.",
+        "words": [
+          {
+            "w": " Objetivo",
+            "t0": 0.0,
+            "t1": 0.98
+          },
+          {
+            "w": " final.",
+            "t0": 0.98,
+            "t1": 1.24
+          },
+          {
+            "w": " O",
+            "t0": 1.72,
+            "t1": 1.78
+          },
+          {
+            "w": " Centro",
+            "t0": 1.78,
+            "t1": 2.18
+          },
+          {
+            "w": " Oráculo,",
+            "t0": 2.18,
+            "t1": 2.56
+          },
+          {
+            "w": " sob",
+            "t0": 2.82,
+            "t1": 3.08
+          },
+          {
+            "w": " a",
+            "t0": 3.08,
+            "t1": 3.24
+          },
+          {
+            "w": " Torre",
+            "t0": 3.24,
+            "t1": 3.54
+          },
+          {
+            "w": " Meridiana.",
+            "t0": 3.54,
+            "t1": 4.14
+          }
+        ]
+      },
+      {
+        "t0": 6.06,
+        "t1": 10.06,
+        "text": " Beto desceu subsolo e atravessa câmeras, lasers e portas.",
+        "words": [
+          {
+            "w": " Beto",
+            "t0": 6.06,
+            "t1": 6.74
+          },
+          {
+            "w": " desceu",
+            "t0": 6.74,
+            "t1": 6.96
+          },
+          {
+            "w": " subsolo",
+            "t0": 6.96,
+            "t1": 7.6
+          },
+          {
+            "w": " e",
+            "t0": 7.6,
+            "t1": 7.74
+          },
+          {
+            "w": " atravessa",
+            "t0": 7.74,
+            "t1": 8.14
+          },
+          {
+            "w": " câmeras,",
+            "t0": 8.14,
+            "t1": 8.72
+          },
+          {
+            "w": " lasers",
+            "t0": 9.0,
+            "t1": 9.34
+          },
+          {
+            "w": " e",
+            "t0": 9.34,
+            "t1": 9.56
+          },
+          {
+            "w": " portas.",
+            "t0": 9.56,
+            "t1": 10.06
+          }
+        ]
+      },
+      {
+        "t0": 12.14,
+        "t1": 18.22,
+        "text": " Nos monitores, tudo foi registrado. A maleta, o caminhão, o trem, a emboscada.",
+        "words": [
+          {
+            "w": " Nos",
+            "t0": 12.14,
+            "t1": 12.82
+          },
+          {
+            "w": " monitores,",
+            "t0": 12.82,
+            "t1": 13.44
+          },
+          {
+            "w": " tudo",
+            "t0": 13.82,
+            "t1": 13.98
+          },
+          {
+            "w": " foi",
+            "t0": 13.98,
+            "t1": 14.24
+          },
+          {
+            "w": " registrado.",
+            "t0": 14.24,
+            "t1": 14.84
+          },
+          {
+            "w": " A",
+            "t0": 15.18,
+            "t1": 15.3
+          },
+          {
+            "w": " maleta,",
+            "t0": 15.3,
+            "t1": 15.72
+          },
+          {
+            "w": " o",
+            "t0": 16.06,
+            "t1": 16.18
+          },
+          {
+            "w": " caminhão,",
+            "t0": 16.18,
+            "t1": 16.58
+          },
+          {
+            "w": " o",
+            "t0": 16.92,
+            "t1": 17.02
+          },
+          {
+            "w": " trem,",
+            "t0": 17.02,
+            "t1": 17.24
+          },
+          {
+            "w": " a",
+            "t0": 17.54,
+            "t1": 17.62
+          },
+          {
+            "w": " emboscada.",
+            "t0": 17.62,
+            "t1": 18.22
+          }
+        ]
+      },
+      {
+        "t0": 19.04,
+        "t1": 22.34,
+        "text": " Uma gravação antiga mostra a sala do observador.",
+        "words": [
+          {
+            "w": " Uma",
+            "t0": 19.04,
+            "t1": 19.7
+          },
+          {
+            "w": " gravação",
+            "t0": 19.7,
+            "t1": 20.3
+          },
+          {
+            "w": " antiga",
+            "t0": 20.3,
+            "t1": 20.68
+          },
+          {
+            "w": " mostra",
+            "t0": 20.68,
+            "t1": 20.94
+          },
+          {
+            "w": " a",
+            "t0": 20.94,
+            "t1": 21.3
+          },
+          {
+            "w": " sala",
+            "t0": 21.3,
+            "t1": 21.52
+          },
+          {
+            "w": " do",
+            "t0": 21.52,
+            "t1": 21.7
+          },
+          {
+            "w": " observador.",
+            "t0": 21.7,
+            "t1": 22.34
+          }
+        ]
+      },
+      {
+        "t0": 23.48,
+        "t1": 24.38,
+        "text": " Era ele.",
+        "words": [
+          {
+            "w": " Era",
+            "t0": 23.48,
+            "t1": 24.04
+          },
+          {
+            "w": " ele.",
+            "t0": 24.04,
+            "t1": 24.38
+          }
+        ]
+      },
+      {
+        "t0": 25.3,
+        "t1": 28.64,
+        "text": " O amigo que traiu Beto observava cada passo desde o início.",
+        "words": [
+          {
+            "w": " O",
+            "t0": 25.3,
+            "t1": 25.48
+          },
+          {
+            "w": " amigo",
+            "t0": 25.48,
+            "t1": 25.72
+          },
+          {
+            "w": " que",
+            "t0": 25.72,
+            "t1": 25.96
+          },
+          {
+            "w": " traiu",
+            "t0": 25.96,
+            "t1": 26.24
+          },
+          {
+            "w": " Beto",
+            "t0": 26.24,
+            "t1": 26.66
+          },
+          {
+            "w": " observava",
+            "t0": 26.66,
+            "t1": 27.2
+          },
+          {
+            "w": " cada",
+            "t0": 27.2,
+            "t1": 27.44
+          },
+          {
+            "w": " passo",
+            "t0": 27.44,
+            "t1": 27.86
+          },
+          {
+            "w": " desde",
+            "t0": 27.86,
+            "t1": 28.16
+          },
+          {
+            "w": " o",
+            "t0": 28.16,
+            "t1": 28.38
+          },
+          {
+            "w": " início.",
+            "t0": 28.38,
+            "t1": 28.64
+          }
+        ]
+      },
+      {
+        "t0": 30.0,
+        "t1": 34.86,
+        "text": " O Oráculo não via o futuro. Criava situações para induzir escolhas.",
+        "words": [
+          {
+            "w": " O",
+            "t0": 30.0,
+            "t1": 30.16
+          },
+          {
+            "w": " Oráculo",
+            "t0": 30.16,
+            "t1": 30.6
+          },
+          {
+            "w": " não",
+            "t0": 30.6,
+            "t1": 30.8
+          },
+          {
+            "w": " via",
+            "t0": 30.8,
+            "t1": 31.12
+          },
+          {
+            "w": " o",
+            "t0": 31.12,
+            "t1": 31.26
+          },
+          {
+            "w": " futuro.",
+            "t0": 31.26,
+            "t1": 31.62
+          },
+          {
+            "w": " Criava",
+            "t0": 32.38,
+            "t1": 32.98
+          },
+          {
+            "w": " situações",
+            "t0": 32.98,
+            "t1": 33.62
+          },
+          {
+            "w": " para",
+            "t0": 33.62,
+            "t1": 33.88
+          },
+          {
+            "w": " induzir",
+            "t0": 33.88,
+            "t1": 34.32
+          },
+          {
+            "w": " escolhas.",
+            "t0": 34.32,
+            "t1": 34.86
+          }
+        ]
+      },
+      {
+        "t0": 35.72,
+        "t1": 36.78,
+        "text": " Beto era o teste.",
+        "words": [
+          {
+            "w": " Beto",
+            "t0": 35.72,
+            "t1": 36.28
+          },
+          {
+            "w": " era",
+            "t0": 36.28,
+            "t1": 36.38
+          },
+          {
+            "w": " o",
+            "t0": 36.38,
+            "t1": 36.5
+          },
+          {
+            "w": " teste.",
+            "t0": 36.5,
+            "t1": 36.78
+          }
+        ]
+      },
+      {
+        "t0": 38.14,
+        "t1": 39.92,
+        "text": " A fotografia não era profecia.",
+        "words": [
+          {
+            "w": " A",
+            "t0": 38.14,
+            "t1": 38.22
+          },
+          {
+            "w": " fotografia",
+            "t0": 38.22,
+            "t1": 38.88
+          },
+          {
+            "w": " não",
+            "t0": 38.88,
+            "t1": 39.04
+          },
+          {
+            "w": " era",
+            "t0": 39.04,
+            "t1": 39.28
+          },
+          {
+            "w": " profecia.",
+            "t0": 39.28,
+            "t1": 39.92
+          }
+        ]
+      },
+      {
+        "t0": 40.86,
+        "t1": 43.64,
+        "text": " Era uma simulação para fazê-lo acreditar no destino.",
+        "words": [
+          {
+            "w": " Era",
+            "t0": 40.86,
+            "t1": 41.04
+          },
+          {
+            "w": " uma",
+            "t0": 41.04,
+            "t1": 41.22
+          },
+          {
+            "w": " simulação",
+            "t0": 41.22,
+            "t1": 41.84
+          },
+          {
+            "w": " para",
+            "t0": 41.84,
+            "t1": 42.02
+          },
+          {
+            "w": " fazê",
+            "t0": 42.02,
+            "t1": 42.38
+          },
+          {
+            "w": "-lo",
+            "t0": 42.38,
+            "t1": 42.44
+          },
+          {
+            "w": " acreditar",
+            "t0": 42.44,
+            "t1": 42.9
+          },
+          {
+            "w": " no",
+            "t0": 42.9,
+            "t1": 43.12
+          },
+          {
+            "w": " destino.",
+            "t0": 43.12,
+            "t1": 43.64
+          }
+        ]
+      },
+      {
+        "t0": 44.88,
+        "t1": 45.38,
+        "text": " Alarme.",
+        "words": [
+          {
+            "w": " Alarme.",
+            "t0": 44.88,
+            "t1": 45.38
+          }
+        ]
+      },
+      {
+        "t0": 46.48,
+        "t1": 48.78,
+        "text": " O sistema sabe que Beto descobriu a verdade.",
+        "words": [
+          {
+            "w": " O",
+            "t0": 46.48,
+            "t1": 46.5
+          },
+          {
+            "w": " sistema",
+            "t0": 46.5,
+            "t1": 46.84
+          },
+          {
+            "w": " sabe",
+            "t0": 46.84,
+            "t1": 47.26
+          },
+          {
+            "w": " que",
+            "t0": 47.26,
+            "t1": 47.44
+          },
+          {
+            "w": " Beto",
+            "t0": 47.44,
+            "t1": 47.82
+          },
+          {
+            "w": " descobriu",
+            "t0": 47.82,
+            "t1": 48.36
+          },
+          {
+            "w": " a",
+            "t0": 48.36,
+            "t1": 48.44
+          },
+          {
+            "w": " verdade.",
+            "t0": 48.44,
+            "t1": 48.78
+          }
+        ]
+      },
+      {
+        "t0": 51.0,
+        "t1": 53.84,
+        "text": " No núcleo, o sistema aposta que ele vai desistir.",
+        "words": [
+          {
+            "w": " No",
+            "t0": 50.68,
+            "t1": 51.04
+          },
+          {
+            "w": " núcleo,",
+            "t0": 51.04,
+            "t1": 51.46
+          },
+          {
+            "w": " o",
+            "t0": 51.74,
+            "t1": 51.9
+          },
+          {
+            "w": " sistema",
+            "t0": 51.9,
+            "t1": 52.22
+          },
+          {
+            "w": " aposta",
+            "t0": 52.22,
+            "t1": 52.68
+          },
+          {
+            "w": " que",
+            "t0": 52.68,
+            "t1": 52.92
+          },
+          {
+            "w": " ele",
+            "t0": 52.92,
+            "t1": 53.04
+          },
+          {
+            "w": " vai",
+            "t0": 53.04,
+            "t1": 53.2
+          },
+          {
+            "w": " desistir.",
+            "t0": 53.2,
+            "t1": 53.84
+          }
+        ]
+      },
+      {
+        "t0": 57.160000000000004,
+        "t1": 58.66,
+        "text": " Beto aperta o botão.",
+        "words": [
+          {
+            "w": " Beto",
+            "t0": 57.160000000000004,
+            "t1": 57.88
+          },
+          {
+            "w": " aperta",
+            "t0": 57.88,
+            "t1": 58.24
+          },
+          {
+            "w": " o",
+            "t0": 58.24,
+            "t1": 58.36
+          },
+          {
+            "w": " botão.",
+            "t0": 58.36,
+            "t1": 58.66
+          }
+        ]
+      },
+      {
+        "t0": 60.0,
+        "t1": 62.92,
+        "text": " O Oráculo se apaga. Previsão inválida.",
+        "words": [
+          {
+            "w": " O",
+            "t0": 60.0,
+            "t1": 60.0
+          },
+          {
+            "w": " Oráculo",
+            "t0": 60.0,
+            "t1": 60.24
+          },
+          {
+            "w": " se",
+            "t0": 60.24,
+            "t1": 60.44
+          },
+          {
+            "w": " apaga.",
+            "t0": 60.44,
+            "t1": 60.82
+          },
+          {
+            "w": " Previsão",
+            "t0": 61.48,
+            "t1": 62.28
+          },
+          {
+            "w": " inválida.",
+            "t0": 62.28,
+            "t1": 62.92
+          }
+        ]
+      },
+      {
+        "t0": 65.66,
+        "t1": 67.9,
+        "text": " O futuro nunca esteve escrito.",
+        "words": [
+          {
+            "w": " O",
+            "t0": 65.66,
+            "t1": 66.46
+          },
+          {
+            "w": " futuro",
+            "t0": 66.46,
+            "t1": 66.84
+          },
+          {
+            "w": " nunca",
+            "t0": 66.84,
+            "t1": 67.14
+          },
+          {
+            "w": " esteve",
+            "t0": 67.14,
+            "t1": 67.58
+          },
+          {
+            "w": " escrito.",
+            "t0": 67.58,
+            "t1": 67.9
+          }
+        ]
+      },
+      {
+        "t0": 68.9,
+        "t1": 71.54,
+        "text": " Alguém apenas queria que ele parecesse ineditável.",
+        "words": [
+          {
+            "w": " Alguém",
+            "t0": 68.9,
+            "t1": 69.26
+          },
+          {
+            "w": " apenas",
+            "t0": 69.26,
+            "t1": 69.66
+          },
+          {
+            "w": " queria",
+            "t0": 69.66,
+            "t1": 69.98
+          },
+          {
+            "w": " que",
+            "t0": 69.98,
+            "t1": 70.26
+          },
+          {
+            "w": " ele",
+            "t0": 70.26,
+            "t1": 70.36
+          },
+          {
+            "w": " parecesse",
+            "t0": 70.36,
+            "t1": 70.94
+          },
+          {
+            "w": " ineditável.",
+            "t0": 70.94,
+            "t1": 71.54
+          }
+        ]
+      },
+      {
+        "t0": 72.04,
+        "t1": 74.8,
+        "text": " E você, deixaria alguém escolher por você?",
+        "words": [
+          {
+            "w": " E",
+            "t0": 72.04,
+            "t1": 72.28
+          },
+          {
+            "w": " você,",
+            "t0": 72.28,
+            "t1": 72.6
+          },
+          {
+            "w": " deixaria",
+            "t0": 73.0,
+            "t1": 73.48
+          },
+          {
+            "w": " alguém",
+            "t0": 73.48,
+            "t1": 73.72
+          },
+          {
+            "w": " escolher",
+            "t0": 73.72,
+            "t1": 74.16
+          },
+          {
+            "w": " por",
+            "t0": 74.16,
+            "t1": 74.38
+          },
+          {
+            "w": " você?",
+            "t0": 74.38,
+            "t1": 74.8
+          }
+        ]
+      },
+      {
+        "t0": 75.38,
+        "t1": 78.68,
+        "text": " Inscreva-se no ICI e descubra mais cenários incríveis.",
+        "words": [
+          {
+            "w": " Inscreva",
+            "t0": 75.38,
+            "t1": 75.98
+          },
+          {
+            "w": "-se",
+            "t0": 75.98,
+            "t1": 76.12
+          },
+          {
+            "w": " no",
+            "t0": 76.12,
+            "t1": 76.28
+          },
+          {
+            "w": " ICI",
+            "t0": 76.28,
+            "t1": 76.62
+          },
+          {
+            "w": " e",
+            "t0": 76.62,
+            "t1": 76.86
+          },
+          {
+            "w": " descubra",
+            "t0": 76.86,
+            "t1": 77.4
+          },
+          {
+            "w": " mais",
+            "t0": 77.4,
+            "t1": 77.66
+          },
+          {
+            "w": " cenários",
+            "t0": 77.66,
+            "t1": 78.06
+          },
+          {
+            "w": " incríveis.",
+            "t0": 78.06,
+            "t1": 78.68
+          }
+        ]
+      }
+    ],
+    "audio_sha256": "569b399123d2b00a768504cb170e3b2c5d8689f7b2136980024d84ed921bcd6d",
+    "settings": {
+      "model": "small",
+      "options": {
+        "language": "pt",
+        "beam_size": 5,
+        "word_timestamps": true,
+        "initial_prompt": "Português brasileiro. Beto, Oráculo, Centro Oráculo, Torre Meridiana, subsolo, monitores, maleta, caminhão, trem, emboscada, gravação, observador, Zeca, supervisor, experimento, previsão, escolhas, fotografia, simulação, botão, desligamento, previsão inválida. Canal E Se."
+      },
+      "faster_whisper": "1.2.1",
+      "compute_type": "int8",
+      "ctranslate2": "4.8.5",
+      "adapter": "d8e97bfe9fb532d28ec0c03b2a6ea64138e0d9d75890f21f53b09c99363b4d5e"
+    },
+    "similarity": 0.9916349809885932
+  }
+}

@@ -1,0 +1,162 @@
+[
+  {
+    "id": "S1A",
+    "expected": "E se todo o gelo do planeta derretesse?",
+    "heard": "E se todo o gelo do planeta derretece?",
+    "similarity": 0.9508196721311475,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "25b5fc530a167dae769c2bad3e734c3d652213deffb5554e0f04c8e61890314a"
+  },
+  {
+    "id": "S1B",
+    "expected": "Não seria num dia: levaria milhares de anos. É um cenário hipotético e extremo.",
+    "heard": "Não seria num dia, levaria milhares de anos. É um cenário potético e extremo.",
+    "similarity": 0.9838709677419355,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "45c3845b7c5f7f80f679e9983ec299cc71651b2ae8b973538996419beab5e3d7"
+  },
+  {
+    "id": "S2A",
+    "expected": "O gelo que já flutua quase não eleva o mar. O que conta é o gelo sobre a terra.",
+    "heard": "O gelo que já flutua quase não eleva o mar, o que conta o gelo sobre a terra.",
+    "similarity": 0.9914529914529915,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "961194f8342b6da948f7646738408c921e4e594bfd7d7c379c121fcc944395ed"
+  },
+  {
+    "id": "S2B",
+    "expected": "Antártida, Groenlândia e geleiras somam cerca de 65 metros. Uns 22 andares.",
+    "heard": "Antártida, Groenlândia e geleira somam cerca de 65 metros, uns 22 andares.",
+    "similarity": 0.9917355371900827,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "b98e695ef5b1af9a4d5ef19b544b6d9e7d7704a0ef16dea69bb8fc204d0be771"
+  },
+  {
+    "id": "S3A",
+    "expected": "Primeiro somem as ilhas baixas. Depois, o mar entra nos portos.",
+    "heard": "Primeiro somem as ilhas baixas, depois o mar entra nos portos.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "09799cef99ac026de47c7e64a1a402471ab4f9907ae02589ebbef17fed18f60a"
+  },
+  {
+    "id": "S3B",
+    "expected": "Avenidas viram canais, e só os andares altos ficam acima da água.",
+    "heard": "Avenidas viram canais, e só os andares altos ficam acima da água.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "bc90182d48984ef0e2ea42ae05b37fb3dd7462ec9b28451795242940fc00ea73"
+  },
+  {
+    "id": "S4A",
+    "expected": "O mapa muda: a Amazônia e a bacia do Paraguai viram braços do Atlântico.",
+    "heard": "O mapa muda, a Amazônia e a bacia do Paraguai viram braços do Atlântico.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "4640c659dc952d9138e12d02638c47af89be17763236b2e4eea150554bd2b498"
+  },
+  {
+    "id": "S4B",
+    "expected": "A Flórida desaparece. Londres e Veneza ficam debaixo d'água.",
+    "heard": "A Flórida desaparece. Londres e Veneza ficam debaixo d'água.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "22b3b5f31cf6cc5e833e441560e2e1af1e8e22ee956b31923ba328c117d21150"
+  },
+  {
+    "id": "S5A",
+    "expected": "Hoje, cerca de 680 milhões de pessoas vivem em costas baixas.",
+    "heard": "Hoje, cerca de 680 milhões de pessoas vivem em costas baixas.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "d7f10618acb3b8ef6c71be0d1732057e55198584aba96a144e93ef2f5c9e21c2"
+  },
+  {
+    "id": "S5B",
+    "expected": "Geração após geração, centenas de milhões poderiam ter de recuar para o interior.",
+    "heard": "Geração após geração, centenas de milhões poderiam ter de recuar para o interior.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "d85099efdf9035cec9718ccbed2563bf34e8c36b113ee5625f6a380f007eed6c"
+  },
+  {
+    "id": "S6A",
+    "expected": "Sem gelo branco, o oceano escuro absorveria mais luz do Sol, e o calor cresceria.",
+    "heard": "Sem gelo branco, o oceano escuro absorveria mais luz do sol, e o calor cresceria.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "23282185c7477f36cd0ee335519e305bab4961394e39aa5e8367442eb873197d"
+  },
+  {
+    "id": "S6B",
+    "expected": "Mais água doce poderia enfraquecer correntes do Atlântico, mudando chuvas e estações.",
+    "heard": "Mais água doce poderia enfraquecer correntes do Atlântico, mudando chuvas e estações.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "96e907201861e00c4361f0cde8229a8a8f7faa7f3c211cb69c96634146bc711c"
+  },
+  {
+    "id": "S7A",
+    "expected": "Ursos-polares e pinguins perderiam o chão de gelo; manguezais ficariam sem espaço.",
+    "heard": "Ursos-polares e pinguins perderiam o chão de gelo, manguezais ficariam sem espaço.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "8119b07df94eab151445167cf667b90fd331520066bae160c3a53ceb6ac584c9"
+  },
+  {
+    "id": "S7B",
+    "expected": "Deltas agrícolas salinizam, portos afundam, e rios de montanha perdem suas geleiras.",
+    "heard": "Deltas agrícolas salinizam, portos afundam, e rios de montanha perdem suas geleiras.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "1957d9011d24fff31aa1a8778267a014806ee0d92237a65dadb53cb5d895cc46"
+  },
+  {
+    "id": "S8A",
+    "expected": "No fim, um planeta mais azul, com outros litorais e outro clima.",
+    "heard": "No fim, um planeta mais azul, com outros vitorais e outro clima.",
+    "similarity": 0.98,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "8c19fb5004cb8051edb86e8d6beedcc012011f68d4800d6aff71c29614cb1e52"
+  },
+  {
+    "id": "S8B",
+    "expected": "E a sua casa ficaria acima do mar?",
+    "heard": "e a sua casa. Ficaria acima do mar?",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "244f1a817513f5ba2913120a36360d063806bd37237691a7f4238252dcd6d7b4"
+  }
+]

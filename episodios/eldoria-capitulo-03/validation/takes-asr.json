@@ -1,0 +1,122 @@
+[
+  {
+    "id": "l01",
+    "expected": "Kael e Nara deixaram o Bosque de Velin, guiados por Iros.",
+    "heard": "Kael e Nara deixaram o Bosque de Velin, guiados por Iros.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "da08c9d9ee01d88feaa0715b377c18be47edeb441576c5ed876251560f53457f"
+  },
+  {
+    "id": "l02",
+    "expected": "Por colinas sem fim, Iros os levou de volta para casa.",
+    "heard": "por colinas sem fim, Iros os levou de volta para casa.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "156dc1d712cb7aac34492bbb25ca2e74820475ccf10c5113fc4a9f52ecb6b0ab"
+  },
+  {
+    "id": "l03",
+    "expected": "No alto da colina, erguia-se o Observatório de Céu-Alto.",
+    "heard": "no alto da colina, erguia-se observatório de Céu-Alto.",
+    "similarity": 0.9885057471264368,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "de50e5d398121950bf0a1796129b5da2a988a795565338547a5659c854d2c970"
+  },
+  {
+    "id": "l04",
+    "expected": "Pela primeira vez, viam Iros em casa.",
+    "heard": "pela primeira vez. Viam iros em casa.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "1f46e3704fb03558ba3ca33427a864fd6d4998b059d3f42aba55c31fd6d475df"
+  },
+  {
+    "id": "l05",
+    "expected": "Ali, Iros guardava séculos de registros sobre cada eclipse.",
+    "heard": "Ali, Iros guardava séculos de registros sobre cada eclipse.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "176f6a46b0d4073751547ed11736eed27c985e14cdfe8fda01c6054f81d8dba3"
+  },
+  {
+    "id": "l06",
+    "expected": "O eclipse tinha chegado anos antes da hora.",
+    "heard": "o eclipse tinha chegado anos antes da hora.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "2b5a3b67386a74def314f2d51edc7af54bbeaaa7acc471368f5b0325dc06e416"
+  },
+  {
+    "id": "l07",
+    "expected": "Então o sol se pôs vermelho, e a luz abriu novas fendas.",
+    "heard": "então o sol se pôs vermelho e a luz abriu novas fendas.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "8f7d8baca2af9e56f50a93573a94c839ed2c464a55ca2b5b8de9cc0f13cf1ed0"
+  },
+  {
+    "id": "l08",
+    "expected": "Só a luz de Ignira desfazia os espectros, e mais deles saíam das fendas.",
+    "heard": "só a luz de Ignira desfazia os espectros, e mais deles saíam das fendas.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "ac5fdffd0d23b92cb26282b6cb6dbaca80a7bcf007f956818133aa4b10dd391e"
+  },
+  {
+    "id": "l09",
+    "expected": "Quando o sol sumiu, a primeira estrela acendeu a runa de Iros.",
+    "heard": "Quando o sol sumiu, a primeira estrela acendeu a runa de Iros.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "bc02b0b5c25049953865fd18f2e934f5f6de66100e3309ee74d6ea219870f6c4"
+  },
+  {
+    "id": "l10",
+    "expected": "Nos registros daquela noite, Iros achou um rastro que não vinha do céu.",
+    "heard": "nos registros daquela noite, Iros achou um rastro que não vinha do céu.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "6715389912d03028e1917905e8b220fe7067f728391c194168d5366d4ee73b4b"
+  },
+  {
+    "id": "l11",
+    "expected": "E, ao sul, algo já esperava por eles.",
+    "heard": "e, ao sul, algo já esperava por eles.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "80c091b0e99274592497e9d16e3409f48c1343b68535ae4de5d72b43e8e4bd53"
+  },
+  {
+    "id": "l12",
+    "expected": "E você, deixaria sua casa para descobrir a verdade?",
+    "heard": "E você, deixaria sua casa para descobrir a verdade?",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "ea329e492d5b4795cbd09296b148eb06c5bfa5251bd033ea13c52c7a938fc1bb"
+  }
+]

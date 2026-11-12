@@ -1,0 +1,20 @@
+[
+ {
+  "id": "aurin1",
+  "cena": 8,
+  "who": "aurin",
+  "text": "Os dois mundos vão se tocar.",
+  "t0": 66.35,
+  "t1": 70.5,
+  "cps": 30
+ },
+ {
+  "id": "aurin2",
+  "cena": 9,
+  "who": "aurin",
+  "text": "Então eu serei a fronteira.",
+  "t0": 75.2,
+  "t1": 79.8,
+  "cps": 26
+ }
+]

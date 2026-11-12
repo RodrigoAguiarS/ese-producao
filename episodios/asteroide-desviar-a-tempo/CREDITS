@@ -1,0 +1,51 @@
+E se um asteroide estivesse vindo em direção à Terra — daria para desviá-lo a tempo? — canal E SE...?
+Estilo: Chalkboard (styles/chalkboard da biblioteca Lemo-Opuscar, usada somente para leitura).
+
+IMAGENS
+- Nenhuma fotografia, imagem gerada por IA, modelo 3D ou mapa. Lousa, moldura, bandeja, relógio, parede, sala e todos os
+  traços de giz são desenhados por código (src/stage.js, src/chalk.js, src/app.js, src/film.js; thumbnail em thumb/thumb.js).
+- Os desenhos (rochas, Terra, órbitas, nave DART, telescópio) são esquemas originais fora de escala; a régua laranja sobre
+  a Terra está em escala relativa correta (2.500 de 12.742 km).
+
+MOTOR DE GIZ (copiado do demo do estilo, sem alteração exceto onde indicado)
+- src/chalk.js, src/hand.js, src/r2d.js, src/stage.js, src/post.js e tools/foley_lib.py: demo de styles/chalkboard.
+- src/hz.js: dados de traço do demo + símbolos próprios (Δ, ≈, −, ↓, ÷).
+- src/app.js: compositor próprio para o vertical, adaptado do compositor do demo (sem faixa molhada, grades e brilho na ponta).
+- src/film.js, thumb/thumb.js, tools/*.py e tools/thumbnail.mjs: autorais deste episódio.
+
+FONTES TIPOGRÁFICAS (SIL Open Font License 1.1; licenças em assets/fonts/)
+- EMS Tech — Sheldon B. Michaels (conversão SVG: Windell H. Oskay), derivada de Architects Daughter (Kimberly Geswein).
+  Lida de {lemo}/styles/whiteboard/demo/fonts/EMSTech.json e convertida por tools/make_font.py para assets/fonts/EMSTech.svg,
+  com cedilha e × redesenhados. OFL-EMS.txt, OFL-ArchitectsDaughter.txt.
+- Inter — Rasmus Andersson (legendas). Cópia de episodios/oceanos-desaparecessem/fonts. OFL-inter.txt.
+- Barlow Condensed SemiBold (somente no componente oficial da vinheta) — {lemo}/core/branding/ese-outro/fonts.
+
+VOZ
+- Edge TTS (Microsoft), pt-BR-AntonioNeural, rate +0 %, pitch −2 Hz, via {lemo}/core/tts/tts_zh.py e tools/voz.py do produtor.
+- Conferência por faster-whisper (MIT), modelo small (MIT).
+
+SOM
+- Giz: gravações do Wikimedia Commons cortadas em grãos por tools/foley_lib.py (assets/foley/lib), baixadas com autorização
+  do usuário em 2026-11-12:
+  - "264944 chalk-on-chalkboard.wav", fattirewhitey (freesound.org/people/fattirewhitey/sounds/264944) — CC0 1.0.
+    https://upload.wikimedia.org/wikipedia/commons/8/81/264944_chalk-on-chalkboard.wav
+  - "Chalkboard-writing.ogg", Tomproberts — CC0 1.0. https://upload.wikimedia.org/wikipedia/commons/3/36/Chalkboard-writing.ogg
+- Violão de nylon, marimba, contrabaixo pizzicato, sino, pad, feltro da apagada, painel, batidas e tom de sala: síntese
+  própria em tools/make_audio.py (numpy/scipy). Nenhuma amostra de instrumento.
+- Assinatura sonora da vinheta: síntese do componente oficial ({lemo}/core/branding/ese-outro/audio/ese_outro_audio.py).
+
+MARCA
+- Vinheta oficial E SE...? ({lemo}/core/branding/ese-outro/ese-outro.js) e logotipo oficial ({lemo}/assets/branding/logo-ese.png),
+  material do canal, usados sem alteração; o logo da thumbnail é o mesmo PNG, em 162 × 162 px.
+
+FERRAMENTAS
+- Node + playwright-core (Apache-2.0) + Chrome headless para render; FFmpeg (gyan.dev essentials) para codificação e master;
+  Python 3.11 (numpy, scipy, soundfile, soxr, Pillow) do .venv do Lemo; ferramentas compartilhadas do produtor (tools/*.py).
+
+CIÊNCIA
+- Fontes, alcance de leitura e categorias (fato, estimativa, hipótese, premissa) em FACTS.md: NASA (2024 YR4, DART, CNEOS,
+  NEO Surveyor), ESA (Hera), Cheng et al. 2023 e Thomas et al. 2023 (Nature), Daly et al. 2023 (Nature; só tabela via busca),
+  Raducan et al. 2024 (Nature Astronomy), Makadia et al. 2026 (Science Advances; só release, não usado na narração),
+  Lubin et al. 2016 (Advances in Space Research), NSTC 2023, LLNL/King et al. 2021, Planetary Society 2024.
+
+O usuário é responsável pelo uso dos materiais deste vídeo.

@@ -1,0 +1,162 @@
+[
+  {
+    "id": "s01_1",
+    "expected": "E se o campo magnético da Terra desaparecesse por 24 horas?",
+    "heard": "E se o campo magnético da Terra desaparecesse por 24 horas?",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "d2a4e5b4a49cc7cbe5f42835e8f4d8f37b557f216d344593b3a9f1d21c471cd0"
+  },
+  {
+    "id": "s01_2",
+    "expected": "Esse escudo invisível ajuda a desviar partículas carregadas.",
+    "heard": "Esse escudo invisível ajuda a desviar partículas carregadas.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "5b2902340143036687933b07eebb0e78ce73cd586e2a9ae233779199ec88d5e4"
+  },
+  {
+    "id": "s02_1",
+    "expected": "Imagine-o sumindo. Não é inversão de polos.",
+    "heard": "Imagine o sumindo. Não é inversão de polos.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "4ee3c695875044fd81d67c529f96340a16eda418d08b6bad5b3f3669f2919038"
+  },
+  {
+    "id": "s02_2",
+    "expected": "O vento solar poderia agir bem mais perto da Terra.",
+    "heard": "O vento solar poderia agir bem mais perto da Terra.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "a09cc37ff4593cd9a098b71e70ced3e060d36248712bb72d2f552bf32085f770"
+  },
+  {
+    "id": "s03_1",
+    "expected": "Satélites ficariam mais expostos a partículas energéticas.",
+    "heard": "Satélites ficariam mais expostos a partículas energéticas.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "1581f9154d6dd4eda306ff38998696a997e228571101152839e680b42034d55a"
+  },
+  {
+    "id": "s03_2",
+    "expected": "Alguns poderiam falhar, dependendo da proteção.",
+    "heard": "Alguns poderiam falhar, dependendo da proteção.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "446fcfbf9dee15ba9965381acefdcad9ef09f170288e8258b02ccac5a28fcc22"
+  },
+  {
+    "id": "s04_1",
+    "expected": "Bússolas perderiam sua referência magnética.",
+    "heard": "Bússolas perderiam sua referência magnética.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "622755d1af6b31a651611a9747acb5d32d0c9d9013e1f261e135953e411fe7fc"
+  },
+  {
+    "id": "s04_2",
+    "expected": "Já o GPS usa sinais de rádio de satélites.",
+    "heard": "Já o GPS usa sinais de rádio de satélites.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "060762aceb00b114c9f68578f6f12bc45f6a207061f084254c366f4393ce7975"
+  },
+  {
+    "id": "s05_1",
+    "expected": "Partículas energéticas atingiriam a alta atmosfera.",
+    "heard": "Partículas energéticas atingiriam a alta atmosfera.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "25e73929b0d36ffb3c585da537a326840591db338652d24d7cac68f8fb3529f6"
+  },
+  {
+    "id": "s05_2",
+    "expected": "Mas a atmosfera ainda protegeria boa parte da vida na superfície.",
+    "heard": "Mas a atmosfera ainda protegeria boa parte da vida na superfície.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "663dbb952d473f102e0e115174343fde8e76b50f46315e975300da5405984fa7"
+  },
+  {
+    "id": "s06_1",
+    "expected": "As auroras poderiam mudar, mas não seriam globais automaticamente.",
+    "heard": "As auroras poderiam mudar, mas não seriam globais automaticamente.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "5160842914844d314ea7f0266ae84a93808da214afeeb713c5b3f539222a9cf6"
+  },
+  {
+    "id": "s07_1",
+    "expected": "Cientistas monitorariam o Sol por 24 horas.",
+    "heard": "Cientistas monitorariam o Sol por 24 horas.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "bc55ef8799d0f4402812df28cad9212e6fd90afba33cf0f9881f6b9074d9e69a"
+  },
+  {
+    "id": "s07_2",
+    "expected": "Satélites, aviação e energia dependeriam da atividade solar.",
+    "heard": "Satélites. Aviação e energia dependeriam da atividade solar.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "87cf885ebef4da7f04177bbe7edda02d1e1dbf988fe022acb096a136c826c909"
+  },
+  {
+    "id": "s08_1",
+    "expected": "O campo voltaria. Por escalas longas, ele ajuda a manter a Terra habitável.",
+    "heard": "O campo voltaria. Por escalas longas, ele ajuda a manter a terra habitável.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "a72f3b694c899f316c8b66c29b9cfd6060f2bcb79d803eb593c1e4d663bdee71"
+  },
+  {
+    "id": "s08_2",
+    "expected": "E você, imaginava que a Terra possuía um escudo invisível?",
+    "heard": "E você, imaginava que a Terra possuía um escudo invisível?",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "75614aa5955ebc1a82fb5a151ea913263d3a6947d9f97b386b422f6ec559db5f"
+  },
+  {
+    "id": "s08_3",
+    "expected": "Inscreva-se no E SE...? e descubra mais cenários incríveis!",
+    "heard": "Inscreva-se no IC e descubra mais cenários incríveis.",
+    "similarity": 0.9438202247191011,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "69d13be4cd8cfd758d5bbda52523406fa6344f4d2f1f5cf92613d44e0502b33b"
+  }
+]

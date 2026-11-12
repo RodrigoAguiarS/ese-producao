@@ -1,0 +1,1402 @@
+{
+  "voice": {
+    "text": "Beto recebe uma ligação misteriosa sobre um carro escondido no Porto. Tem um carro no Porto. Traga a maleta. Beto pega o conversível e cruza a cidade rumo ao Porto. Entre os contêineres, um carro abandonado guarda uma maleta. Então criminosos chegam para buscar a carga. Beto precisa fugir. Começa uma perseguição pelas ruas de Porto Coral. Por vielas, ruas estreitas e a área industrial, Beto escapa. No estacionamento abandonado, a missão parece terminada. Então Beto abre a maleta. Dentro, uma fotografia dele mesmo, num dia que ainda não aconteceu. Nós sabemos o que você vai fazer. E se alguém soubesse todas as suas próximas decisões, Inscreva-se no IC e descubra mais cenários incríveis.",
+    "segments": [
+      {
+        "t0": 0.0,
+        "t1": 4.42,
+        "text": " Beto recebe uma ligação misteriosa sobre um carro escondido no Porto.",
+        "words": [
+          {
+            "w": " Beto",
+            "t0": 0.0,
+            "t1": 0.74
+          },
+          {
+            "w": " recebe",
+            "t0": 0.74,
+            "t1": 1.12
+          },
+          {
+            "w": " uma",
+            "t0": 1.12,
+            "t1": 1.24
+          },
+          {
+            "w": " ligação",
+            "t0": 1.24,
+            "t1": 1.64
+          },
+          {
+            "w": " misteriosa",
+            "t0": 1.64,
+            "t1": 2.28
+          },
+          {
+            "w": " sobre",
+            "t0": 2.28,
+            "t1": 2.62
+          },
+          {
+            "w": " um",
+            "t0": 2.62,
+            "t1": 2.76
+          },
+          {
+            "w": " carro",
+            "t0": 2.76,
+            "t1": 3.02
+          },
+          {
+            "w": " escondido",
+            "t0": 3.02,
+            "t1": 3.56
+          },
+          {
+            "w": " no",
+            "t0": 3.56,
+            "t1": 3.72
+          },
+          {
+            "w": " Porto.",
+            "t0": 3.72,
+            "t1": 4.42
+          }
+        ]
+      },
+      {
+        "t0": 4.42,
+        "t1": 6.1,
+        "text": " Tem um carro no Porto.",
+        "words": [
+          {
+            "w": " Tem",
+            "t0": 4.42,
+            "t1": 4.92
+          },
+          {
+            "w": " um",
+            "t0": 4.92,
+            "t1": 5.06
+          },
+          {
+            "w": " carro",
+            "t0": 5.06,
+            "t1": 5.42
+          },
+          {
+            "w": " no",
+            "t0": 5.42,
+            "t1": 5.6
+          },
+          {
+            "w": " Porto.",
+            "t0": 5.6,
+            "t1": 6.1
+          }
+        ]
+      },
+      {
+        "t0": 6.28,
+        "t1": 7.44,
+        "text": " Traga a maleta.",
+        "words": [
+          {
+            "w": " Traga",
+            "t0": 6.28,
+            "t1": 6.78
+          },
+          {
+            "w": " a",
+            "t0": 6.78,
+            "t1": 7.06
+          },
+          {
+            "w": " maleta.",
+            "t0": 7.06,
+            "t1": 7.44
+          }
+        ]
+      },
+      {
+        "t0": 8.5,
+        "t1": 12.08,
+        "text": " Beto pega o conversível e cruza a cidade rumo ao Porto.",
+        "words": [
+          {
+            "w": " Beto",
+            "t0": 8.5,
+            "t1": 9.1
+          },
+          {
+            "w": " pega",
+            "t0": 9.1,
+            "t1": 9.28
+          },
+          {
+            "w": " o",
+            "t0": 9.28,
+            "t1": 9.46
+          },
+          {
+            "w": " conversível",
+            "t0": 9.46,
+            "t1": 10.04
+          },
+          {
+            "w": " e",
+            "t0": 10.04,
+            "t1": 10.2
+          },
+          {
+            "w": " cruza",
+            "t0": 10.2,
+            "t1": 10.52
+          },
+          {
+            "w": " a",
+            "t0": 10.52,
+            "t1": 10.68
+          },
+          {
+            "w": " cidade",
+            "t0": 10.68,
+            "t1": 10.82
+          },
+          {
+            "w": " rumo",
+            "t0": 10.82,
+            "t1": 11.3
+          },
+          {
+            "w": " ao",
+            "t0": 11.3,
+            "t1": 11.4
+          },
+          {
+            "w": " Porto.",
+            "t0": 11.4,
+            "t1": 12.08
+          }
+        ]
+      },
+      {
+        "t0": 14.2,
+        "t1": 17.98,
+        "text": " Entre os contêineres, um carro abandonado guarda uma maleta.",
+        "words": [
+          {
+            "w": " Entre",
+            "t0": 14.2,
+            "t1": 14.94
+          },
+          {
+            "w": " os",
+            "t0": 14.94,
+            "t1": 15.12
+          },
+          {
+            "w": " contêineres,",
+            "t0": 15.12,
+            "t1": 15.72
+          },
+          {
+            "w": " um",
+            "t0": 16.0,
+            "t1": 16.12
+          },
+          {
+            "w": " carro",
+            "t0": 16.12,
+            "t1": 16.42
+          },
+          {
+            "w": " abandonado",
+            "t0": 16.42,
+            "t1": 16.96
+          },
+          {
+            "w": " guarda",
+            "t0": 16.96,
+            "t1": 17.38
+          },
+          {
+            "w": " uma",
+            "t0": 17.38,
+            "t1": 17.52
+          },
+          {
+            "w": " maleta.",
+            "t0": 17.52,
+            "t1": 17.98
+          }
+        ]
+      },
+      {
+        "t0": 21.26,
+        "t1": 24.06,
+        "text": " Então criminosos chegam para buscar a carga.",
+        "words": [
+          {
+            "w": " Então",
+            "t0": 21.26,
+            "t1": 22.0
+          },
+          {
+            "w": " criminosos",
+            "t0": 22.0,
+            "t1": 22.68
+          },
+          {
+            "w": " chegam",
+            "t0": 22.68,
+            "t1": 23.02
+          },
+          {
+            "w": " para",
+            "t0": 23.02,
+            "t1": 23.2
+          },
+          {
+            "w": " buscar",
+            "t0": 23.2,
+            "t1": 23.56
+          },
+          {
+            "w": " a",
+            "t0": 23.56,
+            "t1": 23.74
+          },
+          {
+            "w": " carga.",
+            "t0": 23.74,
+            "t1": 24.06
+          }
+        ]
+      },
+      {
+        "t0": 24.9,
+        "t1": 26.32,
+        "text": " Beto precisa fugir.",
+        "words": [
+          {
+            "w": " Beto",
+            "t0": 24.9,
+            "t1": 25.42
+          },
+          {
+            "w": " precisa",
+            "t0": 25.42,
+            "t1": 25.74
+          },
+          {
+            "w": " fugir.",
+            "t0": 25.74,
+            "t1": 26.32
+          }
+        ]
+      },
+      {
+        "t0": 27.36,
+        "t1": 30.56,
+        "text": " Começa uma perseguição pelas ruas de Porto Coral.",
+        "words": [
+          {
+            "w": " Começa",
+            "t0": 27.36,
+            "t1": 28.12
+          },
+          {
+            "w": " uma",
+            "t0": 28.12,
+            "t1": 28.28
+          },
+          {
+            "w": " perseguição",
+            "t0": 28.28,
+            "t1": 28.92
+          },
+          {
+            "w": " pelas",
+            "t0": 28.92,
+            "t1": 29.3
+          },
+          {
+            "w": " ruas",
+            "t0": 29.3,
+            "t1": 29.62
+          },
+          {
+            "w": " de",
+            "t0": 29.62,
+            "t1": 29.74
+          },
+          {
+            "w": " Porto",
+            "t0": 29.74,
+            "t1": 30.12
+          },
+          {
+            "w": " Coral.",
+            "t0": 30.12,
+            "t1": 30.56
+          }
+        ]
+      },
+      {
+        "t0": 34.120000000000005,
+        "t1": 38.62,
+        "text": " Por vielas, ruas estreitas e a área industrial, Beto escapa.",
+        "words": [
+          {
+            "w": " Por",
+            "t0": 34.120000000000005,
+            "t1": 34.88
+          },
+          {
+            "w": " vielas,",
+            "t0": 34.88,
+            "t1": 35.44
+          },
+          {
+            "w": " ruas",
+            "t0": 35.78,
+            "t1": 36.04
+          },
+          {
+            "w": " estreitas",
+            "t0": 36.04,
+            "t1": 36.6
+          },
+          {
+            "w": " e",
+            "t0": 36.6,
+            "t1": 36.8
+          },
+          {
+            "w": " a",
+            "t0": 36.8,
+            "t1": 36.9
+          },
+          {
+            "w": " área",
+            "t0": 36.9,
+            "t1": 37.02
+          },
+          {
+            "w": " industrial,",
+            "t0": 37.02,
+            "t1": 37.5
+          },
+          {
+            "w": " Beto",
+            "t0": 37.94,
+            "t1": 38.18
+          },
+          {
+            "w": " escapa.",
+            "t0": 38.18,
+            "t1": 38.62
+          }
+        ]
+      },
+      {
+        "t0": 40.580000000000005,
+        "t1": 44.34,
+        "text": " No estacionamento abandonado, a missão parece terminada.",
+        "words": [
+          {
+            "w": " No",
+            "t0": 40.580000000000005,
+            "t1": 41.34
+          },
+          {
+            "w": " estacionamento",
+            "t0": 41.34,
+            "t1": 41.94
+          },
+          {
+            "w": " abandonado,",
+            "t0": 41.94,
+            "t1": 42.62
+          },
+          {
+            "w": " a",
+            "t0": 42.9,
+            "t1": 42.96
+          },
+          {
+            "w": " missão",
+            "t0": 42.96,
+            "t1": 43.3
+          },
+          {
+            "w": " parece",
+            "t0": 43.3,
+            "t1": 43.62
+          },
+          {
+            "w": " terminada.",
+            "t0": 43.62,
+            "t1": 44.34
+          }
+        ]
+      },
+      {
+        "t0": 45.2,
+        "t1": 46.9,
+        "text": " Então Beto abre a maleta.",
+        "words": [
+          {
+            "w": " Então",
+            "t0": 45.2,
+            "t1": 45.58
+          },
+          {
+            "w": " Beto",
+            "t0": 45.58,
+            "t1": 46.12
+          },
+          {
+            "w": " abre",
+            "t0": 46.12,
+            "t1": 46.36
+          },
+          {
+            "w": " a",
+            "t0": 46.36,
+            "t1": 46.48
+          },
+          {
+            "w": " maleta.",
+            "t0": 46.48,
+            "t1": 46.9
+          }
+        ]
+      },
+      {
+        "t0": 50.5,
+        "t1": 54.64,
+        "text": " Dentro, uma fotografia dele mesmo, num dia que ainda não aconteceu.",
+        "words": [
+          {
+            "w": " Dentro,",
+            "t0": 50.5,
+            "t1": 51.18
+          },
+          {
+            "w": " uma",
+            "t0": 51.46,
+            "t1": 51.62
+          },
+          {
+            "w": " fotografia",
+            "t0": 51.62,
+            "t1": 52.28
+          },
+          {
+            "w": " dele",
+            "t0": 52.28,
+            "t1": 52.48
+          },
+          {
+            "w": " mesmo,",
+            "t0": 52.48,
+            "t1": 52.82
+          },
+          {
+            "w": " num",
+            "t0": 53.14,
+            "t1": 53.26
+          },
+          {
+            "w": " dia",
+            "t0": 53.26,
+            "t1": 53.56
+          },
+          {
+            "w": " que",
+            "t0": 53.56,
+            "t1": 53.72
+          },
+          {
+            "w": " ainda",
+            "t0": 53.72,
+            "t1": 53.96
+          },
+          {
+            "w": " não",
+            "t0": 53.96,
+            "t1": 54.2
+          },
+          {
+            "w": " aconteceu.",
+            "t0": 54.2,
+            "t1": 54.64
+          }
+        ]
+      },
+      {
+        "t0": 54.64,
+        "t1": 57.2,
+        "text": " Nós sabemos o que você vai fazer.",
+        "words": [
+          {
+            "w": " Nós",
+            "t0": 54.64,
+            "t1": 55.7
+          },
+          {
+            "w": " sabemos",
+            "t0": 55.7,
+            "t1": 56.2
+          },
+          {
+            "w": " o",
+            "t0": 56.2,
+            "t1": 56.42
+          },
+          {
+            "w": " que",
+            "t0": 56.42,
+            "t1": 56.46
+          },
+          {
+            "w": " você",
+            "t0": 56.46,
+            "t1": 56.72
+          },
+          {
+            "w": " vai",
+            "t0": 56.72,
+            "t1": 56.82
+          },
+          {
+            "w": " fazer.",
+            "t0": 56.82,
+            "t1": 57.2
+          }
+        ]
+      },
+      {
+        "t0": 57.6,
+        "t1": 60.78,
+        "text": " E se alguém soubesse todas as suas próximas decisões,",
+        "words": [
+          {
+            "w": " E",
+            "t0": 57.6,
+            "t1": 58.02
+          },
+          {
+            "w": " se",
+            "t0": 58.02,
+            "t1": 58.1
+          },
+          {
+            "w": " alguém",
+            "t0": 58.1,
+            "t1": 58.34
+          },
+          {
+            "w": " soubesse",
+            "t0": 58.34,
+            "t1": 58.88
+          },
+          {
+            "w": " todas",
+            "t0": 58.88,
+            "t1": 59.14
+          },
+          {
+            "w": " as",
+            "t0": 59.14,
+            "t1": 59.42
+          },
+          {
+            "w": " suas",
+            "t0": 59.42,
+            "t1": 59.56
+          },
+          {
+            "w": " próximas",
+            "t0": 59.56,
+            "t1": 60.16
+          },
+          {
+            "w": " decisões,",
+            "t0": 60.16,
+            "t1": 60.78
+          }
+        ]
+      },
+      {
+        "t0": 61.32,
+        "t1": 64.7,
+        "text": " Inscreva-se no IC e descubra mais cenários incríveis.",
+        "words": [
+          {
+            "w": " Inscreva",
+            "t0": 61.32,
+            "t1": 61.98
+          },
+          {
+            "w": "-se",
+            "t0": 61.98,
+            "t1": 62.12
+          },
+          {
+            "w": " no",
+            "t0": 62.12,
+            "t1": 62.28
+          },
+          {
+            "w": " IC",
+            "t0": 62.28,
+            "t1": 62.42
+          },
+          {
+            "w": " e",
+            "t0": 62.42,
+            "t1": 62.84
+          },
+          {
+            "w": " descubra",
+            "t0": 62.84,
+            "t1": 63.4
+          },
+          {
+            "w": " mais",
+            "t0": 63.4,
+            "t1": 63.66
+          },
+          {
+            "w": " cenários",
+            "t0": 63.66,
+            "t1": 64.06
+          },
+          {
+            "w": " incríveis.",
+            "t0": 64.06,
+            "t1": 64.7
+          }
+        ]
+      }
+    ],
+    "audio_sha256": "705fe4490edb7a7231f122a3a22874c795beb3f10304505105b1cc17e876d096",
+    "settings": {
+      "model": "small",
+      "options": {
+        "language": "pt",
+        "beam_size": 5,
+        "word_timestamps": true,
+        "initial_prompt": "Português brasileiro. Beto, ligação misteriosa, recompensa, carro escondido, porto, conversível, contêineres, maleta, criminosos, perseguição, Porto Coral, becos, área industrial, estacionamento abandonado, fotografia. Canal E Se."
+      },
+      "faster_whisper": "1.2.1",
+      "compute_type": "int8",
+      "ctranslate2": "4.8.5",
+      "adapter": "7e73b3d4b87f55873a588326934b6cd85dfad89d5a8638b00f7cc5fc3521b412"
+    },
+    "similarity": 0.9955317247542449
+  },
+  "mix": {
+    "text": "Beto recebe uma ligação misteriosa sobre um carro escondido no Porto. Tem um carro no Porto. Traga a maleta. Beto pega o conversível e cruza a cidade rumo ao Porto. Entre os contêineres, um carro abandonado guarda uma maleta. Então criminosos chegam para buscar a carga. Beto precisa fugir. Começa uma perseguição pelas ruas de Porto Coral. Por vielas, ruas estreitas e a área industrial, Beto escapa. No estacionamento abandonado, a missão parece terminada. Então Beto abre a maleta. Dentro, uma fotografia dele mesmo, num dia que ainda não aconteceu. Nós sabemos o que você vai fazer. E se alguém soubesse todas as suas próximas decisões, inscreva-se no ICI e descubra mais cenários incríveis.",
+    "segments": [
+      {
+        "t0": 0.0,
+        "t1": 4.2,
+        "text": " Beto recebe uma ligação misteriosa sobre um carro escondido no Porto.",
+        "words": [
+          {
+            "w": " Beto",
+            "t0": 0.0,
+            "t1": 0.72
+          },
+          {
+            "w": " recebe",
+            "t0": 0.72,
+            "t1": 1.12
+          },
+          {
+            "w": " uma",
+            "t0": 1.12,
+            "t1": 1.24
+          },
+          {
+            "w": " ligação",
+            "t0": 1.24,
+            "t1": 1.64
+          },
+          {
+            "w": " misteriosa",
+            "t0": 1.64,
+            "t1": 2.26
+          },
+          {
+            "w": " sobre",
+            "t0": 2.26,
+            "t1": 2.62
+          },
+          {
+            "w": " um",
+            "t0": 2.62,
+            "t1": 2.74
+          },
+          {
+            "w": " carro",
+            "t0": 2.74,
+            "t1": 3.02
+          },
+          {
+            "w": " escondido",
+            "t0": 3.02,
+            "t1": 3.56
+          },
+          {
+            "w": " no",
+            "t0": 3.56,
+            "t1": 3.72
+          },
+          {
+            "w": " Porto.",
+            "t0": 3.72,
+            "t1": 4.2
+          }
+        ]
+      },
+      {
+        "t0": 4.3,
+        "t1": 6.08,
+        "text": " Tem um carro no Porto.",
+        "words": [
+          {
+            "w": " Tem",
+            "t0": 4.3,
+            "t1": 4.92
+          },
+          {
+            "w": " um",
+            "t0": 4.92,
+            "t1": 5.1
+          },
+          {
+            "w": " carro",
+            "t0": 5.1,
+            "t1": 5.42
+          },
+          {
+            "w": " no",
+            "t0": 5.42,
+            "t1": 5.6
+          },
+          {
+            "w": " Porto.",
+            "t0": 5.6,
+            "t1": 6.08
+          }
+        ]
+      },
+      {
+        "t0": 6.2,
+        "t1": 7.44,
+        "text": " Traga a maleta.",
+        "words": [
+          {
+            "w": " Traga",
+            "t0": 6.2,
+            "t1": 6.78
+          },
+          {
+            "w": " a",
+            "t0": 6.78,
+            "t1": 7.06
+          },
+          {
+            "w": " maleta.",
+            "t0": 7.06,
+            "t1": 7.44
+          }
+        ]
+      },
+      {
+        "t0": 8.76,
+        "t1": 11.98,
+        "text": " Beto pega o conversível e cruza a cidade rumo ao Porto.",
+        "words": [
+          {
+            "w": " Beto",
+            "t0": 8.76,
+            "t1": 9.1
+          },
+          {
+            "w": " pega",
+            "t0": 9.1,
+            "t1": 9.28
+          },
+          {
+            "w": " o",
+            "t0": 9.28,
+            "t1": 9.46
+          },
+          {
+            "w": " conversível",
+            "t0": 9.46,
+            "t1": 10.04
+          },
+          {
+            "w": " e",
+            "t0": 10.04,
+            "t1": 10.2
+          },
+          {
+            "w": " cruza",
+            "t0": 10.2,
+            "t1": 10.52
+          },
+          {
+            "w": " a",
+            "t0": 10.52,
+            "t1": 10.66
+          },
+          {
+            "w": " cidade",
+            "t0": 10.66,
+            "t1": 10.82
+          },
+          {
+            "w": " rumo",
+            "t0": 10.82,
+            "t1": 11.28
+          },
+          {
+            "w": " ao",
+            "t0": 11.28,
+            "t1": 11.4
+          },
+          {
+            "w": " Porto.",
+            "t0": 11.4,
+            "t1": 11.98
+          }
+        ]
+      },
+      {
+        "t0": 14.200000000000001,
+        "t1": 17.96,
+        "text": " Entre os contêineres, um carro abandonado guarda uma maleta.",
+        "words": [
+          {
+            "w": " Entre",
+            "t0": 14.200000000000001,
+            "t1": 14.92
+          },
+          {
+            "w": " os",
+            "t0": 14.92,
+            "t1": 15.1
+          },
+          {
+            "w": " contêineres,",
+            "t0": 15.1,
+            "t1": 15.72
+          },
+          {
+            "w": " um",
+            "t0": 15.98,
+            "t1": 16.12
+          },
+          {
+            "w": " carro",
+            "t0": 16.12,
+            "t1": 16.42
+          },
+          {
+            "w": " abandonado",
+            "t0": 16.42,
+            "t1": 16.96
+          },
+          {
+            "w": " guarda",
+            "t0": 16.96,
+            "t1": 17.38
+          },
+          {
+            "w": " uma",
+            "t0": 17.38,
+            "t1": 17.52
+          },
+          {
+            "w": " maleta.",
+            "t0": 17.52,
+            "t1": 17.96
+          }
+        ]
+      },
+      {
+        "t0": 21.26,
+        "t1": 24.06,
+        "text": " Então criminosos chegam para buscar a carga.",
+        "words": [
+          {
+            "w": " Então",
+            "t0": 21.26,
+            "t1": 21.98
+          },
+          {
+            "w": " criminosos",
+            "t0": 21.98,
+            "t1": 22.68
+          },
+          {
+            "w": " chegam",
+            "t0": 22.68,
+            "t1": 23.02
+          },
+          {
+            "w": " para",
+            "t0": 23.02,
+            "t1": 23.2
+          },
+          {
+            "w": " buscar",
+            "t0": 23.2,
+            "t1": 23.56
+          },
+          {
+            "w": " a",
+            "t0": 23.56,
+            "t1": 23.74
+          },
+          {
+            "w": " carga.",
+            "t0": 23.74,
+            "t1": 24.06
+          }
+        ]
+      },
+      {
+        "t0": 24.96,
+        "t1": 26.32,
+        "text": " Beto precisa fugir.",
+        "words": [
+          {
+            "w": " Beto",
+            "t0": 24.96,
+            "t1": 25.42
+          },
+          {
+            "w": " precisa",
+            "t0": 25.42,
+            "t1": 25.72
+          },
+          {
+            "w": " fugir.",
+            "t0": 25.72,
+            "t1": 26.32
+          }
+        ]
+      },
+      {
+        "t0": 27.36,
+        "t1": 30.54,
+        "text": " Começa uma perseguição pelas ruas de Porto Coral.",
+        "words": [
+          {
+            "w": " Começa",
+            "t0": 27.36,
+            "t1": 28.12
+          },
+          {
+            "w": " uma",
+            "t0": 28.12,
+            "t1": 28.28
+          },
+          {
+            "w": " perseguição",
+            "t0": 28.28,
+            "t1": 28.92
+          },
+          {
+            "w": " pelas",
+            "t0": 28.92,
+            "t1": 29.3
+          },
+          {
+            "w": " ruas",
+            "t0": 29.3,
+            "t1": 29.62
+          },
+          {
+            "w": " de",
+            "t0": 29.62,
+            "t1": 29.74
+          },
+          {
+            "w": " Porto",
+            "t0": 29.74,
+            "t1": 30.12
+          },
+          {
+            "w": " Coral.",
+            "t0": 30.12,
+            "t1": 30.54
+          }
+        ]
+      },
+      {
+        "t0": 34.14,
+        "t1": 38.6,
+        "text": " Por vielas, ruas estreitas e a área industrial, Beto escapa.",
+        "words": [
+          {
+            "w": " Por",
+            "t0": 34.14,
+            "t1": 34.9
+          },
+          {
+            "w": " vielas,",
+            "t0": 34.9,
+            "t1": 35.44
+          },
+          {
+            "w": " ruas",
+            "t0": 35.78,
+            "t1": 36.04
+          },
+          {
+            "w": " estreitas",
+            "t0": 36.04,
+            "t1": 36.6
+          },
+          {
+            "w": " e",
+            "t0": 36.6,
+            "t1": 36.8
+          },
+          {
+            "w": " a",
+            "t0": 36.8,
+            "t1": 36.9
+          },
+          {
+            "w": " área",
+            "t0": 36.9,
+            "t1": 37.02
+          },
+          {
+            "w": " industrial,",
+            "t0": 37.02,
+            "t1": 37.52
+          },
+          {
+            "w": " Beto",
+            "t0": 37.92,
+            "t1": 38.2
+          },
+          {
+            "w": " escapa.",
+            "t0": 38.2,
+            "t1": 38.6
+          }
+        ]
+      },
+      {
+        "t0": 40.580000000000005,
+        "t1": 44.34,
+        "text": " No estacionamento abandonado, a missão parece terminada.",
+        "words": [
+          {
+            "w": " No",
+            "t0": 40.580000000000005,
+            "t1": 41.34
+          },
+          {
+            "w": " estacionamento",
+            "t0": 41.34,
+            "t1": 41.94
+          },
+          {
+            "w": " abandonado,",
+            "t0": 41.94,
+            "t1": 42.6
+          },
+          {
+            "w": " a",
+            "t0": 42.92,
+            "t1": 42.96
+          },
+          {
+            "w": " missão",
+            "t0": 42.96,
+            "t1": 43.3
+          },
+          {
+            "w": " parece",
+            "t0": 43.3,
+            "t1": 43.62
+          },
+          {
+            "w": " terminada.",
+            "t0": 43.62,
+            "t1": 44.34
+          }
+        ]
+      },
+      {
+        "t0": 45.2,
+        "t1": 46.88,
+        "text": " Então Beto abre a maleta.",
+        "words": [
+          {
+            "w": " Então",
+            "t0": 45.2,
+            "t1": 45.58
+          },
+          {
+            "w": " Beto",
+            "t0": 45.58,
+            "t1": 46.12
+          },
+          {
+            "w": " abre",
+            "t0": 46.12,
+            "t1": 46.38
+          },
+          {
+            "w": " a",
+            "t0": 46.38,
+            "t1": 46.48
+          },
+          {
+            "w": " maleta.",
+            "t0": 46.48,
+            "t1": 46.88
+          }
+        ]
+      },
+      {
+        "t0": 50.42,
+        "t1": 54.64,
+        "text": " Dentro, uma fotografia dele mesmo, num dia que ainda não aconteceu.",
+        "words": [
+          {
+            "w": " Dentro,",
+            "t0": 50.42,
+            "t1": 51.18
+          },
+          {
+            "w": " uma",
+            "t0": 51.46,
+            "t1": 51.62
+          },
+          {
+            "w": " fotografia",
+            "t0": 51.62,
+            "t1": 52.28
+          },
+          {
+            "w": " dele",
+            "t0": 52.28,
+            "t1": 52.48
+          },
+          {
+            "w": " mesmo,",
+            "t0": 52.48,
+            "t1": 52.84
+          },
+          {
+            "w": " num",
+            "t0": 53.12,
+            "t1": 53.26
+          },
+          {
+            "w": " dia",
+            "t0": 53.26,
+            "t1": 53.56
+          },
+          {
+            "w": " que",
+            "t0": 53.56,
+            "t1": 53.72
+          },
+          {
+            "w": " ainda",
+            "t0": 53.72,
+            "t1": 53.96
+          },
+          {
+            "w": " não",
+            "t0": 53.96,
+            "t1": 54.2
+          },
+          {
+            "w": " aconteceu.",
+            "t0": 54.2,
+            "t1": 54.64
+          }
+        ]
+      },
+      {
+        "t0": 54.64,
+        "t1": 57.2,
+        "text": " Nós sabemos o que você vai fazer.",
+        "words": [
+          {
+            "w": " Nós",
+            "t0": 54.64,
+            "t1": 55.72
+          },
+          {
+            "w": " sabemos",
+            "t0": 55.72,
+            "t1": 56.2
+          },
+          {
+            "w": " o",
+            "t0": 56.2,
+            "t1": 56.42
+          },
+          {
+            "w": " que",
+            "t0": 56.42,
+            "t1": 56.46
+          },
+          {
+            "w": " você",
+            "t0": 56.46,
+            "t1": 56.7
+          },
+          {
+            "w": " vai",
+            "t0": 56.7,
+            "t1": 56.82
+          },
+          {
+            "w": " fazer.",
+            "t0": 56.82,
+            "t1": 57.2
+          }
+        ]
+      },
+      {
+        "t0": 57.7,
+        "t1": 60.8,
+        "text": " E se alguém soubesse todas as suas próximas decisões,",
+        "words": [
+          {
+            "w": " E",
+            "t0": 57.7,
+            "t1": 58.0
+          },
+          {
+            "w": " se",
+            "t0": 58.0,
+            "t1": 58.1
+          },
+          {
+            "w": " alguém",
+            "t0": 58.1,
+            "t1": 58.34
+          },
+          {
+            "w": " soubesse",
+            "t0": 58.34,
+            "t1": 58.88
+          },
+          {
+            "w": " todas",
+            "t0": 58.88,
+            "t1": 59.14
+          },
+          {
+            "w": " as",
+            "t0": 59.14,
+            "t1": 59.42
+          },
+          {
+            "w": " suas",
+            "t0": 59.42,
+            "t1": 59.56
+          },
+          {
+            "w": " próximas",
+            "t0": 59.56,
+            "t1": 60.16
+          },
+          {
+            "w": " decisões,",
+            "t0": 60.16,
+            "t1": 60.8
+          }
+        ]
+      },
+      {
+        "t0": 61.34,
+        "t1": 64.7,
+        "text": " inscreva-se no ICI e descubra mais cenários incríveis.",
+        "words": [
+          {
+            "w": " inscreva",
+            "t0": 61.34,
+            "t1": 61.98
+          },
+          {
+            "w": "-se",
+            "t0": 61.98,
+            "t1": 62.12
+          },
+          {
+            "w": " no",
+            "t0": 62.12,
+            "t1": 62.28
+          },
+          {
+            "w": " ICI",
+            "t0": 62.28,
+            "t1": 62.66
+          },
+          {
+            "w": " e",
+            "t0": 62.66,
+            "t1": 62.86
+          },
+          {
+            "w": " descubra",
+            "t0": 62.86,
+            "t1": 63.4
+          },
+          {
+            "w": " mais",
+            "t0": 63.4,
+            "t1": 63.66
+          },
+          {
+            "w": " cenários",
+            "t0": 63.66,
+            "t1": 64.06
+          },
+          {
+            "w": " incríveis.",
+            "t0": 64.06,
+            "t1": 64.7
+          }
+        ]
+      }
+    ],
+    "audio_sha256": "e2803a464af74f7696c84a9e64a747f3c973b56646cf8979b5c1be15830a02bb",
+    "settings": {
+      "model": "small",
+      "options": {
+        "language": "pt",
+        "beam_size": 5,
+        "word_timestamps": true,
+        "initial_prompt": "Português brasileiro. Beto, ligação misteriosa, recompensa, carro escondido, porto, conversível, contêineres, maleta, criminosos, perseguição, Porto Coral, becos, área industrial, estacionamento abandonado, fotografia. Canal E Se."
+      },
+      "faster_whisper": "1.2.1",
+      "compute_type": "int8",
+      "ctranslate2": "4.8.5",
+      "adapter": "7e73b3d4b87f55873a588326934b6cd85dfad89d5a8638b00f7cc5fc3521b412"
+    },
+    "similarity": 0.9946428571428572
+  }
+}

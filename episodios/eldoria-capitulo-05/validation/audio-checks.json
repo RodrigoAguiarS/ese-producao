@@ -1,0 +1,270 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "name": "duração real dentro de 90–120 s",
+      "ok": true,
+      "evidence": "110.0"
+    },
+    {
+      "name": "8 a 12 cenas contíguas",
+      "ok": true,
+      "evidence": "11"
+    },
+    {
+      "name": "voice: amostras finitas e sem clipping",
+      "ok": true,
+      "evidence": "pico linear=0.8098140954971313; limite digital=0.9999998807907104 (PCM_24). Amostras no limite exigem correção/diagnóstico."
+    },
+    {
+      "name": "voice: duração igual à timeline (±0,05 s)",
+      "ok": true,
+      "evidence": "110.000000 s"
+    },
+    {
+      "name": "voice: áudio presente durante fala",
+      "ok": true,
+      "evidence": "RMS=0.11294661535638106"
+    },
+    {
+      "name": "music: amostras finitas e sem clipping",
+      "ok": true,
+      "evidence": "pico linear=0.23836231231689453; limite digital=0.9999998807907104 (PCM_24). Amostras no limite exigem correção/diagnóstico."
+    },
+    {
+      "name": "music: duração igual à timeline (±0,05 s)",
+      "ok": true,
+      "evidence": "110.000000 s"
+    },
+    {
+      "name": "effects: amostras finitas e sem clipping",
+      "ok": true,
+      "evidence": "pico linear=0.21914434432983398; limite digital=0.9999998807907104 (PCM_24). Amostras no limite exigem correção/diagnóstico."
+    },
+    {
+      "name": "effects: duração igual à timeline (±0,05 s)",
+      "ok": true,
+      "evidence": "110.000000 s"
+    },
+    {
+      "name": "ambience: amostras finitas e sem clipping",
+      "ok": true,
+      "evidence": "pico linear=0.043039917945861816; limite digital=0.9999998807907104 (PCM_24). Amostras no limite exigem correção/diagnóstico."
+    },
+    {
+      "name": "ambience: duração igual à timeline (±0,05 s)",
+      "ok": true,
+      "evidence": "110.000000 s"
+    },
+    {
+      "name": "mix: amostras finitas e sem clipping",
+      "ok": true,
+      "evidence": "pico linear=0.8072153329849243; limite digital=0.9999998807907104 (PCM_24). Amostras no limite exigem correção/diagnóstico."
+    },
+    {
+      "name": "mix: duração igual à timeline (±0,05 s)",
+      "ok": true,
+      "evidence": "110.000000 s"
+    },
+    {
+      "name": "mix: áudio presente durante fala",
+      "ok": true,
+      "evidence": "RMS=0.11435786363759247"
+    },
+    {
+      "name": "medição de loudness/true peak disponível",
+      "ok": true,
+      "evidence": "{'input_i': '-17.25', 'input_tp': '-1.83', 'input_lra': '12.50', 'input_thresh': '-29.01', 'output_i': '-16.32', 'output_tp': '-1.30', 'output_lra': '7.00', 'output_thresh': '-27.63', 'normalization_type': 'dynamic', 'target_offset': '0.32'}"
+    }
+  ],
+  "warnings": [
+    "effects: -18.77 dB em relação à voz; referência [-18, -12]. Inspecionar contexto e impactos."
+  ],
+  "files": {
+    "voice": {
+      "sha256": "0c762fcdae0484d7fafd1b4c9d0c2fd892cb3d2daef7916363999caa03844b8b",
+      "duration": 110.0,
+      "sample_rate": 48000,
+      "channels": 2,
+      "subtype": "PCM_24",
+      "sample_peak": 0.8098140954971313,
+      "speech_rms_dbfs": -18.942535578904454
+    },
+    "music": {
+      "sha256": "48802a2d7af450ad24037f83a757c9e9bfd7d231c469b0093a9c5bf39cd3c431",
+      "duration": 110.0,
+      "sample_rate": 48000,
+      "channels": 2,
+      "subtype": "PCM_24",
+      "sample_peak": 0.23836231231689453,
+      "speech_rms_dbfs": -40.269178464866016,
+      "relative_to_voice_db": -21.32664288596156,
+      "reference_db": [
+        -23,
+        -17
+      ]
+    },
+    "effects": {
+      "sha256": "9b5cf180ceebc82a04dcd9f6f0bd0a8c18b931686a6af713b602e25a974a756a",
+      "duration": 110.0,
+      "sample_rate": 48000,
+      "channels": 2,
+      "subtype": "PCM_24",
+      "sample_peak": 0.21914434432983398,
+      "speech_rms_dbfs": -37.70863507170986,
+      "relative_to_voice_db": -18.766099492805402,
+      "reference_db": [
+        -18,
+        -12
+      ]
+    },
+    "ambience": {
+      "sha256": "9e8cdc42003f31f0f31fb23d67d257fe9f994148e34c1805f226d84c3d92fb46",
+      "duration": 110.0,
+      "sample_rate": 48000,
+      "channels": 2,
+      "subtype": "PCM_24",
+      "sample_peak": 0.043039917945861816,
+      "speech_rms_dbfs": -42.15719107396972,
+      "relative_to_voice_db": -23.214655495065266,
+      "reference_db": [
+        -24,
+        -20
+      ]
+    },
+    "mix": {
+      "sha256": "79737f976178b160e92c6f5970b4a65dd30ee4047fc99e0c2f9f02a87f3345a7",
+      "duration": 110.0,
+      "sample_rate": 48000,
+      "channels": 2,
+      "subtype": "PCM_24",
+      "sample_peak": 0.8072153329849243,
+      "speech_rms_dbfs": -18.834679329147583
+    }
+  },
+  "timeline_sha256": "603db0acc60ca67bd3281582fd46eb027d24e527c5c50fed171fa9915b44949e",
+  "speech_windows": [
+    [
+      0.6,
+      3.97
+    ],
+    [
+      5.0,
+      6.7
+    ],
+    [
+      7.3,
+      9.07
+    ],
+    [
+      10.5,
+      13.29
+    ],
+    [
+      20.4,
+      21.86
+    ],
+    [
+      22.5,
+      25.14
+    ],
+    [
+      26.3,
+      27.19
+    ],
+    [
+      29.3,
+      32.79
+    ],
+    [
+      33.5,
+      35.11
+    ],
+    [
+      37.2,
+      39.54
+    ],
+    [
+      40.3,
+      41.38
+    ],
+    [
+      46.0,
+      49.59
+    ],
+    [
+      51.0,
+      52.1
+    ],
+    [
+      55.6,
+      57.78
+    ],
+    [
+      58.8,
+      60.86
+    ],
+    [
+      61.4,
+      63.39
+    ],
+    [
+      65.5,
+      68.15
+    ],
+    [
+      68.7,
+      70.49
+    ],
+    [
+      71.0,
+      72.64
+    ],
+    [
+      73.4,
+      74.62
+    ],
+    [
+      78.2,
+      80.6
+    ],
+    [
+      81.0,
+      82.84
+    ],
+    [
+      83.35,
+      85.32
+    ],
+    [
+      93.3,
+      96.21
+    ],
+    [
+      97.2,
+      99.66
+    ],
+    [
+      100.2,
+      101.99
+    ],
+    [
+      102.7,
+      105.71
+    ]
+  ],
+  "loudnorm_analysis": {
+    "input_i": "-17.25",
+    "input_tp": "-1.83",
+    "input_lra": "12.50",
+    "input_thresh": "-29.01",
+    "output_i": "-16.32",
+    "output_tp": "-1.30",
+    "output_lra": "7.00",
+    "output_thresh": "-27.63",
+    "normalization_type": "dynamic",
+    "target_offset": "0.32"
+  },
+  "method": "RMS por canal nos mesmos intervalos t0/speech_end, unidos sem dupla contagem; pico em todo o arquivo.",
+  "limits": "Níveis relativos são referências para revisão, não prova de inteligibilidade. Mix ainda não masterizada. Nenhuma audição ou ASR realizado nesta etapa."
+}

@@ -1,0 +1,311 @@
+{
+  "ok": true,
+  "official": {
+    "episode": "eldoria-capitulo-07",
+    "duration": 115.0,
+    "checks": [
+      {
+        "check": "vídeo 1080×1920, 30 fps, H.264",
+        "ok": true,
+        "detail": "1080x1920 30/1 h264"
+      },
+      {
+        "check": "áudio AAC 48 kHz",
+        "ok": true,
+        "detail": "aac 48000"
+      },
+      {
+        "check": "duração final = timeline (±0,05 s)",
+        "ok": true,
+        "detail": "115.000 s vs 115.0"
+      },
+      {
+        "check": "duração dentro do padrão do canal (90–120 s)",
+        "ok": true,
+        "detail": "115.00 s"
+      },
+      {
+        "check": "entre 8 e 12 cenas narrativas",
+        "ok": true,
+        "detail": "11 cenas"
+      },
+      {
+        "check": "cenas contíguas e a última termina no fim do vídeo",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "capítulos no MP4 correspondem às cenas",
+        "ok": true,
+        "detail": "11 capítulos para 11 cenas"
+      },
+      {
+        "check": "vinheta ocupa os últimos segundos: t0 = duração − duração da vinheta",
+        "ok": true,
+        "detail": "t0 112.0, dur 3, total 115.0"
+      },
+      {
+        "check": "vinheta não é cena independente (nenhuma cena começa depois de t0)",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "eventos sonoros da vinheta presentes (assinatura, lock, pop, glint)",
+        "ok": true,
+        "detail": "['ese-glint', 'ese-lock', 'ese-pop', 'ese-signature']"
+      },
+      {
+        "check": "eventos da vinheta dentro dos últimos segundos",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "decodificação integral sem erros",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "nenhum quadro preto (blackdetect)",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "loudness integrado ≈ −16 LUFS (−16,6 a −15,4)",
+        "ok": true,
+        "detail": "-16.0 LUFS"
+      },
+      {
+        "check": "true peak ≤ −1 dBTP",
+        "ok": true,
+        "detail": "-1.3 dBTP"
+      },
+      {
+        "check": "pico de amostra ≤ −1 dBFS (sem clipping)",
+        "ok": true,
+        "detail": "-1.31 dBFS"
+      },
+      {
+        "check": "a faixa de narração vai até o fim da última fala (não foi cortada)",
+        "ok": true,
+        "detail": "última amostra audível 110.20 s; fim da fala no roteiro 110.19 s"
+      },
+      {
+        "check": "a narração termina antes da assinatura sonora (folga ≥ 0)",
+        "ok": true,
+        "detail": "folga +2.15 s (assinatura em 112.35, voz até 110.20)"
+      },
+      {
+        "check": "a vinheta não passa do nível da fala (sem picos indesejados)",
+        "ok": true,
+        "detail": "máx. da vinheta -21.0 dBFS (RMS 100 ms) vs fala p95 -13.7 dBFS"
+      },
+      {
+        "check": "a mix final preserva a fala: transcrição da mix ≈ transcrição da voz isolada (≥ 0,95)",
+        "ok": true,
+        "detail": "0.958"
+      },
+      {
+        "check": "a voz isolada reproduz o roteiro (≥ 0,85; o ASR erra nomes e \"E SE\")",
+        "ok": true,
+        "detail": "0.956"
+      },
+      {
+        "check": "a chamada final (convite) aparece inteira na transcrição da mix",
+        "ok": true,
+        "detail": "Ela ainda espera. E você, reacenderia uma chama que um dia foi alguém?"
+      },
+      {
+        "check": "SRT com uma legenda por fala do roteiro",
+        "ok": true,
+        "detail": "29 legendas"
+      },
+      {
+        "check": "tempos do SRT = tempos do roteiro (±1 ms)",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "legendas sem sobreposição",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "a última legenda sai até 0,5 s depois do início da vinheta (limpa o encerramento)",
+        "ok": true,
+        "detail": "110.79 s"
+      },
+      {
+        "check": "legendas sincronizadas com a fala (início audível da voz ≤ 0,08 s do instante da legenda)",
+        "ok": true,
+        "detail": "desvio máx. 0.030 s em 29/29 falas"
+      },
+      {
+        "check": "ASR da mix: o último trecho falado termina junto com a última fala (±0,5 s)",
+        "ok": true,
+        "detail": "ASR 110.08 s; roteiro 110.19 s"
+      },
+      {
+        "check": "a animação termina estável (último quadro ≈ 0,4 s antes)",
+        "ok": true,
+        "detail": "diferença média 1.43/255"
+      },
+      {
+        "check": "logotipo presente no último quadro (contorno azul-elétrico)",
+        "ok": true,
+        "detail": "32250 px"
+      },
+      {
+        "check": "botão vermelho INSCREVA-SE presente no último quadro",
+        "ok": true,
+        "detail": "30554 px"
+      },
+      {
+        "check": "nenhum vermelho/ciano da marca nas áreas de interface do Shorts (topo < 250 px, base > 1440 px) nem vermelho nas margens laterais de 58 px",
+        "ok": true,
+        "detail": "0 px"
+      },
+      {
+        "check": "último quadro não é preto",
+        "ok": true,
+        "detail": "luminância média 35.9"
+      },
+      {
+        "check": "pergunta final visível antes da vinheta (destaque amarelo)",
+        "ok": true,
+        "detail": "10363 px amarelos em t0−0,5 s"
+      }
+    ]
+  },
+  "extra": {
+    "mp4_sha256": "021d9598697e6d7b8c3ecca8a8109cf6f26ebbf62799ff39025fd8202d01e6d9",
+    "checks": [
+      {
+        "name": "formato 1080×1920, 30 fps, H.264",
+        "ok": true,
+        "evidence": "1080x1920 30/1 h264"
+      },
+      {
+        "name": "duração 115 s (±0,1)",
+        "ok": true,
+        "evidence": "115.000"
+      },
+      {
+        "name": "onze cenas contíguas cortadas no meio compasso (1 s a 120 bpm)",
+        "ok": true,
+        "evidence": "[0.0, 9.0, 17.0, 27.0, 36.0, 45.0, 54.0, 62.0, 74.0, 87.0, 98.0]"
+      },
+      {
+        "name": "vinheta dentro da duração (t0 = 112 s, sem avisos)",
+        "ok": true,
+        "evidence": "112.0"
+      },
+      {
+        "name": "stem narracao: 48 kHz, 115 s, finito, sem clipping",
+        "ok": true,
+        "evidence": "pico 0.811"
+      },
+      {
+        "name": "stem musica: 48 kHz, 115 s, finito, sem clipping",
+        "ok": true,
+        "evidence": "pico 0.126"
+      },
+      {
+        "name": "stem efeitos: 48 kHz, 115 s, finito, sem clipping",
+        "ok": true,
+        "evidence": "pico 0.323"
+      },
+      {
+        "name": "stem ambiencia: 48 kHz, 115 s, finito, sem clipping",
+        "ok": true,
+        "evidence": "pico 0.107"
+      },
+      {
+        "name": "stem mix: 48 kHz, 115 s, finito, sem clipping",
+        "ok": true,
+        "evidence": "pico 0.838"
+      },
+      {
+        "name": "legendas sem sobreposição e ≥ 1,8 s",
+        "ok": true,
+        "evidence": "29"
+      },
+      {
+        "name": "silêncio real 74.0–75.0 s (mix < −50 dBFS RMS)",
+        "ok": true,
+        "evidence": "-240.0 dBFS"
+      },
+      {
+        "name": "silêncio real 90.8–92.2 s (mix < −50 dBFS RMS)",
+        "ok": true,
+        "evidence": "-240.0 dBFS"
+      },
+      {
+        "name": "técnicas do estilo presentes no código",
+        "ok": true,
+        "evidence": "{'mudança de era: memória desenhada em 90×160 e dobrada por índice (half)': True, 'tabela desbotada por luminância com gama 0,8, isentando o ouro e o vermelho do Avesso (MEM/LUT_MEM)': True, 'cor presa à luz: tabela cheia só onde está a luz de Aurin (apresentação com duas tabelas e escolha por pixel)': True, 'zoom por mosaico para entrar na memória, com troca de paleta no pico': True, 'mapa visto de cima (interior do templo)': True, 'luz por índice (escuridão por degraus DARK, lanterna LIGHT) com o ouro isento': True, 'match cut da brasa: posição calculada do engaste na memória reaproveitada no presente': True, 'UI do jogo como narração: título, mensagem PASSAGEM ANTIGA!, caixas de Ignira (retrato de brasa) e de Aurin (só texto)': True, 'caixa de diálogo digitada com ▼ e retratos': True, 'pós-processamento (mosaico) preserva a interface legível': True}"
+      },
+      {
+        "name": "cenários não usam os índices do ouro (world.js sem goldD/gold/goldL/goldW)",
+        "ok": true,
+        "evidence": "world.js"
+      },
+      {
+        "name": "estátua, porta e friso não usam o ouro (statue/guardianDoor/frieze em aurin.js)",
+        "ok": true,
+        "evidence": "aurin.js"
+      },
+      {
+        "name": "motor e personagens da série idênticos aos Capítulos 1–6 (hash)",
+        "ok": true,
+        "evidence": "{'px.js': '809d8a93bf98', 'font.js': 'dca3efcdc098', 'ui.js': '51e636207d8f', 'chars.js': 'b17051a4453f', 'sheet.js': '6e44fe443d15', 'grupo.js': '27c68859b124', 'sheet2.js': 'eb9484785323', 'ceu.js': '90b49c370cf7', 'sheet3.js': 'f1c07d0e1ef7', 'muralha.js': 'f12aeec53d38', 'sheet4.js': '6284d99e7442', 'avesso.js': 'cd3134e3f6d2', 'sheet5.js': '49dda010694e', 'coroa.js': 'e94c64f64cb0', 'sheet6.js': '83628e2c68b3'}"
+      },
+      {
+        "name": "cor protegida medida no framebuffer: no geral final da cripta, o ouro só está na brasa de Ignira",
+        "ok": true,
+        "evidence": "{'t': 109.5, 'final': {'t': 109.5, 'count': 1, 'ember': [86, 238], 'sample': [[86, 238, 40]], 'bbox': [86, 238, 86, 238]}}"
+      },
+      {
+        "name": "todas as falas (narrador, personagens e as de texto de Aurin) no ROTEIRO-EDITAVEL.md com ORIGINAL, NOVO e PRONÚNCIA",
+        "ok": true,
+        "evidence": "29 falas (19 de personagens)"
+      },
+      {
+        "name": "tiras críticas geradas",
+        "ok": true,
+        "evidence": "['avesso-afasta.jpg', 'avesso-desce.jpg', 'brasa-esmorece.jpg', 'coluna-fronteira.jpg', 'descida-lanterna.jpg', 'final-vinheta.jpg', 'friso-rolagem.jpg', 'glifo-thessa.jpg', 'luz-na-estatua.jpg', 'luz-sobe-cor.jpg', 'match-cut-brasa.jpg', 'memoria-inclinacao.jpg', 'nome-luz.jpg', 'ondas-mosaico.jpg', 'panoramica-titulo.jpg', 'poeira-laje.jpg', 'primeira-chama.jpg', 'sacrificio-ergue.jpg', 'silencio-ignira.jpg', 'thessa-gesto.jpg']"
+      },
+      {
+        "name": "falas de Aurin só de texto: fora da voz e do .srt, sem cruzar legendas",
+        "ok": true,
+        "evidence": "[(66.35, 70.5), (75.2, 79.8)]"
+      },
+      {
+        "name": "provas atuais (hash das fontes igual ao índice)",
+        "ok": true,
+        "evidence": "proof-index.json × fontes atuais"
+      },
+      {
+        "name": "determinismo: o mesmo instante gera o mesmo quadro",
+        "ok": true,
+        "evidence": "27e1c56558c3 / 27e1c56558c3"
+      },
+      {
+        "name": "nenhum quadro com luma média < 16 (cenas escuras acima do preto)",
+        "ok": true,
+        "evidence": "mínimo 18.1, 3450 quadros"
+      },
+      {
+        "name": "poster extraído do MP4 final (plano-assinatura: a cor presa à luz de Aurin)",
+        "ok": true,
+        "evidence": "177688"
+      },
+      {
+        "name": "sem thumbnail gerado (pedido do usuário)",
+        "ok": true,
+        "evidence": "thumbnail.png ausente ou adicionado pelo usuário"
+      }
+    ]
+  },
+  "mp4_sha256": "021d9598697e6d7b8c3ecca8a8109cf6f26ebbf62799ff39025fd8202d01e6d9",
+  "note": "Checks técnicos não substituem a revisão cinematográfica e auditiva."
+}

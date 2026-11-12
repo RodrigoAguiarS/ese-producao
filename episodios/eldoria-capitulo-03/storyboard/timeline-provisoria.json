@@ -1,0 +1,192 @@
+{
+ "duration": 105.0,
+ "fps": 30,
+ "provisional": true,
+ "scenes": [
+  {
+   "id": "s01",
+   "title": "SAINDO DO BOSQUE",
+   "t0": 0,
+   "t1": 9
+  },
+  {
+   "id": "s02",
+   "title": "AS COLINAS",
+   "t0": 9,
+   "t1": 18
+  },
+  {
+   "id": "s03",
+   "title": "CÉU-ALTO",
+   "t0": 18,
+   "t1": 27
+  },
+  {
+   "id": "s04",
+   "title": "IROS EM CASA",
+   "t0": 27,
+   "t1": 38
+  },
+  {
+   "id": "s05",
+   "title": "OS REGISTROS",
+   "t0": 38,
+   "t1": 46
+  },
+  {
+   "id": "s06",
+   "title": "FORA DE HORA",
+   "t0": 46,
+   "t1": 56
+  },
+  {
+   "id": "s07",
+   "title": "O POENTE VERMELHO",
+   "t0": 56,
+   "t1": 63
+  },
+  {
+   "id": "s08",
+   "title": "A BATALHA NA TORRE",
+   "t0": 63,
+   "t1": 78
+  },
+  {
+   "id": "s09",
+   "title": "A ANOMALIA",
+   "t0": 78,
+   "t1": 88
+  },
+  {
+   "id": "s10",
+   "title": "IROS DEIXA A TORRE",
+   "t0": 88,
+   "t1": 105
+  }
+ ],
+ "cues": [
+  {
+   "id": "l01",
+   "scene": "s01",
+   "t0": 3.0,
+   "speech_end": 6.93,
+   "t1": 7.53,
+   "text": "Kael e Nara deixaram o Bosque de Velin, guiados por Iros.",
+   "speaker": "narrador",
+   "display": "subtitle"
+  },
+  {
+   "id": "l02",
+   "scene": "s02",
+   "t0": 9.5,
+   "speech_end": 13.22,
+   "t1": 13.82,
+   "text": "Por colinas sem fim, Iros os levou de volta para casa.",
+   "speaker": "narrador",
+   "display": "subtitle"
+  },
+  {
+   "id": "l03",
+   "scene": "s03",
+   "t0": 18.3,
+   "speech_end": 22.16,
+   "t1": 22.56,
+   "text": "No alto da colina, erguia-se o Observatório de Céu-Alto.",
+   "speaker": "narrador",
+   "display": "subtitle"
+  },
+  {
+   "id": "l04",
+   "scene": "s04",
+   "t0": 27.3,
+   "speech_end": 29.85,
+   "t1": 30.45,
+   "text": "Pela primeira vez, viam Iros em casa.",
+   "speaker": "narrador",
+   "display": "subtitle"
+  },
+  {
+   "id": "l05",
+   "scene": "s05",
+   "t0": 38.3,
+   "speech_end": 42.37,
+   "t1": 42.97,
+   "text": "Ali, Iros guardava séculos de registros sobre cada eclipse.",
+   "speaker": "narrador",
+   "display": "subtitle"
+  },
+  {
+   "id": "l06",
+   "scene": "s06",
+   "t0": 52.0,
+   "speech_end": 54.97,
+   "t1": 55.57,
+   "text": "O eclipse tinha chegado anos antes da hora.",
+   "speaker": "narrador",
+   "display": "subtitle"
+  },
+  {
+   "id": "l07",
+   "scene": "s07",
+   "t0": 56.3,
+   "speech_end": 60.16,
+   "t1": 60.76,
+   "text": "Então o sol se pôs vermelho, e a luz abriu novas fendas.",
+   "speaker": "narrador",
+   "display": "subtitle"
+  },
+  {
+   "id": "l08",
+   "scene": "s08",
+   "t0": 63.6,
+   "speech_end": 68.57,
+   "t1": 69.17,
+   "text": "Só a luz de Ignira desfazia os espectros, e mais deles saíam das fendas.",
+   "speaker": "narrador",
+   "display": "subtitle"
+  },
+  {
+   "id": "l09",
+   "scene": "s08",
+   "t0": 71.8,
+   "speech_end": 76.08,
+   "t1": 76.68,
+   "text": "Quando o sol sumiu, a primeira estrela acendeu a runa de Iros.",
+   "speaker": "narrador",
+   "display": "subtitle"
+  },
+  {
+   "id": "l10",
+   "scene": "s09",
+   "t0": 78.4,
+   "speech_end": 83.3,
+   "t1": 83.9,
+   "text": "Nos registros daquela noite, Iros achou um rastro que não vinha do céu.",
+   "speaker": "narrador",
+   "display": "subtitle"
+  },
+  {
+   "id": "l11",
+   "scene": "s10",
+   "t0": 94.0,
+   "speech_end": 96.55,
+   "t1": 97.15,
+   "text": "E, ao sul, algo já esperava por eles.",
+   "speaker": "narrador",
+   "display": "subtitle"
+  },
+  {
+   "id": "l12",
+   "scene": "s10",
+   "t0": 97.6,
+   "speech_end": 101.12,
+   "t1": 101.72,
+   "text": "E você, deixaria sua casa para descobrir a verdade?",
+   "speaker": "narrador",
+   "display": "question"
+  }
+ ],
+ "outro": {
+  "t0": 102.0
+ }
+}

@@ -1,0 +1,42 @@
+A Última Chama de Eldoria — Capítulo 6: A Coroa de Vidro
+Canal E SE...? · série original · estilo 16-bit Pixel RPG (pixel-rpg)
+
+Criado nesta produção, em código (src/, tools/):
+  - direção e roteiro;
+  - cenários: a estrada da volta, a crista do meio-dia, o vale de Vau-do-Ferro tingido de vermelho, Vau-do-Ferro em altura, o telhado
+    sobre o rio, a ponte de três arcos de perfil, em perspectiva e em plano geral, e o céu do entardecer e da noite;
+  - o Arauto Rubro: desenho, revelação por tabela, máscara de vidro negro e coroa de espinhos de vidro;
+  - interface: relógio do céu, menu, contador, janela de inimigo, caixa muda de Ignira;
+  - animação, partitura e efeitos sonoros.
+  Nenhum asset, personagem, interface, fonte, melodia ou efeito de jogo existente.
+Personagens, paleta, fonte de pixels e interface da série: referência criada nos Capítulos 1–5 (src/serie/px.js, font.js, ui.js, chars.js,
+  sheet.js, grupo.js, sheet2.js, ceu.js, sheet3.js, muralha.js, sheet4.js, avesso.js, sheet5.js), usadas sem alteração.
+  Acréscimos deste capítulo em src/serie/coroa.js e src/serie/sheet6.js: Arauto, Odrin com tipoia, Lia, moradores, Rasgado que olha
+  para cima, vapor, janela de inimigo, caixa muda, coluna dourada, brilhos de vidro.
+Música e efeitos: síntese própria (pulso, triângulo de 4 bits, ruído LFSR, sino e caixa de música de tabela de onda, eco):
+  - tools/chip.py: primitivas da série;
+  - tools/make_audio.py: partitura deste capítulo. Diálogo de dois motivos em ré♯ dórico: o Motivo da Chama da série (BÍBLIA §7)
+    e o motivo novo do Arauto, Si–Fá–Mi.
+
+Vozes: Microsoft Edge TTS via edge-tts (serviço online). Uso sujeito aos termos do serviço Microsoft; ferramenta compartilhada
+  G:/ese-producao/tools/voz.py.
+  Narrador: pt-BR-AntonioNeural · Kael: en-US-BrianMultilingualNeural (lendo pt-BR) · Iros: it-IT-GiuseppeMultilingualNeural (lendo pt-BR)
+  · Nara: pt-BR-ThalitaMultilingualNeural · Thessa: pt-BR-FranciscaNeural. Ignira não fala neste capítulo.
+Reconhecimento de fala (verificação): faster-whisper, modelo "small" (MIT).
+
+Vinheta oficial E SE...?: componente do canal (core/branding/ese-outro), usado sem alteração.
+  Logotipo E SE...? — material do canal.
+  Barlow Condensed SemiBold — SIL Open Font License 1.1 (core/branding/ese-outro/fonts), usada pela vinheta para a pergunta final.
+  Assinatura sonora — síntese própria do canal (ese_outro_audio.py).
+
+Ferramentas: Lemo-Opuscar (core/render: servidor, still, events, readcheck, video, page; branding/ese-outro/tools/plan.mjs) usado somente
+  para leitura; Playwright/Chromium; FFmpeg; Python (numpy, scipy, soundfile, Pillow, edge-tts, faster-whisper); Node.
+
+Fatos científicos: nenhum (exceção do usuário para a série; ver FACTS.md). Eldoria, o Avesso, as fendas e o Arauto são fictícios.
+Thumbnail: não gerado (o usuário adiciona thumbnail.png).
+
+Referências de direção (só gramática; nada copiado):
+  - "Night on Bald Mountain" em Fantasia (Disney, 1940): o colosso que já fazia parte da paisagem e se revela quando a luz muda;
+  - o Didarabotchi de Princesa Mononoke (Miyazaki, 1997): a presença que não age e mesmo assim faz tudo parar.
+
+O responsável pela publicação responde pelos materiais usados no vídeo.

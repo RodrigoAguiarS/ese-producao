@@ -1,0 +1,52 @@
+{
+  "fonts": [
+    {
+      "file": "fonts\\BodoniModa.ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/bodonimoda/BodoniModa%5Bopsz%2Cwght%5D.ttf",
+      "license": "SIL OFL 1.1"
+    },
+    {
+      "file": "fonts\\BodoniModa-Italic.ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/bodonimoda/BodoniModa-Italic%5Bopsz%2Cwght%5D.ttf",
+      "license": "SIL OFL 1.1"
+    },
+    {
+      "file": "fonts\\PinyonScript.ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/pinyonscript/PinyonScript-Regular.ttf",
+      "license": "SIL OFL 1.1"
+    },
+    {
+      "file": "fonts\\OFL-bodoni.txt",
+      "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/bodonimoda/OFL.txt",
+      "license": "SIL OFL 1.1"
+    },
+    {
+      "file": "fonts\\OFL-pinyon.txt",
+      "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/pinyonscript/OFL.txt",
+      "license": "SIL OFL 1.1"
+    }
+  ],
+  "versions": {
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "soundfile": "0.14.0",
+    "edge-tts": "7.3.1",
+    "faster-whisper": "1.2.1",
+    "ctranslate2": "4.8.5",
+    "Pillow": "13.0.0",
+    "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+    "ffmpeg": "ffmpeg version 9.0.1-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "node": "v24.13.0",
+    "playwright-core": "1.63.0"
+  },
+  "no_shaders": true,
+  "no_external_images": true,
+  "runtime": {
+    "schema_version": 1,
+    "lemo_root": "G:\\lemo-opuscar\\lemo-opuscar",
+    "python": "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+    "node": "C:\\Users\\Rodri\\AppData\\Local\\JetBrains\\IntelliJIdea2026.1\\acp-agents\\.runtimes\\node\\24.13.0\\bin\\node.exe",
+    "ffmpeg": "C:\\Users\\Rodri\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg.Essentials_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.0.1-essentials_build\\bin\\ffmpeg.exe",
+    "browser": ""
+  }
+}

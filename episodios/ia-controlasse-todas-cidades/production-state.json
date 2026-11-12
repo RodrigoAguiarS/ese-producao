@@ -1,0 +1,345 @@
+{
+  "schema_version": 1,
+  "steps": {
+    "direction": {
+      "status": "passed",
+      "fingerprint": "48e7b0fcde2c82135db5821690a43d6e6638e02c40a36b1ae305be386d0b3d92",
+      "outputs": {
+        "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades\\TREATMENT.md": "4e77270ef542dd099c2fa7fffe24dd615df7348d0b53f502076faa3b97eb7db1",
+        "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades\\FACTS.md": "4162d33422f965ef1d42000cd3399657e6669033eb186545be2f9bf04d02d5b0"
+      },
+      "note": "Tratamento com três estruturas, oito cenas, factualidade, estilo e histórico editorial conferidos nos documentos.",
+      "approved_at": "2026-11-09T04:30:00.041832+00:00"
+    },
+    "preflight": {
+      "status": "passed",
+      "fingerprint": "4eb28dcf00f3e4967a6c51a77ad50bb3bc02cced744ffffc8da4185b1d294469",
+      "started_at": "2026-11-09T04:30:00.193656+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/tecnico.py",
+        "preflight",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades\\validation\\preflight.json": "14745ed9a62e72f5441b95d9db25d10026387eff622a8bfe9e614d179f767888"
+      },
+      "log": "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades\\logs\\preflight-a89756bbb5.log",
+      "elapsed_seconds": 0.281,
+      "finished_at": "2026-11-09T04:30:00.469289+00:00"
+    },
+    "voice": {
+      "status": "passed",
+      "fingerprint": "6484d2a6bf80b2d0c39923761c09df28c3cbb87e7fd9eb7c8ce2142f80f51634",
+      "started_at": "2026-11-09T04:39:59.992383+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/voz.py",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades\\audio\\voice\\S1.wav": "641da834424c5c9fe877b60e2b0fe118ebc4e9bb98892f231a81354b706893e8",
+        "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades\\audio\\voice\\S2.wav": "4f7c1d65d9c98ed5531a44eff7cc67d3c5b56b54d34d87cb1977871d9ac4f4ce",
+        "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades\\audio\\voice\\S3.wav": "219a66c4710508430dc3fcd6fd2ad3cf8183bdec2bf5febe47410f5a0ab5ba05",
+        "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades\\audio\\voice\\S4.wav": "2c0a2ab11f86d5bc94b787f6be5ed0fe8a00a393cf9be51696656d0981bed8fc",
+        "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades\\audio\\voice\\S5.wav": "21f212b47d5956cd7d05f43d62cd671c91b9ee36e90a4f3ba991c7a6169ef64f",
+        "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades\\audio\\voice\\S6.wav": "e861a53553210c646b48744ecba487d6f9b98c984956df421b08a3a286306587",
+        "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades\\audio\\voice\\S7.wav": "0829afd12fb2438164dba958728deae428b71b62a0432837ddac057c7edbf862",
+        "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades\\audio\\voice\\S8.wav": "0e1809c30c6a05f6f856f867ed7a9e480e67c9b77735280aaae950bcf9ec945c",
+        "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades\\audio\\voice\\dur.json": "ac1ee9daf5184577c8e6961f387b918e53b5dd83a3a40622c811014bdb43f0e7"
+      },
+      "log": "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades\\logs\\voice-d901de9ae3.log",
+      "elapsed_seconds": 2.86,
+      "finished_at": "2026-11-09T04:40:02.868651+00:00"
+    },
+    "voice-check": {
+      "status": "passed",
+      "fingerprint": "da68920bdc63566f63f2ecab42016fc00f74136b08eb38004b623851d109b477",
+      "started_at": "2026-11-09T04:40:02.941190+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/tecnico.py",
+        "voice-check",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades\\validation\\takes-asr.json": "1ed64bfa6342ae7fe11603a0c442abdc1fce898c959d5bdf4a67130fe04e81d1",
+        "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades\\audio\\voice\\words-pt.json": "3cd808e16f538f95551f5194f32b0e208847b9b96f996f90a166ecfcd0e79606"
+      },
+      "log": "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades\\logs\\voice-check-74432393fb.log",
+      "elapsed_seconds": 4.016,
+      "finished_at": "2026-11-09T04:40:06.948413+00:00"
+    },
+    "timeline": {
+      "status": "passed",
+      "fingerprint": "bd4b78421ce45e77e03cf9616f92be71763f8f8a011e9c09336617ae2c137633",
+      "started_at": "2026-11-09T04:41:01.869349+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "tools/make_timeline.py"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades\\timeline.json": "6e60fd9b6379ae2cb33ec68899a400b98d1d27cf12aa34e2849699940f0ecd20",
+        "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades\\audio\\narracao-raw.wav": "486b7bb9be0277bbc8500e6df021d9cbe649d4a93cd5ba773127d47ea17abbae",
+        "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades\\outro.json": "aaa2e1bcb5e3c993728a5bee083057a28c027f3da7f680fc4b4819be1819a494"
+      },
+      "log": "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades\\logs\\timeline-1c175c4072.log",
+      "elapsed_seconds": 1.344,
+      "finished_at": "2026-11-09T04:41:03.214707+00:00"
+    },
+    "events": {
+      "status": "passed",
+      "fingerprint": "7872297ad930ed0af106eed94283671cae1cdbe7fdebf360d2b1b9b2f9341c3f",
+      "started_at": "2026-11-09T04:43:46.781848+00:00",
+      "command": [
+        "C:\\Users\\Rodri\\AppData\\Local\\JetBrains\\IntelliJIdea2026.1\\acp-agents\\.runtimes\\node\\24.13.0\\bin\\node.exe",
+        "G:\\lemo-opuscar\\lemo-opuscar/core/render/events.mjs",
+        "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades",
+        "--size",
+        "1080x1920"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades\\events.json": "0d06c3b6c174bbe1f9544c132f4c0602e37fd56b58ce91c8456bd38f2d16c5a7"
+      },
+      "log": "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades\\logs\\events-99d8afe733.log",
+      "elapsed_seconds": 1.172,
+      "finished_at": "2026-11-09T04:43:47.957368+00:00"
+    },
+    "audio": {
+      "status": "passed",
+      "fingerprint": "84b6e4617a6c630445ddf287500713debca4d532428f0887886dafd554276d3f",
+      "started_at": "2026-11-09T04:44:34.373377+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "tools/make_audio.py"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades\\audio\\narracao.wav": "bfd78bbf800eff96bc5a87c86ec41ca56e1f66bd4b36f1a8b551f0c18258e0a3",
+        "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades\\audio\\musica.wav": "8ee8af3a139cb4b6d902eb3c971059cd3439b6406bc5da9b09d0c4202ec739fa",
+        "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades\\audio\\efeitos.wav": "8151d6b467b4ec8d8288e46b340fcf74d83e9cdf0b8c62e221c8ded3a21b5640",
+        "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades\\audio\\ambiencia.wav": "3eaed3149718b79972f65f9dca4c0e0d358984fb6a4ef471f76ca3c66519e159",
+        "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades\\audio\\mix.wav": "ef33a426665460440643ddf554abeb1c2a95b26bc4b648425cba143385615654"
+      },
+      "log": "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades\\logs\\audio-ab3b30c3e5.log",
+      "elapsed_seconds": 3.125,
+      "finished_at": "2026-11-09T04:44:37.498933+00:00"
+    },
+    "audio-check": {
+      "status": "passed",
+      "fingerprint": "18d33ee61638e3ac8a853248503a7c1d2a49126baa330516d89c0fa7d63f0d82",
+      "started_at": "2026-11-09T04:44:37.871859+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/tecnico.py",
+        "audio-check",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades\\validation\\audio-checks.json": "943ea7671cae4637b4659b623a6c4245fcbd62a3a85adfa6173392e20ef778a8"
+      },
+      "log": "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades\\logs\\audio-check-5d7b14e4d7.log",
+      "elapsed_seconds": 2.172,
+      "finished_at": "2026-11-09T04:44:40.045362+00:00"
+    },
+    "subtitles": {
+      "status": "passed",
+      "fingerprint": "7ed21d3949a81a91b7994bedf3b1bcff9a9113fbe7d2b8a5fbab4202b4346de4",
+      "started_at": "2026-11-09T04:41:04.594810+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/tecnico.py",
+        "subtitles",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades\\ia-controlasse-todas-cidades.srt": "9164029f1eefb92a629540d58539404bbc97eff5fa880d0c957ca59b972141b6"
+      },
+      "log": "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades\\logs\\subtitles-4ab2dbbc60.log",
+      "elapsed_seconds": 0.141,
+      "finished_at": "2026-11-09T04:41:04.730783+00:00"
+    },
+    "readcheck": {
+      "status": "passed",
+      "fingerprint": "843b34efcda3358af125394f43f31a035517f706d6974b51272ca775c63005fa",
+      "started_at": "2026-11-09T04:43:48.191235+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/tecnico.py",
+        "readcheck",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades\\validation\\readcheck.json": "6f4c4d9446371b132ab32b90714d6118317cd457d1e8c6733af8f51d9de203c2"
+      },
+      "log": "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades\\logs\\readcheck-c264ba9b94.log",
+      "elapsed_seconds": 4.266,
+      "finished_at": "2026-11-09T04:43:52.448722+00:00"
+    },
+    "audio-review": {
+      "status": "passed",
+      "fingerprint": "d738262e1dd9e32c1b73d2b8a1c253d6e5b9e5f25ce7b08da6f5d3250701a5f9",
+      "outputs": {
+        "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades\\validation\\audio-review.md": "25bee3627dcde7f8ff70082450ebc8ddda72edd2ae0d08f8e099a03266a16b28"
+      },
+      "note": "Medições regeneradas inspecionadas: cinco stems 64 s, sem clipping, relações dentro das faixas; audição subjetiva segue não realizada.",
+      "approved_at": "2026-11-09T04:44:54.332305+00:00"
+    },
+    "proof": {
+      "status": "passed",
+      "fingerprint": "1986db06089ab8cfdc656aaea2b6d7748477b0666722a132fab916cf156684e0",
+      "started_at": "2026-11-09T04:43:52.618314+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "tools/proof.py"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades\\style-proof.jpg": "bc053ba32be376693ecc73632dbb9481444ba86b431723cade77af1fd6e039bb",
+        "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades\\contact-sheet.jpg": "54c15eb88aca8b6aec6625080aa0b7f8d93bb4e86260547252db6d5dd8e1a0ff",
+        "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades\\comparacao.jpg": "96986d892b456ff12c83a67e8f8bb43a4b1c6be77320bbd71bd19ffc42cf96ca"
+      },
+      "log": "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades\\logs\\proof-e341303be1.log",
+      "elapsed_seconds": 9.032,
+      "finished_at": "2026-11-09T04:44:01.662962+00:00"
+    },
+    "visual-review": {
+      "status": "passed",
+      "fingerprint": "a13384b27244c6d8b05b48e00fac3302bacc6020217ab043b02de007ff02ebeb",
+      "outputs": {
+        "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades\\validation\\visual-review.md": "2f1daab26c75b28ed943e3d78ef048e47311f9bbd47306a4f73112bf8f62a5a5"
+      },
+      "note": "Folhas, style frames, comparação e cinco tiras de 0,2 s inspecionadas; movimento, estilo, continuidade e originalidade documentados.",
+      "approved_at": "2026-11-09T04:44:33.111386+00:00"
+    },
+    "render": {
+      "status": "passed",
+      "fingerprint": "efebea131e8595d286bb52a22994d87193fa597ebd2dca439e19768c655a3642",
+      "started_at": "2026-11-09T04:47:22.744067+00:00",
+      "command": [
+        "C:\\Users\\Rodri\\AppData\\Local\\JetBrains\\IntelliJIdea2026.1\\acp-agents\\.runtimes\\node\\24.13.0\\bin\\node.exe",
+        "G:\\lemo-opuscar\\lemo-opuscar/core/render/video.mjs",
+        "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades",
+        "--fps",
+        "30",
+        "--workers",
+        "3",
+        "--size",
+        "1080x1920",
+        "--out",
+        "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades/video-silent.mp4"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades\\video-silent.mp4": "fbc36635a4b4ff5e9d2ccf244687343ba65b7b3f1c9626bc249409b17d7f6c7e"
+      },
+      "log": "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades\\logs\\render-497fa849bc.log",
+      "elapsed_seconds": 39.094,
+      "finished_at": "2026-11-09T04:48:01.868664+00:00"
+    },
+    "master": {
+      "status": "passed",
+      "fingerprint": "e7ad749a9660bcc47c01e973ce8e94d1f017efbd777e4f6c0924481c10aee70d",
+      "started_at": "2026-11-09T04:48:19.905665+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/tecnico.py",
+        "master",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades\\ia-controlasse-todas-cidades.mp4": "54c36c1213a62d75984f09c07408b92fe20b61b4b3c69261e8b1f30fe26af60d",
+        "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades\\audio\\mix-final-aac.wav": "d3f8aca83a135e6cab0f2d961e24541302480244910ca69f8f1acfc12e71cc89"
+      },
+      "log": "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades\\logs\\master-0be1195b77.log",
+      "elapsed_seconds": 3.578,
+      "finished_at": "2026-11-09T04:48:23.566759+00:00"
+    },
+    "final-asr": {
+      "status": "passed",
+      "fingerprint": "e6d23d32b4def47e09d83314bc4a084615f27d17cff486f22822e0dfc7d44426",
+      "started_at": "2026-11-09T04:49:08.762096+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/tecnico.py",
+        "final-asr",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades\\validation\\full-transcriptions.json": "156f1077691172618da571231d43b69460ada7d03c26846ac01cfcbe85e5b0f9"
+      },
+      "log": "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades\\logs\\final-asr-834b445a4b.log",
+      "elapsed_seconds": 17.078,
+      "finished_at": "2026-11-09T04:49:25.886316+00:00"
+    },
+    "validate": {
+      "status": "passed",
+      "fingerprint": "a5008627236dd26ca24d267aa4eaee3a0978e78c54e9d439213dce81e3e8265e",
+      "started_at": "2026-11-09T04:50:18.719146+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/tecnico.py",
+        "validate",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades\\validation\\technical-checks.json": "b1e1a12eb72dd57701ed7306216a280bc4497440640b8083365404822ee8327f",
+        "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades\\poster.jpg": "c4700097abe05dbc363ad0190fb4078a5e912f358cf85b0e5b4de775878c8967",
+        "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades\\VALIDATION.md": "023875da8b5745daf64e42619f3bcf3f43a783d52d26774d069c2f6161a1cb10",
+        "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades\\validation\\extra-checks.json": "473a6461f58c4bf3ceaab7318f4223961fccee53024d5dfaddf8beea57d7ba6d"
+      },
+      "log": "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades\\logs\\validate-90593a4362.log",
+      "elapsed_seconds": 10.0,
+      "finished_at": "2026-11-09T04:50:28.781856+00:00"
+    },
+    "deliver": {
+      "status": "passed",
+      "fingerprint": "dda8faf09863750e85a2f7ad14692d8e8812bc6f7725578396d97ad83fe086be",
+      "outputs": {
+        "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades\\validation\\final-review.md": "3d932a7c1254dd45f9e3ca2dca18b9309d9fd9dbd8d591676781a53829a45c7b",
+        "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades\\VALIDATION.md": "023875da8b5745daf64e42619f3bcf3f43a783d52d26774d069c2f6161a1cb10",
+        "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades\\REBUILD.md": "3e2b3c14ef57b6f338c18dee8386df154907437feac87a64bb22b1c6cf5f1d37",
+        "G:\\ese-producao\\episodios\\ia-controlasse-todas-cidades\\CREDITS": "d32e802e0d06a7eca6acaa04aab9b4d65f8133f2665dc36f0bb1adc1d8316b73"
+      },
+      "note": "MP4, folha final, poster, relatórios técnicos, ASR, enquadramento e vinheta inspecionados; limitação de audição subjetiva documentada.",
+      "approved_at": "2026-11-09T04:51:08.963769+00:00"
+    }
+  },
+  "updated_at": "2026-11-09T04:51:08.963769+00:00"
+}

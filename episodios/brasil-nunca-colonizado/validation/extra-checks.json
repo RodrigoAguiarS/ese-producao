@@ -1,0 +1,95 @@
+{
+  "mp4_sha256": "91799b76f878595ddeea2e9248898b510fb83a0d80cd181301c9863098963766",
+  "checks": [
+    {
+      "name": "formato 1080×1920 30 fps H.264",
+      "ok": true,
+      "evidence": "1080x1920 30/1 h264"
+    },
+    {
+      "name": "duração 105 s (±0,1)",
+      "ok": true,
+      "evidence": "105.000"
+    },
+    {
+      "name": "dez cenas na grade de batida (15 quadros)",
+      "ok": true,
+      "evidence": "[0.0, 8.0, 17.0, 26.0, 35.0, 46.0, 60.0, 68.0, 78.0, 92.0]"
+    },
+    {
+      "name": "vinheta dentro da duração",
+      "ok": true,
+      "evidence": "{'enabled': True, 'duration': 3, 't0': 102.0, 'question': 'Quem deveria decidir esse futuro?'}"
+    },
+    {
+      "name": "stem narracao: 48 kHz, 105 s, finito, sem clipping",
+      "ok": true,
+      "evidence": "pico 0.814"
+    },
+    {
+      "name": "stem musica: 48 kHz, 105 s, finito, sem clipping",
+      "ok": true,
+      "evidence": "pico 0.196"
+    },
+    {
+      "name": "stem efeitos: 48 kHz, 105 s, finito, sem clipping",
+      "ok": true,
+      "evidence": "pico 0.210"
+    },
+    {
+      "name": "stem ambiencia: 48 kHz, 105 s, finito, sem clipping",
+      "ok": true,
+      "evidence": "pico 0.106"
+    },
+    {
+      "name": "stem mix: 48 kHz, 105 s, finito, sem clipping",
+      "ok": true,
+      "evidence": "pico 0.836"
+    },
+    {
+      "name": "legendas sem sobreposição e ≥ 1,8 s",
+      "ok": true,
+      "evidence": "23"
+    },
+    {
+      "name": "fala termina antes da assinatura",
+      "ok": true,
+      "evidence": "100.19"
+    },
+    {
+      "name": "etiquetas de natureza da imagem presentes no código",
+      "ok": true,
+      "evidence": "['HIPÓTESE', 'ILUSTRAÇÃO', 'ROTAS ILUSTRATIVAS', 'IMAGEM REAL']"
+    },
+    {
+      "name": "técnicas do estilo no código (grade, flashback, anel, relógio, parada)",
+      "ok": true,
+      "evidence": "grid/flashback/anel/relógio; parada seca em 78 s"
+    },
+    {
+      "name": "tiras críticas geradas",
+      "ok": true,
+      "evidence": "['contraponto.jpg', 'flashback-parada.jpg', 'flicker-noite.jpg', 'freio.jpg', 'grade-2b.jpg', 'grade-7b.jpg', 'luzes-apagam.jpg', 'par-real.jpg']"
+    },
+    {
+      "name": "provas atuais (hash de fontes igual ao índice)",
+      "ok": true,
+      "evidence": "proof-index.json comparado com fontes atuais"
+    },
+    {
+      "name": "determinismo: mesmo instante gera mesmo quadro",
+      "ok": true,
+      "evidence": "0cb5c9d6ed62 / 0cb5c9d6ed62"
+    },
+    {
+      "name": "parada seca: preto deliberado de 2 quadros em 78 s (abaixo do limite de 0,1 s do verificador oficial; decisão do usuário)",
+      "ok": true,
+      "evidence": "duração medida [0.0666667]"
+    },
+    {
+      "name": "poster extraído do MP4 final",
+      "ok": true,
+      "evidence": "260060"
+    }
+  ]
+}

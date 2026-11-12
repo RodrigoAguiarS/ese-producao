@@ -1,0 +1,98 @@
+[
+ {
+  "id": "l01",
+  "text": "Na manhã seguinte, Kael deixou Vau-do-Ferro em busca de respostas.",
+  "critical_terms": [
+   "Kael"
+  ]
+ },
+ {
+  "id": "l02",
+  "text": "A trilha o levou à Floresta dos Esquecidos, onde até o vento falava baixo.",
+  "critical_terms": [
+   "Esquecidos"
+  ]
+ },
+ {
+  "id": "l03",
+  "text": "Cogumelos azuis acendiam a cada passo, e pedras antigas guardavam runas.",
+  "critical_terms": [
+   "runas"
+  ]
+ },
+ {
+  "id": "l04",
+  "text": "Numa clareira, Iros, um aprendiz de Céu-Alto, estudava essas runas.",
+  "critical_terms": [
+   "Iros"
+  ]
+ },
+ {
+  "id": "l05",
+  "text": "E do alto de uma árvore, Nara, a guardiã da floresta, já mirava os dois.",
+  "critical_terms": [
+   "Nara"
+  ]
+ },
+ {
+  "id": "l06",
+  "text": "Ninguém confiava em ninguém. Até que os cogumelos se apagaram, um a um."
+ },
+ {
+  "id": "l07",
+  "text": "Das sombras surgiu o lobo sombrio, feito da mesma treva dos espectros.",
+  "critical_terms": [
+   "lobo",
+   "espectros"
+  ]
+ },
+ {
+  "id": "l08",
+  "text": "Sozinha, nenhuma arma o feria."
+ },
+ {
+  "id": "l09",
+  "text": "Mas a runa de Iros prendeu a sombra, e as flechas de Nara enfim a feriram.",
+  "critical_terms": [
+   "Iros",
+   "Nara"
+  ]
+ },
+ {
+  "id": "l10",
+  "text": "Então Kael ergueu Ignira.",
+  "critical_terms": [
+   "Ignira"
+  ]
+ },
+ {
+  "id": "l11",
+  "text": "Onde a fera caiu, uma runa ancestral despertou ao sentir a espada.",
+  "critical_terms": [
+   "runa"
+  ]
+ },
+ {
+  "id": "s01",
+  "text": "Seis chamas. A minha era a última.",
+  "voice": "pt-BR-FranciscaNeural",
+  "rate": "-15%",
+  "pitch": "-8Hz",
+  "critical_terms": [
+   "chamas"
+  ]
+ },
+ {
+  "id": "l12",
+  "text": "Se a Chama de Aurin era a última… quem apagou as outras cinco?",
+  "say": "Se a Chama de Aurin era a última... quem apagou as outras cinco?",
+  "critical_terms": [
+   "Aurin",
+   "cinco"
+  ]
+ },
+ {
+  "id": "l13",
+  "text": "E você, lutaria ao lado de estranhos?"
+ }
+]

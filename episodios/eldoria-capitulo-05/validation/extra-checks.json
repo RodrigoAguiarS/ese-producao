@@ -1,0 +1,120 @@
+{
+  "mp4_sha256": "d5cd30d1e36c0cc76011794f7b4e5b65e8e5aa442380cfbcc6e45633bdf15666",
+  "checks": [
+    {
+      "name": "formato 1080×1920, 30 fps, H.264",
+      "ok": true,
+      "evidence": "1080x1920 30/1 h264"
+    },
+    {
+      "name": "duração 110 s (±0,1)",
+      "ok": true,
+      "evidence": "110.000"
+    },
+    {
+      "name": "onze cenas contíguas cortadas no meio compasso (1 s a 120 bpm)",
+      "ok": true,
+      "evidence": "[0.0, 10.0, 20.0, 29.0, 37.0, 45.0, 55.0, 65.0, 78.0, 86.0, 97.0]"
+    },
+    {
+      "name": "vinheta dentro da duração (t0 = 107 s, sem avisos)",
+      "ok": true,
+      "evidence": "107.0"
+    },
+    {
+      "name": "stem narracao: 48 kHz, 110 s, finito, sem clipping",
+      "ok": true,
+      "evidence": "pico 0.810"
+    },
+    {
+      "name": "stem musica: 48 kHz, 110 s, finito, sem clipping",
+      "ok": true,
+      "evidence": "pico 0.238"
+    },
+    {
+      "name": "stem efeitos: 48 kHz, 110 s, finito, sem clipping",
+      "ok": true,
+      "evidence": "pico 0.219"
+    },
+    {
+      "name": "stem ambiencia: 48 kHz, 110 s, finito, sem clipping",
+      "ok": true,
+      "evidence": "pico 0.043"
+    },
+    {
+      "name": "stem mix: 48 kHz, 110 s, finito, sem clipping",
+      "ok": true,
+      "evidence": "pico 0.807"
+    },
+    {
+      "name": "legendas sem sobreposição e ≥ 1,8 s",
+      "ok": true,
+      "evidence": "27"
+    },
+    {
+      "name": "silêncio real 42.2–42.9 s (mix < −50 dBFS RMS)",
+      "ok": true,
+      "evidence": "-240.0 dBFS"
+    },
+    {
+      "name": "silêncio real 92.0–92.8 s (mix < −50 dBFS RMS)",
+      "ok": true,
+      "evidence": "-240.0 dBFS"
+    },
+    {
+      "name": "técnicas do estilo presentes no código",
+      "ok": true,
+      "evidence": "{'troca de paleta por tabela em degraus (FLIP[n]) e noite por degraus (NIGHT[n])': True, 'cor protegida (PROTECT, ouro 38–41) isenta de INV, FLIP e das tabelas de noite': True, 'inversão local do corpo que cruza a fresta (máscara da janela)': True, 'zoom por mosaico (travessia → bota)': True, 'encounter swirl': True, 'batalha com janela de grupo HP/MP, menu e mensagens': True, 'janelas de interface: leitura do astrolábio e SEPARAÇÃO': True, 'reflexos no vidro por degraus de índice, com atraso': True, 'varredura de dither entre as duas camadas (mesma geometria)': True, 'cúpula dourada de Ignira': True, 'caixa de diálogo digitada com ▼ e retratos': True, 'tremor 3–2–1 px': True, 'pós-processamento preserva a interface legível': True}"
+    },
+    {
+      "name": "cenários não usam os índices do ouro (world.js sem goldD/gold/goldL/goldW)",
+      "ok": true,
+      "evidence": "world.js"
+    },
+    {
+      "name": "motor e personagens da série idênticos aos Capítulos 1–4 (hash)",
+      "ok": true,
+      "evidence": "{'px.js': '809d8a93bf98', 'font.js': 'dca3efcdc098', 'ui.js': '51e636207d8f', 'chars.js': 'b17051a4453f', 'sheet.js': '6e44fe443d15', 'grupo.js': '27c68859b124', 'sheet2.js': 'eb9484785323', 'ceu.js': '90b49c370cf7', 'sheet3.js': 'f1c07d0e1ef7', 'muralha.js': 'f12aeec53d38', 'sheet4.js': '6284d99e7442'}"
+    },
+    {
+      "name": "cor protegida medida no framebuffer: no geral noturno final, o ouro só está na brasa de Ignira",
+      "ok": true,
+      "evidence": "{'t': 105.0, 'final': {'t': 105, 'count': 1, 'ember': [46, 216], 'sample': [[46, 216, 40]], 'bbox': [46, 216, 46, 216]}}"
+    },
+    {
+      "name": "todas as falas (narrador e personagens) no ROTEIRO-EDITAVEL.md com ORIGINAL, NOVO e PRONÚNCIA",
+      "ok": true,
+      "evidence": "27 falas (20 de personagens)"
+    },
+    {
+      "name": "tiras críticas geradas",
+      "ok": true,
+      "evidence": "['bota-ondulacao.jpg', 'cone-ignira.jpg', 'cor-volta.jpg', 'cupula-dourada.jpg', 'espectros-levantam.jpg', 'exploracao-reflexos.jpg', 'fenda-fecha.jpg', 'final-vinheta.jpg', 'fuga.jpg', 'gancho-final.jpg', 'inclinacao-avesso.jpg', 'mergulho-estalo.jpg', 'panoramica-cicatrizes.jpg', 'parede-fina.jpg', 'prata-seiva.jpg', 'redemoinho.jpg', 'silencio-paleta-mosaico.jpg', 'travessia-inversao.jpg', 'varredura-camada.jpg']"
+    },
+    {
+      "name": "provas atuais (hash das fontes igual ao índice)",
+      "ok": true,
+      "evidence": "proof-index.json × fontes atuais"
+    },
+    {
+      "name": "determinismo: o mesmo instante gera o mesmo quadro",
+      "ok": true,
+      "evidence": "c9d15f858022 / c9d15f858022"
+    },
+    {
+      "name": "nenhum quadro com luma média < 16 (cenas escuras acima do preto)",
+      "ok": true,
+      "evidence": "mínimo 24.7, 3300 quadros"
+    },
+    {
+      "name": "poster extraído do MP4 final (plano-assinatura: o primeiro passo)",
+      "ok": true,
+      "evidence": "505711"
+    },
+    {
+      "name": "sem thumbnail gerado (pedido do usuário)",
+      "ok": true,
+      "evidence": "thumbnail.png ausente ou adicionado pelo usuário"
+    }
+  ]
+}

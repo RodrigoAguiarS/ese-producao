@@ -1,0 +1,407 @@
+{
+  "schema_version": 1,
+  "steps": {
+    "direction": {
+      "status": "passed",
+      "fingerprint": "63bbc45a95e44648d4cdf712414be9ddcbfd378528dd648cd5ccf43cd2ee3d15",
+      "outputs": {
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\TREATMENT.md": "cea02cef2b1199c8ea880c44ac4c28fd0e72b3ecf597afafe2e68d4c4f2a928d",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\FACTS.md": "6010fe6c7a605240c1fd92bf3e0ce99eab8d4423083cd0e2df91f4e941c03482"
+      },
+      "note": "Direção reinspecionada após ajustes de leitura e marco estratigráfico 410–660; inputs e versões declarados por etapa; mesmas falas e 64 s.",
+      "approved_at": "2026-11-08T06:33:00.727321+00:00"
+    },
+    "preflight": {
+      "status": "passed",
+      "fingerprint": "9ddcd259475c2adfee68f556cf2fdcecd92dde43f9f4825d52e95db864697dda",
+      "started_at": "2026-11-08T06:33:00.934181+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/tecnico.py",
+        "preflight",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\validation\\preflight.json": "0f8056fb1729a93f5916304b40c40ee4618cf468e0e75fe610dae9b653511435"
+      },
+      "log": "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\logs\\preflight-893a93060b.log",
+      "elapsed_seconds": 0.344,
+      "finished_at": "2026-11-08T06:33:01.276747+00:00"
+    },
+    "voice": {
+      "status": "passed",
+      "fingerprint": "aafff034f15d046aa8e0b505c9c0cfb0d33c3cb6c7971242f7020774579a6d87",
+      "started_at": "2026-11-08T06:33:01.338245+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/voz.py",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\audio\\voice\\s01.wav": "9368834208a212f892eef5602ce558910ce9814d5630aecc43fd5a7db105351f",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\audio\\voice\\s02.wav": "260d8f2551512e7169b7a2ca248f0b8cfaf162acfc9694e8558bb3e4aabd0efe",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\audio\\voice\\s03.wav": "a68d0c3db0603a4d467b3f3e9e4602a8f3fdc282d2fa97c452d3df88fa48bec1",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\audio\\voice\\s04.wav": "dfad2f5fd92c555f9429a3a56107af1acba7edee6ad357692a342e51314499a5",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\audio\\voice\\s05.wav": "ea39a5be5cfeae7a6790c26b4b946e89a6e81a8ac2b256b2aa2840151764694c",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\audio\\voice\\s06.wav": "7f81fc8d130afda0b28cfdc90a88dfc6cfe37c0449a93e54673276741e531ec4",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\audio\\voice\\s07.wav": "d75a68a20d9b49f9da149cae3400109c42bb515de745fe3587a6d95beb75986c",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\audio\\voice\\s08c.wav": "7ab610fa606c03945a396390e5b386d09cbbbe463bbf538e3de36f4f65d5e642",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\audio\\voice\\s08q.wav": "9d1cab8e022b1e6839d55e038a3534b9ff7b443f1791354d3d9d44c596e38e0d",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\audio\\voice\\dur.json": "b5ce24479c70431ca7288406581145e8f8acc11c20c8fdcdbb88ba8ad0c727f2"
+      },
+      "log": "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\logs\\voice-27450875fd.log",
+      "elapsed_seconds": 0.235,
+      "finished_at": "2026-11-08T06:33:01.574906+00:00"
+    },
+    "voice-check": {
+      "status": "passed",
+      "fingerprint": "04ffbedc16954b323835666d1b0a047beef61e5ec4ae8af4db24b083f3d641c7",
+      "started_at": "2026-11-08T06:33:01.662654+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/tecnico.py",
+        "voice-check",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\validation\\takes-asr.json": "57edfd220a000544e64d4aa2122a5794c42eb637eaa020fbdaf750707f66a6a8",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\audio\\voice\\words-pt.json": "413e2875057e76d0ece611f9afaefd334bbdd0474dfb5c9663ba4fb02e98652a"
+      },
+      "log": "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\logs\\voice-check-8bc4f37397.log",
+      "elapsed_seconds": 0.469,
+      "finished_at": "2026-11-08T06:33:02.138166+00:00"
+    },
+    "assets": {
+      "status": "passed",
+      "fingerprint": "ccfb9b4215e25ed01ff550e3265e44f653ef97a85d081a8d2fe22a1f60a7d283",
+      "started_at": "2026-11-08T06:33:02.190117+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "tools/prepare_assets.py"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\fonts\\BodoniModa.ttf": "550f5e34ee0a828d7941b1fe9bc58b34e5260d3f33a61532e6d0a0114e79a5cf",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\fonts\\BodoniModa-Italic.ttf": "dfff1619f8f6871c6372f8855b67211f9a73b4e93d45aca868cd8f46a48622de",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\fonts\\PinyonScript.ttf": "4aab130a6ed27f8b8117738c84a5602edf9300cdcc0651a9a65bf96f451ac29a",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\fonts\\OFL-bodoni.txt": "931dfe2e0cd3c9443295f5c1d754b8a8403bf060df50c1d5900267ade83d0046",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\fonts\\OFL-pinyon.txt": "61d07cb0eaa943943648df2b11d0c2210e772053c192871e13f680b53fe0b77e",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\sources\\dependencies.json": "c81480cfe1506df2c5ec46d6a3e1d28a4952ad8b2651303e44e18b64fcd0c5e7"
+      },
+      "log": "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\logs\\assets-07aec6cb35.log",
+      "elapsed_seconds": 0.25,
+      "finished_at": "2026-11-08T06:33:02.439751+00:00"
+    },
+    "timeline": {
+      "status": "passed",
+      "fingerprint": "6049b678cde827fbb2527abfd59e7d78f1ea9d4bc4d26cba8cd5837d4a116457",
+      "started_at": "2026-11-08T06:33:02.565084+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "tools/make_timeline.py"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\timeline.json": "327a67b4297113013a65efc88d6598832b49180df1abd55279327d81b81b362a",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\audio\\narracao-raw.wav": "3c0f7a33aa66529af29c9abe781bbb53f534416089eb3444c0bce0308031b0e1",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\outro.json": "2dcd66ee31be8ca95543a9d67d397e33e569b6ac74258d263189413dbb9b5c1f"
+      },
+      "log": "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\logs\\timeline-7ad0ba5a31.log",
+      "elapsed_seconds": 1.344,
+      "finished_at": "2026-11-08T06:33:03.909462+00:00"
+    },
+    "events": {
+      "status": "passed",
+      "fingerprint": "2d3fce60351d42344ac69770ad4814b8e22d6f30e3561b7d9564f4c7fd87e1d5",
+      "started_at": "2026-11-08T06:33:04.323763+00:00",
+      "command": [
+        "C:\\Users\\Rodri\\AppData\\Local\\JetBrains\\IntelliJIdea2026.1\\acp-agents\\.runtimes\\node\\24.13.0\\bin\\node.exe",
+        "G:\\lemo-opuscar\\lemo-opuscar/core/render/events.mjs",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra",
+        "--size",
+        "1080x1920"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\events.json": "fbbf6d61d1366f8878a88755a174b644db890bec7e730fb39066d5dc20959631"
+      },
+      "log": "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\logs\\events-edbdd195cf.log",
+      "elapsed_seconds": 2.156,
+      "finished_at": "2026-11-08T06:33:06.487988+00:00"
+    },
+    "subtitles": {
+      "status": "passed",
+      "fingerprint": "d98b8122861e9e6265368691154489cc4d3f8bb2fea602a5ed6b84eb78d45cb8",
+      "started_at": "2026-11-08T06:33:06.620155+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/tecnico.py",
+        "subtitles",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\oceano-no-interior-da-terra.srt": "ea0f7ca03f1e315bf0e7587c1b5dcfa0eee7d86b0848e3a291fa22eaf7dcf34b"
+      },
+      "log": "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\logs\\subtitles-3f92d47c23.log",
+      "elapsed_seconds": 0.188,
+      "finished_at": "2026-11-08T06:33:06.811262+00:00"
+    },
+    "readcheck": {
+      "status": "passed",
+      "fingerprint": "fcc41ca2216fb6b371557f417622434bc6cfd552189bc47d19b6e7af7ac4baf0",
+      "started_at": "2026-11-08T06:33:07.281630+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/tecnico.py",
+        "readcheck",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\validation\\readcheck.json": "8732fdf898b935fac16698e289f3c75a5bcc897147fe404f11087142720bd1e1"
+      },
+      "log": "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\logs\\readcheck-939c7596fa.log",
+      "elapsed_seconds": 4.718,
+      "finished_at": "2026-11-08T06:33:12.009957+00:00"
+    },
+    "proof": {
+      "status": "passed",
+      "fingerprint": "5f5a94cb726db03cc5ec08b3c0da8c165e02e2753d7b95afb89c71a47d00c9fd",
+      "started_at": "2026-11-08T06:33:12.670845+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "tools/proof.py"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\style-proof.jpg": "9c97b364f78c3de1401efb20b2325b50cd9f944d4ff89c40886d237eb7fe2309",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\contact-sheet.jpg": "1e7e3b3bcc0d0989a88d0da6f90ce6f228d45f30d5e653b906d064acc52d6fda",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\comparacao.jpg": "239a6e81ac444a498ef764d19504691254177415bb10be7cda53bb60705d3074",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\strips\\loupe.jpg": "cd1cad5a08a585c7d8f9ed7d443cdbcee9f0f2f1f2397ee88792d642ea772bb4",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\strips\\melt.jpg": "3ab59c4eceb6ccf8012b94108052cad9382623a4f5a309f2ddf2b66e19931b5c",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\strips\\outro.jpg": "e35c6517af66e29f4d024549a797b34472800ce4073c87d232d21696cf8670ac",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\strips\\press-1.jpg": "fb3df70e9980820adfcf89ee675d48b431dc680eb5c831485e58f19a765935bf",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\strips\\press-2.jpg": "d07f1370347f9cd55ef805e73c00da046621253c82301a4e514b5ca8662d56ee",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\strips\\press-3.jpg": "b0007fdb6cece3eced5d965e65bc044fd10e0fe763ab703cb3587e815df85678",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\strips\\press-4.jpg": "650da15b6c79e72f88675f9ef990157fc7283b881903fd7123782b62a18e3c3a",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\strips\\press-5.jpg": "a38050814bfad241677d6225d0a9213612c6b6c50ee46055eb7a1acfdfebaa94",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\strips\\press-6.jpg": "4f4dc76c05758ad42874a888ba5a20f8ea846611a371b46e18aff6747ecb9990",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\strips\\press-7.jpg": "85625a29bf0083bb89ef2a9c3b22a2dcb70ae703fa4bad186324ec55aa875494",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\strips\\wash.jpg": "4fbab619aa97433c52aaa89104c30b56654f113661cb96d95146e046e3598a89",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\validation\\page-checks.json": "56a79512bf70b912d8f332b6a7a92c160ab977f9aa85841a8d3e77d82275f130",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\validation\\proof-index.json": "608723fb83aa1f968d5ab0f5075bd5bd01efe6cd2d6486662513c58c10020483"
+      },
+      "log": "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\logs\\proof-a1f8f2fb3c.log",
+      "elapsed_seconds": 23.625,
+      "finished_at": "2026-11-08T06:33:36.295773+00:00"
+    },
+    "audio": {
+      "status": "passed",
+      "fingerprint": "291dd49a62815abd577a4760fa13b8c1b5f04c28312c88c84731d618e427670e",
+      "started_at": "2026-11-08T06:43:49.937097+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "tools/make_audio.py"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\audio\\narracao.wav": "dab97235249e52e722fb9030fcb94a99240029c84382c97cc6ea34c74c6ce6fd",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\audio\\musica.wav": "454292227b4c0f8e8883e608ff13e0b212baad783340e4a035209071a95659fb",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\audio\\efeitos.wav": "35239c1732209f9d96418dea072e1b156e5a0209d0fc1952fab0a375fcdb1c8a",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\audio\\ambiencia.wav": "454292227b4c0f8e8883e608ff13e0b212baad783340e4a035209071a95659fb",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\audio\\mix.wav": "11e5d3941dd1ef4fa52cee07f8a58987190e37f376ecb9c377ba324b1b278dab",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\validation\\sound-metrics.json": "0180ef98fac075d56efd95a8cc05bbfb3bafc293fd022c64a1537619e5e04e01",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\audio\\score-events.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "log": "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\logs\\audio-2fd529f99d.log",
+      "elapsed_seconds": 4.078,
+      "finished_at": "2026-11-08T06:43:54.014851+00:00"
+    },
+    "audio-check": {
+      "status": "passed",
+      "fingerprint": "302fdf1ba0cd439f59b49f566aaa269a9dd08d4197545f08ceb825db1e3780a7",
+      "started_at": "2026-11-08T06:43:54.533371+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/tecnico.py",
+        "audio-check",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\validation\\audio-checks.json": "0f38a91b149e92eb90810bc81a8ebcd4ca5ec9285e39750513bf20ba895d4738"
+      },
+      "log": "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\logs\\audio-check-dc74b2bfc2.log",
+      "elapsed_seconds": 2.187,
+      "finished_at": "2026-11-08T06:43:56.725935+00:00"
+    },
+    "visual-review": {
+      "status": "passed",
+      "fingerprint": "4d20f6991af045056cdfb6fec29fabbc48bbfc0df1262b3e027d37b9f7328806",
+      "outputs": {
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\validation\\visual-review.md": "b628c9a80994279823700b0f33b95a3df9fb6b617f526f33d0004b8c50b64ec3"
+      },
+      "note": "Folhas atuais, comparações e onze tiras abertas e inspecionadas; leitura/correção estratigráfica e limites documentados.",
+      "approved_at": "2026-11-08T06:35:15.606583+00:00"
+    },
+    "audio-review": {
+      "status": "passed",
+      "fingerprint": "49ad1a6aaafba9283ca3e8904375832bfd38fa6962065e933e24428d35328262",
+      "outputs": {
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\validation\\audio-review.md": "b31748efa51542179589a57d87efda40197c16fc6011353203cd97dfb58b8418"
+      },
+      "note": "Remoção solicitada conferida: música/ambiente zerados, efeitos zerados até61 s, narração e vídeo preservados por hash. Sem audição subjetiva; limite mantido.",
+      "approved_at": "2026-11-08T06:44:26.171299+00:00"
+    },
+    "render": {
+      "status": "passed",
+      "fingerprint": "e1e08bfce303f5f7ea66f5c5066f4f069aeebaf7e9aa3bcb3e2c6818ad3ea578",
+      "started_at": "2026-11-08T06:35:20.832300+00:00",
+      "command": [
+        "C:\\Users\\Rodri\\AppData\\Local\\JetBrains\\IntelliJIdea2026.1\\acp-agents\\.runtimes\\node\\24.13.0\\bin\\node.exe",
+        "G:\\lemo-opuscar\\lemo-opuscar/core/render/video.mjs",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra",
+        "--fps",
+        "30",
+        "--workers",
+        "3",
+        "--size",
+        "1080x1920",
+        "--out",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra/video-silent.mp4"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\video-silent.mp4": "13fe16645e337022c9cc5ae3b207fe353aa944c3b519d06ae13477660f9f3774"
+      },
+      "log": "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\logs\\render-f2da81f655.log",
+      "elapsed_seconds": 54.546,
+      "finished_at": "2026-11-08T06:36:15.372425+00:00"
+    },
+    "master": {
+      "status": "passed",
+      "fingerprint": "dfde9601b1fbeefd1965b780629869a197cf87bd1a04c15ad223a01d44b2ed13",
+      "started_at": "2026-11-08T06:44:32.508373+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/tecnico.py",
+        "master",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\oceano-no-interior-da-terra.mp4": "723babc856a688156b3caf9446b2207ed1c8c9dee14aea103374199cabd8a6bd",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\audio\\mix-final-aac.wav": "49b3bc672dfa508e4d39c8fbe5e4bbf20370b3315db2748052eef01aae93d1bf"
+      },
+      "log": "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\logs\\master-56ee1e1c34.log",
+      "elapsed_seconds": 3.203,
+      "finished_at": "2026-11-08T06:44:35.723563+00:00"
+    },
+    "final-asr": {
+      "status": "passed",
+      "fingerprint": "57f557fc48f902aacfd340dd29b839a714b312e92be364cd0fb86e864dbd8e06",
+      "started_at": "2026-11-08T06:44:37.078862+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/tecnico.py",
+        "final-asr",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\validation\\full-transcriptions.json": "542dbf39395b5444b2f80a57de14a6009d1842e313108286c495a2500790e67d"
+      },
+      "log": "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\logs\\final-asr-f11088725d.log",
+      "elapsed_seconds": 19.953,
+      "finished_at": "2026-11-08T06:44:57.027224+00:00"
+    },
+    "validate": {
+      "status": "passed",
+      "fingerprint": "0a9f0586feac72d7572d90553c6645cbdca542686cc067d0d54e7f5cbd0159ac",
+      "started_at": "2026-11-08T06:44:59.179518+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/tecnico.py",
+        "validate",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\validation\\technical-checks.json": "5bf65789bcbcd71ac38eacbfce423f8f0bc8532d0610c8f1ed6e190dffc81aa5",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\poster.jpg": "fc90893797dc0f84ad495d39274f29db8ae67c9bcf829b77221cb7628b5942ee",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\VALIDATION.md": "54f5613fc8df4919b25922e7ff86a0d496e5d37dbed5affea707bc798aef2ac2",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\validation\\extra-checks.json": "cfae0a32190c42eaa1528c661604b22888053f325c17a0ba174e05dc3f609d56",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\validation\\final-sheet.jpg": "e24cb2f3aa7c1aa74db8e99856eed38b410b6c44707aacc6b3a0a395b1cd9e63",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\stills\\final\\0.00.jpg": "5d36cc0155438baafbc7e915186dd4b06d260d7b9729139abc96757231d0555d",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\stills\\final\\10.00.jpg": "27c0856aa028d122e94d798e1968fc01116376bd99087f4dba60f2d69d0cfbba",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\stills\\final\\12.00.jpg": "a66c2c20023c1364cf373c47d33275b85cecee13774d631c8209079faa98d25c",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\stills\\final\\14.00.jpg": "32590dface6398db4fd6f31ada87a8fee5d6782677cd2c390d961e37c0e42bce",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\stills\\final\\16.00.jpg": "2be9ea77005b17efcb4f8aad8dd083ee63433562e13e543cd349947827ea4d8e",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\stills\\final\\18.00.jpg": "06508bd502540fb59c0ddf3e5a8584239cd3d8d3554145f9fc8c6e6423d232b0",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\stills\\final\\2.00.jpg": "051f0a9c73b3058242b20d8f2f50eabe176cebfb4b3eb859850a80421e1588f5",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\stills\\final\\20.00.jpg": "9b1002418c9ebacd91e64f71b104472edd441aa8600e8271d714ee7832ca2fd3",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\stills\\final\\22.00.jpg": "606d847b31de2514a133e2186deb4176529a59ba0e962f19786e16bdef876e61",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\stills\\final\\24.00.jpg": "9e560f6edbd1bd8e7cec68eb461f7e5906541f4294b057227adcbbc3b97d48d7",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\stills\\final\\26.00.jpg": "10320542136ecbbc7bdd69b708515c145d5f00e7b355670fb41752a3320772a1",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\stills\\final\\28.00.jpg": "a48de471af0986cce78131b46cf43c267a025503e6352c5e6375d4b3a028b31d",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\stills\\final\\30.00.jpg": "f282806c896da8e8830c61c8f8202275a035e09fe55561a3d36dc82d56cea456",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\stills\\final\\32.00.jpg": "db9474b95d2f82a57fc7343b91fc39afa11769538a0beaf6fed2eeec332bf12b",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\stills\\final\\34.00.jpg": "dd46b99d344673c5ab1cad9df3617da2f2700d2977cb8feb671cd369e44ad66e",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\stills\\final\\36.00.jpg": "aae1c9c05c83c1eb2d205373151dfcb6ec0b596f32e75938fe31ad98a3878a42",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\stills\\final\\38.00.jpg": "c8d890dbbc65f404f333f5a3f23501997cce96a90836bbb7f43cde5df96520eb",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\stills\\final\\4.00.jpg": "4328fe2537bcd1a3ddf6f57a3e32d4eda28d6d74fbd7e74c31d7f63f635e4a61",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\stills\\final\\40.00.jpg": "89c1fc256d2e9ae555a3f69f9c2ca8980930d3d0999286da18ca2b06fd421cc0",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\stills\\final\\42.00.jpg": "a7ebb0d9e06b4e39eccb4427e7633ed5e08eed1d8139b7f29c27dcea5fdcc13e",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\stills\\final\\44.00.jpg": "84beac6ed18fe1daa10cbc4b6b8261ac46e3107e7957ed2ef4c8b4329cea4a6d",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\stills\\final\\46.00.jpg": "a4d77e2f89b24a95091bcc5a5dc30bbe64879958b3af5b755a9a48475fcffcec",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\stills\\final\\48.00.jpg": "e9a72abbfd3dc3e6bfc1aee9bb5cb78e8b8941bc647c74bd697a81ba19e1410d",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\stills\\final\\50.00.jpg": "11975e8b7d707d514e4b78884627bdd969337737c8c52f6cecd389a3d335adf2",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\stills\\final\\52.00.jpg": "ad474f6141a2b0359de230c912fb51b8b506f0ad8ddd465946655ef09146ede5",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\stills\\final\\54.00.jpg": "f576a07ad29769b27ff4f5b319c5abf1aa41e45b51bea573174d98344912bffe",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\stills\\final\\56.00.jpg": "b24db2f39453380863cfc4dc040145bebfe052f0574cfd328d507759386bc7d7",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\stills\\final\\58.00.jpg": "fd2dc83f3c8bf23ce273fcf65e11df0e90ce4215912c762fb4d1f4cf6e6f23a4",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\stills\\final\\6.00.jpg": "c55488a444cbf693f1c1066653d80fb23a740902ea8d9e592678889fc2727fb1",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\stills\\final\\60.00.jpg": "b4485ab4ebc57c4076570eff7da6d4bf0a519fd1789b5ab0bb773c92cb5f9f79",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\stills\\final\\61.00.jpg": "1e3aec7315c50ef2e3bb6b750d779e4620723d03be156e7874572a42a01a1db7",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\stills\\final\\61.60.jpg": "2e54398370c680ffd82e343209e63c0dfdd707067e5605971b29280d4cfaee9c",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\stills\\final\\62.00.jpg": "7c6fe24364a70988e5fa64a1423c6dc7b47076040dbfc85afd6adc377cb01112",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\stills\\final\\62.80.jpg": "7002f429c533ddd443e632e9fd015319cd3c8b2e58898183308db90303f24a5c",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\stills\\final\\63.95.jpg": "c59144b951aa7f3a72fcd57c059db0942e99f46cf12854d6c25456867ec951ff",
+        "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\stills\\final\\8.00.jpg": "ef9a1893df5239ee5af6c5eb4300c704277b5d1f68fe545adf0d4625a9d1c10d"
+      },
+      "log": "G:\\ese-producao\\episodios\\oceano-no-interior-da-terra\\logs\\validate-7eed6eb688.log",
+      "elapsed_seconds": 19.703,
+      "finished_at": "2026-11-08T06:45:18.898060+00:00"
+    }
+  },
+  "updated_at": "2026-11-08T06:45:18.898060+00:00"
+}

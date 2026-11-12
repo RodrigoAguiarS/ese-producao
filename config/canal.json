@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "language": "pt-BR",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "fps_policy": "O STYLE.md escolhido prevalece. Ajustar episode.json antes da produção.",
+  "preferred_duration": 90,
+  "duration_range": [90, 120],
+  "scenes": 8,
+  "scenes_range": [8, 12],
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+0%",
+  "pitch": "-2Hz",
+  "lufs": -16,
+  "true_peak_max": -1,
+  "official_outro": true,
+  "outro_duration": 3,
+  "note": "Referência operacional; consultar os guias originais. Não resolve conflitos nem autoriza exceções artísticas."
+}

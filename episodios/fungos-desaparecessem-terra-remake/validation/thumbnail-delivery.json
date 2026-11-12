@@ -1,0 +1,15 @@
+{
+  "scope": "thumbnail only",
+  "delivered": "G:\\lemo-opuscar\\lemo-opuscar\\output\\fungos-desaparecessem-terra-remake\\thumbnail.jpg",
+  "sha256": "cf08505cf26e555b836a5c63646730c82f982deee2a714e795fc0fc53d2a9056",
+  "preserved": [],
+  "original_files_checked": 264,
+  "changed_protected": [],
+  "legacy_validator": {
+    "original_sha256": "17e362af4b6d927d6fcb3e7c4a88dd48fbc9bae5243a45c5f1e40b7cdad7e2e0",
+    "original_body_preserved": true,
+    "thumbnail_mode": "--thumbnail; original video code not executed"
+  },
+  "video_reviews_approved": false,
+  "timestamp": "2026-11-11T23:02:44.925375-03:00"
+}

@@ -1,0 +1,1074 @@
+{
+  "ok": true,
+  "official": {
+    "episode": "gta6-pixel-missao-05",
+    "duration": 82.0,
+    "checks": [
+      {
+        "check": "vídeo 1080×1920, 30 fps, H.264",
+        "ok": true,
+        "detail": "1080x1920 30/1 h264"
+      },
+      {
+        "check": "áudio AAC 48 kHz",
+        "ok": true,
+        "detail": "aac 48000"
+      },
+      {
+        "check": "duração final = timeline (±0,05 s)",
+        "ok": true,
+        "detail": "82.000 s vs 82.0"
+      },
+      {
+        "check": "duração dentro do padrão do canal (60–70 s)",
+        "ok": false,
+        "detail": "82.00 s"
+      },
+      {
+        "check": "exatamente oito cenas narrativas",
+        "ok": false,
+        "detail": "10 cenas"
+      },
+      {
+        "check": "cenas contíguas e a última termina no fim do vídeo",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "oito capítulos no MP4",
+        "ok": false,
+        "detail": "10"
+      },
+      {
+        "check": "vinheta ocupa os últimos segundos: t0 = duração − duração da vinheta",
+        "ok": true,
+        "detail": "t0 79.0, dur 3, total 82.0"
+      },
+      {
+        "check": "vinheta não é cena independente (nenhuma cena começa depois de t0)",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "eventos sonoros da vinheta presentes (assinatura, lock, pop, glint)",
+        "ok": true,
+        "detail": "['ese-glint', 'ese-lock', 'ese-pop', 'ese-signature']"
+      },
+      {
+        "check": "eventos da vinheta dentro dos últimos segundos",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "decodificação integral sem erros",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "nenhum quadro preto (blackdetect)",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "loudness integrado ≈ −16 LUFS (−16,6 a −15,4)",
+        "ok": true,
+        "detail": "-15.9 LUFS"
+      },
+      {
+        "check": "true peak ≤ −1 dBTP",
+        "ok": true,
+        "detail": "-3.6 dBTP"
+      },
+      {
+        "check": "pico de amostra ≤ −1 dBFS (sem clipping)",
+        "ok": true,
+        "detail": "-3.62 dBFS"
+      },
+      {
+        "check": "a faixa de narração vai até o fim da última fala (não foi cortada)",
+        "ok": true,
+        "detail": "última amostra audível 78.84 s; fim da fala no roteiro 78.85 s"
+      },
+      {
+        "check": "a narração termina antes da assinatura sonora (folga ≥ 0)",
+        "ok": true,
+        "detail": "folga +0.51 s (assinatura em 79.35, voz até 78.84)"
+      },
+      {
+        "check": "a vinheta não passa do nível da fala (sem picos indesejados)",
+        "ok": true,
+        "detail": "máx. da vinheta -22.1 dBFS (RMS 100 ms) vs fala p95 -14.1 dBFS"
+      },
+      {
+        "check": "a mix final preserva a fala: transcrição da mix ≈ transcrição da voz isolada (≥ 0,95)",
+        "ok": true,
+        "detail": "0.998"
+      },
+      {
+        "check": "a voz isolada reproduz o roteiro (≥ 0,85; o ASR erra nomes e \"E SE\")",
+        "ok": true,
+        "detail": "0.994"
+      },
+      {
+        "check": "a chamada final (convite) aparece inteira na transcrição da mix",
+        "ok": true,
+        "detail": "olher por você? Inscreva-se no ICI e descubra mais cenários incríveis."
+      },
+      {
+        "check": "SRT com uma legenda por fala do roteiro",
+        "ok": true,
+        "detail": "13 legendas"
+      },
+      {
+        "check": "tempos do SRT = tempos do roteiro (±1 ms)",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "legendas sem sobreposição",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "a última legenda sai até 0,5 s depois do início da vinheta (limpa o encerramento)",
+        "ok": true,
+        "detail": "79.45 s"
+      },
+      {
+        "check": "legendas sincronizadas com a fala (início audível da voz ≤ 0,08 s do instante da legenda)",
+        "ok": true,
+        "detail": "desvio máx. 0.010 s em 13/13 falas"
+      },
+      {
+        "check": "ASR da mix: o último trecho falado termina junto com a última fala (±0,5 s)",
+        "ok": true,
+        "detail": "ASR 78.68 s; roteiro 78.85 s"
+      },
+      {
+        "check": "a animação termina estável (último quadro ≈ 0,4 s antes)",
+        "ok": true,
+        "detail": "diferença média 1.44/255"
+      },
+      {
+        "check": "logotipo presente no último quadro (contorno azul-elétrico)",
+        "ok": true,
+        "detail": "32232 px"
+      },
+      {
+        "check": "botão vermelho INSCREVA-SE presente no último quadro",
+        "ok": true,
+        "detail": "30627 px"
+      },
+      {
+        "check": "nenhum vermelho/ciano da marca nas áreas de interface do Shorts (topo < 250 px, base > 1440 px) nem vermelho nas margens laterais de 58 px",
+        "ok": true,
+        "detail": "0 px"
+      },
+      {
+        "check": "último quadro não é preto",
+        "ok": true,
+        "detail": "luminância média 36.2"
+      },
+      {
+        "check": "pergunta final visível antes da vinheta (destaque amarelo)",
+        "ok": true,
+        "detail": "9404 px amarelos em t0−0,5 s"
+      }
+    ]
+  },
+  "extra": {
+    "mp4_sha256": "54056d98e01474fd9603d7fb2047108741a993e5bb37cc8697458a0c447aa281",
+    "checks": [
+      {
+        "name": "Estilo oficial pixel-rpg declarado no manifesto e STYLE.md existente",
+        "ok": true,
+        "evidence": "pixel-rpg"
+      },
+      {
+        "name": "Framebuffer nativo 180×320 ampliado ×6 sem suavização: todos os blocos 6×6 são uniformes em 14 quadros amostrados",
+        "ok": true,
+        "evidence": {
+          "native": {
+            "w": 180,
+            "h": 320,
+            "scale": 6
+          },
+          "quadros": 30
+        }
+      },
+      {
+        "name": "Paleta indexada: só as 36 cores (ENDESGA-32 + 4 duplicatas protegidas), no máximo 36 cores por quadro, nenhum bloco fora da paleta",
+        "ok": true,
+        "evidence": {
+          "max_cores": 26,
+          "blocos_fora": 0
+        }
+      },
+      {
+        "name": "Determinismo em ordem inversa: canvas do jogo e vinheta idênticos bit a bit em 15 quadros",
+        "ok": true,
+        "evidence": {
+          "quadros": 30,
+          "pixels_diferentes": 0
+        }
+      },
+      {
+        "name": "Técnica 1 — inclinação vertical em inteiros (cena 1): a câmera desce da coroa da Torre Meridiana até a praça; janela OBJETIVO FINAL: CENTRO ORÁCULO.",
+        "ok": true,
+        "evidence": {
+          "textos_2s": [
+            "OBJETIVO FINAL:",
+            "CENTRO ORÁCULO.",
+            "TORRE MERIDIANA - SUBSOLO",
+            "¢ 0120",
+            "00:01",
+            "OBJETIVO: ENTRAR NA TORRE"
+          ]
+        }
+      },
+      {
+        "name": "Técnica 2 — rolagem lateral com parallax (cenas 2 e 7): corredor com câmera, lasers, portas e persianas que descem, alarme e agentes armados",
+        "ok": true,
+        "evidence": {
+          "gate2": [
+            7.02,
+            10
+          ],
+          "gate7": [
+            45.75,
+            48.05,
+            49.65
+          ],
+          "siren": [
+            44.75
+          ]
+        }
+      },
+      {
+        "name": "Técnica 3 — quadro fixo com a UI no terço (cenas 3, 5 e 6): monitores do arquivo, diagrama do Oráculo e a fotografia desmontada em simulação",
+        "ok": true,
+        "evidence": {
+          "14s": [
+            "MISSÃO 01",
+            "MISSÃO 02",
+            "MISSÃO 03",
+            "MISSÃO 04",
+            "¢ 0120",
+            "00:06"
+          ],
+          "33s": [
+            "DADOS",
+            "CÂMERAS",
+            "AGENTES",
+            "SITUAÇÃO",
+            "PLANEJADA",
+            "TREM07 00:00 - NÃO OCORREU.",
+            "ALVO 00:04 - NÃO OCORREU.",
+            "¢ 0120"
+          ],
+          "42.5s": [
+            "05:52",
+            "GERADA PELO SISTEMA",
+            "SIMULAÇÃO",
+            "¢ 0120",
+            "00:15",
+            "OBJETIVO: VER A FOTO"
+          ]
+        }
+      },
+      {
+        "name": "Técnica 4 — mudança de ângulo (cena 4): de costas na sala do observador para o rosto de Zeca, com silêncio real antes e acorde dissonante na revelação",
+        "ok": true,
+        "evidence": {
+          "26s": [
+            "ZECA",
+            "SUPERVISOR DO EXPERIMENTO.",
+            "FUNÇÃO: GANHAR CONFIANÇA",
+            "¢ 0120",
+            "00:09",
+            "OBJETIVO: VER A GRAVAÇÃO"
+          ]
+        }
+      },
+      {
+        "name": "Técnica 5 — vista de costas no limiar (cena 8): Beto diante do núcleo e do botão, mensagem PREVISÃO FINAL e cenários simulados; colapso de paleta no desligamento (cena 9)",
+        "ok": true,
+        "evidence": {
+          "53s": [
+            "PREVISÃO FINAL:",
+            "VOCÊ NÃO APERTARÁ",
+            "O BOTÃO.",
+            "DESISTE",
+            "97%",
+            "RECUA",
+            "02%",
+            "APERTA"
+          ],
+          "62.5s": [
+            "PREVISÃO INVÁLIDA.",
+            "¢ 0120",
+            "00:24",
+            "OBJETIVO: DESLIGAR"
+          ]
+        }
+      },
+      {
+        "name": "Técnica 6 — UI como narração: o objetivo da HUD muda a cada cena e o relógio avança de 00:01 a 00:27",
+        "ok": true,
+        "evidence": {
+          "3": "OBJETIVO: ENTRAR NA TORRE",
+          "9": "OBJETIVO: INFILTRAR",
+          "16": "OBJETIVO: LER O ARQUIVO",
+          "24": "OBJETIVO: VER A GRAVAÇÃO",
+          "31": "OBJETIVO: ENTENDER",
+          "40": "OBJETIVO: VER A FOTO",
+          "47": "FUJA DO CENTRO!",
+          "54": "OBJETIVO: ???",
+          "60": "OBJETIVO: DESLIGAR",
+          "70": "OBJETIVO: CUMPRIDO"
+        }
+      },
+      {
+        "name": "Mosaicos entre as dez cenas (nove transições, nunca fade alfa)",
+        "ok": true,
+        "evidence": {
+          "mosaicos": 9
+        }
+      },
+      {
+        "name": "Caixa de diálogo (= legenda) com no máximo 5 linhas, dentro de x 58–960 e acima de y 1440 (zona do Shorts)",
+        "ok": true,
+        "evidence": [
+          [
+            "s01",
+            3,
+            60,
+            960,
+            1320
+          ],
+          [
+            "s02",
+            3,
+            60,
+            960,
+            1320
+          ],
+          [
+            "s03",
+            4,
+            60,
+            960,
+            1380
+          ],
+          [
+            "s04a",
+            3,
+            60,
+            960,
+            1320
+          ],
+          [
+            "s04b",
+            3,
+            60,
+            960,
+            1320
+          ],
+          [
+            "s05",
+            4,
+            60,
+            960,
+            1380
+          ],
+          [
+            "s06",
+            4,
+            60,
+            960,
+            1380
+          ],
+          [
+            "s07",
+            3,
+            60,
+            960,
+            1320
+          ],
+          [
+            "s08",
+            3,
+            60,
+            960,
+            1320
+          ],
+          [
+            "s09",
+            3,
+            60,
+            960,
+            1320
+          ],
+          [
+            "s10h",
+            4,
+            60,
+            960,
+            1380
+          ],
+          [
+            "s10c",
+            3,
+            60,
+            960,
+            1320
+          ]
+        ]
+      },
+      {
+        "name": "Legendas retêm 0,6 s após a fala (ou a próxima fala) e duram ≥ 1,8 s",
+        "ok": true,
+        "evidence": [
+          [
+            "s01",
+            0.6
+          ],
+          [
+            "s02",
+            0.6
+          ],
+          [
+            "s03",
+            0.6
+          ],
+          [
+            "s04a",
+            0.6
+          ],
+          [
+            "s04b",
+            0.6
+          ],
+          [
+            "s05",
+            0.6
+          ],
+          [
+            "s06",
+            0.6
+          ],
+          [
+            "s07",
+            0.6
+          ],
+          [
+            "s08",
+            0.6
+          ],
+          [
+            "s09",
+            0.6
+          ],
+          [
+            "s10h",
+            0.6
+          ],
+          [
+            "s10q",
+            0.6
+          ],
+          [
+            "s10c",
+            0.6
+          ]
+        ]
+      },
+      {
+        "name": "Narração e legendas em sincronia: cada legenda começa com a voz (t0 = início da fala medido) e termina depois do fim da fala",
+        "ok": true,
+        "evidence": [
+          [
+            "s01",
+            0.35,
+            4.22
+          ],
+          [
+            "s02",
+            6.35,
+            10.1
+          ],
+          [
+            "s03",
+            12.65,
+            18.28
+          ],
+          [
+            "s04a",
+            19.55,
+            22.42
+          ],
+          [
+            "s04b",
+            23.87,
+            28.78
+          ],
+          [
+            "s05",
+            30.05,
+            36.92
+          ],
+          [
+            "s06",
+            38.15,
+            43.68
+          ],
+          [
+            "s07",
+            44.9,
+            48.97
+          ],
+          [
+            "s08",
+            50.9,
+            53.82
+          ],
+          [
+            "s09",
+            57.5,
+            62.93
+          ],
+          [
+            "s10h",
+            66.37,
+            71.57
+          ],
+          [
+            "s10q",
+            72.19,
+            74.85
+          ],
+          [
+            "s10c",
+            75.47,
+            78.85
+          ]
+        ]
+      },
+      {
+        "name": "CONTRATO ESPECIAL — exatamente 10 cenas contíguas na timeline (substitui \"oito cenas\")",
+        "ok": true,
+        "evidence": [
+          [
+            "s01",
+            0.0,
+            6.0
+          ],
+          [
+            "s02",
+            6.0,
+            12.3
+          ],
+          [
+            "s03",
+            12.3,
+            19.2
+          ],
+          [
+            "s04",
+            19.2,
+            29.7
+          ],
+          [
+            "s05",
+            29.7,
+            37.8
+          ],
+          [
+            "s06",
+            37.8,
+            44.55
+          ],
+          [
+            "s07",
+            44.55,
+            50.55
+          ],
+          [
+            "s08",
+            50.55,
+            57.15
+          ],
+          [
+            "s09",
+            57.15,
+            65.85
+          ],
+          [
+            "s10",
+            65.85,
+            82.0
+          ]
+        ]
+      },
+      {
+        "name": "Vinheta oficial nos três últimos segundos DENTRO da décima cena (sem 11ª cena), sem avisos",
+        "ok": true,
+        "evidence": {
+          "outro": {
+            "enabled": true,
+            "total": 82,
+            "duration": 3,
+            "k": 1,
+            "t0": 79,
+            "shift": 0,
+            "shiftCap": 0.1500000000000002,
+            "narrativeEnd": 79,
+            "lock": 80,
+            "signatureAt": 79.35,
+            "popAt": 80.62,
+            "glintAt": 81.48,
+            "end": 82,
+            "warnings": [],
+            "question": "E você, deixaria alguém escolher por você?",
+            "questionStart": 72.19
+          },
+          "ultima_cena": [
+            65.85,
+            82.0
+          ]
+        }
+      },
+      {
+        "name": "Pergunta final sincronizada na imagem oficial antes da vinheta",
+        "ok": true,
+        "evidence": {
+          "imagem": 72.19,
+          "fala": 72.19
+        }
+      },
+      {
+        "name": "Roteiro da missão: objetivo final, infiltração, arquivo, observador revelado (Zeca), verdade sobre o Oráculo, fotografia, alarme, previsão final, botão e fecho com pergunta",
+        "ok": true,
+        "evidence": {
+          "s01": "Objetivo final: o Centro Oráculo, sob a Torre Meridiana.",
+          "s02": "Beto desce ao subsolo e atravessa câmeras, lasers e portas.",
+          "s03": "Nos monitores, tudo foi registrado: a maleta, o caminhão, o trem, a emboscada.",
+          "s04a": "Uma gravação antiga mostra a sala do observador.",
+          "s04b": "Era ele. O amigo que traiu Beto observava cada passo desde o início.",
+          "s05": "O Oráculo não via o futuro. Criava situações para induzir escolhas. Beto era o teste.",
+          "s06": "A fotografia não era profecia. Era uma simulação para fazê-lo acreditar no destino.",
+          "s07": "Alarme. O sistema sabe que Beto descobriu a verdade.",
+          "s08": "No núcleo, o sistema aposta que ele vai desistir.",
+          "s09": "Beto aperta o botão. O Oráculo se apaga. Previsão inválida.",
+          "s10h": "O futuro nunca esteve escrito. Alguém apenas queria que ele parecesse inevitável.",
+          "s10q": "E você, deixaria alguém escolher por você?",
+          "s10c": "Inscreva-se no E SE...? e descubra mais cenários incríveis!"
+        }
+      },
+      {
+        "name": "As sete perguntas abertas são respondidas na tela (observador = Zeca, supervisor do experimento; papel; método; por que Beto; fotografia = simulação; previsões que falham; encerramento)",
+        "ok": true,
+        "evidence": {
+          "quem observava (M03)": "ZECA",
+          "papel de Zeca": "SUPERVISOR DO EXPERIMENTO.",
+          "por que traiu": "FUNÇÃO: GANHAR CONFIANÇA",
+          "método do Oráculo": "SITUAÇÃO",
+          "por que Beto": "PESSOA COMUM",
+          "fotografia": "SIMULAÇÃO",
+          "o futuro não estava escrito": "PREVISÃO INVÁLIDA.",
+          "previsões que falham": "TREM07 00:00 - NÃO OCORREU."
+        }
+      },
+      {
+        "name": "Encerramento definitivo: \"MISSÃO CONCLUÍDA.\" na tela, \"PREVISÃO INVÁLIDA.\" antes e a pergunta final da série",
+        "ok": true,
+        "evidence": {
+          "68s": [
+            "MISSÃO CONCLUÍDA.",
+            "FIM DA TEMPORADA 01",
+            "RECOMPENSA: LIBERDADE",
+            "¢ 0120"
+          ]
+        }
+      },
+      {
+        "name": "Continuidade na tela com as Missões 01–04: HUD da Parte 1 com ¢ 0120, relógio 00:01 → 00:27 (janela livre entre o Fliperama das 23:58 e o Morro da Antena das 00:31 da Parte 2), Beto, Zeca (boné vermelho, bigode), Corvos, Torre Meridiana, maleta e fotografia 05:52",
+        "ok": true,
+        "evidence": {
+          "3": "00:01",
+          "9": "00:03",
+          "16": "00:06",
+          "24": "00:09",
+          "31": "00:12",
+          "40": "00:15",
+          "47": "00:18",
+          "54": "00:21",
+          "60": "00:24",
+          "70": "00:27"
+        }
+      },
+      {
+        "name": "Documentos compartilhados da série atualizados (observador = Zeca, supervisor; fotografia; método do Oráculo; encerramento; recursos) e RESUMO-TEMPORADA-01.md com os cinco episódios",
+        "ok": true,
+        "evidence": {
+          "SERIES_BIBLE.md": {
+            "bytes": 9973,
+            "secoes_ok": true
+          },
+          "CONTINUIDADE.md": {
+            "bytes": 21390,
+            "secoes_ok": true
+          },
+          "PERSONAGENS.md": {
+            "bytes": 10121,
+            "secoes_ok": true
+          },
+          "CIDADE.md": {
+            "bytes": 9168,
+            "secoes_ok": true
+          },
+          "RECURSOS-REUTILIZAVEIS.md": {
+            "bytes": 16186,
+            "secoes_ok": true
+          },
+          "RESUMO-TEMPORADA-01.md": {
+            "bytes": 2981,
+            "secoes_ok": true
+          }
+        }
+      },
+      {
+        "name": "Os vídeos anteriores não foram modificados: o SHA-256 de cada MP4 (partes 1–3 e Missões 01–04) continua registrado no VALIDATION.md do próprio episódio",
+        "ok": true,
+        "evidence": {
+          "gta6-pixel-missao-01": true,
+          "gta6-pixel-missao-02": true,
+          "gta6-pixel-missao-03": true,
+          "gta6-pixel-missao-04": true,
+          "parte-1": true,
+          "parte-2": true,
+          "parte-3": true
+        }
+      },
+      {
+        "name": "Stem atual: narracao",
+        "ok": true,
+        "evidence": "4133569574dd10d834e03f9dd4f2285448f529e75db6404eec0520b72a32212c"
+      },
+      {
+        "name": "Stem atual: musica",
+        "ok": true,
+        "evidence": "3f684eabdaceac20f7a9062b71428df5e68dadebfc3308c11287b77cd529dedb"
+      },
+      {
+        "name": "Stem atual: efeitos",
+        "ok": true,
+        "evidence": "7d7fa76fd35d59e600655f078fbd7660050b83147e5d93095b29c9c1955e5997"
+      },
+      {
+        "name": "Stem atual: ambiencia",
+        "ok": true,
+        "evidence": "87f3380c5441b8e51b896ef075f8bacd59e7dcf7d1cb1233f39c178a0446c760"
+      },
+      {
+        "name": "Stem atual: mix",
+        "ok": true,
+        "evidence": "a5c7047b5a141a046cbc24b6c1a4d88df3e72a3be3b0fc3d336c7f9e665680be"
+      },
+      {
+        "name": "Mix corresponde à soma dos quatro stems",
+        "ok": true,
+        "evidence": {
+          "max_absolute_error": 3.5762786865234375e-07
+        }
+      },
+      {
+        "name": "Silêncios reais (cenas 4 e 9): zero em voz, música, foley e ambiência (≥ 0,6 s cada), um antes da revelação de Zeca e outro depois do botão",
+        "ok": true,
+        "evidence": [
+          {
+            "t0": 22.54,
+            "t1": 23.14,
+            "music_peak": 0.0,
+            "fx_peak": 0.0,
+            "ambience_peak": 0.0,
+            "voice_peak": 0.0,
+            "mix_peak": 0.0
+          },
+          {
+            "t0": 58.89,
+            "t1": 59.51,
+            "music_peak": 0.0,
+            "fx_peak": 0.0,
+            "ambience_peak": 0.0,
+            "voice_peak": 0.0,
+            "mix_peak": 0.0
+          }
+        ]
+      },
+      {
+        "name": "Níveis relativos à voz na fala (RMS global): música ≈ −20 dB, efeitos −12 a −18 dB, ambiência −20 a −24 dB",
+        "ok": true,
+        "evidence": {
+          "music": -20.500000000000004,
+          "effects": -15.5,
+          "ambience": -22.5
+        }
+      },
+      {
+        "name": "Pico da mix ≤ 0,88 e stems sem clipping",
+        "ok": true,
+        "evidence": {
+          "mix": 0.7465511296067634,
+          "music": 0.103361902594557,
+          "fx": 0.28951002777887075
+        }
+      },
+      {
+        "name": "Um som orgânico (respiração de Beto antes do botão) e um único locutor (sem voz de telefone)",
+        "ok": true,
+        "evidence": {
+          "organico": {
+            "what": "respiração de Beto antes de apertar o botão (ruído filtrado, sem crush)",
+            "t": [
+              57.65
+            ]
+          },
+          "vozes": {
+            "narrator_only": true,
+            "processing": "um único locutor; sem voz de telefone nesta missão"
+          }
+        }
+      },
+      {
+        "name": "Arranjo por cena: a música cai (≥ 4 dB) antes da revelação de Zeca e cai (≥ 4 dB) da perseguição (cena 7) para a cena 8; a cena 10 é a mais forte (resolução)",
+        "ok": true,
+        "evidence": {
+          "antes_da_revelacao": -40.4,
+          "durante": -55.9,
+          "cena7": -35.7,
+          "cena8": -42.1,
+          "cena2": -35.5,
+          "cena10": -33.9
+        }
+      },
+      {
+        "name": "Música original (Tema da Traição, ré menor, 100 bpm) RESOLVE em ré maior na cena 10 (fá# e dó# presentes, acordes de ré – sol – lá – ré) e o cluster dissonante marca a revelação",
+        "ok": true,
+        "evidence": {
+          "notas_resolucao": 40,
+          "classes": [
+            1,
+            2,
+            4,
+            6,
+            7,
+            9,
+            11
+          ],
+          "primeira": 66.4
+        }
+      },
+      {
+        "name": "Formato: 1080×1920 (9:16), H.264, 30 fps, duração real 82 s (±0,1; dentro de 75–85 s), sem barras pretas",
+        "ok": true,
+        "evidence": {
+          "codec_name": "h264",
+          "width": 1080,
+          "height": 1920,
+          "pix_fmt": "yuvj420p",
+          "r_frame_rate": "30/1",
+          "duration": "81.999674",
+          "side_data_list": [
+            {}
+          ]
+        }
+      },
+      {
+        "name": "CONTRATO ESPECIAL — 10 capítulos no MP4, um por cena, com os títulos da timeline",
+        "ok": true,
+        "evidence": [
+          [
+            "A última missão",
+            "0.000000"
+          ],
+          [
+            "A infiltração",
+            "6.000000"
+          ],
+          [
+            "O arquivo das missões",
+            "12.300000"
+          ],
+          [
+            "O rosto por trás das câmeras",
+            "19.200000"
+          ],
+          [
+            "A verdade sobre o Oráculo",
+            "29.700000"
+          ],
+          [
+            "A fotografia do futuro",
+            "37.800000"
+          ],
+          [
+            "O último obstáculo",
+            "44.550000"
+          ],
+          [
+            "A previsão final",
+            "50.550000"
+          ],
+          [
+            "Quebrando o destino",
+            "57.150000"
+          ],
+          [
+            "Um futuro desconhecido",
+            "65.850000"
+          ]
+        ]
+      },
+      {
+        "name": "CONTRATO ESPECIAL — duração real entre 75 e 85 s (80 s ±5)",
+        "ok": true,
+        "evidence": "81.999674"
+      },
+      {
+        "name": "Quadros finais extraídos do MP4 atual (1080×1920)",
+        "ok": true,
+        "evidence": {
+          "times": [
+            0,
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14,
+            16,
+            18,
+            20,
+            22,
+            24,
+            26,
+            28,
+            30,
+            32,
+            34,
+            36,
+            38,
+            40,
+            42,
+            44,
+            46,
+            48,
+            50,
+            52,
+            54,
+            56,
+            58,
+            60,
+            62,
+            64,
+            66,
+            68,
+            70,
+            72,
+            74,
+            76,
+            78,
+            79.0,
+            79.6,
+            80,
+            80.8,
+            81.95
+          ],
+          "mp4_sha256": "54056d98e01474fd9603d7fb2047108741a993e5bb37cc8697458a0c447aa281"
+        }
+      },
+      {
+        "name": "Cores protegidas: coral (Beto) nos quadros com ele em cena; ciano nos elementos do Oráculo (grades, racks, olhos de Zeca, diagrama, núcleo) e quase ausente da cidade final depois do desligamento",
+        "ok": true,
+        "evidence": {
+          "coral_px": {
+            "3.5": 540,
+            "8.0": 540,
+            "17.0": 720,
+            "36.0": 6120,
+            "47.0": 468,
+            "52.5": 5328
+          },
+          "ciano_px": {
+            "3.5": 7308,
+            "8.0": 540,
+            "33.0": 9144,
+            "52.0": 7776,
+            "60.0": 15516,
+            "70.0": 0,
+            "26.0": 6792
+          }
+        }
+      },
+      {
+        "name": "Movimento contínuo: nenhuma janela de 1 s antes da vinheta totalmente parada",
+        "ok": true,
+        "evidence": {
+          "janelas_paradas": [],
+          "menor_media": 0.05097453703703704,
+          "frames_10fps": 820
+        }
+      },
+      {
+        "name": "Sem quadros pretos acidentais (fração de pixels < 3/255 estável entre vizinhos; escurecimento da vinheta é planejado)",
+        "ok": true,
+        "evidence": {
+          "picos": [],
+          "max_fracao_antes_vinheta": 0.0006635802469135803
+        }
+      },
+      {
+        "name": "Sem créditos de demo/biblioteca na imagem/código narrativo",
+        "ok": true,
+        "evidence": "Busca textual nos arquivos autorais; último quadro requer inspeção real."
+      },
+      {
+        "name": "Sem ativos de GTA/jogos existentes no código: nenhuma ocorrência de nomes de jogo, empresa ou console em src/*.js (\"GTA\" aparece só na fala/legenda de lines.json e no <title> de metadados do HTML, nunca desenhado no quadro)",
+        "ok": true,
+        "evidence": "Busca textual em src/*.js."
+      },
+      {
+        "name": "Sem números de fato real na tela: só horas fictícias de HUD (FACTS.md registra a ausência de dados)",
+        "ok": true,
+        "evidence": "FACTS.md"
+      },
+      {
+        "name": "Reprovações do validador oficial = exatamente as três exceções declaradas no manifesto (nenhuma outra)",
+        "ok": true,
+        "evidence": {
+          "reprovados": [
+            "duração dentro do padrão do canal (60–70 s)",
+            "exatamente oito cenas narrativas",
+            "oito capítulos no MP4"
+          ],
+          "declaradas": [
+            "duração dentro do padrão do canal (60–70 s)",
+            "exatamente oito cenas narrativas",
+            "oito capítulos no MP4"
+          ]
+        }
+      }
+    ],
+    "limits": [
+      "Medições e transcrição não equivalem a audição subjetiva; nenhuma escuta humana foi realizada pelo agente.",
+      "Ciência e originalidade dependem da inspeção registrada, não de flags de código.",
+      "As tiras mosaico-1, 2, 4–9 não foram abertas na revisão visual (só a 3); as demais tiras e as amostras por cena foram.",
+      "30 fps exigidos pelo usuário (STYLE sugere 24); a vinheta oficial e o validador também fixam 30 fps.",
+      "Episódio especial de 10 cenas/82 s: o validador oficial roda inalterado e reprova exatamente 3 itens esperados (60–70 s, oito cenas, oito capítulos), substituídos aqui por checks equivalentes."
+    ]
+  },
+  "mp4_sha256": "54056d98e01474fd9603d7fb2047108741a993e5bb37cc8697458a0c447aa281",
+  "note": "Checks técnicos não substituem a revisão cinematográfica e auditiva."
+}

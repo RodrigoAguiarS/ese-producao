@@ -1,0 +1,10 @@
+config/ambiente.local.json
+cache/
+backups/
+**/__pycache__/
+**/.production.lock
+**/logs/
+**/*.mp4
+**/*.wav
+**/*.mp3
+# Fontes, tratamento, estado e relatórios NÃO são ignorados globalmente.

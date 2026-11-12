@@ -1,0 +1,17 @@
+{
+  "cell": [
+    40,
+    32
+  ],
+  "rows": [
+    "taludim",
+    "lascario"
+  ],
+  "columns": [
+    "idle-a",
+    "idle-b",
+    "windup",
+    "hit"
+  ],
+  "note": "Combat displacement and HP logic not baked into atlas."
+}

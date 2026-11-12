@@ -1,0 +1,1131 @@
+{
+  "l01": [
+    {
+      "word": " Na",
+      "start": 0.0,
+      "end": 0.14
+    },
+    {
+      "word": " manhã",
+      "start": 0.14,
+      "end": 0.5
+    },
+    {
+      "word": " seguinte,",
+      "start": 0.5,
+      "end": 0.74
+    },
+    {
+      "word": " a",
+      "start": 1.26,
+      "end": 1.36
+    },
+    {
+      "word": " trilha",
+      "start": 1.36,
+      "end": 1.72
+    },
+    {
+      "word": " dos",
+      "start": 1.72,
+      "end": 1.86
+    },
+    {
+      "word": " guardiões",
+      "start": 1.86,
+      "end": 2.36
+    },
+    {
+      "word": " subia",
+      "start": 2.36,
+      "end": 2.78
+    },
+    {
+      "word": " pela",
+      "start": 2.78,
+      "end": 2.96
+    },
+    {
+      "word": " neve.",
+      "start": 2.96,
+      "end": 3.38
+    }
+  ],
+  "kael1": [
+    {
+      "word": " Você",
+      "start": 0.0,
+      "end": 0.3
+    },
+    {
+      "word": " ainda",
+      "start": 0.3,
+      "end": 0.66
+    },
+    {
+      "word": " nos",
+      "start": 0.66,
+      "end": 0.92
+    },
+    {
+      "word": " deve",
+      "start": 0.92,
+      "end": 1.18
+    },
+    {
+      "word": " muitas",
+      "start": 1.18,
+      "end": 1.58
+    },
+    {
+      "word": " respostas,",
+      "start": 1.58,
+      "end": 2.48
+    },
+    {
+      "word": " Thessa.",
+      "start": 2.9,
+      "end": 3.32
+    }
+  ],
+  "thessa1": [
+    {
+      "word": " Eu",
+      "start": 0.0,
+      "end": 0.16
+    },
+    {
+      "word": " sei,",
+      "start": 0.16,
+      "end": 0.46
+    },
+    {
+      "word": " por",
+      "start": 0.82,
+      "end": 1.08
+    },
+    {
+      "word": " isso",
+      "start": 1.08,
+      "end": 1.3
+    },
+    {
+      "word": " vou",
+      "start": 1.3,
+      "end": 1.5
+    },
+    {
+      "word": " na",
+      "start": 1.5,
+      "end": 1.66
+    },
+    {
+      "word": " frente.",
+      "start": 1.66,
+      "end": 1.96
+    }
+  ],
+  "nara1": [
+    {
+      "word": " poupem",
+      "start": 0.0,
+      "end": 0.36
+    },
+    {
+      "word": " o",
+      "start": 0.36,
+      "end": 0.44
+    },
+    {
+      "word": " fôlego,",
+      "start": 0.44,
+      "end": 0.98
+    },
+    {
+      "word": " o",
+      "start": 1.3,
+      "end": 1.5
+    },
+    {
+      "word": " ar",
+      "start": 1.5,
+      "end": 1.76
+    },
+    {
+      "word": " está",
+      "start": 1.76,
+      "end": 1.98
+    },
+    {
+      "word": " ficando",
+      "start": 1.98,
+      "end": 2.38
+    },
+    {
+      "word": " fino",
+      "start": 2.38,
+      "end": 2.66
+    }
+  ],
+  "iros1": [
+    {
+      "word": " Última",
+      "start": 0.0,
+      "end": 0.38
+    },
+    {
+      "word": " marca.",
+      "start": 0.38,
+      "end": 0.66
+    },
+    {
+      "word": " O",
+      "start": 1.16,
+      "end": 1.32
+    },
+    {
+      "word": " Santuário",
+      "start": 1.32,
+      "end": 1.94
+    },
+    {
+      "word": " está",
+      "start": 1.94,
+      "end": 2.22
+    },
+    {
+      "word": " acima.",
+      "start": 2.22,
+      "end": 2.68
+    }
+  ],
+  "l02": [
+    {
+      "word": " nas",
+      "start": 0.0,
+      "end": 0.18
+    },
+    {
+      "word": " montanhas",
+      "start": 0.18,
+      "end": 0.78
+    },
+    {
+      "word": " do",
+      "start": 0.78,
+      "end": 0.9
+    },
+    {
+      "word": " norte,",
+      "start": 0.9,
+      "end": 1.24
+    },
+    {
+      "word": " o",
+      "start": 1.6,
+      "end": 1.68
+    },
+    {
+      "word": " santuário",
+      "start": 1.68,
+      "end": 2.22
+    },
+    {
+      "word": " de",
+      "start": 2.22,
+      "end": 2.44
+    },
+    {
+      "word": " Aurin",
+      "start": 2.44,
+      "end": 2.72
+    },
+    {
+      "word": " surgiu",
+      "start": 2.72,
+      "end": 3.24
+    },
+    {
+      "word": " entre",
+      "start": 3.24,
+      "end": 3.44
+    },
+    {
+      "word": " a",
+      "start": 3.44,
+      "end": 3.56
+    },
+    {
+      "word": " neve.",
+      "start": 3.56,
+      "end": 3.86
+    }
+  ],
+  "thessa2": [
+    {
+      "word": " nenhuma",
+      "start": 0.0,
+      "end": 0.34
+    },
+    {
+      "word": " fumaça,",
+      "start": 0.34,
+      "end": 1.06
+    },
+    {
+      "word": " nenhuma",
+      "start": 1.34,
+      "end": 1.74
+    },
+    {
+      "word": " luz.",
+      "start": 1.74,
+      "end": 2.1
+    }
+  ],
+  "l03": [
+    {
+      "word": " por",
+      "start": 0.0,
+      "end": 0.16
+    },
+    {
+      "word": " dentro,",
+      "start": 0.16,
+      "end": 0.5
+    },
+    {
+      "word": " tudo",
+      "start": 0.86,
+      "end": 1.06
+    },
+    {
+      "word": " estava",
+      "start": 1.06,
+      "end": 1.38
+    },
+    {
+      "word": " congelado",
+      "start": 1.38,
+      "end": 2.02
+    },
+    {
+      "word": " em",
+      "start": 2.02,
+      "end": 2.14
+    },
+    {
+      "word": " silêncio.",
+      "start": 2.14,
+      "end": 2.7
+    }
+  ],
+  "iros2": [
+    {
+      "word": " sinais",
+      "start": 0.0,
+      "end": 0.52
+    },
+    {
+      "word": " dos",
+      "start": 0.52,
+      "end": 0.6
+    },
+    {
+      "word": " guardiões",
+      "start": 0.6,
+      "end": 1.22
+    },
+    {
+      "word": " em",
+      "start": 1.22,
+      "end": 1.38
+    },
+    {
+      "word": " todas",
+      "start": 1.38,
+      "end": 1.64
+    },
+    {
+      "word": " as",
+      "start": 1.64,
+      "end": 1.9
+    },
+    {
+      "word": " colunas.",
+      "start": 1.9,
+      "end": 2.4
+    }
+  ],
+  "thessa3": [
+    {
+      "word": " os",
+      "start": 0.0,
+      "end": 0.14
+    },
+    {
+      "word": " meus",
+      "start": 0.14,
+      "end": 0.36
+    },
+    {
+      "word": " guardavam",
+      "start": 0.36,
+      "end": 1.04
+    },
+    {
+      "word": " este",
+      "start": 1.04,
+      "end": 1.3
+    },
+    {
+      "word": " lugar.",
+      "start": 1.3,
+      "end": 1.6
+    }
+  ],
+  "l04": [
+    {
+      "word": " no",
+      "start": 0.0,
+      "end": 0.14
+    },
+    {
+      "word": " centro.",
+      "start": 0.14,
+      "end": 0.6
+    },
+    {
+      "word": " O",
+      "start": 0.88,
+      "end": 1.04
+    },
+    {
+      "word": " Braseiro",
+      "start": 1.04,
+      "end": 1.54
+    },
+    {
+      "word": " de",
+      "start": 1.54,
+      "end": 1.64
+    },
+    {
+      "word": " Pedra",
+      "start": 1.64,
+      "end": 1.98
+    },
+    {
+      "word": " Branca",
+      "start": 1.98,
+      "end": 2.34
+    },
+    {
+      "word": " estava",
+      "start": 2.34,
+      "end": 2.66
+    },
+    {
+      "word": " frio.",
+      "start": 2.66,
+      "end": 3.08
+    }
+  ],
+  "kael2": [
+    {
+      "word": " Foi",
+      "start": 0.0,
+      "end": 0.2
+    },
+    {
+      "word": " aqui",
+      "start": 0.2,
+      "end": 0.5
+    },
+    {
+      "word": " que",
+      "start": 0.5,
+      "end": 0.72
+    },
+    {
+      "word": " a",
+      "start": 0.72,
+      "end": 0.84
+    },
+    {
+      "word": " chama",
+      "start": 0.84,
+      "end": 1.06
+    },
+    {
+      "word": " ardeu",
+      "start": 1.06,
+      "end": 1.58
+    },
+    {
+      "word": " por",
+      "start": 1.58,
+      "end": 1.74
+    },
+    {
+      "word": " mil",
+      "start": 1.74,
+      "end": 1.94
+    },
+    {
+      "word": " anos.",
+      "start": 1.94,
+      "end": 2.24
+    }
+  ],
+  "nara2": [
+    {
+      "word": " a",
+      "start": 0.0,
+      "end": 0.12
+    },
+    {
+      "word": " janela",
+      "start": 0.12,
+      "end": 0.66
+    },
+    {
+      "word": " ficou",
+      "start": 0.66,
+      "end": 0.98
+    },
+    {
+      "word": " vermelha.",
+      "start": 0.98,
+      "end": 1.7
+    }
+  ],
+  "iros3": [
+    {
+      "word": " Aqui,",
+      "start": 0.0,
+      "end": 0.3
+    },
+    {
+      "word": " os",
+      "start": 0.62,
+      "end": 0.74
+    },
+    {
+      "word": " dois",
+      "start": 0.74,
+      "end": 0.94
+    },
+    {
+      "word": " mundos",
+      "start": 0.94,
+      "end": 1.46
+    },
+    {
+      "word": " quase",
+      "start": 1.46,
+      "end": 1.7
+    },
+    {
+      "word": " se",
+      "start": 1.7,
+      "end": 1.94
+    },
+    {
+      "word": " tocam.",
+      "start": 1.94,
+      "end": 2.34
+    }
+  ],
+  "l05": [
+    {
+      "word": " e,",
+      "start": 0.0,
+      "end": 0.16
+    },
+    {
+      "word": " sob",
+      "start": 0.44,
+      "end": 0.68
+    },
+    {
+      "word": " a",
+      "start": 0.68,
+      "end": 0.84
+    },
+    {
+      "word": " luz",
+      "start": 0.84,
+      "end": 1.0
+    },
+    {
+      "word": " vermelha,",
+      "start": 1.0,
+      "end": 1.66
+    },
+    {
+      "word": " as",
+      "start": 1.86,
+      "end": 2.0
+    },
+    {
+      "word": " fendas",
+      "start": 2.0,
+      "end": 2.38
+    },
+    {
+      "word": " se",
+      "start": 2.38,
+      "end": 2.56
+    },
+    {
+      "word": " abriram.",
+      "start": 2.56,
+      "end": 3.0
+    }
+  ],
+  "thessa4": [
+    {
+      "word": " escudo",
+      "start": 0.0,
+      "end": 0.42
+    },
+    {
+      "word": " à",
+      "start": 0.42,
+      "end": 0.58
+    },
+    {
+      "word": " frente.",
+      "start": 0.58,
+      "end": 0.92
+    },
+    {
+      "word": " Desta",
+      "start": 1.34,
+      "end": 1.7
+    },
+    {
+      "word": " vez,",
+      "start": 1.7,
+      "end": 2.04
+    },
+    {
+      "word": " eu",
+      "start": 2.32,
+      "end": 2.42
+    },
+    {
+      "word": " guio.",
+      "start": 2.42,
+      "end": 2.7
+    }
+  ],
+  "kael3": [
+    {
+      "word": " então,",
+      "start": 0.0,
+      "end": 0.32
+    },
+    {
+      "word": " Gui,",
+      "start": 0.52,
+      "end": 1.04
+    },
+    {
+      "word": " eu",
+      "start": 1.12,
+      "end": 1.22
+    },
+    {
+      "word": " cuido",
+      "start": 1.22,
+      "end": 1.62
+    },
+    {
+      "word": " da",
+      "start": 1.62,
+      "end": 1.78
+    },
+    {
+      "word": " luz.",
+      "start": 1.78,
+      "end": 1.98
+    }
+  ],
+  "thessa5": [
+    {
+      "word": " para",
+      "start": 0.0,
+      "end": 0.18
+    },
+    {
+      "word": " trás",
+      "start": 0.18,
+      "end": 0.48
+    },
+    {
+      "word": " sombras.",
+      "start": 0.48,
+      "end": 1.12
+    }
+  ],
+  "nara3": [
+    {
+      "word": " A",
+      "start": 0.0,
+      "end": 0.14
+    },
+    {
+      "word": " seiva",
+      "start": 0.14,
+      "end": 0.62
+    },
+    {
+      "word": " faz",
+      "start": 0.62,
+      "end": 0.86
+    },
+    {
+      "word": " sombras",
+      "start": 0.86,
+      "end": 1.42
+    },
+    {
+      "word": " sobre",
+      "start": 1.42,
+      "end": 1.62
+    },
+    {
+      "word": " as",
+      "start": 1.62,
+      "end": 1.8
+    },
+    {
+      "word": " fendas.",
+      "start": 1.8,
+      "end": 2.14
+    }
+  ],
+  "iros4": [
+    {
+      "word": " estrelas",
+      "start": 0.0,
+      "end": 0.7
+    },
+    {
+      "word": " na",
+      "start": 0.7,
+      "end": 0.82
+    },
+    {
+      "word": " janela.",
+      "start": 0.82,
+      "end": 1.38
+    },
+    {
+      "word": " Agora!",
+      "start": 1.64,
+      "end": 2.06
+    }
+  ],
+  "kael4": [
+    {
+      "word": " Vamos,",
+      "start": 0.0,
+      "end": 0.42
+    },
+    {
+      "word": " Ignira!",
+      "start": 0.84,
+      "end": 1.52
+    }
+  ],
+  "l06": [
+    {
+      "word": " mais,",
+      "start": 0.0,
+      "end": 0.34
+    },
+    {
+      "word": " a",
+      "start": 0.68,
+      "end": 0.78
+    },
+    {
+      "word": " cada",
+      "start": 0.78,
+      "end": 0.98
+    },
+    {
+      "word": " pulso",
+      "start": 0.98,
+      "end": 1.4
+    },
+    {
+      "word": " vermelho,",
+      "start": 1.4,
+      "end": 2.0
+    },
+    {
+      "word": " mais",
+      "start": 2.14,
+      "end": 2.36
+    },
+    {
+      "word": " sombras",
+      "start": 2.36,
+      "end": 2.74
+    },
+    {
+      "word": " surgiam.",
+      "start": 2.74,
+      "end": 3.28
+    }
+  ],
+  "thessa6": [
+    {
+      "word": " Kael,",
+      "start": 0.0,
+      "end": 0.44
+    },
+    {
+      "word": " mire",
+      "start": 0.76,
+      "end": 1.12
+    },
+    {
+      "word": " a",
+      "start": 1.12,
+      "end": 1.24
+    },
+    {
+      "word": " luz",
+      "start": 1.24,
+      "end": 1.42
+    },
+    {
+      "word": " no",
+      "start": 1.42,
+      "end": 1.64
+    },
+    {
+      "word": " meu",
+      "start": 1.64,
+      "end": 1.76
+    },
+    {
+      "word": " escudo",
+      "start": 1.76,
+      "end": 2.28
+    }
+  ],
+  "kael5": [
+    {
+      "word": " Agora!",
+      "start": 0.0,
+      "end": 0.32
+    }
+  ],
+  "l07": [
+    {
+      "word": " com",
+      "start": 0.0,
+      "end": 0.14
+    },
+    {
+      "word": " a",
+      "start": 0.14,
+      "end": 0.28
+    },
+    {
+      "word": " última",
+      "start": 0.28,
+      "end": 0.58
+    },
+    {
+      "word": " sombra",
+      "start": 0.58,
+      "end": 1.06
+    },
+    {
+      "word": " desfeita,",
+      "start": 1.06,
+      "end": 1.6
+    },
+    {
+      "word": " os",
+      "start": 1.94,
+      "end": 2.08
+    },
+    {
+      "word": " quatro",
+      "start": 2.08,
+      "end": 2.44
+    },
+    {
+      "word": " chegaram",
+      "start": 2.44,
+      "end": 2.94
+    },
+    {
+      "word": " ao",
+      "start": 2.94,
+      "end": 3.06
+    },
+    {
+      "word": " braseiro.",
+      "start": 3.06,
+      "end": 3.6
+    }
+  ],
+  "nara4": [
+    {
+      "word": " Kael,",
+      "start": 0.0,
+      "end": 0.5
+    },
+    {
+      "word": " sua",
+      "start": 0.7,
+      "end": 1.02
+    },
+    {
+      "word": " espada",
+      "start": 1.02,
+      "end": 1.52
+    }
+  ],
+  "ignira1": [
+    {
+      "word": " os",
+      "start": 0.0,
+      "end": 0.16
+    },
+    {
+      "word": " guardiões",
+      "start": 0.16,
+      "end": 0.84
+    },
+    {
+      "word": " queriam",
+      "start": 0.84,
+      "end": 1.34
+    },
+    {
+      "word": " libertar",
+      "start": 1.34,
+      "end": 1.94
+    },
+    {
+      "word": " Aurin",
+      "start": 1.94,
+      "end": 2.3
+    }
+  ],
+  "thessa7": [
+    {
+      "word": " era",
+      "start": 0.0,
+      "end": 0.2
+    },
+    {
+      "word": " ela",
+      "start": 0.2,
+      "end": 0.58
+    },
+    {
+      "word": " que",
+      "start": 0.58,
+      "end": 0.76
+    },
+    {
+      "word": " os",
+      "start": 0.76,
+      "end": 0.92
+    },
+    {
+      "word": " meus",
+      "start": 0.92,
+      "end": 1.08
+    },
+    {
+      "word": " queriam",
+      "start": 1.08,
+      "end": 1.56
+    },
+    {
+      "word": " salvar.",
+      "start": 1.56,
+      "end": 1.86
+    }
+  ],
+  "ignira2": [
+    {
+      "word": " Se",
+      "start": 0.0,
+      "end": 0.22
+    },
+    {
+      "word": " a",
+      "start": 0.22,
+      "end": 0.32
+    },
+    {
+      "word": " chama",
+      "start": 0.32,
+      "end": 0.58
+    },
+    {
+      "word": " voltar,",
+      "start": 0.58,
+      "end": 1.08
+    },
+    {
+      "word": " ela",
+      "start": 1.42,
+      "end": 1.58
+    },
+    {
+      "word": " continua",
+      "start": 1.58,
+      "end": 2.06
+    },
+    {
+      "word": " presa.",
+      "start": 2.06,
+      "end": 2.7
+    }
+  ],
+  "kael6": [
+    {
+      "word": " e",
+      "start": 0.0,
+      "end": 0.12
+    },
+    {
+      "word": " sem",
+      "start": 0.12,
+      "end": 0.3
+    },
+    {
+      "word": " a",
+      "start": 0.3,
+      "end": 0.48
+    },
+    {
+      "word": " chama,",
+      "start": 0.48,
+      "end": 0.84
+    },
+    {
+      "word": " os",
+      "start": 1.28,
+      "end": 1.44
+    },
+    {
+      "word": " dois",
+      "start": 1.44,
+      "end": 1.64
+    },
+    {
+      "word": " mundos",
+      "start": 1.64,
+      "end": 2.18
+    },
+    {
+      "word": " se",
+      "start": 2.18,
+      "end": 2.28
+    },
+    {
+      "word": " tocam.",
+      "start": 2.28,
+      "end": 2.7
+    }
+  ],
+  "ignira3": [
+    {
+      "word": " Chegou",
+      "start": 0.0,
+      "end": 0.48
+    },
+    {
+      "word": " a",
+      "start": 0.48,
+      "end": 0.62
+    },
+    {
+      "word": " hora.",
+      "start": 0.62,
+      "end": 0.94
+    },
+    {
+      "word": " A",
+      "start": 1.3,
+      "end": 1.46
+    },
+    {
+      "word": " escolha",
+      "start": 1.46,
+      "end": 2.0
+    },
+    {
+      "word": " é",
+      "start": 2.0,
+      "end": 2.08
+    },
+    {
+      "word": " sua.",
+      "start": 2.08,
+      "end": 2.34
+    }
+  ],
+  "l08": [
+    {
+      "word": " e",
+      "start": 0.0,
+      "end": 0.12
+    },
+    {
+      "word": " você,",
+      "start": 0.12,
+      "end": 0.46
+    },
+    {
+      "word": " salvaria",
+      "start": 0.74,
+      "end": 1.3
+    },
+    {
+      "word": " o",
+      "start": 1.3,
+      "end": 1.38
+    },
+    {
+      "word": " mundo",
+      "start": 1.38,
+      "end": 1.68
+    },
+    {
+      "word": " ou",
+      "start": 1.68,
+      "end": 1.84
+    },
+    {
+      "word": " quem",
+      "start": 1.84,
+      "end": 2.04
+    },
+    {
+      "word": " o",
+      "start": 2.04,
+      "end": 2.14
+    },
+    {
+      "word": " salvou?",
+      "start": 2.14,
+      "end": 2.56
+    }
+  ]
+}

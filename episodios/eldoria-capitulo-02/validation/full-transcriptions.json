@@ -1,0 +1,1753 @@
+{
+  "voice": {
+    "text": "Na manhã seguinte, Kael deixou Vau-do-Ferro em busca de respostas. A trilha o levou à Floresta dos Esquecidos, onde até o vento era frio. Cogumelos azuis ascendiam a cada passo, e pedras antigas pareciam ser runas. Numa clareira, Iros, um aprendiz de Céu-Alto, estudava essas runas. E do alto de uma árvore, Nara, aguardiando a Floresta, já mirava os dois. Ninguem confiava em Ninguem. Até que os cogumelos se apagaram, um a um. Das sombras surgiu o lobo sombrio, feito da mesma treva dos espectros. Sozinha, nenhuma arma feria. Mas a runa de Iros prendeu a sombra, e as flechas de Nara enfim a feriram. Então, Kael ergueu e Ignira. Onde a fera caiu, uma runa ancestral despertou ao sentir a espada. Seis chamas. A minha era a última. Se a chama de Aurim era a última, quem apagou as outras cinco? E você, lutaria ao lado de estranhos?",
+    "segments": [
+      {
+        "t0": 2.4400000000000004,
+        "t1": 6.96,
+        "text": " Na manhã seguinte, Kael deixou Vau-do-Ferro em busca de respostas.",
+        "words": [
+          {
+            "w": " Na",
+            "t0": 2.4400000000000004,
+            "t1": 3.12
+          },
+          {
+            "w": " manhã",
+            "t0": 3.12,
+            "t1": 3.4
+          },
+          {
+            "w": " seguinte,",
+            "t0": 3.4,
+            "t1": 3.72
+          },
+          {
+            "w": " Kael",
+            "t0": 4.24,
+            "t1": 4.48
+          },
+          {
+            "w": " deixou",
+            "t0": 4.48,
+            "t1": 4.84
+          },
+          {
+            "w": " Vau",
+            "t0": 4.84,
+            "t1": 5.1
+          },
+          {
+            "w": "-do",
+            "t0": 5.1,
+            "t1": 5.22
+          },
+          {
+            "w": "-Ferro",
+            "t0": 5.22,
+            "t1": 5.6
+          },
+          {
+            "w": " em",
+            "t0": 5.6,
+            "t1": 5.7
+          },
+          {
+            "w": " busca",
+            "t0": 5.7,
+            "t1": 6.02
+          },
+          {
+            "w": " de",
+            "t0": 6.02,
+            "t1": 6.24
+          },
+          {
+            "w": " respostas.",
+            "t0": 6.24,
+            "t1": 6.96
+          }
+        ]
+      },
+      {
+        "t0": 10.18,
+        "t1": 14.82,
+        "text": " A trilha o levou à Floresta dos Esquecidos, onde até o vento era frio.",
+        "words": [
+          {
+            "w": " A",
+            "t0": 10.18,
+            "t1": 10.86
+          },
+          {
+            "w": " trilha",
+            "t0": 10.86,
+            "t1": 11.2
+          },
+          {
+            "w": " o",
+            "t0": 11.2,
+            "t1": 11.28
+          },
+          {
+            "w": " levou",
+            "t0": 11.28,
+            "t1": 11.54
+          },
+          {
+            "w": " à",
+            "t0": 11.54,
+            "t1": 11.68
+          },
+          {
+            "w": " Floresta",
+            "t0": 11.68,
+            "t1": 12.06
+          },
+          {
+            "w": " dos",
+            "t0": 12.06,
+            "t1": 12.28
+          },
+          {
+            "w": " Esquecidos,",
+            "t0": 12.28,
+            "t1": 12.88
+          },
+          {
+            "w": " onde",
+            "t0": 13.32,
+            "t1": 13.56
+          },
+          {
+            "w": " até",
+            "t0": 13.56,
+            "t1": 13.82
+          },
+          {
+            "w": " o",
+            "t0": 13.82,
+            "t1": 13.94
+          },
+          {
+            "w": " vento",
+            "t0": 13.94,
+            "t1": 14.32
+          },
+          {
+            "w": " era",
+            "t0": 14.32,
+            "t1": 14.46
+          },
+          {
+            "w": " frio.",
+            "t0": 14.46,
+            "t1": 14.82
+          }
+        ]
+      },
+      {
+        "t0": 20.36,
+        "t1": 25.12,
+        "text": " Cogumelos azuis ascendiam a cada passo, e pedras antigas pareciam ser runas.",
+        "words": [
+          {
+            "w": " Cogumelos",
+            "t0": 20.36,
+            "t1": 21.04
+          },
+          {
+            "w": " azuis",
+            "t0": 21.04,
+            "t1": 21.4
+          },
+          {
+            "w": " ascendiam",
+            "t0": 21.4,
+            "t1": 21.94
+          },
+          {
+            "w": " a",
+            "t0": 21.94,
+            "t1": 22.04
+          },
+          {
+            "w": " cada",
+            "t0": 22.04,
+            "t1": 22.22
+          },
+          {
+            "w": " passo,",
+            "t0": 22.22,
+            "t1": 22.66
+          },
+          {
+            "w": " e",
+            "t0": 22.98,
+            "t1": 23.16
+          },
+          {
+            "w": " pedras",
+            "t0": 23.16,
+            "t1": 23.5
+          },
+          {
+            "w": " antigas",
+            "t0": 23.5,
+            "t1": 24.02
+          },
+          {
+            "w": " pareciam",
+            "t0": 24.02,
+            "t1": 24.54
+          },
+          {
+            "w": " ser",
+            "t0": 24.54,
+            "t1": 24.74
+          },
+          {
+            "w": " runas.",
+            "t0": 24.74,
+            "t1": 25.12
+          }
+        ]
+      },
+      {
+        "t0": 28.119999999999997,
+        "t1": 32.94,
+        "text": " Numa clareira, Iros, um aprendiz de Céu-Alto, estudava essas runas.",
+        "words": [
+          {
+            "w": " Numa",
+            "t0": 28.119999999999997,
+            "t1": 28.68
+          },
+          {
+            "w": " clareira,",
+            "t0": 28.68,
+            "t1": 29.22
+          },
+          {
+            "w": " Iros,",
+            "t0": 29.5,
+            "t1": 29.76
+          },
+          {
+            "w": " um",
+            "t0": 30.14,
+            "t1": 30.32
+          },
+          {
+            "w": " aprendiz",
+            "t0": 30.32,
+            "t1": 30.76
+          },
+          {
+            "w": " de",
+            "t0": 30.76,
+            "t1": 30.9
+          },
+          {
+            "w": " Céu",
+            "t0": 30.9,
+            "t1": 31.16
+          },
+          {
+            "w": "-Alto,",
+            "t0": 31.16,
+            "t1": 31.46
+          },
+          {
+            "w": " estudava",
+            "t0": 31.68,
+            "t1": 32.18
+          },
+          {
+            "w": " essas",
+            "t0": 32.18,
+            "t1": 32.46
+          },
+          {
+            "w": " runas.",
+            "t0": 32.46,
+            "t1": 32.94
+          }
+        ]
+      },
+      {
+        "t0": 38.3,
+        "t1": 43.16,
+        "text": " E do alto de uma árvore, Nara, aguardiando a Floresta, já mirava os dois.",
+        "words": [
+          {
+            "w": " E",
+            "t0": 38.3,
+            "t1": 38.86
+          },
+          {
+            "w": " do",
+            "t0": 38.86,
+            "t1": 39.0
+          },
+          {
+            "w": " alto",
+            "t0": 39.0,
+            "t1": 39.28
+          },
+          {
+            "w": " de",
+            "t0": 39.28,
+            "t1": 39.44
+          },
+          {
+            "w": " uma",
+            "t0": 39.44,
+            "t1": 39.58
+          },
+          {
+            "w": " árvore,",
+            "t0": 39.58,
+            "t1": 39.98
+          },
+          {
+            "w": " Nara,",
+            "t0": 40.32,
+            "t1": 40.56
+          },
+          {
+            "w": " aguardiando",
+            "t0": 40.84,
+            "t1": 41.34
+          },
+          {
+            "w": " a",
+            "t0": 41.34,
+            "t1": 41.48
+          },
+          {
+            "w": " Floresta,",
+            "t0": 41.48,
+            "t1": 42.0
+          },
+          {
+            "w": " já",
+            "t0": 42.28,
+            "t1": 42.44
+          },
+          {
+            "w": " mirava",
+            "t0": 42.44,
+            "t1": 42.76
+          },
+          {
+            "w": " os",
+            "t0": 42.76,
+            "t1": 42.94
+          },
+          {
+            "w": " dois.",
+            "t0": 42.94,
+            "t1": 43.16
+          }
+        ]
+      },
+      {
+        "t0": 48.08,
+        "t1": 53.52,
+        "text": " Ninguem confiava em Ninguem. Até que os cogumelos se apagaram, um a um.",
+        "words": [
+          {
+            "w": " Ninguem",
+            "t0": 48.08,
+            "t1": 48.94
+          },
+          {
+            "w": " confiava",
+            "t0": 48.94,
+            "t1": 49.58
+          },
+          {
+            "w": " em",
+            "t0": 49.58,
+            "t1": 49.72
+          },
+          {
+            "w": " Ninguem.",
+            "t0": 49.72,
+            "t1": 50.16
+          },
+          {
+            "w": " Até",
+            "t0": 50.72,
+            "t1": 51.28
+          },
+          {
+            "w": " que",
+            "t0": 51.28,
+            "t1": 51.42
+          },
+          {
+            "w": " os",
+            "t0": 51.42,
+            "t1": 51.56
+          },
+          {
+            "w": " cogumelos",
+            "t0": 51.56,
+            "t1": 52.06
+          },
+          {
+            "w": " se",
+            "t0": 52.06,
+            "t1": 52.24
+          },
+          {
+            "w": " apagaram,",
+            "t0": 52.24,
+            "t1": 52.72
+          },
+          {
+            "w": " um",
+            "t0": 53.0,
+            "t1": 53.22
+          },
+          {
+            "w": " a",
+            "t0": 53.22,
+            "t1": 53.34
+          },
+          {
+            "w": " um.",
+            "t0": 53.34,
+            "t1": 53.52
+          }
+        ]
+      },
+      {
+        "t0": 56.06,
+        "t1": 60.86,
+        "text": " Das sombras surgiu o lobo sombrio, feito da mesma treva dos espectros.",
+        "words": [
+          {
+            "w": " Das",
+            "t0": 56.06,
+            "t1": 56.92
+          },
+          {
+            "w": " sombras",
+            "t0": 56.92,
+            "t1": 57.34
+          },
+          {
+            "w": " surgiu",
+            "t0": 57.34,
+            "t1": 57.8
+          },
+          {
+            "w": " o",
+            "t0": 57.8,
+            "t1": 57.94
+          },
+          {
+            "w": " lobo",
+            "t0": 57.94,
+            "t1": 58.14
+          },
+          {
+            "w": " sombrio,",
+            "t0": 58.14,
+            "t1": 58.58
+          },
+          {
+            "w": " feito",
+            "t0": 59.02,
+            "t1": 59.2
+          },
+          {
+            "w": " da",
+            "t0": 59.2,
+            "t1": 59.44
+          },
+          {
+            "w": " mesma",
+            "t0": 59.44,
+            "t1": 59.62
+          },
+          {
+            "w": " treva",
+            "t0": 59.62,
+            "t1": 60.06
+          },
+          {
+            "w": " dos",
+            "t0": 60.06,
+            "t1": 60.26
+          },
+          {
+            "w": " espectros.",
+            "t0": 60.26,
+            "t1": 60.86
+          }
+        ]
+      },
+      {
+        "t0": 65.96,
+        "t1": 73.36,
+        "text": " Sozinha, nenhuma arma feria. Mas a runa de Iros prendeu a sombra, e as flechas de Nara enfim a feriram.",
+        "words": [
+          {
+            "w": " Sozinha,",
+            "t0": 65.96,
+            "t1": 66.6
+          },
+          {
+            "w": " nenhuma",
+            "t0": 66.9,
+            "t1": 67.14
+          },
+          {
+            "w": " arma",
+            "t0": 67.14,
+            "t1": 67.5
+          },
+          {
+            "w": " feria.",
+            "t0": 67.5,
+            "t1": 68.0
+          },
+          {
+            "w": " Mas",
+            "t0": 68.86,
+            "t1": 69.2
+          },
+          {
+            "w": " a",
+            "t0": 69.2,
+            "t1": 69.42
+          },
+          {
+            "w": " runa",
+            "t0": 69.42,
+            "t1": 69.66
+          },
+          {
+            "w": " de",
+            "t0": 69.66,
+            "t1": 69.82
+          },
+          {
+            "w": " Iros",
+            "t0": 69.82,
+            "t1": 70.02
+          },
+          {
+            "w": " prendeu",
+            "t0": 70.02,
+            "t1": 70.48
+          },
+          {
+            "w": " a",
+            "t0": 70.48,
+            "t1": 70.6
+          },
+          {
+            "w": " sombra,",
+            "t0": 70.6,
+            "t1": 71.02
+          },
+          {
+            "w": " e",
+            "t0": 71.32,
+            "t1": 71.52
+          },
+          {
+            "w": " as",
+            "t0": 71.52,
+            "t1": 71.68
+          },
+          {
+            "w": " flechas",
+            "t0": 71.68,
+            "t1": 72.08
+          },
+          {
+            "w": " de",
+            "t0": 72.08,
+            "t1": 72.28
+          },
+          {
+            "w": " Nara",
+            "t0": 72.28,
+            "t1": 72.46
+          },
+          {
+            "w": " enfim",
+            "t0": 72.46,
+            "t1": 72.82
+          },
+          {
+            "w": " a",
+            "t0": 72.82,
+            "t1": 72.96
+          },
+          {
+            "w": " feriram.",
+            "t0": 72.96,
+            "t1": 73.36
+          }
+        ]
+      },
+      {
+        "t0": 74.56,
+        "t1": 76.34,
+        "text": " Então, Kael ergueu e Ignira.",
+        "words": [
+          {
+            "w": " Então,",
+            "t0": 74.56,
+            "t1": 75.08
+          },
+          {
+            "w": " Kael",
+            "t0": 75.22,
+            "t1": 75.5
+          },
+          {
+            "w": " ergueu",
+            "t0": 75.5,
+            "t1": 75.9
+          },
+          {
+            "w": " e",
+            "t0": 75.9,
+            "t1": 76.0
+          },
+          {
+            "w": " Ignira.",
+            "t0": 76.0,
+            "t1": 76.34
+          }
+        ]
+      },
+      {
+        "t0": 78.86,
+        "t1": 82.88,
+        "text": " Onde a fera caiu, uma runa ancestral despertou ao sentir a espada.",
+        "words": [
+          {
+            "w": " Onde",
+            "t0": 78.86,
+            "t1": 79.26
+          },
+          {
+            "w": " a",
+            "t0": 79.26,
+            "t1": 79.38
+          },
+          {
+            "w": " fera",
+            "t0": 79.38,
+            "t1": 79.54
+          },
+          {
+            "w": " caiu,",
+            "t0": 79.54,
+            "t1": 79.98
+          },
+          {
+            "w": " uma",
+            "t0": 80.3,
+            "t1": 80.5
+          },
+          {
+            "w": " runa",
+            "t0": 80.5,
+            "t1": 80.84
+          },
+          {
+            "w": " ancestral",
+            "t0": 80.84,
+            "t1": 81.22
+          },
+          {
+            "w": " despertou",
+            "t0": 81.22,
+            "t1": 81.86
+          },
+          {
+            "w": " ao",
+            "t0": 81.86,
+            "t1": 82.02
+          },
+          {
+            "w": " sentir",
+            "t0": 82.02,
+            "t1": 82.34
+          },
+          {
+            "w": " a",
+            "t0": 82.34,
+            "t1": 82.48
+          },
+          {
+            "w": " espada.",
+            "t0": 82.48,
+            "t1": 82.88
+          }
+        ]
+      },
+      {
+        "t0": 89.0,
+        "t1": 91.52,
+        "text": " Seis chamas. A minha era a última.",
+        "words": [
+          {
+            "w": " Seis",
+            "t0": 89.0,
+            "t1": 89.56
+          },
+          {
+            "w": " chamas.",
+            "t0": 89.56,
+            "t1": 90.12
+          },
+          {
+            "w": " A",
+            "t0": 90.54,
+            "t1": 90.66
+          },
+          {
+            "w": " minha",
+            "t0": 90.66,
+            "t1": 90.88
+          },
+          {
+            "w": " era",
+            "t0": 90.88,
+            "t1": 91.06
+          },
+          {
+            "w": " a",
+            "t0": 91.06,
+            "t1": 91.18
+          },
+          {
+            "w": " última.",
+            "t0": 91.18,
+            "t1": 91.52
+          }
+        ]
+      },
+      {
+        "t0": 92.4,
+        "t1": 99.86,
+        "text": " Se a chama de Aurim era a última, quem apagou as outras cinco? E você, lutaria ao lado de estranhos?",
+        "words": [
+          {
+            "w": " Se",
+            "t0": 92.4,
+            "t1": 92.9
+          },
+          {
+            "w": " a",
+            "t0": 92.9,
+            "t1": 93.02
+          },
+          {
+            "w": " chama",
+            "t0": 93.02,
+            "t1": 93.3
+          },
+          {
+            "w": " de",
+            "t0": 93.3,
+            "t1": 93.54
+          },
+          {
+            "w": " Aurim",
+            "t0": 93.54,
+            "t1": 93.88
+          },
+          {
+            "w": " era",
+            "t0": 93.88,
+            "t1": 94.06
+          },
+          {
+            "w": " a",
+            "t0": 94.06,
+            "t1": 94.16
+          },
+          {
+            "w": " última,",
+            "t0": 94.16,
+            "t1": 94.5
+          },
+          {
+            "w": " quem",
+            "t0": 94.78,
+            "t1": 94.86
+          },
+          {
+            "w": " apagou",
+            "t0": 94.86,
+            "t1": 95.3
+          },
+          {
+            "w": " as",
+            "t0": 95.3,
+            "t1": 95.5
+          },
+          {
+            "w": " outras",
+            "t0": 95.5,
+            "t1": 95.66
+          },
+          {
+            "w": " cinco?",
+            "t0": 95.66,
+            "t1": 96.14
+          },
+          {
+            "w": " E",
+            "t0": 97.34,
+            "t1": 97.58
+          },
+          {
+            "w": " você,",
+            "t0": 97.58,
+            "t1": 97.9
+          },
+          {
+            "w": " lutaria",
+            "t0": 98.26,
+            "t1": 98.68
+          },
+          {
+            "w": " ao",
+            "t0": 98.68,
+            "t1": 98.88
+          },
+          {
+            "w": " lado",
+            "t0": 98.88,
+            "t1": 99.14
+          },
+          {
+            "w": " de",
+            "t0": 99.14,
+            "t1": 99.3
+          },
+          {
+            "w": " estranhos?",
+            "t0": 99.3,
+            "t1": 99.86
+          }
+        ]
+      }
+    ],
+    "audio_sha256": "81e27f947f5fd225dfc2c6b34047bb89d85d4a776289fb0699df4380c3d2ecf6",
+    "settings": {
+      "model": "small",
+      "options": {
+        "language": "pt",
+        "beam_size": 5,
+        "word_timestamps": true,
+        "initial_prompt": "Eldoria, Kael, Vau-do-Ferro, Floresta dos Esquecidos, Iros, Céu-Alto, Nara, runas, runa ancestral, lobo, espectros, Ignira, seis chamas, Aurin"
+      },
+      "faster_whisper": "1.2.1",
+      "compute_type": "int8",
+      "ctranslate2": "4.8.5",
+      "adapter": "4de7afa867fc202a472246a6fc850f08e002c8cbb796dc2b737030ac86b18d25"
+    },
+    "similarity": 0.9938366718027735
+  },
+  "mix": {
+    "text": "Na manhã seguinte, Kael deixou Vau-do-Ferro em busca de respostas. A trilha o levou à Floresta dos Esquecidos, onde até o vento era frio. Cogumelos azuis acendiam a cada passo, e pedras antigas pareciam ser runas. Numa clareira, Iros, um aprendiz de Céu-Alto, estudava essas runas. E do alto de uma árvore, Nara, aguardiando a floresta, já mirava os dois. Ninguem confiava em Ninguem. Até que os cogumelos se apagaram, um a um. Das sombras surgiu o lobo sombrio, feito da mesma treva dos espectros. Sozinha, nenhuma arma oferia. Mas a runa de Iros prendeu a sombra, e as flechas de Nara enfim a feriram. Então, Kael herdeu Ignira. Onde a fera caiu? Uma runa ancestral despertou ao sentir a espada. Seis chamas, a minha era a última. Se a chama de Aurim era a última, quem apagou as outras cinco? E você, lutaria ao lado de estranhos?",
+    "segments": [
+      {
+        "t0": 2.4400000000000004,
+        "t1": 6.96,
+        "text": " Na manhã seguinte, Kael deixou Vau-do-Ferro em busca de respostas.",
+        "words": [
+          {
+            "w": " Na",
+            "t0": 2.4400000000000004,
+            "t1": 3.12
+          },
+          {
+            "w": " manhã",
+            "t0": 3.12,
+            "t1": 3.4
+          },
+          {
+            "w": " seguinte,",
+            "t0": 3.4,
+            "t1": 3.7
+          },
+          {
+            "w": " Kael",
+            "t0": 4.24,
+            "t1": 4.48
+          },
+          {
+            "w": " deixou",
+            "t0": 4.48,
+            "t1": 4.84
+          },
+          {
+            "w": " Vau",
+            "t0": 4.84,
+            "t1": 5.08
+          },
+          {
+            "w": "-do",
+            "t0": 5.08,
+            "t1": 5.24
+          },
+          {
+            "w": "-Ferro",
+            "t0": 5.24,
+            "t1": 5.62
+          },
+          {
+            "w": " em",
+            "t0": 5.62,
+            "t1": 5.74
+          },
+          {
+            "w": " busca",
+            "t0": 5.74,
+            "t1": 6.02
+          },
+          {
+            "w": " de",
+            "t0": 6.02,
+            "t1": 6.24
+          },
+          {
+            "w": " respostas.",
+            "t0": 6.24,
+            "t1": 6.96
+          }
+        ]
+      },
+      {
+        "t0": 10.18,
+        "t1": 14.82,
+        "text": " A trilha o levou à Floresta dos Esquecidos, onde até o vento era frio.",
+        "words": [
+          {
+            "w": " A",
+            "t0": 10.18,
+            "t1": 10.86
+          },
+          {
+            "w": " trilha",
+            "t0": 10.86,
+            "t1": 11.2
+          },
+          {
+            "w": " o",
+            "t0": 11.2,
+            "t1": 11.28
+          },
+          {
+            "w": " levou",
+            "t0": 11.28,
+            "t1": 11.54
+          },
+          {
+            "w": " à",
+            "t0": 11.54,
+            "t1": 11.68
+          },
+          {
+            "w": " Floresta",
+            "t0": 11.68,
+            "t1": 12.06
+          },
+          {
+            "w": " dos",
+            "t0": 12.06,
+            "t1": 12.28
+          },
+          {
+            "w": " Esquecidos,",
+            "t0": 12.28,
+            "t1": 12.88
+          },
+          {
+            "w": " onde",
+            "t0": 13.28,
+            "t1": 13.56
+          },
+          {
+            "w": " até",
+            "t0": 13.56,
+            "t1": 13.82
+          },
+          {
+            "w": " o",
+            "t0": 13.82,
+            "t1": 13.94
+          },
+          {
+            "w": " vento",
+            "t0": 13.94,
+            "t1": 14.32
+          },
+          {
+            "w": " era",
+            "t0": 14.32,
+            "t1": 14.46
+          },
+          {
+            "w": " frio.",
+            "t0": 14.46,
+            "t1": 14.82
+          }
+        ]
+      },
+      {
+        "t0": 20.38,
+        "t1": 25.14,
+        "text": " Cogumelos azuis acendiam a cada passo, e pedras antigas pareciam ser runas.",
+        "words": [
+          {
+            "w": " Cogumelos",
+            "t0": 20.38,
+            "t1": 21.06
+          },
+          {
+            "w": " azuis",
+            "t0": 21.06,
+            "t1": 21.4
+          },
+          {
+            "w": " acendiam",
+            "t0": 21.4,
+            "t1": 21.92
+          },
+          {
+            "w": " a",
+            "t0": 21.92,
+            "t1": 22.04
+          },
+          {
+            "w": " cada",
+            "t0": 22.04,
+            "t1": 22.22
+          },
+          {
+            "w": " passo,",
+            "t0": 22.22,
+            "t1": 22.68
+          },
+          {
+            "w": " e",
+            "t0": 22.96,
+            "t1": 23.16
+          },
+          {
+            "w": " pedras",
+            "t0": 23.16,
+            "t1": 23.5
+          },
+          {
+            "w": " antigas",
+            "t0": 23.5,
+            "t1": 24.02
+          },
+          {
+            "w": " pareciam",
+            "t0": 24.02,
+            "t1": 24.54
+          },
+          {
+            "w": " ser",
+            "t0": 24.54,
+            "t1": 24.76
+          },
+          {
+            "w": " runas.",
+            "t0": 24.76,
+            "t1": 25.14
+          }
+        ]
+      },
+      {
+        "t0": 28.119999999999997,
+        "t1": 32.92,
+        "text": " Numa clareira, Iros, um aprendiz de Céu-Alto, estudava essas runas.",
+        "words": [
+          {
+            "w": " Numa",
+            "t0": 28.119999999999997,
+            "t1": 28.68
+          },
+          {
+            "w": " clareira,",
+            "t0": 28.68,
+            "t1": 29.22
+          },
+          {
+            "w": " Iros,",
+            "t0": 29.5,
+            "t1": 29.76
+          },
+          {
+            "w": " um",
+            "t0": 30.16,
+            "t1": 30.32
+          },
+          {
+            "w": " aprendiz",
+            "t0": 30.32,
+            "t1": 30.76
+          },
+          {
+            "w": " de",
+            "t0": 30.76,
+            "t1": 30.9
+          },
+          {
+            "w": " Céu",
+            "t0": 30.9,
+            "t1": 31.18
+          },
+          {
+            "w": "-Alto,",
+            "t0": 31.18,
+            "t1": 31.44
+          },
+          {
+            "w": " estudava",
+            "t0": 31.68,
+            "t1": 32.18
+          },
+          {
+            "w": " essas",
+            "t0": 32.18,
+            "t1": 32.46
+          },
+          {
+            "w": " runas.",
+            "t0": 32.46,
+            "t1": 32.92
+          }
+        ]
+      },
+      {
+        "t0": 38.3,
+        "t1": 43.16,
+        "text": " E do alto de uma árvore, Nara, aguardiando a floresta, já mirava os dois.",
+        "words": [
+          {
+            "w": " E",
+            "t0": 38.3,
+            "t1": 38.86
+          },
+          {
+            "w": " do",
+            "t0": 38.86,
+            "t1": 39.02
+          },
+          {
+            "w": " alto",
+            "t0": 39.02,
+            "t1": 39.26
+          },
+          {
+            "w": " de",
+            "t0": 39.26,
+            "t1": 39.44
+          },
+          {
+            "w": " uma",
+            "t0": 39.44,
+            "t1": 39.58
+          },
+          {
+            "w": " árvore,",
+            "t0": 39.58,
+            "t1": 39.98
+          },
+          {
+            "w": " Nara,",
+            "t0": 40.32,
+            "t1": 40.56
+          },
+          {
+            "w": " aguardiando",
+            "t0": 40.82,
+            "t1": 41.36
+          },
+          {
+            "w": " a",
+            "t0": 41.36,
+            "t1": 41.48
+          },
+          {
+            "w": " floresta,",
+            "t0": 41.48,
+            "t1": 42.0
+          },
+          {
+            "w": " já",
+            "t0": 42.28,
+            "t1": 42.44
+          },
+          {
+            "w": " mirava",
+            "t0": 42.44,
+            "t1": 42.76
+          },
+          {
+            "w": " os",
+            "t0": 42.76,
+            "t1": 42.94
+          },
+          {
+            "w": " dois.",
+            "t0": 42.94,
+            "t1": 43.16
+          }
+        ]
+      },
+      {
+        "t0": 48.48,
+        "t1": 50.08,
+        "text": " Ninguem confiava em Ninguem.",
+        "words": [
+          {
+            "w": " Ninguem",
+            "t0": 48.48,
+            "t1": 49.04
+          },
+          {
+            "w": " confiava",
+            "t0": 49.04,
+            "t1": 49.6
+          },
+          {
+            "w": " em",
+            "t0": 49.6,
+            "t1": 49.72
+          },
+          {
+            "w": " Ninguem.",
+            "t0": 49.72,
+            "t1": 50.08
+          }
+        ]
+      },
+      {
+        "t0": 50.08,
+        "t1": 53.5,
+        "text": " Até que os cogumelos se apagaram, um a um.",
+        "words": [
+          {
+            "w": " Até",
+            "t0": 50.08,
+            "t1": 51.26
+          },
+          {
+            "w": " que",
+            "t0": 51.26,
+            "t1": 51.42
+          },
+          {
+            "w": " os",
+            "t0": 51.42,
+            "t1": 51.56
+          },
+          {
+            "w": " cogumelos",
+            "t0": 51.56,
+            "t1": 52.06
+          },
+          {
+            "w": " se",
+            "t0": 52.06,
+            "t1": 52.24
+          },
+          {
+            "w": " apagaram,",
+            "t0": 52.24,
+            "t1": 52.7
+          },
+          {
+            "w": " um",
+            "t0": 53.0,
+            "t1": 53.22
+          },
+          {
+            "w": " a",
+            "t0": 53.22,
+            "t1": 53.34
+          },
+          {
+            "w": " um.",
+            "t0": 53.34,
+            "t1": 53.5
+          }
+        ]
+      },
+      {
+        "t0": 56.28000000000001,
+        "t1": 60.84,
+        "text": " Das sombras surgiu o lobo sombrio, feito da mesma treva dos espectros.",
+        "words": [
+          {
+            "w": " Das",
+            "t0": 56.28000000000001,
+            "t1": 56.92
+          },
+          {
+            "w": " sombras",
+            "t0": 56.92,
+            "t1": 57.34
+          },
+          {
+            "w": " surgiu",
+            "t0": 57.34,
+            "t1": 57.8
+          },
+          {
+            "w": " o",
+            "t0": 57.8,
+            "t1": 57.92
+          },
+          {
+            "w": " lobo",
+            "t0": 57.92,
+            "t1": 58.14
+          },
+          {
+            "w": " sombrio,",
+            "t0": 58.14,
+            "t1": 58.58
+          },
+          {
+            "w": " feito",
+            "t0": 59.02,
+            "t1": 59.22
+          },
+          {
+            "w": " da",
+            "t0": 59.22,
+            "t1": 59.44
+          },
+          {
+            "w": " mesma",
+            "t0": 59.44,
+            "t1": 59.62
+          },
+          {
+            "w": " treva",
+            "t0": 59.62,
+            "t1": 60.06
+          },
+          {
+            "w": " dos",
+            "t0": 60.06,
+            "t1": 60.26
+          },
+          {
+            "w": " espectros.",
+            "t0": 60.26,
+            "t1": 60.84
+          }
+        ]
+      },
+      {
+        "t0": 65.96000000000001,
+        "t1": 67.84,
+        "text": " Sozinha, nenhuma arma oferia.",
+        "words": [
+          {
+            "w": " Sozinha,",
+            "t0": 65.96000000000001,
+            "t1": 66.6
+          },
+          {
+            "w": " nenhuma",
+            "t0": 66.86,
+            "t1": 67.16
+          },
+          {
+            "w": " arma",
+            "t0": 67.16,
+            "t1": 67.5
+          },
+          {
+            "w": " oferia.",
+            "t0": 67.5,
+            "t1": 67.84
+          }
+        ]
+      },
+      {
+        "t0": 68.76,
+        "t1": 73.36,
+        "text": " Mas a runa de Iros prendeu a sombra, e as flechas de Nara enfim a feriram.",
+        "words": [
+          {
+            "w": " Mas",
+            "t0": 68.76,
+            "t1": 69.2
+          },
+          {
+            "w": " a",
+            "t0": 69.2,
+            "t1": 69.42
+          },
+          {
+            "w": " runa",
+            "t0": 69.42,
+            "t1": 69.68
+          },
+          {
+            "w": " de",
+            "t0": 69.68,
+            "t1": 69.84
+          },
+          {
+            "w": " Iros",
+            "t0": 69.84,
+            "t1": 70.02
+          },
+          {
+            "w": " prendeu",
+            "t0": 70.02,
+            "t1": 70.48
+          },
+          {
+            "w": " a",
+            "t0": 70.48,
+            "t1": 70.6
+          },
+          {
+            "w": " sombra,",
+            "t0": 70.6,
+            "t1": 71.0
+          },
+          {
+            "w": " e",
+            "t0": 71.32,
+            "t1": 71.52
+          },
+          {
+            "w": " as",
+            "t0": 71.52,
+            "t1": 71.68
+          },
+          {
+            "w": " flechas",
+            "t0": 71.68,
+            "t1": 72.08
+          },
+          {
+            "w": " de",
+            "t0": 72.08,
+            "t1": 72.28
+          },
+          {
+            "w": " Nara",
+            "t0": 72.28,
+            "t1": 72.48
+          },
+          {
+            "w": " enfim",
+            "t0": 72.48,
+            "t1": 72.82
+          },
+          {
+            "w": " a",
+            "t0": 72.82,
+            "t1": 73.0
+          },
+          {
+            "w": " feriram.",
+            "t0": 73.0,
+            "t1": 73.36
+          }
+        ]
+      },
+      {
+        "t0": 74.44,
+        "t1": 76.32,
+        "text": " Então, Kael herdeu Ignira.",
+        "words": [
+          {
+            "w": " Então,",
+            "t0": 74.44,
+            "t1": 75.08
+          },
+          {
+            "w": " Kael",
+            "t0": 75.26,
+            "t1": 75.5
+          },
+          {
+            "w": " herdeu",
+            "t0": 75.5,
+            "t1": 75.88
+          },
+          {
+            "w": " Ignira.",
+            "t0": 75.88,
+            "t1": 76.32
+          }
+        ]
+      },
+      {
+        "t0": 78.58000000000001,
+        "t1": 79.98,
+        "text": " Onde a fera caiu?",
+        "words": [
+          {
+            "w": " Onde",
+            "t0": 78.58000000000001,
+            "t1": 79.26
+          },
+          {
+            "w": " a",
+            "t0": 79.26,
+            "t1": 79.36
+          },
+          {
+            "w": " fera",
+            "t0": 79.36,
+            "t1": 79.56
+          },
+          {
+            "w": " caiu?",
+            "t0": 79.56,
+            "t1": 79.98
+          }
+        ]
+      },
+      {
+        "t0": 80.32,
+        "t1": 82.9,
+        "text": " Uma runa ancestral despertou ao sentir a espada.",
+        "words": [
+          {
+            "w": " Uma",
+            "t0": 80.32,
+            "t1": 80.48
+          },
+          {
+            "w": " runa",
+            "t0": 80.48,
+            "t1": 80.84
+          },
+          {
+            "w": " ancestral",
+            "t0": 80.84,
+            "t1": 81.22
+          },
+          {
+            "w": " despertou",
+            "t0": 81.22,
+            "t1": 81.86
+          },
+          {
+            "w": " ao",
+            "t0": 81.86,
+            "t1": 82.02
+          },
+          {
+            "w": " sentir",
+            "t0": 82.02,
+            "t1": 82.34
+          },
+          {
+            "w": " a",
+            "t0": 82.34,
+            "t1": 82.48
+          },
+          {
+            "w": " espada.",
+            "t0": 82.48,
+            "t1": 82.9
+          }
+        ]
+      },
+      {
+        "t0": 88.88,
+        "t1": 91.54,
+        "text": " Seis chamas, a minha era a última.",
+        "words": [
+          {
+            "w": " Seis",
+            "t0": 88.88,
+            "t1": 89.56
+          },
+          {
+            "w": " chamas,",
+            "t0": 89.56,
+            "t1": 90.0
+          },
+          {
+            "w": " a",
+            "t0": 90.52,
+            "t1": 90.72
+          },
+          {
+            "w": " minha",
+            "t0": 90.72,
+            "t1": 90.84
+          },
+          {
+            "w": " era",
+            "t0": 90.84,
+            "t1": 91.08
+          },
+          {
+            "w": " a",
+            "t0": 91.08,
+            "t1": 91.12
+          },
+          {
+            "w": " última.",
+            "t0": 91.12,
+            "t1": 91.54
+          }
+        ]
+      },
+      {
+        "t0": 92.26,
+        "t1": 96.12,
+        "text": " Se a chama de Aurim era a última, quem apagou as outras cinco?",
+        "words": [
+          {
+            "w": " Se",
+            "t0": 92.26,
+            "t1": 92.9
+          },
+          {
+            "w": " a",
+            "t0": 92.9,
+            "t1": 93.02
+          },
+          {
+            "w": " chama",
+            "t0": 93.02,
+            "t1": 93.3
+          },
+          {
+            "w": " de",
+            "t0": 93.3,
+            "t1": 93.54
+          },
+          {
+            "w": " Aurim",
+            "t0": 93.54,
+            "t1": 93.86
+          },
+          {
+            "w": " era",
+            "t0": 93.86,
+            "t1": 94.06
+          },
+          {
+            "w": " a",
+            "t0": 94.06,
+            "t1": 94.16
+          },
+          {
+            "w": " última,",
+            "t0": 94.16,
+            "t1": 94.5
+          },
+          {
+            "w": " quem",
+            "t0": 94.78,
+            "t1": 94.86
+          },
+          {
+            "w": " apagou",
+            "t0": 94.86,
+            "t1": 95.28
+          },
+          {
+            "w": " as",
+            "t0": 95.28,
+            "t1": 95.48
+          },
+          {
+            "w": " outras",
+            "t0": 95.48,
+            "t1": 95.66
+          },
+          {
+            "w": " cinco?",
+            "t0": 95.66,
+            "t1": 96.12
+          }
+        ]
+      },
+      {
+        "t0": 97.02,
+        "t1": 99.84,
+        "text": " E você, lutaria ao lado de estranhos?",
+        "words": [
+          {
+            "w": " E",
+            "t0": 97.02,
+            "t1": 97.58
+          },
+          {
+            "w": " você,",
+            "t0": 97.58,
+            "t1": 97.92
+          },
+          {
+            "w": " lutaria",
+            "t0": 98.28,
+            "t1": 98.68
+          },
+          {
+            "w": " ao",
+            "t0": 98.68,
+            "t1": 98.88
+          },
+          {
+            "w": " lado",
+            "t0": 98.88,
+            "t1": 99.12
+          },
+          {
+            "w": " de",
+            "t0": 99.12,
+            "t1": 99.3
+          },
+          {
+            "w": " estranhos?",
+            "t0": 99.3,
+            "t1": 99.84
+          }
+        ]
+      }
+    ],
+    "audio_sha256": "8338e435d0e7f989da63fbc98eb2ffcc4bcee9ead5b91ac5c7a048f91c73d86f",
+    "settings": {
+      "model": "small",
+      "options": {
+        "language": "pt",
+        "beam_size": 5,
+        "word_timestamps": true,
+        "initial_prompt": "Eldoria, Kael, Vau-do-Ferro, Floresta dos Esquecidos, Iros, Céu-Alto, Nara, runas, runa ancestral, lobo, espectros, Ignira, seis chamas, Aurin"
+      },
+      "faster_whisper": "1.2.1",
+      "compute_type": "int8",
+      "ctranslate2": "4.8.5",
+      "adapter": "4de7afa867fc202a472246a6fc850f08e002c8cbb796dc2b737030ac86b18d25"
+    },
+    "similarity": 0.9930609097918273
+  }
+}

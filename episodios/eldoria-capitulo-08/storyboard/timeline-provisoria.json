@@ -1,0 +1,432 @@
+{
+  "duration": 115.0,
+  "fps": 30,
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "O QUE ESTAMOS SALVANDO",
+      "t0": 0.0,
+      "t1": 9.0
+    },
+    {
+      "id": "s02",
+      "title": "OS REGISTROS",
+      "t0": 9.0,
+      "t1": 19.0
+    },
+    {
+      "id": "s03",
+      "title": "OS SINAIS",
+      "t0": 19.0,
+      "t1": 29.0
+    },
+    {
+      "id": "s04",
+      "title": "O CONFRONTO",
+      "t0": 29.0,
+      "t1": 38.0
+    },
+    {
+      "id": "s05",
+      "title": "A LINHAGEM",
+      "t0": 38.0,
+      "t1": 48.0
+    },
+    {
+      "id": "s06",
+      "title": "PEDAÇOS DAQUELA NOITE",
+      "t0": 48.0,
+      "t1": 62.0
+    },
+    {
+      "id": "s07",
+      "title": "O CONFLITO",
+      "t0": 62.0,
+      "t1": 72.0
+    },
+    {
+      "id": "s08",
+      "title": "NARA ENTRE OS DOIS",
+      "t0": 72.0,
+      "t1": 81.0
+    },
+    {
+      "id": "s09",
+      "title": "O MAPA",
+      "t0": 81.0,
+      "t1": 91.0
+    },
+    {
+      "id": "s10",
+      "title": "THESSA GUIA",
+      "t0": 91.0,
+      "t1": 100.0
+    },
+    {
+      "id": "s11",
+      "title": "RUMO AO NORTE",
+      "t0": 100.0,
+      "t1": 115.0
+    }
+  ],
+  "cues": [
+    {
+      "id": "l01",
+      "scene": "s01",
+      "t0": 0.3,
+      "speech_end": 4.621,
+      "t1": 4.95,
+      "text": "Depois de conhecer o segredo de Aurin, Kael não conseguia descansar.",
+      "speaker": "narrador",
+      "offscreen": false,
+      "display": "subtitle"
+    },
+    {
+      "id": "kael1",
+      "scene": "s01",
+      "t0": 5.0,
+      "speech_end": 7.733,
+      "t1": 8.333,
+      "text": "Se a Chama é ela… o que viemos salvar?",
+      "speaker": "kael",
+      "offscreen": false,
+      "display": "subtitle"
+    },
+    {
+      "id": "iros1",
+      "scene": "s02",
+      "t0": 9.3,
+      "speech_end": 11.767,
+      "t1": 12.05,
+      "text": "Este nicho tem os glifos da porta!",
+      "speaker": "iros",
+      "offscreen": false,
+      "display": "subtitle"
+    },
+    {
+      "id": "l02",
+      "scene": "s02",
+      "t0": 12.1,
+      "speech_end": 15.088,
+      "t1": 15.25,
+      "text": "Dentro, havia registros antigos dos guardiões.",
+      "speaker": "narrador",
+      "offscreen": false,
+      "display": "subtitle"
+    },
+    {
+      "id": "iros2",
+      "scene": "s02",
+      "t0": 15.3,
+      "speech_end": 18.367,
+      "t1": 18.95,
+      "text": "Lua vermelha. Chama apagada. Foi planejado!",
+      "speaker": "iros",
+      "offscreen": false,
+      "display": "subtitle"
+    },
+    {
+      "id": "l03",
+      "scene": "s03",
+      "t0": 19.3,
+      "speech_end": 22.288,
+      "t1": 22.45,
+      "text": "O apagamento da Chama não tinha sido um acaso.",
+      "speaker": "narrador",
+      "offscreen": false,
+      "display": "subtitle"
+    },
+    {
+      "id": "iros3",
+      "scene": "s03",
+      "t0": 22.5,
+      "speech_end": 25.967,
+      "t1": 26.25,
+      "text": "Os sinais dos guardiões… e este, de centro vazio.",
+      "speaker": "iros",
+      "offscreen": false,
+      "display": "subtitle"
+    },
+    {
+      "id": "nara1",
+      "scene": "s03",
+      "t0": 26.3,
+      "speech_end": 28.5,
+      "t1": 28.95,
+      "text": "É o sol do seu escudo, Thessa.",
+      "speaker": "nara",
+      "offscreen": false,
+      "display": "subtitle"
+    },
+    {
+      "id": "kael2",
+      "scene": "s04",
+      "t0": 29.3,
+      "speech_end": 31.5,
+      "t1": 31.95,
+      "text": "Sua família era dos guardiões?",
+      "speaker": "kael",
+      "offscreen": false,
+      "display": "subtitle"
+    },
+    {
+      "id": "thessa1",
+      "scene": "s04",
+      "t0": 32.0,
+      "speech_end": 32.75,
+      "t1": 33.9,
+      "text": "Não.",
+      "speaker": "thessa",
+      "offscreen": false,
+      "display": "subtitle"
+    },
+    {
+      "id": "l04",
+      "scene": "s04",
+      "t0": 34.0,
+      "speech_end": 36.261,
+      "t1": 36.35,
+      "text": "Thessa mentiu. E todos perceberam.",
+      "speaker": "narrador",
+      "offscreen": false,
+      "display": "subtitle"
+    },
+    {
+      "id": "kael3",
+      "scene": "s04",
+      "t0": 36.4,
+      "speech_end": 37.8,
+      "t1": 37.95,
+      "text": "Chega de segredos.",
+      "speaker": "kael",
+      "offscreen": false,
+      "display": "subtitle"
+    },
+    {
+      "id": "thessa2",
+      "scene": "s05",
+      "t0": 38.6,
+      "speech_end": 41.8,
+      "t1": 42.4,
+      "text": "Minha família vem dos guardiões do Santuário.",
+      "speaker": "thessa",
+      "offscreen": false,
+      "display": "subtitle"
+    },
+    {
+      "id": "thessa3",
+      "scene": "s05",
+      "t0": 42.6,
+      "speech_end": 46.333,
+      "t1": 46.933,
+      "text": "Eu escondi. Tive medo de perder a confiança de vocês.",
+      "speaker": "thessa",
+      "offscreen": false,
+      "display": "subtitle"
+    },
+    {
+      "id": "thessa4",
+      "scene": "s06",
+      "t0": 48.4,
+      "speech_end": 52.0,
+      "t1": 52.55,
+      "text": "E tem algo pior. Os meus ajudaram a apagar a Chama.",
+      "speaker": "thessa",
+      "offscreen": false,
+      "display": "subtitle"
+    },
+    {
+      "id": "l05",
+      "scene": "s06",
+      "t0": 52.6,
+      "speech_end": 55.285,
+      "t1": 55.65,
+      "text": "Thessa só conhecia pedaços daquela noite.",
+      "speaker": "narrador",
+      "offscreen": false,
+      "display": "subtitle"
+    },
+    {
+      "id": "thessa5",
+      "scene": "s06",
+      "t0": 55.7,
+      "speech_end": 57.367,
+      "t1": 57.85,
+      "text": "Queriam salvar alguém.",
+      "speaker": "thessa",
+      "offscreen": false,
+      "display": "subtitle"
+    },
+    {
+      "id": "kael4",
+      "scene": "s06",
+      "t0": 57.9,
+      "speech_end": 58.9,
+      "t1": 59.8,
+      "text": "Salvar quem?",
+      "speaker": "kael",
+      "offscreen": false,
+      "display": "subtitle"
+    },
+    {
+      "id": "thessa6",
+      "scene": "s06",
+      "t0": 60.4,
+      "speech_end": 61.333,
+      "t1": 61.95,
+      "text": "Eu não sei.",
+      "speaker": "thessa",
+      "offscreen": false,
+      "display": "subtitle"
+    },
+    {
+      "id": "thessa7",
+      "scene": "s07",
+      "t0": 62.3,
+      "speech_end": 65.767,
+      "t1": 65.85,
+      "text": "Eu estava na muralha. Não sei quem foi, nem como.",
+      "speaker": "thessa",
+      "offscreen": false,
+      "display": "subtitle"
+    },
+    {
+      "id": "kael5",
+      "scene": "s07",
+      "t0": 65.9,
+      "speech_end": 68.9,
+      "t1": 69.15,
+      "text": "Vocês colocaram Eldoria inteira em perigo!",
+      "speaker": "kael",
+      "offscreen": false,
+      "display": "subtitle"
+    },
+    {
+      "id": "thessa8",
+      "scene": "s07",
+      "t0": 69.2,
+      "speech_end": 71.733,
+      "t1": 71.95,
+      "text": "Nem eu sei o que isso causou, Kael!",
+      "speaker": "thessa",
+      "offscreen": false,
+      "display": "subtitle"
+    },
+    {
+      "id": "kael6",
+      "scene": "s08",
+      "t0": 72.3,
+      "speech_end": 73.833,
+      "t1": 74.05,
+      "text": "Mas escondeu de nós.",
+      "speaker": "kael",
+      "offscreen": false,
+      "display": "subtitle"
+    },
+    {
+      "id": "nara2",
+      "scene": "s08",
+      "t0": 74.1,
+      "speech_end": 76.7,
+      "t1": 77.25,
+      "text": "Chega! Divididos, somos presa fácil.",
+      "speaker": "nara",
+      "offscreen": false,
+      "display": "subtitle"
+    },
+    {
+      "id": "nara3",
+      "scene": "s08",
+      "t0": 77.3,
+      "speech_end": 80.633,
+      "t1": 80.95,
+      "text": "Desconfiei dela. Mas ela nunca nos deixou cair.",
+      "speaker": "nara",
+      "offscreen": false,
+      "display": "subtitle"
+    },
+    {
+      "id": "iros4",
+      "scene": "s09",
+      "t0": 81.3,
+      "speech_end": 83.967,
+      "t1": 84.25,
+      "text": "Esperem! O último registro é um mapa.",
+      "speaker": "iros",
+      "offscreen": false,
+      "display": "subtitle"
+    },
+    {
+      "id": "iros5",
+      "scene": "s09",
+      "t0": 84.3,
+      "speech_end": 87.967,
+      "t1": 88.15,
+      "text": "As marcas dos guardiões levam ao Santuário de Aurin.",
+      "speaker": "iros",
+      "offscreen": false,
+      "display": "subtitle"
+    },
+    {
+      "id": "kael7",
+      "scene": "s09",
+      "t0": 88.2,
+      "speech_end": 90.4,
+      "t1": 90.95,
+      "text": "Lá, vamos ver o que aconteceu.",
+      "speaker": "kael",
+      "offscreen": false,
+      "display": "subtitle"
+    },
+    {
+      "id": "thessa9",
+      "scene": "s10",
+      "t0": 91.4,
+      "speech_end": 95.067,
+      "t1": 95.667,
+      "text": "Esconder foi escolha minha. Guiar vocês também será.",
+      "speaker": "thessa",
+      "offscreen": false,
+      "display": "subtitle"
+    },
+    {
+      "id": "kael8",
+      "scene": "s10",
+      "t0": 95.8,
+      "speech_end": 97.267,
+      "t1": 97.867,
+      "text": "Então vá na frente.",
+      "speaker": "kael",
+      "offscreen": false,
+      "display": "subtitle"
+    },
+    {
+      "id": "l06",
+      "scene": "s11",
+      "t0": 100.6,
+      "speech_end": 104.497,
+      "t1": 105.097,
+      "text": "Naquela noite, os quatro partiram rumo às montanhas do norte.",
+      "speaker": "narrador",
+      "offscreen": false,
+      "display": "subtitle"
+    },
+    {
+      "id": "l07",
+      "scene": "s11",
+      "t0": 107.2,
+      "speech_end": 110.248,
+      "t1": 110.848,
+      "text": "E você, perdoaria uma mentira contada por medo?",
+      "speaker": "narrador",
+      "offscreen": false,
+      "display": "question"
+    }
+  ],
+  "outro": {
+    "enabled": true,
+    "duration": 3,
+    "t0": 112.0,
+    "question": "E você, perdoaria uma mentira contada por medo?"
+  }
+}

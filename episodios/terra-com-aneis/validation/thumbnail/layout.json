@@ -1,0 +1,63 @@
+{
+  "title": "E se a Terra tivesse anéis como Saturno?",
+  "display_text": "E SE A TERRA TIVESSE ANÉIS COMO SATURNO?",
+  "text_bounds": [
+    {
+      "text": "E SE",
+      "x0": 423.50000762939453,
+      "y0": 284,
+      "x1": 656.4999923706055,
+      "y1": 392,
+      "size": 150,
+      "contrast": 10.029432932515252
+    },
+    {
+      "text": "A TERRA TIVESSE",
+      "x0": 242.530029296875,
+      "y0": 428,
+      "x1": 837.469970703125,
+      "y1": 497,
+      "size": 94,
+      "contrast": 14.906955689246645
+    },
+    {
+      "text": "ANÉIS COMO",
+      "x0": 257.97503662109375,
+      "y0": 504,
+      "x1": 822.0249633789062,
+      "y1": 622,
+      "size": 130,
+      "contrast": 14.906955689246645
+    },
+    {
+      "text": "SATURNO?",
+      "x0": 279.3700256347656,
+      "y0": 656,
+      "x1": 800.6299743652344,
+      "y1": 757,
+      "size": 140,
+      "contrast": 14.906955689246645
+    }
+  ],
+  "logo": {
+    "x": 788,
+    "y": 1229,
+    "width": 162,
+    "height": 162
+  },
+  "subject": {
+    "x0": 10,
+    "y0": 800,
+    "x1": 1045,
+    "y1": 1340
+  },
+  "palette": {
+    "sky": "#0A1130",
+    "sea": "#2C84A0",
+    "land": "#E5B25C",
+    "coral": "#F4623F",
+    "ochre": "#F6B24C",
+    "shade": "#2B4778"
+  },
+  "source_scene": 8
+}

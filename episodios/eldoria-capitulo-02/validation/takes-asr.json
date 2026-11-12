@@ -1,0 +1,142 @@
+[
+  {
+    "id": "l01",
+    "expected": "Na manhã seguinte, Kael deixou Vau-do-Ferro em busca de respostas.",
+    "heard": "Na manhã seguinte, Kael deixou Vau-do-Ferro em busca de respostas.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "1c9c899a4ff14dc795599575538eac2e89d80b1535b44c87efa9f612d1581a5e"
+  },
+  {
+    "id": "l02",
+    "expected": "A trilha o levou à Floresta dos Esquecidos, onde até o vento era frio.",
+    "heard": "A trilha eu levou à Floresta dos Esquecidos, onde até o vento era frio.",
+    "similarity": 0.972972972972973,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "a18da6b4feff7f58d6dbe24dfd1edb9c4bc335b39cca118ab18b3b8e9d41a40d"
+  },
+  {
+    "id": "l03",
+    "expected": "Cogumelos azuis acendiam a cada passo, e pedras antigas parecia ser runas.",
+    "heard": "cogumelos azuis ascendiam a cada passo, e pedras antigas pareciam ser runas.",
+    "similarity": 0.9838709677419355,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "e22609504b8534f2e98fd9b9b9eb0bb1445692cc11d0d6432c7e9342823d9072"
+  },
+  {
+    "id": "l04",
+    "expected": "Numa clareira, Iros, um aprendiz de Céu-Alto, estudava essas runas.",
+    "heard": "Numa clareira, Iros, um aprendiz de Céu-Alto, estudava essas runas.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "925f4a7b16cdbeeb835866ff37259fa56511040f655b8e4105903f9bc8ec31b2"
+  },
+  {
+    "id": "l05",
+    "expected": "E do alto de uma árvore, Nara, a guardiã da floresta, já mirava os dois.",
+    "heard": "e do alto de uma árvore, Nara, aguardiando a floresta, já mirava os dois.",
+    "similarity": 0.9818181818181818,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "38224f26490c3ce22331e475d3d9792f05d5832f79c7a3a42a5c377770ffc6bf"
+  },
+  {
+    "id": "l06",
+    "expected": "Ninguém confiava em ninguém. Até que os cogumelos se apagaram, um a um.",
+    "heard": "ninguém confiava em ninguém. Até que os cogumelos se apagaram, um a um.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "95c8232cc5292695ac461e61dcf8fc888729e9350abf4be7cdcdcca662eb0589"
+  },
+  {
+    "id": "l07",
+    "expected": "Das sombras surgiu o lobo sombrio, feito da mesma treva dos espectros.",
+    "heard": "das sombras surgiu o lobo sombrio, feito da mesma treva dos espectros.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "0924cad15b0f8ee17af1bf798cab545b8f3631dbcfde0d8dffa6fa5081b4f79c"
+  },
+  {
+    "id": "l08",
+    "expected": "Sozinha, nenhuma arma o feria.",
+    "heard": "sozinha, nenhuma armôferia.",
+    "similarity": 0.9787234042553191,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "cc37bdd8b34f637f9dad840d5a7c83aad5eb9ec91053a3add00becc89393efd8"
+  },
+  {
+    "id": "l09",
+    "expected": "Mas a runa de Iros prendeu a sombra, e as flechas de Nara enfim a feriram.",
+    "heard": "Mas a runa de Iros prendeu a sombra, e as flechas de Nara enfim a feriram.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "5e66918cb4b6684cc0f4a4a8758608853da148fabfc36ecad17e158f33df5cd4"
+  },
+  {
+    "id": "l10",
+    "expected": "Então Kael ergueu Ignira.",
+    "heard": "então, Kael ergueu Ignira.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "8b5de83b0b2955f7d2446024bc8e67ecedde381f67292d6b35c5954e5469a36b"
+  },
+  {
+    "id": "l11",
+    "expected": "Onde a fera caiu, uma runa ancestral despertou ao sentir a espada.",
+    "heard": "onde a fera caiu, uma runa ancestral despertou ao sentir a espada.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "ad115a0af9eba6ff8ff9aa250fe4450dcc58465ec42971eb6739a9268c7a288e"
+  },
+  {
+    "id": "s01",
+    "expected": "Seis chamas. A minha era a última.",
+    "heard": "Seis chamas, a minha era a última.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "848fd3d5e96856b26768e94af0326e1b14460e09e659de52584a6ab24b49dfe2"
+  },
+  {
+    "id": "l12",
+    "expected": "Se a Chama de Aurin era a última… quem apagou as outras cinco?",
+    "heard": "Se a chama de Aurin era última, quem apagou as outras cinco?",
+    "similarity": 0.9894736842105263,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "3c7c142364c068ce27b927abd3829750e06ddd417251900ea3f88ef78c72434f"
+  },
+  {
+    "id": "l13",
+    "expected": "E você, lutaria ao lado de estranhos?",
+    "heard": "e você, lutaria ao lado de estranhos?",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "2687a1939ad886a0f71efa5103680e9f2888c37ed85e4d88659b7daf4b5c603c"
+  }
+]

@@ -1,0 +1,546 @@
+{
+  "voice": {
+    "text": "Sobre Pouso das Gralhas, Rhaenys e Meleys, Rainha Vermelha Entre as nuvens, Aemond esperava. Em Vhagar, a maior dragão viva. Ela podia recuar. Não recuou. Velocidade contra força. A Rainha que Nunca Foi Caiu Com Sua Dragão. E se ela Tivesse Recuado?",
+    "segments": [
+      {
+        "t0": 1.899999999999999,
+        "t1": 6.94,
+        "text": " Sobre Pouso das Gralhas, Rhaenys e Meleys, Rainha Vermelha",
+        "words": [
+          {
+            "w": " Sobre",
+            "t0": 1.899999999999999,
+            "t1": 2.82
+          },
+          {
+            "w": " Pouso",
+            "t0": 2.82,
+            "t1": 3.24
+          },
+          {
+            "w": " das",
+            "t0": 3.24,
+            "t1": 3.42
+          },
+          {
+            "w": " Gralhas,",
+            "t0": 3.42,
+            "t1": 3.9
+          },
+          {
+            "w": " Rhaenys",
+            "t0": 4.36,
+            "t1": 4.74
+          },
+          {
+            "w": " e",
+            "t0": 4.74,
+            "t1": 4.88
+          },
+          {
+            "w": " Meleys,",
+            "t0": 4.88,
+            "t1": 5.34
+          },
+          {
+            "w": " Rainha",
+            "t0": 5.52,
+            "t1": 5.98
+          },
+          {
+            "w": " Vermelha",
+            "t0": 5.98,
+            "t1": 6.94
+          }
+        ]
+      },
+      {
+        "t0": 12.419999999999998,
+        "t1": 18.76,
+        "text": " Entre as nuvens, Aemond esperava. Em Vhagar, a maior dragão viva.",
+        "words": [
+          {
+            "w": " Entre",
+            "t0": 12.419999999999998,
+            "t1": 13.34
+          },
+          {
+            "w": " as",
+            "t0": 13.34,
+            "t1": 13.6
+          },
+          {
+            "w": " nuvens,",
+            "t0": 13.6,
+            "t1": 14.0
+          },
+          {
+            "w": " Aemond",
+            "t0": 14.44,
+            "t1": 14.66
+          },
+          {
+            "w": " esperava.",
+            "t0": 14.66,
+            "t1": 15.32
+          },
+          {
+            "w": " Em",
+            "t0": 16.34,
+            "t1": 16.5
+          },
+          {
+            "w": " Vhagar,",
+            "t0": 16.5,
+            "t1": 16.94
+          },
+          {
+            "w": " a",
+            "t0": 17.28,
+            "t1": 17.3
+          },
+          {
+            "w": " maior",
+            "t0": 17.3,
+            "t1": 17.54
+          },
+          {
+            "w": " dragão",
+            "t0": 17.54,
+            "t1": 18.02
+          },
+          {
+            "w": " viva.",
+            "t0": 18.02,
+            "t1": 18.76
+          }
+        ]
+      },
+      {
+        "t0": 23.64,
+        "t1": 27.44,
+        "text": " Ela podia recuar. Não recuou.",
+        "words": [
+          {
+            "w": " Ela",
+            "t0": 23.64,
+            "t1": 24.56
+          },
+          {
+            "w": " podia",
+            "t0": 24.56,
+            "t1": 25.08
+          },
+          {
+            "w": " recuar.",
+            "t0": 25.08,
+            "t1": 25.56
+          },
+          {
+            "w": " Não",
+            "t0": 26.54,
+            "t1": 26.84
+          },
+          {
+            "w": " recuou.",
+            "t0": 26.84,
+            "t1": 27.44
+          }
+        ]
+      },
+      {
+        "t0": 48.68,
+        "t1": 50.9,
+        "text": " Velocidade contra força.",
+        "words": [
+          {
+            "w": " Velocidade",
+            "t0": 48.68,
+            "t1": 50.08
+          },
+          {
+            "w": " contra",
+            "t0": 50.08,
+            "t1": 50.44
+          },
+          {
+            "w": " força.",
+            "t0": 50.44,
+            "t1": 50.9
+          }
+        ]
+      },
+      {
+        "t0": 90.58,
+        "t1": 93.9,
+        "text": " A Rainha que Nunca Foi Caiu Com Sua Dragão.",
+        "words": [
+          {
+            "w": " A",
+            "t0": 90.58,
+            "t1": 91.38
+          },
+          {
+            "w": " Rainha",
+            "t0": 91.38,
+            "t1": 91.84
+          },
+          {
+            "w": " que",
+            "t0": 91.84,
+            "t1": 92.02
+          },
+          {
+            "w": " Nunca",
+            "t0": 92.02,
+            "t1": 92.46
+          },
+          {
+            "w": " Foi",
+            "t0": 92.46,
+            "t1": 92.66
+          },
+          {
+            "w": " Caiu",
+            "t0": 92.66,
+            "t1": 93.02
+          },
+          {
+            "w": " Com",
+            "t0": 93.02,
+            "t1": 93.18
+          },
+          {
+            "w": " Sua",
+            "t0": 93.18,
+            "t1": 93.48
+          },
+          {
+            "w": " Dragão.",
+            "t0": 93.48,
+            "t1": 93.9
+          }
+        ]
+      },
+      {
+        "t0": 96.86,
+        "t1": 99.04,
+        "text": " E se ela Tivesse Recuado?",
+        "words": [
+          {
+            "w": " E",
+            "t0": 96.86,
+            "t1": 97.66
+          },
+          {
+            "w": " se",
+            "t0": 97.66,
+            "t1": 97.78
+          },
+          {
+            "w": " ela",
+            "t0": 97.78,
+            "t1": 97.96
+          },
+          {
+            "w": " Tivesse",
+            "t0": 97.96,
+            "t1": 98.34
+          },
+          {
+            "w": " Recuado?",
+            "t0": 98.34,
+            "t1": 99.04
+          }
+        ]
+      }
+    ],
+    "audio_sha256": "a294bb16319e6355a636c48c730f2e064720c7933076099b61ffb668a2efa33f",
+    "settings": {
+      "model": "small",
+      "options": {
+        "language": "pt",
+        "beam_size": 5,
+        "word_timestamps": true,
+        "initial_prompt": "Pouso das Gralhas, Rhaenys, Meleys, Rainha Vermelha, Aemond, Vhagar, dragão, Rainha que Nunca Foi"
+      },
+      "faster_whisper": "1.2.1",
+      "compute_type": "int8",
+      "ctranslate2": "4.8.5",
+      "adapter": "4de7afa867fc202a472246a6fc850f08e002c8cbb796dc2b737030ac86b18d25"
+    },
+    "similarity": 0.9974683544303797
+  },
+  "mix": {
+    "text": "Sobre Pouso das Gralhas, Rhaenys e Meleys, Rainha Vermelha, Entre as Nuvens, Aemond esperava, em Vhagar, a maior dragão Viva, ela podia recuar, não recuou. Velocidade Contra Força Rainha Vermelha Rainha que Nunca Foi Caiu Com Sua Dragão Se ela Tivesse Recuado",
+    "segments": [
+      {
+        "t0": 1.939999999999999,
+        "t1": 15.32,
+        "text": " Sobre Pouso das Gralhas, Rhaenys e Meleys, Rainha Vermelha, Entre as Nuvens, Aemond esperava,",
+        "words": [
+          {
+            "w": " Sobre",
+            "t0": 1.939999999999999,
+            "t1": 2.82
+          },
+          {
+            "w": " Pouso",
+            "t0": 2.82,
+            "t1": 3.24
+          },
+          {
+            "w": " das",
+            "t0": 3.24,
+            "t1": 3.42
+          },
+          {
+            "w": " Gralhas,",
+            "t0": 3.42,
+            "t1": 3.92
+          },
+          {
+            "w": " Rhaenys",
+            "t0": 4.36,
+            "t1": 4.74
+          },
+          {
+            "w": " e",
+            "t0": 4.74,
+            "t1": 4.88
+          },
+          {
+            "w": " Meleys,",
+            "t0": 4.88,
+            "t1": 5.32
+          },
+          {
+            "w": " Rainha",
+            "t0": 5.52,
+            "t1": 5.98
+          },
+          {
+            "w": " Vermelha,",
+            "t0": 5.98,
+            "t1": 7.04
+          },
+          {
+            "w": " Entre",
+            "t0": 7.04,
+            "t1": 13.38
+          },
+          {
+            "w": " as",
+            "t0": 13.38,
+            "t1": 13.6
+          },
+          {
+            "w": " Nuvens,",
+            "t0": 13.6,
+            "t1": 14.0
+          },
+          {
+            "w": " Aemond",
+            "t0": 14.46,
+            "t1": 14.66
+          },
+          {
+            "w": " esperava,",
+            "t0": 14.66,
+            "t1": 15.32
+          }
+        ]
+      },
+      {
+        "t0": 15.32,
+        "t1": 27.46,
+        "text": " em Vhagar, a maior dragão Viva, ela podia recuar, não recuou.",
+        "words": [
+          {
+            "w": " em",
+            "t0": 15.32,
+            "t1": 16.5
+          },
+          {
+            "w": " Vhagar,",
+            "t0": 16.5,
+            "t1": 16.94
+          },
+          {
+            "w": " a",
+            "t0": 17.3,
+            "t1": 17.3
+          },
+          {
+            "w": " maior",
+            "t0": 17.3,
+            "t1": 17.54
+          },
+          {
+            "w": " dragão",
+            "t0": 17.54,
+            "t1": 18.02
+          },
+          {
+            "w": " Viva,",
+            "t0": 18.02,
+            "t1": 18.52
+          },
+          {
+            "w": " ela",
+            "t0": 18.84,
+            "t1": 24.56
+          },
+          {
+            "w": " podia",
+            "t0": 24.56,
+            "t1": 25.08
+          },
+          {
+            "w": " recuar,",
+            "t0": 25.08,
+            "t1": 25.56
+          },
+          {
+            "w": " não",
+            "t0": 26.52,
+            "t1": 26.84
+          },
+          {
+            "w": " recuou.",
+            "t0": 26.84,
+            "t1": 27.46
+          }
+        ]
+      },
+      {
+        "t0": 49.18,
+        "t1": 51.0,
+        "text": " Velocidade Contra Força",
+        "words": [
+          {
+            "w": " Velocidade",
+            "t0": 49.18,
+            "t1": 50.1
+          },
+          {
+            "w": " Contra",
+            "t0": 50.1,
+            "t1": 50.54
+          },
+          {
+            "w": " Força",
+            "t0": 50.54,
+            "t1": 51.0
+          }
+        ]
+      },
+      {
+        "t0": 82.6,
+        "t1": 83.52,
+        "text": " Rainha Vermelha",
+        "words": [
+          {
+            "w": " Rainha",
+            "t0": 82.6,
+            "t1": 83.52
+          },
+          {
+            "w": " Vermelha",
+            "t0": 83.52,
+            "t1": 83.52
+          }
+        ]
+      },
+      {
+        "t0": 90.14,
+        "t1": 93.94,
+        "text": " Rainha que Nunca Foi Caiu Com Sua Dragão",
+        "words": [
+          {
+            "w": " Rainha",
+            "t0": 90.14,
+            "t1": 91.06
+          },
+          {
+            "w": " que",
+            "t0": 91.06,
+            "t1": 91.98
+          },
+          {
+            "w": " Nunca",
+            "t0": 91.98,
+            "t1": 92.46
+          },
+          {
+            "w": " Foi",
+            "t0": 92.46,
+            "t1": 92.64
+          },
+          {
+            "w": " Caiu",
+            "t0": 92.64,
+            "t1": 93.02
+          },
+          {
+            "w": " Com",
+            "t0": 93.02,
+            "t1": 93.18
+          },
+          {
+            "w": " Sua",
+            "t0": 93.18,
+            "t1": 93.48
+          },
+          {
+            "w": " Dragão",
+            "t0": 93.48,
+            "t1": 93.94
+          }
+        ]
+      },
+      {
+        "t0": 97.32000000000001,
+        "t1": 99.06,
+        "text": " Se ela Tivesse Recuado",
+        "words": [
+          {
+            "w": " Se",
+            "t0": 97.19999999999999,
+            "t1": 97.66
+          },
+          {
+            "w": " ela",
+            "t0": 97.66,
+            "t1": 97.96
+          },
+          {
+            "w": " Tivesse",
+            "t0": 97.96,
+            "t1": 98.32
+          },
+          {
+            "w": " Recuado",
+            "t0": 98.32,
+            "t1": 99.06
+          }
+        ]
+      }
+    ],
+    "audio_sha256": "1079a65a7675fe04770a28616763d1fded8d2090b6ded38e92e1f5697d118bfe",
+    "settings": {
+      "model": "small",
+      "options": {
+        "language": "pt",
+        "beam_size": 5,
+        "word_timestamps": true,
+        "initial_prompt": "Pouso das Gralhas, Rhaenys, Meleys, Rainha Vermelha, Aemond, Vhagar, dragão, Rainha que Nunca Foi"
+      },
+      "faster_whisper": "1.2.1",
+      "compute_type": "int8",
+      "ctranslate2": "4.8.5",
+      "adapter": "4de7afa867fc202a472246a6fc850f08e002c8cbb796dc2b737030ac86b18d25"
+    },
+    "similarity": 0.9631449631449631
+  }
+}

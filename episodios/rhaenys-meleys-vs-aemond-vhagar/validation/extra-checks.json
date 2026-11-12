@@ -1,0 +1,95 @@
+{
+  "mp4_sha256": "4ed7736657c85044bf4064b4e27101348c382b0fb0639df1026f58f72f434c20",
+  "checks": [
+    {
+      "name": "formato 1080×1920, 30 fps, H.264",
+      "ok": true,
+      "evidence": "1080x1920 30/1 h264"
+    },
+    {
+      "name": "duração 105 s (±0,1)",
+      "ok": true,
+      "evidence": "105.000"
+    },
+    {
+      "name": "dez cenas cortadas no compasso de 2,5 s",
+      "ok": true,
+      "evidence": "[0.0, 10.0, 20.0, 30.0, 37.5, 47.5, 57.5, 70.0, 80.0, 90.0]"
+    },
+    {
+      "name": "vinheta dentro da duração (t0 = 102 s, sem avisos)",
+      "ok": true,
+      "evidence": "102.0"
+    },
+    {
+      "name": "stem narracao: 48 kHz, 105 s, finito, sem clipping",
+      "ok": true,
+      "evidence": "pico 0.760"
+    },
+    {
+      "name": "stem musica: 48 kHz, 105 s, finito, sem clipping",
+      "ok": true,
+      "evidence": "pico 0.284"
+    },
+    {
+      "name": "stem efeitos: 48 kHz, 105 s, finito, sem clipping",
+      "ok": true,
+      "evidence": "pico 0.359"
+    },
+    {
+      "name": "stem ambiencia: 48 kHz, 105 s, finito, sem clipping",
+      "ok": true,
+      "evidence": "pico 0.067"
+    },
+    {
+      "name": "stem mix: 48 kHz, 105 s, finito, sem clipping",
+      "ok": true,
+      "evidence": "pico 0.797"
+    },
+    {
+      "name": "legendas sem sobreposição e ≥ 1,8 s",
+      "ok": true,
+      "evidence": "6"
+    },
+    {
+      "name": "silêncio real 29.4–30.0 s (mix < −50 dBFS RMS)",
+      "ok": true,
+      "evidence": "-62.7 dBFS"
+    },
+    {
+      "name": "silêncio real 80.0–80.6 s (mix < −50 dBFS RMS)",
+      "ok": true,
+      "evidence": "-68.8 dBFS"
+    },
+    {
+      "name": "técnicas do estilo presentes no código",
+      "ok": true,
+      "evidence": "{'impacto (impactFrame)': True, 'harmony (still)': True, 'rim duro (rimShift)': True, 'faixa de luz (band)': True, 'flare': True, 'tracking de fita': True, 'título cromado': True}"
+    },
+    {
+      "name": "tiras críticas geradas",
+      "ok": true,
+      "evidence": "['colisao-impacto.jpg', 'corte-fita.jpg', 'espiral.jpg', 'final-vinheta.jpg', 'fumaca-calmaria.jpg', 'golpe-asa.jpg', 'mergulho-fogo.jpg', 'mordida.jpg', 'olho-apaga.jpg', 'queda.jpg', 'rasgo-asa.jpg', 'separacao.jpg']"
+    },
+    {
+      "name": "provas atuais (hash das fontes igual ao índice)",
+      "ok": true,
+      "evidence": "proof-index.json × fontes atuais"
+    },
+    {
+      "name": "determinismo: o mesmo instante gera o mesmo quadro",
+      "ok": true,
+      "evidence": "d39c61c3c5fe / d39c61c3c5fe"
+    },
+    {
+      "name": "nenhum quadro com luma média < 16 (cenas escuras acima do preto)",
+      "ok": true,
+      "evidence": "mínimo 24.8, 3150 quadros"
+    },
+    {
+      "name": "poster extraído do MP4 final",
+      "ok": true,
+      "evidence": "400148"
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "checks": [
+    {
+      "name": "estado final medido da página coincide com tratamento",
+      "ok": true,
+      "evidence": {
+        "nilo": {
+          "level": 3,
+          "hp": 50,
+          "vg": 23
+        },
+        "iara": {
+          "level": 3,
+          "hp": 46,
+          "fo": 20
+        },
+        "bren": {
+          "level": 3,
+          "hp": 40,
+          "ma": 22
+        },
+        "gateOpen": true,
+        "pulses": 7,
+        "seal": true,
+        "asleep": true,
+        "key": false,
+        "saved": true
+      }
+    },
+    {
+      "name": "duas guardas causais com8HP e3VG de custo",
+      "ok": true,
+      "evidence": [
+        {
+          "t": 25.3,
+          "type": "guard",
+          "delta": {
+            "nilo": {
+              "hp": -8,
+              "vg": -3
+            }
+          }
+        },
+        {
+          "t": 27.4,
+          "type": "guard",
+          "delta": {
+            "nilo": {
+              "hp": -8,
+              "vg": -3
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "três comandos precedem o selo e sono",
+      "ok": true,
+      "evidence": [
+        {
+          "t": 38.26,
+          "type": "sync-guard",
+          "delta": {
+            "nilo": {
+              "vg": -3
+            }
+          },
+          "flags": {
+            "pulses": 1
+          }
+        },
+        {
+          "t": 40.18,
+          "type": "sync-arrow",
+          "delta": {
+            "iara": {
+              "fo": -4
+            }
+          },
+          "flags": {
+            "pulses": 3
+          }
+        },
+        {
+          "t": 42.1,
+          "type": "sync-ray",
+          "delta": {
+            "bren": {
+              "ma": -9
+            }
+          },
+          "flags": {
+            "pulses": 7
+          }
+        }
+      ]
+    },
+    {
+      "name": "chave devolvida antes do arquivo salvo",
+      "ok": true,
+      "evidence": {
+        "key": {
+          "t": 49.75,
+          "type": "key",
+          "flags": {
+            "key": false
+          }
+        },
+        "save": {
+          "t": 53.78,
+          "type": "save",
+          "flags": {
+            "saved": true
+          }
+        }
+      }
+    },
+    {
+      "name": "toda ação com estado possui foley sintetizado no mesmo instante",
+      "ok": true,
+      "evidence": "audio/foley-events.json comparado com eventos reais"
+    },
+    {
+      "name": "Parte1 canônica preservada",
+      "ok": true,
+      "evidence": "22d01eacdeb3d0a8dd7f11c7c23882b03f771d93a93862477471011e904c8816"
+    },
+    {
+      "name": "Parte2 canônica preservada",
+      "ok": true,
+      "evidence": "1ef1f753d53b07d1fc0e49ed4fce070a263ec16387a32c64ee85a0f878034371"
+    }
+  ]
+}

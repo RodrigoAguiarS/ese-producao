@@ -1,0 +1,40 @@
+FAIL vídeo 1080×1920, 30 fps, H.264  [1080x1920 24/1 h264]
+PASS áudio AAC 48 kHz  [aac 48000]
+PASS duração final = timeline (±0,05 s)  [64.000 s vs 64]
+PASS duração dentro do padrão do canal (60–70 s)  [64.00 s]
+PASS exatamente oito cenas narrativas  [8 cenas]
+PASS cenas contíguas e a última termina no fim do vídeo
+PASS oito capítulos no MP4  [8]
+PASS vinheta ocupa os últimos segundos: t0 = duração − duração da vinheta  [t0 61, dur 3, total 64]
+PASS vinheta não é cena independente (nenhuma cena começa depois de t0)
+PASS eventos sonoros da vinheta presentes (assinatura, lock, pop, glint)  [['ese-glint', 'ese-lock', 'ese-pop', 'ese-signature']]
+PASS eventos da vinheta dentro dos últimos segundos
+PASS decodificação integral sem erros
+PASS nenhum quadro preto (blackdetect)
+FAIL loudness integrado ≈ −16 LUFS (−16,6 a −15,4)  [-14.0 LUFS]
+PASS true peak ≤ −1 dBTP  [-1.2 dBTP]
+PASS pico de amostra ≤ −1 dBFS (sem clipping)  [-1.21 dBFS]
+PASS a faixa de narração vai até o fim da última fala (não foi cortada)  [última amostra audível 56.46 s; fim da fala no roteiro 56.51 s]
+PASS a narração termina antes da assinatura sonora (folga ≥ 0)  [folga +4.89 s (assinatura em 61.35, voz até 56.46)]
+PASS a vinheta não passa do nível da fala (sem picos indesejados)  [máx. da vinheta -11.1 dBFS (RMS 100 ms) vs fala p95 -11.6 dBFS]
+PASS a mix final preserva a fala: transcrição da mix ≈ transcrição da voz isolada (≥ 0,95)  [0.988]
+PASS a voz isolada reproduz o roteiro (≥ 0,85; o ASR erra nomes e "E SE")  [0.986]
+PASS a chamada final (convite) aparece inteira na transcrição da mix  [ chave Ada. Que aventura você viveria nesse mundo? Inscreva-se, Luici.]
+PASS SRT com uma legenda por fala do roteiro  [15 legendas]
+PASS tempos do SRT = tempos do roteiro (±1 ms)
+PASS legendas sem sobreposição
+PASS a última legenda sai até 0,5 s depois do início da vinheta (limpa o encerramento)  [58.25 s]
+PASS legendas sincronizadas com a fala (início audível da voz ≤ 0,08 s do instante da legenda)  [desvio máx. 0.030 s em 15/15 falas]
+PASS ASR da mix: o último trecho falado termina junto com a última fala (±0,5 s)  [ASR 56.42 s; roteiro 56.51 s]
+
+Traceback (most recent call last):
+  File "G:\lemo-opuscar\lemo-opuscar\core\branding\ese-outro\tools\validate_integration.py", line 117, in <module>
+    fin = frame(last=True); prev = frame(dur - .4)
+          ^^^^^^^^^^^^^^^^
+  File "G:\lemo-opuscar\lemo-opuscar\core\branding\ese-outro\tools\validate_integration.py", line 115, in frame
+    f = Path(tempfile.mkdtemp()) / 'f.png'; run([FF, '-y', '-v', 'error', *(['-sseof', '-0.04'] if last else ['-ss', f'{t:.3f}']), '-i', str(MP4), '-frames:v', '1', str(f)], check=True); return np.array(Image.open(f).convert('RGB')).astype(np.int16)
+                                                                                                                                                                                                           ^^^^^^^^^^^^^
+  File "G:\lemo-opuscar\lemo-opuscar\.venv\Lib\site-packages\PIL\Image.py", line 3654, in open
+    fp = builtins.open(filename, "rb")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\Rodri\\AppData\\Local\\Temp\\tmpfo79lsww\\f.png'

@@ -1,0 +1,324 @@
+[
+ {
+  "id": "l01",
+  "text": "No Santuário de Aurin, a escolha ainda esperava por Kael.",
+  "critical_terms": [
+   "Santuário",
+   "Aurin",
+   "escolha",
+   "Kael"
+  ]
+ },
+ {
+  "id": "kael1",
+  "text": "Nenhum dos dois.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "rate": "+0%",
+  "pitch": "+4Hz",
+  "critical_terms": [
+   "Nenhum",
+   "dois"
+  ]
+ },
+ {
+  "id": "kael2",
+  "text": "Se eu reacender, Aurin fica presa para sempre.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "rate": "+0%",
+  "pitch": "+4Hz",
+  "critical_terms": [
+   "reacender",
+   "presa",
+   "sempre"
+  ]
+ },
+ {
+  "id": "kael3",
+  "text": "Salvar um mundo não pode ser condenar alguém.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "rate": "+0%",
+  "pitch": "+4Hz",
+  "critical_terms": [
+   "Salvar",
+   "mundo",
+   "condenar",
+   "alguém"
+  ]
+ },
+ {
+  "id": "iros1",
+  "text": "Sem a Chama, as fendas vão se abrir em todo lugar.",
+  "voice": "it-IT-GiuseppeMultilingualNeural",
+  "rate": "+12%",
+  "pitch": "+0Hz",
+  "critical_terms": [
+   "Chama",
+   "fendas",
+   "lugar"
+  ]
+ },
+ {
+  "id": "thessa1",
+  "text": "Minha família errou. Esse erro não decide por nós.",
+  "voice": "pt-BR-FranciscaNeural",
+  "rate": "-6%",
+  "pitch": "-4Hz",
+  "critical_terms": [
+   "família",
+   "errou",
+   "decide"
+  ]
+ },
+ {
+  "id": "nara1",
+  "text": "Tanta gente lutou por isso. Não decida por medo.",
+  "voice": "pt-BR-ThalitaMultilingualNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz",
+  "critical_terms": [
+   "gente",
+   "lutou",
+   "medo"
+  ]
+ },
+ {
+  "id": "kael4",
+  "text": "Ignira, existe outro caminho?",
+  "voice": "en-US-BrianMultilingualNeural",
+  "rate": "+0%",
+  "pitch": "+4Hz",
+  "critical_terms": [
+   "Ignira",
+   "existe",
+   "caminho"
+  ]
+ },
+ {
+  "id": "ignira1",
+  "text": "Aurin estava sozinha.",
+  "voice": "pt-BR-FranciscaNeural",
+  "rate": "-15%",
+  "pitch": "-8Hz",
+  "critical_terms": [
+   "Aurin",
+   "sozinha"
+  ]
+ },
+ {
+  "id": "l02",
+  "text": "Os quatro reuniram tudo o que tinham aprendido na jornada.",
+  "critical_terms": [
+   "quatro",
+   "reuniram",
+   "aprendido",
+   "jornada"
+  ]
+ },
+ {
+  "id": "iros2",
+  "text": "Nos registros, os guardiões fizeram um círculo sobre o sinal.",
+  "voice": "it-IT-GiuseppeMultilingualNeural",
+  "rate": "+12%",
+  "pitch": "+0Hz",
+  "critical_terms": [
+   "registros",
+   "guardiões",
+   "círculo",
+   "sinal"
+  ]
+ },
+ {
+  "id": "thessa2",
+  "text": "E o meu sol tem o centro vazio.",
+  "voice": "pt-BR-FranciscaNeural",
+  "rate": "-6%",
+  "pitch": "-4Hz",
+  "critical_terms": [
+   "sol",
+   "centro",
+   "vazio"
+  ]
+ },
+ {
+  "id": "iros3",
+  "text": "Um anel sem ninguém no centro! A fronteira pode ser um círculo.",
+  "voice": "it-IT-GiuseppeMultilingualNeural",
+  "rate": "+12%",
+  "pitch": "+0Hz",
+  "critical_terms": [
+   "anel",
+   "ninguém",
+   "fronteira",
+   "círculo"
+  ]
+ },
+ {
+  "id": "kael5",
+  "text": "Eles não tinham a luz da Chama. Nós temos Ignira.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "rate": "+0%",
+  "pitch": "+4Hz",
+  "critical_terms": [
+   "luz",
+   "Chama",
+   "Ignira"
+  ]
+ },
+ {
+  "id": "l03",
+  "text": "No momento decisivo, a fronteira entre os mundos começou a ceder.",
+  "critical_terms": [
+   "decisivo",
+   "fronteira",
+   "mundos",
+   "ceder"
+  ]
+ },
+ {
+  "id": "thessa3",
+  "text": "Ele voltou.",
+  "voice": "pt-BR-FranciscaNeural",
+  "rate": "-6%",
+  "pitch": "-4Hz",
+  "critical_terms": [
+   "voltou"
+  ]
+ },
+ {
+  "id": "nara2",
+  "text": "Fendas em volta do anel!",
+  "voice": "pt-BR-ThalitaMultilingualNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz",
+  "critical_terms": [
+   "Fendas",
+   "volta",
+   "anel"
+  ]
+ },
+ {
+  "id": "thessa4",
+  "text": "Ninguém atravessa este círculo!",
+  "voice": "pt-BR-FranciscaNeural",
+  "rate": "-6%",
+  "pitch": "-4Hz",
+  "critical_terms": [
+   "Ninguém",
+   "atravessa",
+   "círculo"
+  ]
+ },
+ {
+  "id": "nara3",
+  "text": "Seiva sobre as fendas!",
+  "voice": "pt-BR-ThalitaMultilingualNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz",
+  "critical_terms": [
+   "Seiva",
+   "fendas"
+  ]
+ },
+ {
+  "id": "iros4",
+  "text": "No próximo pulso, haverá estrelas. Agora!",
+  "voice": "it-IT-GiuseppeMultilingualNeural",
+  "rate": "+12%",
+  "pitch": "+0Hz",
+  "critical_terms": [
+   "próximo",
+   "pulso",
+   "estrelas",
+   "Agora"
+  ]
+ },
+ {
+  "id": "kael6",
+  "text": "Segurem firme! Eu levo a luz!",
+  "voice": "en-US-BrianMultilingualNeural",
+  "rate": "+0%",
+  "pitch": "+4Hz",
+  "critical_terms": [
+   "Segurem",
+   "firme",
+   "luz"
+  ]
+ },
+ {
+  "id": "l04",
+  "text": "Com Ignira, Kael levou a última brasa até o braseiro.",
+  "critical_terms": [
+   "Ignira",
+   "última",
+   "brasa",
+   "braseiro"
+  ]
+ },
+ {
+  "id": "ignira2",
+  "text": "Estou pronta, Kael.",
+  "voice": "pt-BR-FranciscaNeural",
+  "rate": "-15%",
+  "pitch": "-8Hz",
+  "critical_terms": [
+   "pronta",
+   "Kael"
+  ]
+ },
+ {
+  "id": "kael7",
+  "text": "Obrigado, Ignira.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "rate": "+0%",
+  "pitch": "+4Hz",
+  "critical_terms": [
+   "Obrigado",
+   "Ignira"
+  ]
+ },
+ {
+  "id": "kael8",
+  "text": "Desta vez, ninguém fica sozinho.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "rate": "+0%",
+  "pitch": "+4Hz",
+  "critical_terms": [
+   "vez",
+   "ninguém",
+   "sozinho"
+  ]
+ },
+ {
+  "id": "iros5",
+  "text": "Ele repete o gesto dela! É o reflexo de Aurin!",
+  "voice": "it-IT-GiuseppeMultilingualNeural",
+  "rate": "+12%",
+  "pitch": "+0Hz",
+  "critical_terms": [
+   "repete",
+   "gesto",
+   "reflexo",
+   "Aurin"
+  ]
+ },
+ {
+  "id": "l05",
+  "text": "Ao amanhecer, o futuro já não dependia de uma só pessoa.",
+  "critical_terms": [
+   "amanhecer",
+   "futuro",
+   "dependia",
+   "pessoa"
+  ]
+ },
+ {
+  "id": "l06",
+  "text": "E você, deixaria alguém salvar o mundo sozinho?",
+  "critical_terms": [
+   "deixaria",
+   "salvar",
+   "mundo",
+   "sozinho"
+  ]
+ }
+]

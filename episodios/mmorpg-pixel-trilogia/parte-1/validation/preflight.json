@@ -1,0 +1,37 @@
+{
+  "ok": true,
+  "profile": "pixel-rpg-shorts",
+  "official_compatible": false,
+  "official_report": "validation/preflight-official.json",
+  "authorized_exceptions": [
+    {
+      "name": "FPS compatível com o validador oficial",
+      "ok": false,
+      "evidence": "fps=24; o validador atual exige 30 fps. Não alterar o STYLE.md para passar."
+    },
+    {
+      "name": "alvo de loudness compatível com o validador oficial",
+      "ok": false,
+      "evidence": "-14 LUFS; faixa atual do validador: -16,6 a -15,4. A medição final continua obrigatória."
+    }
+  ],
+  "checks": [
+    {
+      "name": "decisão explícita atual e íntegra",
+      "ok": true
+    },
+    {
+      "name": "Shorts vertical e cadência/paleta do estilo",
+      "ok": true
+    },
+    {
+      "name": "demais verificações oficiais sem falha",
+      "ok": true
+    }
+  ],
+  "limits": [
+    "Não verifica a ciência, licenças ou leitura do STYLE.md; exigem revisão de direção.",
+    "Não testa rede TTS, renderização, modelos ASR nem disponibilidade de recursos ainda não criados.",
+    "Não representa aprovação do perfil vertical oficial; exceção explícita do usuário."
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "title": "Eldoria — thumbnails verticais, capítulos 2 a 7",
+  "sources": [
+    "episodios/eldoria-temporada/BIBLIA.md",
+    "episodios/eldoria-temporada/CONTINUIDADE.md",
+    "G:/lemo-opuscar/lemo-opuscar/styles/pixel-rpg/STYLE.md",
+    "C:/Users/Rodri/Desktop/Nova pasta (2)/eldoria_capitulo_01.png"
+  ],
+  "tools": [
+    "imagegen",
+    "G:/lemo-opuscar/lemo-opuscar/.venv/Scripts/python.exe",
+    "Pillow",
+    "C:/Windows/Fonts/georgiab.ttf",
+    "cache/montar-eldoria-canon.py",
+    "cache/conferir-eldoria-canon.py"
+  ],
+  "chapters": [
+    {
+      "chapter": 2,
+      "title": "A Floresta dos Esquecidos",
+      "model_sheet": "episodios/eldoria-temporada/ref/folha-expressoes-lobo-cap2.jpg",
+      "source_art": "C:\\Users\\Rodri\\.codex\\generated_images\\01a1c847-d0ff-79e3-a2b0-60293d515f87\\exec-3df536db-fbb1-4bee-ba01-5eee0c401e0d.png",
+      "output": "eldoria_capitulo_02.png"
+    },
+    {
+      "chapter": 3,
+      "title": "O Céu-Alto",
+      "model_sheet": "episodios/eldoria-temporada/ref/folha-ceu-cap3.jpg",
+      "source_art": "C:\\Users\\Rodri\\.codex\\generated_images\\01a1c847-d0ff-79e3-a2b0-60293d515f87\\exec-91ab837a-4b0c-4d2f-afc4-eebbb33554d5.png",
+      "output": "eldoria_capitulo_03.png"
+    },
+    {
+      "chapter": 4,
+      "title": "A Muralha",
+      "model_sheet": "episodios/eldoria-temporada/ref/folha-muralha-cap4.jpg",
+      "source_art": "C:\\Users\\Rodri\\.codex\\generated_images\\01a1c847-d0ff-79e3-a2b0-60293d515f87\\exec-850eb566-0edd-4a44-b926-6a64a1cf389e.png",
+      "output": "eldoria_capitulo_04.png"
+    },
+    {
+      "chapter": 5,
+      "title": "O Primeiro Passo no Avesso",
+      "model_sheet": "episodios/eldoria-temporada/ref/folha-avesso-cap5.jpg",
+      "source_art": "C:\\Users\\Rodri\\.codex\\generated_images\\01a1c847-d0ff-79e3-a2b0-60293d515f87\\exec-94b9094d-b5db-4bf2-8a6f-e22fe2e7eb90.png",
+      "output": "eldoria_capitulo_05.png"
+    },
+    {
+      "chapter": 6,
+      "title": "A Coroa de Vidro",
+      "model_sheet": "episodios/eldoria-temporada/ref/folha-arauto-cap6.jpg",
+      "source_art": "C:\\Users\\Rodri\\.codex\\generated_images\\01a1c847-d0ff-79e3-a2b0-60293d515f87\\exec-59859137-1685-4568-b86d-2ba74a7c7676.png",
+      "output": "eldoria_capitulo_06.png"
+    },
+    {
+      "chapter": 7,
+      "title": "O Nome de Aurin",
+      "model_sheet": "episodios/eldoria-temporada/ref/folha-aurin-cap7.jpg",
+      "source_art": "C:\\Users\\Rodri\\.codex\\generated_images\\01a1c847-d0ff-79e3-a2b0-60293d515f87\\exec-8719d2d9-6b3e-4a8d-9435-60cd04673cee.png",
+      "output": "eldoria_capitulo_07.png"
+    }
+  ]
+}

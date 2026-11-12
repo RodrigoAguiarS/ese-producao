@@ -1,0 +1,99 @@
+{
+  "bpm": 120,
+  "key": "ré♯ dórico (dominante Lá♯)",
+  "form": "diálogo de dois motivos: a Chama × o Arauto; dois silêncios reais; termina na dominante",
+  "motif": "Ré♯–Fá♯–Sol♯–Lá♯ · Dó♯–Lá♯ (75,78,80,82,85,82)",
+  "arauto_motif": "Si–Fá–Mi (71,65,64), sino de vidro, eco 0,4/0,7 s, realimentação 0,5",
+  "silences": [
+    [
+      68.8,
+      69.6
+    ],
+    [
+      99.89,
+      102.13999999999999
+    ]
+  ],
+  "sections": [
+    [
+      0,
+      9,
+      "motivo em pulso 25 %; arpejo de Iros; pedal sob o título"
+    ],
+    [
+      9,
+      18,
+      "baixo some no degrau vermelho; motivo do Arauto longe"
+    ],
+    [
+      18,
+      26,
+      "motivo meio tom abaixo; Arauto em eco"
+    ],
+    [
+      26,
+      34,
+      "semicolcheias; corrida"
+    ],
+    [
+      34,
+      45,
+      "banda + trompa de Thessa"
+    ],
+    [
+      45,
+      54,
+      "fendas = notas do motivo do Arauto; drone"
+    ],
+    [
+      54,
+      66,
+      "batalha a quatro vozes; meio tom acima no golpe"
+    ],
+    [
+      66,
+      68.8,
+      "banda cai"
+    ],
+    [
+      68.8,
+      69.6,
+      "silêncio total"
+    ],
+    [
+      69.6,
+      77,
+      "motivo do Arauto sozinho"
+    ],
+    [
+      77,
+      84,
+      "dois motivos; oitava acima na coluna dourada"
+    ],
+    [
+      84,
+      87,
+      "corte seco; drone"
+    ],
+    [
+      87,
+      97,
+      "o Arauto se afasta; grilos"
+    ],
+    [
+      97,
+      99.89,
+      "caixa de música; termina em Lá♯"
+    ],
+    [
+      99.89,
+      102.13999999999999,
+      "silêncio total (Ignira)"
+    ],
+    [
+      102.13999999999999,
+      110,
+      "pad grave passa-baixa 260 Hz"
+    ]
+  ]
+}

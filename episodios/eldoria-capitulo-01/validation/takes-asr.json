@@ -1,0 +1,162 @@
+[
+  {
+    "id": "l01",
+    "expected": "Por mil anos, uma chama manteve dois mundos separados.",
+    "heard": "por mil anos, uma chama manteve dois mundos separados.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "7881251d032cba8dda976c9b5690139157cace47d1bf79b12560176a9f294de3"
+  },
+  {
+    "id": "l02",
+    "expected": "Nesta noite, ela se apagou.",
+    "heard": "Nesta noite, ela se apagou.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "f69a53e6f57295e3ad2065dbe7b04c8b1a5219abde156a34ef23a6a429b5c755"
+  },
+  {
+    "id": "l03",
+    "expected": "Em Vau-do-Ferro, Kael, o jovem ferreiro, batia a última lâmina do dia.",
+    "heard": "em Vau-do-Ferro, Kael, o jovem ferreiro, batia a última lâmina do dia.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "e27c0d9bee23f391c9e621fc21b49528d5ed46ebdeae7e3c4286d7fb51e2d0ff"
+  },
+  {
+    "id": "l04",
+    "expected": "Então a lua cheia escureceu… e começou a sangrar.",
+    "heard": "então a lua cheia escureceu e começou a sangrar.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "ac8c4de2088e00834a9021e902420b3010056b498d65c59f3ca5288a60b3ab42"
+  },
+  {
+    "id": "l05",
+    "expected": "Dizia a profecia: quando a lua sangrar, a chama dormirá…",
+    "heard": "dizia profecia, quando a lua sangrar, a chama dormirá.",
+    "similarity": 0.9885057471264368,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "0048fb595c95ceb428ccd0f5e4d7c11d27b6931622ded6605135adbb8b43b150"
+  },
+  {
+    "id": "l06",
+    "expected": "E, nesta noite, o vermelho escorreu do céu.",
+    "heard": "e, nesta noite, o vermelho escorreu do céu.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "d9600aa8bb62cda7da3da21d7192c8cb791197d9bf163985256a038693211ab3"
+  },
+  {
+    "id": "l07",
+    "expected": "Fendas se abriram, e delas surgiram os Espectros da Noite.",
+    "heard": "fendas se abriram, e delas surgiram os espectros da noite.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "4c6959b74d657c0c28abe3d0d27a0d04b65c244b6b3eeaaa78007745b4aed6cd"
+  },
+  {
+    "id": "l08",
+    "expected": "Kael ergueu o martelo da forja. Mas o ferro atravessava as criaturas como fumaça.",
+    "heard": "Kael erguia o martelo da forja, mas o ferro atravessava as criaturas como fumaça.",
+    "similarity": 0.9696969696969697,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "26b443471743910619bc3b81bedefc470c1e72acd35672bb89e306681677ce6d"
+  },
+  {
+    "id": "l09",
+    "expected": "Ele não podia vencê-las. Mas podia ficar entre elas e os moradores.",
+    "heard": "ele não podia vencê-las, mas podia ficar entre elas e os moradores.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "9dd87c838263eb12fe40951b5c62a21424cae3b7707737488885c5e67ae12b77"
+  },
+  {
+    "id": "l10",
+    "expected": "Ferido, ele subiu até as ruínas do templo, na colina.",
+    "heard": "ferido, ele subiu até as ruínas do templo, na colina.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "e7ca4e526f7a12cbb812c44e1afcae63d577d003a541abf26d264d1a78e20a45"
+  },
+  {
+    "id": "l11",
+    "expected": "Entre as ruínas do templo, Kael encontrou uma espada ancestral, que começou a brilhar intensamente.",
+    "heard": "entre as ruínas do templo, Kael encontrou uma espada ancestral, que começou a brilhar intensamente.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "57faa31264096dbc300c2acff4f58350f51c35d6dc8dc8275862a732930c4681"
+  },
+  {
+    "id": "l12",
+    "expected": "Sua luz explodiu e eliminou os espectros.",
+    "heard": "sua luz explodiu e eliminou os espectros.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "a644ab0a373fb1ecf79580d8f96364d37ac1d069f503a798cd16810c6cfa2965"
+  },
+  {
+    "id": "l13",
+    "expected": "E, longe dali, três desconhecidos viram a mesma luz.",
+    "heard": "e, longe dali, três desconhecidos viram a mesma luz.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "c37d71a9c71c6279b274e62f46c28e2cf887ac8da836edb66ebd1c67efbbb6d9"
+  },
+  {
+    "id": "s00",
+    "expected": "…e um novo herói surgirá.",
+    "heard": "e um novo herói surgirá.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "ecdda46a6b24b08d264d0da285d23f9d81d2035bd424cbe84474dc74321019c2"
+  },
+  {
+    "id": "s01",
+    "expected": "Kael. Eu sou Ignira.",
+    "heard": "Kael, eu sou Ignira.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "7d7b794bad803cee321a45737dec89dbae782a4bc54eec529a0020226cc17ee9"
+  },
+  {
+    "id": "l14",
+    "expected": "E você, empunharia essa espada?",
+    "heard": "e você empunharia essa espada?",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "5da60e37a2012ac099a16f4d0032f497153fb75bcc43c0a15e30bfe5cdbe2ee1"
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "width": 1080,
+  "height": 1920,
+  "moment": "cena 3, a cidade a +26 m do nível do mar (render 31.14)",
+  "title": "E se todo o gelo do planeta derretesse?",
+  "text": [
+    "E SE",
+    "TODO O GELO DO",
+    "PLANETA",
+    "DERRETESSE?"
+  ],
+  "logo": {
+    "x": 788,
+    "y": 1229,
+    "w": 162,
+    "h": 162
+  },
+  "subject": [
+    0,
+    772,
+    738,
+    1428
+  ]
+}

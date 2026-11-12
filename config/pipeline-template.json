@@ -1,0 +1,672 @@
+{
+  "schema_version": 1,
+  "editorial_order": null,
+  "steps": [
+    {
+      "id": "direction",
+      "kind": "review",
+      "inputs": [
+        "TREATMENT.md",
+        "FACTS.md",
+        "{lib}/styles/{style}/STYLE.md",
+        "{lib}/output/QUALITY-GUIDELINES-E-SE.md",
+        "{lib}/output/PROMPT-MESTRE-E-SE.md",
+        "{root}/config/canal.json"
+      ],
+      "outputs": [
+        "TREATMENT.md",
+        "FACTS.md"
+      ],
+      "cache": {
+        "params": [],
+        "env": [],
+        "manifest": [
+          "title",
+          "style",
+          "editorial_order",
+          "previous_episodes",
+          "exceptions"
+        ]
+      }
+    },
+    {
+      "id": "preflight",
+      "deps": [
+        "direction"
+      ],
+      "inputs": [
+        "{root}/tools/preflight.py",
+        "{root}/tools/tecnico.py",
+        "{root}/config/canal.json",
+        "{lib}/styles/{style}/STYLE.md"
+      ],
+      "outputs": [
+        "validation/preflight.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/tecnico.py",
+        "preflight",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "cache": {
+        "params": [
+          "width",
+          "height",
+          "fps",
+          "preferred_duration",
+          "scenes",
+          "lufs"
+        ],
+        "env": [
+          "lemo_root",
+          "python",
+          "node",
+          "ffmpeg",
+          "browser"
+        ],
+        "manifest": [
+          "style"
+        ]
+      }
+    },
+    {
+      "id": "voice",
+      "deps": [
+        "direction",
+        "preflight"
+      ],
+      "inputs": [
+        "lines.json",
+        "{lib}/core/tts/tts_zh.py",
+        "{root}/tools/voz.py",
+        "{root}/tools/cache.py"
+      ],
+      "outputs": [
+        "audio/voice/*.wav",
+        "audio/voice/dur.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/voz.py",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "timeout_seconds": 3600,
+      "cache": {
+        "params": [
+          "voice",
+          "rate",
+          "pitch"
+        ],
+        "env": [
+          "python",
+          "ffmpeg"
+        ],
+        "manifest": [],
+        "deps": [
+          "direction"
+        ]
+      }
+    },
+    {
+      "id": "voice-check",
+      "deps": [
+        "voice"
+      ],
+      "inputs": [
+        "lines.json",
+        "audio/voice/*.wav",
+        "{root}/tools/tecnico.py"
+      ],
+      "outputs": [
+        "validation/takes-asr.json",
+        "audio/voice/words-pt.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/tecnico.py",
+        "voice-check",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "cache": {
+        "params": [
+          "asr_model",
+          "asr_prompt"
+        ],
+        "env": [
+          "python"
+        ],
+        "manifest": []
+      }
+    },
+    {
+      "id": "timeline",
+      "deps": [
+        "voice-check"
+      ],
+      "inputs": [
+        "lines.json",
+        "audio/voice/dur.json",
+        "audio/voice/words-pt.json",
+        "tools/make_timeline.py"
+      ],
+      "outputs": [
+        "timeline.json",
+        "audio/narracao-raw.wav",
+        "outro.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "tools/make_timeline.py"
+      ],
+      "cache": {
+        "params": [
+          "fps",
+          "preferred_duration",
+          "duration_range",
+          "scenes",
+          "outro_duration"
+        ],
+        "env": [
+          "python",
+          "ffmpeg"
+        ],
+        "manifest": []
+      }
+    },
+    {
+      "id": "events",
+      "deps": [
+        "timeline"
+      ],
+      "inputs": [
+        "index.html",
+        "src",
+        "timeline.json",
+        "outro.json",
+        "{lib}/core/render/*.mjs",
+        "{lib}/core/branding/ese-outro/ese-outro.js",
+        "{lib}/core/branding/ese-outro/ese-outro.config.json"
+      ],
+      "outputs": [
+        "events.json"
+      ],
+      "command": [
+        "{node}",
+        "{lib}/core/render/events.mjs",
+        "{episode}",
+        "--size",
+        "{width}x{height}"
+      ],
+      "cache": {
+        "params": [
+          "width",
+          "height"
+        ],
+        "env": [
+          "node",
+          "browser"
+        ],
+        "manifest": []
+      }
+    },
+    {
+      "id": "audio",
+      "deps": [
+        "events"
+      ],
+      "inputs": [
+        "tools/make_audio.py",
+        "timeline.json",
+        "events.json",
+        "audio/narracao-raw.wav",
+        "{lib}/core/branding/ese-outro/audio"
+      ],
+      "outputs": [
+        "audio/narracao.wav",
+        "audio/musica.wav",
+        "audio/efeitos.wav",
+        "audio/ambiencia.wav",
+        "audio/mix.wav"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "tools/make_audio.py"
+      ],
+      "cache": {
+        "params": [],
+        "env": [
+          "python",
+          "ffmpeg"
+        ],
+        "manifest": []
+      }
+    },
+    {
+      "id": "audio-check",
+      "deps": [
+        "audio"
+      ],
+      "inputs": [
+        "timeline.json",
+        "audio/narracao.wav",
+        "audio/musica.wav",
+        "audio/efeitos.wav",
+        "audio/ambiencia.wav",
+        "audio/mix.wav",
+        "{root}/tools/audio_check.py",
+        "{root}/tools/tecnico.py"
+      ],
+      "outputs": [
+        "validation/audio-checks.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/tecnico.py",
+        "audio-check",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "cache": {
+        "params": [],
+        "env": [
+          "python",
+          "ffmpeg"
+        ],
+        "manifest": []
+      }
+    },
+    {
+      "id": "audio-review",
+      "kind": "review",
+      "deps": [
+        "audio-check"
+      ],
+      "inputs": [
+        "validation/audio-checks.json",
+        "audio/narracao.wav",
+        "audio/musica.wav",
+        "audio/efeitos.wav",
+        "audio/ambiencia.wav",
+        "audio/mix.wav",
+        "TREATMENT.md",
+        "validation/audio-review.md"
+      ],
+      "outputs": [
+        "validation/audio-review.md"
+      ],
+      "cache": {
+        "params": [],
+        "env": [],
+        "manifest": []
+      }
+    },
+    {
+      "id": "subtitles",
+      "deps": [
+        "timeline"
+      ],
+      "inputs": [
+        "timeline.json",
+        "{root}/tools/tecnico.py"
+      ],
+      "outputs": [
+        "{slug}.srt"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/tecnico.py",
+        "subtitles",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "cache": {
+        "params": [],
+        "env": [
+          "python"
+        ],
+        "manifest": []
+      }
+    },
+    {
+      "id": "readcheck",
+      "deps": [
+        "events",
+        "subtitles"
+      ],
+      "inputs": [
+        "index.html",
+        "src",
+        "timeline.json",
+        "outro.json",
+        "{lib}/core/render/*.mjs",
+        "{root}/tools/tecnico.py"
+      ],
+      "outputs": [
+        "validation/readcheck.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/tecnico.py",
+        "readcheck",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "cache": {
+        "params": [
+          "width",
+          "height"
+        ],
+        "env": [
+          "python",
+          "node",
+          "browser"
+        ],
+        "manifest": []
+      }
+    },
+    {
+      "id": "proof",
+      "deps": [
+        "readcheck"
+      ],
+      "inputs": [
+        "index.html",
+        "src",
+        "timeline.json",
+        "tools/proof.py",
+        "{lib}/styles/{style}/poster.jpg"
+      ],
+      "outputs": [
+        "style-proof.jpg",
+        "contact-sheet.jpg",
+        "comparacao.jpg"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "tools/proof.py"
+      ],
+      "cache": {
+        "params": [
+          "width",
+          "height",
+          "fps"
+        ],
+        "env": [
+          "python",
+          "node",
+          "browser"
+        ],
+        "manifest": [
+          "style",
+          "previous_episodes"
+        ]
+      }
+    },
+    {
+      "id": "visual-review",
+      "kind": "review",
+      "deps": [
+        "proof"
+      ],
+      "inputs": [
+        "style-proof.jpg",
+        "contact-sheet.jpg",
+        "comparacao.jpg",
+        "TREATMENT.md",
+        "validation/visual-review.md"
+      ],
+      "outputs": [
+        "validation/visual-review.md"
+      ],
+      "cache": {
+        "params": [],
+        "env": [],
+        "manifest": [
+          "style",
+          "previous_episodes"
+        ]
+      }
+    },
+    {
+      "id": "render",
+      "deps": [
+        "visual-review",
+        "audio-review"
+      ],
+      "inputs": [
+        "index.html",
+        "src",
+        "timeline.json",
+        "outro.json",
+        "{lib}/core/render/*.mjs",
+        "{lib}/package-lock.json"
+      ],
+      "outputs": [
+        "video-silent.mp4"
+      ],
+      "command": [
+        "{node}",
+        "{lib}/core/render/video.mjs",
+        "{episode}",
+        "--fps",
+        "{fps}",
+        "--workers",
+        "3",
+        "--size",
+        "{width}x{height}",
+        "--out",
+        "{episode}/video-silent.mp4"
+      ],
+      "timeout_seconds": 7200,
+      "cache": {
+        "params": [
+          "width",
+          "height",
+          "fps"
+        ],
+        "env": [
+          "node",
+          "browser",
+          "ffmpeg"
+        ],
+        "manifest": [],
+        "deps": [
+          "visual-review"
+        ]
+      }
+    },
+    {
+      "id": "master",
+      "deps": [
+        "render",
+        "audio"
+      ],
+      "inputs": [
+        "video-silent.mp4",
+        "audio/mix.wav",
+        "timeline.json",
+        "{root}/tools/tecnico.py",
+        "{root}/config/canal.json"
+      ],
+      "outputs": [
+        "{slug}.mp4",
+        "audio/mix-final-aac.wav"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/tecnico.py",
+        "master",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "cache": {
+        "params": [
+          "width",
+          "height",
+          "fps",
+          "lufs"
+        ],
+        "env": [
+          "python",
+          "ffmpeg"
+        ],
+        "manifest": [
+          "title"
+        ]
+      }
+    },
+    {
+      "id": "final-asr",
+      "deps": [
+        "master"
+      ],
+      "inputs": [
+        "audio/narracao.wav",
+        "audio/mix-final-aac.wav",
+        "timeline.json",
+        "{root}/tools/tecnico.py"
+      ],
+      "outputs": [
+        "validation/full-transcriptions.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/tecnico.py",
+        "final-asr",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "cache": {
+        "params": [
+          "asr_model",
+          "asr_prompt"
+        ],
+        "env": [
+          "python"
+        ],
+        "manifest": []
+      }
+    },
+    {
+      "id": "validate",
+      "deps": [
+        "final-asr",
+        "subtitles",
+        "readcheck"
+      ],
+      "inputs": [
+        "{slug}.mp4",
+        "{slug}.srt",
+        "timeline.json",
+        "events.json",
+        "audio",
+        "validation/full-transcriptions.json",
+        "tools/validate_extra.py",
+        "{lib}/core/branding/ese-outro/tools/*.py",
+        "{lib}/core/branding/ese-outro/tools/*.mjs",
+        "{lib}/core/branding/ese-outro/ese-outro.js",
+        "{root}/tools/tecnico.py",
+        "validation/audio-checks.json",
+        "validation/audio-review.md"
+      ],
+      "outputs": [
+        "validation/technical-checks.json",
+        "poster.jpg",
+        "VALIDATION.md",
+        "validation/extra-checks.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/tecnico.py",
+        "validate",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "cache": {
+        "params": [
+          "width",
+          "height",
+          "fps"
+        ],
+        "env": [
+          "python",
+          "node",
+          "browser",
+          "ffmpeg"
+        ],
+        "manifest": []
+      }
+    },
+    {
+      "id": "deliver",
+      "kind": "review",
+      "deps": [
+        "validate"
+      ],
+      "inputs": [
+        "{slug}.mp4",
+        "{slug}.srt",
+        "poster.jpg",
+        "TREATMENT.md",
+        "FACTS.md",
+        "CREDITS",
+        "VALIDATION.md",
+        "REBUILD.md",
+        "validation/technical-checks.json",
+        "validation/final-review.md",
+        "validation/preflight.json",
+        "validation/audio-checks.json",
+        "validation/audio-review.md"
+      ],
+      "outputs": [
+        "validation/final-review.md",
+        "VALIDATION.md",
+        "REBUILD.md",
+        "CREDITS"
+      ],
+      "cache": {
+        "params": [],
+        "env": [],
+        "manifest": [
+          "title",
+          "exceptions"
+        ]
+      }
+    }
+  ],
+  "pipeline_revision": 2
+}

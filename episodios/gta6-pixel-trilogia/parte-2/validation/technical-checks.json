@@ -1,0 +1,820 @@
+{
+  "ok": true,
+  "official": {
+    "episode": "parte-2",
+    "duration": 64.0,
+    "checks": [
+      {
+        "check": "vídeo 1080×1920, 30 fps, H.264",
+        "ok": true,
+        "detail": "1080x1920 30/1 h264"
+      },
+      {
+        "check": "áudio AAC 48 kHz",
+        "ok": true,
+        "detail": "aac 48000"
+      },
+      {
+        "check": "duração final = timeline (±0,05 s)",
+        "ok": true,
+        "detail": "64.000 s vs 64.0"
+      },
+      {
+        "check": "duração dentro do padrão do canal (60–70 s)",
+        "ok": true,
+        "detail": "64.00 s"
+      },
+      {
+        "check": "exatamente oito cenas narrativas",
+        "ok": true,
+        "detail": "8 cenas"
+      },
+      {
+        "check": "cenas contíguas e a última termina no fim do vídeo",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "oito capítulos no MP4",
+        "ok": true,
+        "detail": "8"
+      },
+      {
+        "check": "vinheta ocupa os últimos segundos: t0 = duração − duração da vinheta",
+        "ok": true,
+        "detail": "t0 61, dur 3, total 64.0"
+      },
+      {
+        "check": "vinheta não é cena independente (nenhuma cena começa depois de t0)",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "eventos sonoros da vinheta presentes (assinatura, lock, pop, glint)",
+        "ok": true,
+        "detail": "['ese-glint', 'ese-lock', 'ese-pop', 'ese-signature']"
+      },
+      {
+        "check": "eventos da vinheta dentro dos últimos segundos",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "decodificação integral sem erros",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "nenhum quadro preto (blackdetect)",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "loudness integrado ≈ −16 LUFS (−16,6 a −15,4)",
+        "ok": true,
+        "detail": "-15.9 LUFS"
+      },
+      {
+        "check": "true peak ≤ −1 dBTP",
+        "ok": true,
+        "detail": "-3.9 dBTP"
+      },
+      {
+        "check": "pico de amostra ≤ −1 dBFS (sem clipping)",
+        "ok": true,
+        "detail": "-3.86 dBFS"
+      },
+      {
+        "check": "a faixa de narração vai até o fim da última fala (não foi cortada)",
+        "ok": true,
+        "detail": "última amostra audível 60.84 s; fim da fala no roteiro 60.85 s"
+      },
+      {
+        "check": "a narração termina antes da assinatura sonora (folga ≥ 0)",
+        "ok": true,
+        "detail": "folga +0.51 s (assinatura em 61.35, voz até 60.84)"
+      },
+      {
+        "check": "a vinheta não passa do nível da fala (sem picos indesejados)",
+        "ok": true,
+        "detail": "máx. da vinheta -22.0 dBFS (RMS 100 ms) vs fala p95 -13.8 dBFS"
+      },
+      {
+        "check": "a mix final preserva a fala: transcrição da mix ≈ transcrição da voz isolada (≥ 0,95)",
+        "ok": true,
+        "detail": "0.992"
+      },
+      {
+        "check": "a voz isolada reproduz o roteiro (≥ 0,85; o ASR erra nomes e \"E SE\")",
+        "ok": true,
+        "detail": "0.993"
+      },
+      {
+        "check": "a chamada final (convite) aparece inteira na transcrição da mix",
+        "ok": true,
+        "detail": "e vem do jogo? Inscreva-se no isse e descubra mais cenários incríveis."
+      },
+      {
+        "check": "SRT com uma legenda por fala do roteiro",
+        "ok": true,
+        "detail": "11 legendas"
+      },
+      {
+        "check": "tempos do SRT = tempos do roteiro (±1 ms)",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "legendas sem sobreposição",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "a última legenda sai até 0,5 s depois do início da vinheta (limpa o encerramento)",
+        "ok": true,
+        "detail": "61.45 s"
+      },
+      {
+        "check": "legendas sincronizadas com a fala (início audível da voz ≤ 0,08 s do instante da legenda)",
+        "ok": true,
+        "detail": "desvio máx. 0.010 s em 11/11 falas"
+      },
+      {
+        "check": "ASR da mix: o último trecho falado termina junto com a última fala (±0,5 s)",
+        "ok": true,
+        "detail": "ASR 60.70 s; roteiro 60.85 s"
+      },
+      {
+        "check": "a animação termina estável (último quadro ≈ 0,4 s antes)",
+        "ok": true,
+        "detail": "diferença média 1.44/255"
+      },
+      {
+        "check": "logotipo presente no último quadro (contorno azul-elétrico)",
+        "ok": true,
+        "detail": "32250 px"
+      },
+      {
+        "check": "botão vermelho INSCREVA-SE presente no último quadro",
+        "ok": true,
+        "detail": "30659 px"
+      },
+      {
+        "check": "nenhum vermelho/ciano da marca nas áreas de interface do Shorts (topo < 250 px, base > 1440 px) nem vermelho nas margens laterais de 58 px",
+        "ok": true,
+        "detail": "0 px"
+      },
+      {
+        "check": "último quadro não é preto",
+        "ok": true,
+        "detail": "luminância média 36.2"
+      },
+      {
+        "check": "pergunta final visível antes da vinheta (destaque amarelo)",
+        "ok": true,
+        "detail": "9921 px amarelos em t0−0,5 s"
+      }
+    ]
+  },
+  "extra": {
+    "mp4_sha256": "813cafec5da9f406d077bea4dc6741bc5fd4b87e1e50e6c8d265717448f02fe5",
+    "checks": [
+      {
+        "name": "Estilo oficial pixel-rpg declarado no manifesto e STYLE.md existente",
+        "ok": true,
+        "evidence": "pixel-rpg"
+      },
+      {
+        "name": "Framebuffer nativo 180×320 ampliado ×6 sem suavização: todos os blocos 6×6 são uniformes em 14 quadros amostrados",
+        "ok": true,
+        "evidence": {
+          "native": {
+            "w": 180,
+            "h": 320,
+            "scale": 6
+          },
+          "quadros": 15
+        }
+      },
+      {
+        "name": "Paleta indexada: só as 36 cores (ENDESGA-32 + 4 duplicatas protegidas), no máximo 36 cores por quadro, nenhum bloco fora da paleta",
+        "ok": true,
+        "evidence": {
+          "max_cores": 29,
+          "blocos_fora": 0
+        }
+      },
+      {
+        "name": "Determinismo em ordem inversa: canvas do jogo e vinheta idênticos bit a bit em 15 quadros",
+        "ok": true,
+        "evidence": {
+          "quadros": 16,
+          "pixels_diferentes": 0
+        }
+      },
+      {
+        "name": "Técnica 1 — redemoinho de encontro (cena 4→5): distorção polar + mosaico + dissolução Bayer para branco, com tira de 0,2 s",
+        "ok": true,
+        "evidence": {
+          "swirl_t": [
+            26.35
+          ]
+        }
+      },
+      {
+        "name": "Técnica 2 — zoom por mosaico em miniatura (tela da máquina; janela→fita) e transições por mosaico entre cenas (nunca fade alfa)",
+        "ok": true,
+        "evidence": {
+          "mosaicos": 6,
+          "zooms": [
+            10.39,
+            41.14
+          ]
+        }
+      },
+      {
+        "name": "Técnica 3 — mapa de cima com rota desenhada e janela de destino (cursor que hesita e seleciona)",
+        "ok": true,
+        "evidence": {
+          "cursor": 2,
+          "select": 1
+        }
+      },
+      {
+        "name": "Técnica 4 — hold com troca de paleta em degraus: chuva na cena 6 (2 degraus) e pré-alvorada na cena 8 (2 degraus), com tiras de 0,2 s",
+        "ok": true,
+        "evidence": {
+          "primeira_gota": [
+            35.55
+          ]
+        }
+      },
+      {
+        "name": "Técnica 5 — UI como narração: SEGREDOS 0→5 (5 fanfarras), ATENÇÃO 0→3 (3 alertas) e janela de item obtido",
+        "ok": true,
+        "evidence": {
+          "fanfarras": 5,
+          "alertas": 3,
+          "hud": {
+            "8": {
+              "secrets": 0,
+              "attn": 0,
+              "clock": "23:58"
+            },
+            "20": {
+              "secrets": 2,
+              "attn": 1,
+              "clock": "01:02"
+            },
+            "33": {
+              "secrets": 4,
+              "attn": 3,
+              "clock": "01:20"
+            },
+            "44": {
+              "secrets": 5,
+              "attn": 3,
+              "clock": "03:21"
+            },
+            "56": {
+              "secrets": 5,
+              "attn": 3,
+              "clock": "03:58"
+            }
+          }
+        }
+      },
+      {
+        "name": "Caixa de diálogo (= legenda) com no máximo 5 linhas, dentro de x 58–960 e acima de y 1440 (zona do Shorts)",
+        "ok": true,
+        "evidence": [
+          [
+            "s01",
+            4,
+            60,
+            960,
+            1380
+          ],
+          [
+            "s02",
+            4,
+            60,
+            960,
+            1380
+          ],
+          [
+            "s03",
+            4,
+            60,
+            960,
+            1380
+          ],
+          [
+            "s04",
+            5,
+            60,
+            960,
+            1440
+          ],
+          [
+            "s05",
+            4,
+            60,
+            960,
+            1380
+          ],
+          [
+            "s06",
+            3,
+            60,
+            960,
+            1320
+          ],
+          [
+            "s07",
+            4,
+            60,
+            960,
+            1380
+          ],
+          [
+            "s08m",
+            2,
+            60,
+            960,
+            1272
+          ],
+          [
+            "s08h",
+            2,
+            60,
+            960,
+            1272
+          ],
+          [
+            "s08c",
+            3,
+            60,
+            960,
+            1320
+          ]
+        ]
+      },
+      {
+        "name": "Legendas retêm 0,6 s após a fala (ou a próxima fala) e duram ≥ 1,8 s",
+        "ok": true,
+        "evidence": [
+          [
+            "s01",
+            0.6
+          ],
+          [
+            "s02",
+            0.6
+          ],
+          [
+            "s03",
+            0.6
+          ],
+          [
+            "s04",
+            0.6
+          ],
+          [
+            "s05",
+            0.6
+          ],
+          [
+            "s06",
+            0.6
+          ],
+          [
+            "s07",
+            0.6
+          ],
+          [
+            "s08m",
+            0.6
+          ],
+          [
+            "s08h",
+            0.6
+          ],
+          [
+            "s08q",
+            0.6
+          ],
+          [
+            "s08c",
+            0.6
+          ]
+        ]
+      },
+      {
+        "name": "Oito cenas contíguas; vinheta oficial em 61–64 s dentro da oitava, sem avisos",
+        "ok": true,
+        "evidence": {
+          "cenas": [
+            [
+              "s01",
+              0.0,
+              6.6
+            ],
+            [
+              "s02",
+              6.6,
+              12.6
+            ],
+            [
+              "s03",
+              12.6,
+              19.8
+            ],
+            [
+              "s04",
+              19.8,
+              27.15
+            ],
+            [
+              "s05",
+              27.15,
+              33.75
+            ],
+            [
+              "s06",
+              33.75,
+              39.6
+            ],
+            [
+              "s07",
+              39.6,
+              45.3
+            ],
+            [
+              "s08",
+              45.3,
+              64.0
+            ]
+          ],
+          "outro": {
+            "enabled": true,
+            "total": 64,
+            "duration": 3,
+            "k": 1,
+            "t0": 61,
+            "shift": 0,
+            "shiftCap": 0.1500000000000002,
+            "narrativeEnd": 61,
+            "lock": 62,
+            "signatureAt": 61.35,
+            "popAt": 62.62,
+            "glintAt": 63.48,
+            "end": 64,
+            "warnings": [],
+            "question": "E você, ouviria a voz que vem do jogo?",
+            "questionStart": 54.39
+          }
+        }
+      },
+      {
+        "name": "Pergunta final sincronizada na imagem oficial antes da vinheta",
+        "ok": true,
+        "evidence": {
+          "imagem": 54.39,
+          "fala": 54.39
+        }
+      },
+      {
+        "name": "Gancho: voz de Marina no rádio (\"termine o jogo antes do amanhecer\") e fala final citando a parte três",
+        "ok": true,
+        "evidence": {
+          "marina": "Beto, termine o jogo antes do amanhecer.",
+          "gancho": "É a voz de Marina. Na parte três, ele decide."
+        }
+      },
+      {
+        "name": "Continuidade na tela: janela de destino no mapa, manchete \"01:20 GAROTO NO PORTO\" em ciano, fita \"ESPERAR ALGUÉM\" e chip do ARQUIVO 01 ainda \"SALVO: AMANHÃ\" no cais",
+        "ok": true,
+        "evidence": {
+          "4.9": [
+            "CENTRO VELHO",
+            "ARQUIVO 01",
+            "SALVO: AMANHÃ",
+            "PRÓXIMO DESTINO",
+            "CENTRO VELHO",
+            "MORRO DA ANTENA"
+          ],
+          "17.9": [
+            "♪ RÁDIO CORAL FM",
+            "00:31 PRAIA CHEIA",
+            "01:20 GAROTO NO PORTO",
+            "02:47 COMEÇA A CHOVER",
+            "05:52 O SOL NASCE",
+            "¢ 0120"
+          ],
+          "44.3": [
+            "MARINA VAZ",
+            "MARÉ ALTA",
+            "A CIDADE FOI FEITA",
+            "PARA ESPERAR ALGUÉM",
+            "¢ 0120",
+            "03:21"
+          ],
+          "53.5": [
+            "ARQUIVO 01",
+            "SALVO: AMANHÃ",
+            "♪ RÁDIO CORAL FM",
+            "VOZ: MARINA VAZ",
+            "¢ 0120",
+            "03:58"
+          ]
+        }
+      },
+      {
+        "name": "HUD nova: SEGREDOS sobe de 0 a 5 e ATENÇÃO de 0 a 3 sem nunca descer; relógio do jogo cresce a cada cena (23:40 → 03:58)",
+        "ok": true,
+        "evidence": {
+          "8": {
+            "secrets": 0,
+            "attn": 0,
+            "clock": "23:58"
+          },
+          "20": {
+            "secrets": 2,
+            "attn": 1,
+            "clock": "01:02"
+          },
+          "33": {
+            "secrets": 4,
+            "attn": 3,
+            "clock": "01:20"
+          },
+          "44": {
+            "secrets": 5,
+            "attn": 3,
+            "clock": "03:21"
+          },
+          "56": {
+            "secrets": 5,
+            "attn": 3,
+            "clock": "03:58"
+          }
+        }
+      },
+      {
+        "name": "Documentação da trilogia atualizada para a Parte 3 (8 arquivos) com as seções exigidas",
+        "ok": true,
+        "evidence": {
+          "SERIES_BIBLE.md": {
+            "bytes": 5051,
+            "secoes_ok": true
+          },
+          "CONTINUIDADE.md": {
+            "bytes": 6468,
+            "secoes_ok": true
+          },
+          "PERSONAGENS.md": {
+            "bytes": 4386,
+            "secoes_ok": true
+          },
+          "CIDADE.md": {
+            "bytes": 3993,
+            "secoes_ok": true
+          },
+          "ESTILO-VISUAL.md": {
+            "bytes": 6377,
+            "secoes_ok": true
+          },
+          "RECURSOS-REUTILIZAVEIS.md": {
+            "bytes": 7790,
+            "secoes_ok": true
+          },
+          "PLANO-PARTE-2.md": {
+            "bytes": 3571,
+            "secoes_ok": true
+          },
+          "PLANO-PARTE-3.md": {
+            "bytes": 3150,
+            "secoes_ok": true
+          }
+        }
+      },
+      {
+        "name": "Stem atual: narracao",
+        "ok": true,
+        "evidence": "07b481903ca9bd0de577bfa70051c1501940c851312224f7f76fcc2855b7f1a0"
+      },
+      {
+        "name": "Stem atual: musica",
+        "ok": true,
+        "evidence": "ab576a7e7f939d0af785122f66fbf313ec2ce594686ba373fb5c5d807343ea40"
+      },
+      {
+        "name": "Stem atual: efeitos",
+        "ok": true,
+        "evidence": "f33413e6cd44e7991f69d2d241d773ae876a8069adf969a99317d201f5692d66"
+      },
+      {
+        "name": "Stem atual: ambiencia",
+        "ok": true,
+        "evidence": "533d35f1912dbeaf0579e703645205fc6d9a52351f185512b8c7f8622c914687"
+      },
+      {
+        "name": "Stem atual: mix",
+        "ok": true,
+        "evidence": "3f57fc2f4dfe3fc3423ed8de55940e782c035902868609171362555153929fe6"
+      },
+      {
+        "name": "Mix corresponde à soma dos quatro stems",
+        "ok": true,
+        "evidence": {
+          "max_absolute_error": 3.5762786865234375e-07
+        }
+      },
+      {
+        "name": "Silêncio real (cena 5→6): zero em voz, música, foley e ambiência (≥ 0,6 s), com o corte de imagem dentro dele",
+        "ok": true,
+        "evidence": {
+          "t0": 33.05,
+          "t1": 33.9,
+          "music_peak": 0.0,
+          "fx_peak": 0.0,
+          "ambience_peak": 0.0,
+          "voice_peak": 0.0,
+          "mix_peak": 0.0
+        }
+      },
+      {
+        "name": "Níveis relativos à voz na fala (RMS global): música ≈ −20 dB, efeitos −12 a −18 dB, ambiência −20 a −24 dB",
+        "ok": true,
+        "evidence": {
+          "music": -20.5,
+          "effects": -15.499999999999998,
+          "ambience": -22.5
+        }
+      },
+      {
+        "name": "Pico da mix ≤ 0,88 e stems sem clipping",
+        "ok": true,
+        "evidence": {
+          "mix": 0.7184270215159719,
+          "music": 0.08727835444421307,
+          "fx": 0.3104276195595265
+        }
+      },
+      {
+        "name": "Um som orgânico (respiração de Beto), chuva que começa na primeira gota (35,5 s) e voz de rádio tratada para Marina",
+        "ok": true,
+        "evidence": {
+          "organico": {
+            "what": "respiração de Beto (ruído filtrado, sem crush)",
+            "t": [
+              38.07
+            ]
+          },
+          "chuva": {
+            "first_drop": 35.55,
+            "scene6": [
+              33.75,
+              39.6
+            ]
+          },
+          "radio": {
+            "cue": "s08m",
+            "t0": 46.51,
+            "speech_end": 49.17,
+            "processing": "banda 350–3400 Hz, taxa reduzida, chiado e eco curto"
+          }
+        }
+      },
+      {
+        "name": "Antes da voz de Marina o cais fica quase silencioso (sem voz; música e foley baixos) e a imagem mostra a ilha subindo",
+        "ok": true,
+        "evidence": {
+          "voz_pico": 0.0,
+          "musica_db": -37.67458399391719
+        }
+      },
+      {
+        "name": "Formato: 1080×1920, H.264, 30 fps, duração real 64 s (±0,1)",
+        "ok": true,
+        "evidence": {
+          "codec_name": "h264",
+          "width": 1080,
+          "height": 1920,
+          "pix_fmt": "yuvj420p",
+          "r_frame_rate": "30/1",
+          "duration": "63.999674",
+          "side_data_list": [
+            {}
+          ]
+        }
+      },
+      {
+        "name": "Quadros finais extraídos do MP4 atual (1080×1920)",
+        "ok": true,
+        "evidence": {
+          "times": [
+            0,
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14,
+            16,
+            18,
+            20,
+            22,
+            24,
+            26,
+            28,
+            30,
+            32,
+            34,
+            36,
+            38,
+            40,
+            42,
+            44,
+            46,
+            48,
+            50,
+            52,
+            54,
+            56,
+            58,
+            60,
+            61,
+            61.6,
+            62,
+            62.8,
+            63.95
+          ],
+          "mp4_sha256": "813cafec5da9f406d077bea4dc6741bc5fd4b87e1e50e6c8d265717448f02fe5"
+        }
+      },
+      {
+        "name": "Cores protegidas atravessam todas as tabelas: coral (marcador e casaco de Beto) em noite, luar, tabela clara e pré-alvorada (na cena 6 o casaco de costas é pequeno demais para medir após a subamostragem de croma do H.264; a LUT de chuva preserva o índice 29 por construção); ciano (o impossível) nas manchetes, no relógio, em \"ALGUÉM\" e na ilha",
+        "ok": true,
+        "evidence": {
+          "coral_px": {
+            "3.0": 3528,
+            "22.6": 468,
+            "29.6": 540,
+            "40.6": 1548,
+            "47.5": 540
+          },
+          "ciano_px": {
+            "16.8": 14110,
+            "17.9": 27608,
+            "36.8": 7488,
+            "44.3": 3600,
+            "47.5": 20880
+          }
+        }
+      },
+      {
+        "name": "Movimento contínuo: nenhuma janela de 1 s antes da vinheta totalmente parada",
+        "ok": true,
+        "evidence": {
+          "janelas_paradas": [],
+          "menor_media": 0.14408024691358026,
+          "frames_10fps": 640
+        }
+      },
+      {
+        "name": "Sem quadros pretos acidentais (fração de pixels < 3/255 estável entre vizinhos; escurecimento da vinheta é planejado)",
+        "ok": true,
+        "evidence": {
+          "picos": [],
+          "max_fracao_antes_vinheta": 0.0004783950617283951
+        }
+      },
+      {
+        "name": "Sem créditos de demo/biblioteca na imagem/código narrativo",
+        "ok": true,
+        "evidence": "Busca textual nos arquivos autorais; último quadro requer inspeção real."
+      },
+      {
+        "name": "Sem ativos de GTA/jogos existentes no código: nenhuma ocorrência de nomes de jogo, empresa ou console em src/*.js (\"GTA\" aparece só na fala/legenda de lines.json e no <title> de metadados do HTML, nunca desenhado no quadro)",
+        "ok": true,
+        "evidence": "Busca textual em src/*.js."
+      },
+      {
+        "name": "Sem números de fato real na tela: só horas fictícias de HUD (FACTS.md registra a ausência de dados)",
+        "ok": true,
+        "evidence": "FACTS.md"
+      }
+    ],
+    "limits": [
+      "Medições e transcrição não equivalem a audição subjetiva; nenhuma escuta humana foi realizada pelo agente.",
+      "Ciência e originalidade dependem da inspeção registrada, não de flags de código.",
+      "Fumaça e lava não se aplicam; transições e impactos (redemoinho, zooms, chuva, ilha, alerta) têm tiras de 0,2 s; as tiras mosaico-1..6, relógio-ciano, voz-marina e vinheta não foram abertas na revisão visual.",
+      "30 fps em vez dos 24 fps do STYLE por exigência do validador e da vinheta oficiais (exceção registrada em episode.json e confirmada pelo usuário na Parte 1)."
+    ]
+  },
+  "mp4_sha256": "813cafec5da9f406d077bea4dc6741bc5fd4b87e1e50e6c8d265717448f02fe5",
+  "note": "Checks técnicos não substituem a revisão cinematográfica e auditiva."
+}

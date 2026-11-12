@@ -1,0 +1,78 @@
+{
+  "method": "RMS nas janelas t0..speech_end de cada fala, relativo à voz",
+  "voice_rms_dbfs": -17.393324630099876,
+  "stems_during_speech_db": {
+    "music": -20.5,
+    "effects": -15.5,
+    "ambience": -22.5
+  },
+  "silences": [
+    {
+      "t0": 48.99,
+      "t1": 49.59,
+      "music_peak": 0.0,
+      "fx_peak": 0.0,
+      "ambience_peak": 0.0,
+      "voice_peak": 0.0,
+      "mix_peak": 0.0
+    }
+  ],
+  "first_sound_after_silence": [
+    {
+      "t": 49.59,
+      "what": "vibração do dispositivo, glitch ciano e o acorde suspenso: a mensagem de Zeca chega"
+    }
+  ],
+  "organic_sound": {
+    "what": "respiração de Beto ao escapar para o carro (ruído filtrado, sem crush)",
+    "t": [
+      28.6
+    ]
+  },
+  "phone_voice": {
+    "cues": [
+      "s02v",
+      "s08m"
+    ],
+    "processing": "banda 350–3400 Hz, taxa reduzida, chiado e eco curto"
+  },
+  "score_note": {
+    "betrayal_cluster": 22.13,
+    "music_mute": [
+      22.1,
+      24.74
+    ],
+    "suspended_from": 49.89
+  },
+  "score_events": 148,
+  "foley_events": 93,
+  "voice_peak": 0.6530453829014619,
+  "mix_peak": 0.6819597708266751,
+  "music_peak": 0.12602978258324157,
+  "effects_peak": 0.5469628498357315,
+  "outro_events": [
+    {
+      "t": 61.35,
+      "type": "ese-signature"
+    },
+    {
+      "t": 62,
+      "type": "ese-lock"
+    },
+    {
+      "t": 62.62,
+      "type": "ese-pop"
+    },
+    {
+      "t": 63.48,
+      "type": "ese-glint"
+    }
+  ],
+  "audio_sha256": {
+    "narracao": "0fcf38d156029536c3af0776661b547875c102bdf2f1992d6cd25bd0be36a2c1",
+    "musica": "255eccf287f1dde1bff1c975748eb42eab3c402ede05d27e9a3973d29c593219",
+    "efeitos": "5a3e91cedb83ff4dc9cd81bd1bb304f1092254e6f169a1edf00d463fbe6e99ee",
+    "ambiencia": "6b2dbe773c0a70961152ddae550da3570717ba333b184aa010f627b970e49750",
+    "mix": "1962b66b0231d6f6b3a49041bf35e070956deb278b7a55f15b08a3d8dc4b8ec2"
+  }
+}

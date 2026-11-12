@@ -1,0 +1,96 @@
+{
+ "note": "Excentricidade final da Terra versus periélio do buraco negro (M=10 M☉, v=50 km/s, plano único, seed 11). Esquema ilustrativo.",
+ "rows": [
+  {
+   "b": 1,
+   "q": 0.315,
+   "e": 1.5,
+   "a": null,
+   "open": true
+  },
+  {
+   "b": 1.4,
+   "q": 0.361,
+   "e": 1.5,
+   "a": null,
+   "open": true
+  },
+  {
+   "b": 2,
+   "q": 0.567,
+   "e": 1.5,
+   "a": null,
+   "open": true
+  },
+  {
+   "b": 2.8,
+   "q": 0.947,
+   "e": 1.5,
+   "a": null,
+   "open": true
+  },
+  {
+   "b": 4,
+   "q": 1.76,
+   "e": 0.6835,
+   "a": 1.987,
+   "open": false
+  },
+  {
+   "b": 5.6,
+   "q": 3.057,
+   "e": 0.2192,
+   "a": 0.991,
+   "open": false
+  },
+  {
+   "b": 8,
+   "q": 5.246,
+   "e": 0.0614,
+   "a": 1.003,
+   "open": false
+  },
+  {
+   "b": 11,
+   "q": 8.089,
+   "e": 0.0082,
+   "a": 1,
+   "open": false
+  },
+  {
+   "b": 16,
+   "q": 12.969,
+   "e": 0.0026,
+   "a": 1,
+   "open": false
+  },
+  {
+   "b": 23,
+   "q": 19.902,
+   "e": 0.0008,
+   "a": 1,
+   "open": false
+  },
+  {
+   "b": 32,
+   "q": 28.844,
+   "e": 0.0003,
+   "a": 1,
+   "open": false
+  },
+  {
+   "b": 45,
+   "q": 41.822,
+   "e": 0.0001,
+   "a": 1,
+   "open": false
+  },
+  {
+   "b": 64,
+   "q": 60.796,
+   "e": 0.0003,
+   "a": 1,
+   "open": false
+  }
+ ]
+}

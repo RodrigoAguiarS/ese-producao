@@ -1,0 +1,28 @@
+{
+  "music": {
+    "removed": true,
+    "rms_dbfs": -149.99972563243932
+  },
+  "effects": {
+    "rms_db_relative_voice": -14.999999298153206
+  },
+  "ambience": {
+    "rms_db_relative_voice": -22.99999978702411
+  },
+  "voice_rms_dbfs": -19.668501878389023,
+  "mix_peak": 0.7167337536811829,
+  "silences": {
+    "field_off": {
+      "t0": 7.623,
+      "t1": 8.403,
+      "music_rms_dbfs": -150.00000030005356,
+      "fx_rms_dbfs": -40.16890207340247
+    },
+    "dip": [
+      {
+        "t0": 40.761,
+        "t1": 41.561
+      }
+    ]
+  }
+}

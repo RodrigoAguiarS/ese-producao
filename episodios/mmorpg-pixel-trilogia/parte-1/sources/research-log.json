@@ -1,0 +1,12 @@
+{
+  "access_date": "2026-11-08",
+  "purpose": "Contexto factual e separação entre história real e ficção; não fornece assets do filme.",
+  "sources": [
+    {"url":"https://news.blizzard.com/en-us/article/24143783/warcraft-30th-anniversary-direct-20th-anniversary-celebration-now-live-support-cure-duchenne-and-more","publisher":"Blizzard Entertainment","read":"Texto completo retornado pela ferramenta web, com foco na seção do aniversário","used":"Evento de 20 anos em 2024; ano 2004 por inferência explícita. Não usado para dia exato."},
+    {"url":"https://worldofwarcraft.blizzard.com/en-us/news/7831337/celebrating-eight-years-of-world-of-warcraft","read":"Resumo de busca; abertura negada 403","used":false},
+    {"url":"https://www.vivendi.com/wp-content/uploads/2008/10/281008-atvi-wow.pdf","read":"Resumo de busca; abertura expirou","used":false}
+  ],
+  "tools": ["web.run search_query", "web.run open"],
+  "media_downloads": [],
+  "paid_apis": []
+}

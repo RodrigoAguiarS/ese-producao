@@ -1,0 +1,13 @@
+{
+  "scope": "thumbnail only",
+  "delivered": "G:\\lemo-opuscar\\lemo-opuscar\\output\\dinossauros-nunca-extintos\\thumbnail.jpg",
+  "sha256": "52eed221a41d9251b5628d3297c21913469213601f678ec2573f2967009e9892",
+  "preserved": [
+    "G:\\lemo-opuscar\\lemo-opuscar\\output\\dinossauros-nunca-extintos\\validation\\thumbnail\\backups\\CREDITS-cb25544e4994",
+    "G:\\lemo-opuscar\\lemo-opuscar\\output\\dinossauros-nunca-extintos\\validation\\thumbnail\\backups\\REBUILD-cfa1e25bf88d.md"
+  ],
+  "original_files_checked": 119,
+  "changed_protected": [],
+  "video_reviews_approved": false,
+  "timestamp": "2026-11-11T22:42:31.695905-03:00"
+}

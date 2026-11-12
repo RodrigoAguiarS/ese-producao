@@ -1,0 +1,6 @@
+[
+  { "id": "iros1", "cena": 4, "who": "iros", "expr": "agitado", "text": "Bem-vindos a Céu-Alto!", "t0": 30.6, "t1": 34.0, "cps": 34 },
+  { "id": "nara1", "cena": 4, "who": "nara", "expr": "ironico", "text": "Ele sempre fala assim?", "t0": 34.1, "t1": 37.8, "cps": 22 },
+  { "id": "iros2", "cena": 9, "who": "iros", "expr": "preocupado", "text": "Foi provocado. Daqui.", "t0": 84.2, "t1": 87.7, "cps": 30 },
+  { "id": "iros3", "cena": 10, "who": "iros", "expr": "decidido", "text": "Eu vou com vocês.", "t0": 88.4, "t1": 91.6, "cps": 22 }
+]

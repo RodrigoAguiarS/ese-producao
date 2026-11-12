@@ -1,0 +1,10 @@
+O Trem Fantasma — Missão 03 — Canal E SE...?
+Roteiro adaptado do brief do usuário, direção, encenação, interiores e observador: produção desta missão com Codex.
+Beto, roupas/casaco coral, Gaivota, trânsito, fonte pixel, HUD, retratos, paleta/LUTs e ambientes industriais: recursos originais da série criada com Claude Code, preservados por solicitação do usuário. Locomotiva/vagões e racks: recursos da Missão02. Proveniência e hashes em sources/reuse.json. Nova animação/partitura desta missão, sem copiar tomadas antigas.
+Paleta ENDESGA-32: paleta livre já adotada pelo projeto, https://lospec.com/palette-list/endesga-32; sem download nesta sessão.
+Narração Microsoft Edge TTS pt-BR-AntonioNeural, rate+0%,pitch−2Hz; edge-tts e serviço Microsoft existentes, sem API paga.
+Música/foley: síntese chiptune original desta missão, instrumentos anteriores em chip.py, numpy/scipy/soundfile; sem amostras externas.
+Vinheta/logotipo E SE...?: materiais oficiais do canal, componente ese-outro preservado somente leitura. Barlow Condensed SemiBold, SIL OFL1.1, licença na pasta fonts do componente. Assinatura sonora própria do canal, ese_outro_audio.py.
+Fonte Arial Windows: só rótulos das folhas de inspeção; não incorporada ao filme.
+Ferramentas existentes: Python3.11.9, Node24.13.0, FFmpeg9.0.1, Playwright/Chrome, Pillow e faster-whisper small. Adaptadores de medição/provas derivados da infraestrutura técnica da Missão02; caminhos no manifesto/configuração local. Lemo-Opuscar somente leitura; nenhum pacote instalado nela.
+Nenhum mapa, logotipo, sprite, música ou efeito da Rockstar Games ou de outras franquias foi utilizado. Porto Coral é ficção original sem associação com a Rockstar. O responsável pelo canal responde pelos materiais utilizados e condições de distribuição do serviço de voz.

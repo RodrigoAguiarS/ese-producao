@@ -1,0 +1,107 @@
+{
+  "method": "RMS nos intervalos reais t0..speech_end; medições não são audição",
+  "stems_during_speech_db": {
+    "music": -20.0,
+    "effects": -15.0,
+    "ambience": -22.0
+  },
+  "voice_peak": 0.7161538560929032,
+  "mix_peak": 0.8348734334699556,
+  "score_events": 103,
+  "foley_events": [
+    {
+      "t": 0.25,
+      "type": "thermal-jump"
+    },
+    {
+      "t": 5.85,
+      "type": "transition"
+    },
+    {
+      "t": 6.25,
+      "type": "compressor"
+    },
+    {
+      "t": 13.85,
+      "type": "transition"
+    },
+    {
+      "t": 14.25,
+      "type": "grid-load"
+    },
+    {
+      "t": 17.8,
+      "type": "relay"
+    },
+    {
+      "t": 19.2,
+      "type": "blackout"
+    },
+    {
+      "t": 21.85,
+      "type": "transition"
+    },
+    {
+      "t": 22.25,
+      "type": "humidity"
+    },
+    {
+      "t": 29.35,
+      "type": "transition"
+    },
+    {
+      "t": 29.75,
+      "type": "fire-risk"
+    },
+    {
+      "t": 37.85,
+      "type": "transition"
+    },
+    {
+      "t": 38.25,
+      "type": "ocean-layer"
+    },
+    {
+      "t": 47.35,
+      "type": "transition"
+    },
+    {
+      "t": 47.75,
+      "type": "global-pressure"
+    },
+    {
+      "t": 55.35,
+      "type": "transition"
+    },
+    {
+      "t": 55.75,
+      "type": "adaptation"
+    }
+  ],
+  "outro_events": [
+    {
+      "t": 61.35,
+      "type": "ese-signature"
+    },
+    {
+      "t": 62,
+      "type": "ese-lock"
+    },
+    {
+      "t": 62.62,
+      "type": "ese-pop"
+    },
+    {
+      "t": 63.48,
+      "type": "ese-glint"
+    }
+  ],
+  "audio_sha256": {
+    "narracao": "4f6921a84782e5a434c8f3852a88694af2f372e15174020cfaa475d4460a8608",
+    "musica": "73d0b190c5ba151593609fe3e4f5b3789587ee297a26aaecffa85ebff1cb7fcd",
+    "efeitos": "fa3152f7b5f65cd11a5edd9b53caf0a035b20b225b842255195badffe6ab6f4e",
+    "ambiencia": "c9faf03ec04f2b90190ef1dd02e6f401c6ab16642df643117254ca45eb9fadfa",
+    "mix": "8475f37e61b4ab2306bd21c32e9ec84842502d94bde184dbcb558da551aeadd6"
+  },
+  "subjective_listening": false
+}

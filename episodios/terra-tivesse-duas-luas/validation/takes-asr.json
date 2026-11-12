@@ -1,0 +1,212 @@
+[
+  {
+    "id": "S01A",
+    "expected": "E se houvesse duas luas no céu?",
+    "heard": "e se houvesse duas luas no céu?",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "c5a862ee9767f64bcfaf1413b890cb4225600ca3eb6948b17ef8b004d5ba733c"
+  },
+  {
+    "id": "S01B",
+    "expected": "A nova tem a massa da nossa, mas está mais perto: a 180 mil quilômetros.",
+    "heard": "A nova tem a massa da nossa, mas está mais perto, a 180 mil quilômetros.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "a2047c3b32aa7346f8f85c2bd8649d939982768c1172c8dd88492b7ad83edec3"
+  },
+  {
+    "id": "S02A",
+    "expected": "A Terra passa a ser puxada por duas luas.",
+    "heard": "A terra passa a ser puxada por duas luas.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "2d1f1f5867823b7ebddf04f03b858a451851b5ee4525e881cbe2f01c24249cff"
+  },
+  {
+    "id": "S02B",
+    "expected": "Como a força de maré cresce rápido com a proximidade, a nova puxaria quase 10 vezes mais.",
+    "heard": "Como a força de maré cresce rápido com a proximidade, a nova puxaria quase 10 vezes mais.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "6e57c5b88fe4fdbdc3ce7fc30942698d9629a0a07a6121405b1614527738879b"
+  },
+  {
+    "id": "S03A",
+    "expected": "O mar passaria a seguir a lua nova: marés maiores, a cada 13 horas e meia.",
+    "heard": "O mar passaria a seguir a Lua nova, marés maiores, a cada 13 horas e meia",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "cc784e777ae38751a5eb22709e50ea28cde9d74aa5135257ae36fd3dc7268141"
+  },
+  {
+    "id": "S03B",
+    "expected": "Com Sol e luas alinhados, as marés se somam.",
+    "heard": "com sol e luas alinhados, as marés se somam.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "43b2dd9c1b1e085662770ed4d3c1e0e04eb9493bf31a67a14afd6cb4b3f3fd5c"
+  },
+  {
+    "id": "S04A",
+    "expected": "No céu, ela pareceria duas vezes maior, com fases a cada nove dias.",
+    "heard": "no céu, ela pareceria duas vezes maior com fases a cada nove dias.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "a8316494a21f74a52762c3cbec3303048c40685aa0a2481d6a77ff9e6bbcd415"
+  },
+  {
+    "id": "S04B",
+    "expected": "Seus eclipses do Sol seriam sempre totais.",
+    "heard": "Seus eclipses do sol seriam sempre totais.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "5bce26d9d33be7a81b1dd55168bcd37f3859c7d7416cb883c2d324c8d813c85d"
+  },
+  {
+    "id": "S04C",
+    "expected": "E ela poderia projetar sua sombra sobre a outra lua.",
+    "heard": "e ela poderia projetar sua sombra sobre a outra lua.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "0d132858a86c9916053ade57f2cab6dd6081fbf5bc2da271676d32912974ca22"
+  },
+  {
+    "id": "S05A",
+    "expected": "Cheia, refletiria quase cinco vezes mais luz que a Lua cheia de hoje.",
+    "heard": "cheia, refletiria quase cinco vezes mais luz que a Lua cheia de hoje.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "916a7a76d10565e214b9ab157116606b4369111aa09385eeb2c258cb7a20d580"
+  },
+  {
+    "id": "S05B",
+    "expected": "Animais noturnos caçam ou se escondem conforme o luar: seus hábitos poderiam mudar.",
+    "heard": "Animais noturnos caçam ou se escondem conforme o luar, seus hábitos poderiam mudar.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "c66c4580c5df5e0eea686d96f3572af61457e29bd7047597fcc0ff7e8293681c"
+  },
+  {
+    "id": "S06A",
+    "expected": "As duas luas também se atraem, e uma desvia levemente a órbita da outra.",
+    "heard": "As duas luas também se atraem, e uma desvia levemente a órbita da outra.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "999a630059c1aca18be6aa25cf029021cd4adda77b60b0714d6737484cd23370"
+  },
+  {
+    "id": "S06B",
+    "expected": "A nova daria pouco mais de 3 voltas para cada volta da nossa.",
+    "heard": "A nova daria pouco mais de 3 voltas para cada volta da nossa",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "b3297f4dcc1da0346d2fcc9d831279822b615a817aee993918155d03eb6fc501"
+  },
+  {
+    "id": "S07A",
+    "expected": "Manguezais e estuários teriam faixas de maré bem mais largas.",
+    "heard": "manguezais e estuários teriam faixas de maré bem mais largas.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "78250ea648e70e7f8f138687224d86d386267e0a086a6e1141fe961891cd9665"
+  },
+  {
+    "id": "S07B",
+    "expected": "E o atrito das marés alongaria os dias bem mais depressa.",
+    "heard": "e o atrito das marés alongaria os dias bem mais depressa.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "a994b4f77ebdd3e63d86dbb0fa46088ecfa3e35c90f7be50cb9e2cc4593402f1"
+  },
+  {
+    "id": "S08A",
+    "expected": "As marés afastam a lua nova: em milhões de anos, ela chegaria a um ritmo de 3 para 1.",
+    "heard": "As marés afastam a Lua Nova, em milhões de anos, ela chegaria a um ritmo de 3 para 1.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "904d58cd6d0e1a4263e3c8e71f656ff55ddbad2b17e333df6e2496b5a7ffe63e"
+  },
+  {
+    "id": "S08B",
+    "expected": "Ali, puxões repetidos poderiam esticar as órbitas e provocar encontros próximos.",
+    "heard": "Ali, puxões repetidos poderiam esticar as órbitas e provocar encontros próximos.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "ad30b567ef54e837e4ddddef764865aecd3f9824631213a768a821d1b6a6a157"
+  },
+  {
+    "id": "S09A",
+    "expected": "Num futuro possível, as luas seguem estáveis nesse compasso.",
+    "heard": "num futuro possível. As luas seguem estáveis nesse compasso.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "dd437f248aa44a82097fb05ece37ed844c9764ad3bf531a5a09af15887f940bd"
+  },
+  {
+    "id": "S09B",
+    "expected": "Em outros, colidem, ou uma é lançada para longe. Depende das órbitas.",
+    "heard": "em outros, colidem, ou uma é lançada para longe. Depende das órbitas.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "9887802e03841f71ba28ac9ec3f6b4e1f2f191d3eafdb7c6b8e783dee756b4ab"
+  },
+  {
+    "id": "S10A",
+    "expected": "Vista do espaço, a Terra seria mais bela, e mais delicada.",
+    "heard": "Vista do espaço, a terra seria mais bela e mais delicada.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "b7b0f709a1b5f93db31b04805fe87926b1cf97aa9fd9be3b2f3f0d6284a4abf4"
+  },
+  {
+    "id": "S10B",
+    "expected": "Duas luas tornariam nosso planeta mais incrível... ou muito mais imprevisível?",
+    "heard": "Duas luas tornaria o nosso planeta mais incrível ou muito mais imprevisível?",
+    "similarity": 0.984375,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "56ca1de68e06c0ad450e2ae85e225ab32f6b50db8bcbce7104dc09a8f861a480"
+  }
+]

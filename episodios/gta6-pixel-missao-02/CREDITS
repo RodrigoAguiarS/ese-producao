@@ -1,0 +1,12 @@
+Missão 02 — A Ligação do Amanhã · Canal E SE...?
+Roteiro, direção, novas animações, Ponte do Estaleiro, caminhão Sinaleiro, trem e terminal Oráculo: autoria desta produção, Codex sob direção do usuário.
+Sprites Beto/Brisa/Corvos/trânsito, retratos, ambientes de Porto Coral, pixel font, framebuffer/LUTs e instrumentos chip: recursos originais do projeto produzidos anteriormente com Claude Code. Reutilização autorizada pelo usuário. Proveniência exata e hashes: sources/reuse.json; fontes anteriores preservadas.
+Nenhum mapa, logotipo, personagem, música, fonte ou sprite da Rockstar/GTA foi utilizado. Ficção original ambientada em Porto Coral, sem associação comercial com a Rockstar Games.
+Paleta ENDESGA-32: paleta livre já adotada pelo projeto; https://lospec.com/palette-list/endesga-32. Nenhum download nesta sessão.
+Narração: Microsoft Edge TTS, pt-BR-AntonioNeural; voz anônima pt-BR-ThalitaMultilingualNeural. Gerador edge-tts local já instalado, serviço online Microsoft. Nenhuma API paga acionada.
+Música e foley: síntese original desta missão, numpy/scipy/soundfile; instrumentos existentes do projeto, sem amostras externas.
+Vinheta: componente oficial core/branding/ese-outro e logotipo E SE...? fornecidos pelo canal, preservados. Assinatura sonora própria do canal via ese_outro_audio.py.
+Barlow Condensed SemiBold — SIL OFL 1.1, fonte embutida no componente oficial, licença em core/branding/ese-outro/fonts.
+Arial do Windows: somente rótulos de folhas de inspeção, não incorporada no filme.
+Ferramentas existentes: Python 3.11.9, Node 24.13.0, FFmpeg 9.0.1, Playwright/Chrome, faster-whisper small; caminhos em config/ambiente.local.json. Lemo-Opuscar usado somente leitura, sem instalação nem edição.
+O responsável pelo canal mantém a responsabilidade pelos materiais utilizados e pelas condições de distribuição do serviço de voz.

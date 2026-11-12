@@ -1,0 +1,282 @@
+[
+  {
+    "id": "l01",
+    "expected": "De volta a Eldoria, os quatro seguiam para o norte.",
+    "heard": "De volta a Eldoria, os quatro seguiam para o norte.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "effc19a2dcb53ef7f5040eebb66acf11f4f58ddbb504ee441b503aa22fb58e55"
+  },
+  {
+    "id": "nara1",
+    "expected": "Pelo menos aqui ainda há vento.",
+    "heard": "pelo menos aqui ainda vento.",
+    "similarity": 0.9583333333333334,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "08534a70e61fef432fd2eb6e93a15e553cf6a4bf6cad9911dedc453b675b02cf"
+  },
+  {
+    "id": "iros1",
+    "expected": "Luz vermelha? Ao meio-dia?",
+    "heard": "luz vermelha ao meio dia.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "e0105dac84bc64530d4aca0a62fb1b505857a11f216d3fa5a674d71b350af13e"
+  },
+  {
+    "id": "l02",
+    "expected": "A luz vermelha surgia fora de hora.",
+    "heard": "a luz vermelha surgia fora de hora.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "29a222a314d1e4b7749ca11a0f6a31b93215e534f278456f92668c03b9e07725"
+  },
+  {
+    "id": "iros2",
+    "expected": "O vermelho está descendo sobre aquele vale.",
+    "heard": "o vermelho está descendo sobre aquele vale.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "7965faf29c23e97e023ee782ef7dc81f22f1d59f5a3bc1a36d68e9e24c73a340"
+  },
+  {
+    "id": "kael1",
+    "expected": "É Vau-do-Ferro. Minha casa.",
+    "heard": "É Vau-do-Ferro, Minha Casa",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "4889326a9cc8c92c6c0693b951c42809d4493b95571e096348d9323199c5c2b5"
+  },
+  {
+    "id": "kael2",
+    "expected": "Odrin e Lia estão lá. Eu vou agora.",
+    "heard": "Odrin e Lia estão lá. Eu vou agora.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "a1453c1159201a875f9f25c1848eb9c9341790c15912ce0741818650e9899950"
+  },
+  {
+    "id": "nara2",
+    "expected": "Ninguém vai sozinho.",
+    "heard": "Ninguém vai sozinho.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "19cc1fedb84348748d669f25487fa8255016ab1cbd4b09c8d0a21f4fba5dcc7a"
+  },
+  {
+    "id": "thessa1",
+    "expected": "Eu abro caminho.",
+    "heard": "Eu abro o caminho.",
+    "similarity": 0.9629629629629629,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "c5eadeaf7f5567b31047ad44ad7d5de03b40fb207bd7e649867acc6a2c3469ed"
+  },
+  {
+    "id": "l03",
+    "expected": "Ao entardecer, o céu de Vau-do-Ferro já sangrava em reflexos.",
+    "heard": "Ao entardecer, o seu divau-do-ferro já sangrava em reflexos.",
+    "similarity": 0.9583333333333334,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "86bd3faa382930bdf0207927556c950f0c8e9efe949475bf6715bc97fbda9fdb"
+  },
+  {
+    "id": "kael3",
+    "expected": "Mestre Odrin!",
+    "heard": "Mestre Odrin",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "3db5f7f558a78f1651be59fa861d56db6b4eb8fd55fb79df3360b0c35d95f868"
+  },
+  {
+    "id": "thessa2",
+    "expected": "Água nas forjas! As brasas também são luz vermelha!",
+    "heard": "Água nas forjas. As brasas também são luz vermelha.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "d856b1e27e73d17af6c6c11b3fc500673dcf477ac03979f327cf9fa2ce94b129"
+  },
+  {
+    "id": "nara3",
+    "expected": "Sombras além da ponte!",
+    "heard": "sombras além da ponte.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "6e11d8976583214a5564447740e38941ce69c1d3b3e44ed90aa57ab4e1ef9513"
+  },
+  {
+    "id": "iros3",
+    "expected": "Elas abrem em fila… como se alguém as guiasse.",
+    "heard": "Elas abrem fila, como se alguém as guiasse.",
+    "similarity": 0.9714285714285714,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "d57cffb3f4f330cd215722c8eb23b96d7bb717568cfe4ff90d9ed526b83b8fc5"
+  },
+  {
+    "id": "thessa3",
+    "expected": "Ninguém passa desta ponte!",
+    "heard": "Ninguém passa desta ponte.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "0c8ba660d76003891790dc498796338336172c7ce242943551c0f295bfe33371"
+  },
+  {
+    "id": "kael4",
+    "expected": "Lia! Atrás de mim!",
+    "heard": "Lia, atrás de mim.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "d9317882d77f9fa49ffa9e4dfbed4e9fa0af400d869f4d8639ab0f146f6cfada"
+  },
+  {
+    "id": "l04",
+    "expected": "Com Ignira, Kael abriu caminho para os moradores.",
+    "heard": "com Ignira, Kael abriu caminho para os moradores.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "940dd26c53576f70dcc289f2026390333199d13aa687f90266f058ddee5f3a2a"
+  },
+  {
+    "id": "l05",
+    "expected": "Então, o céu escureceu.",
+    "heard": "Então, o céu escureceu.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "d0e422a1e3c73c3e96cd0bdf3885f9717f2ccc528a5616b186e604c91172735a"
+  },
+  {
+    "id": "l06",
+    "expected": "Entre as nuvens, surgiu o Arauto Rubro.",
+    "heard": "entre as nuvens surgiu o Arauto Rubro.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "dd5d0597a0ed62d7067923a0e2796122066df3f80c2394a718d6026a7392ea00"
+  },
+  {
+    "id": "iros4",
+    "expected": "A coroa… é feita de vidro.",
+    "heard": "A coroa é feita de vidro.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "c13cba8e59681053ef3bfc711cbf55fabbe4d188329d34b41f964789b65f8fc3"
+  },
+  {
+    "id": "nara4",
+    "expected": "As fendas estão se agitando!",
+    "heard": "As fendas estão se agitando.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "8baff7cfaf4b65dff175d2335bb4e6d25304458a20a197f3538f9de593e60d06"
+  },
+  {
+    "id": "kael5",
+    "expected": "Fiquem perto de mim!",
+    "heard": "Fiquem perto de mim.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "0038ade9dd7652859ccc691396aa65c5e0aec7c1b1319573119ac0d58e799d7e"
+  },
+  {
+    "id": "kael6",
+    "expected": "A luz não funciona nele!",
+    "heard": "a luz não funciona nele.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "b1a0a431258f6e2eb4ce5e830782cc5e2b06c7c4111b05933001a8d25909b0bc"
+  },
+  {
+    "id": "l07",
+    "expected": "Então, o Arauto sumiu entre as sombras.",
+    "heard": "então, o Arauto sumiu entre as sombras.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "e6f8f9304b809cd5e4bd837334990279d4f9f383116da02dae8e27a9db552053"
+  },
+  {
+    "id": "iros5",
+    "expected": "Esses ataques não são acaso. Alguém os guia.",
+    "heard": "Esses ataques não são acaso. Alguém os guia.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "dd841849b283976ef4759606e689a2acce5efb96c7e31d57ed312572eadb5e80"
+  },
+  {
+    "id": "thessa4",
+    "expected": "Então vamos descobrir quem.",
+    "heard": "Então vamos descobrir quem.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "38fcaccb33b213146990cc5c465cbfeaa40af81a0af8d15bc1ba70e66ee1edbb"
+  },
+  {
+    "id": "kael7",
+    "expected": "Ignira… o que ele quer?",
+    "heard": "Ignira, o que ele quer?",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "6d1067e04a2a40644342b12c4f312daef8ac427e72a9202a635dc48bc2372a3a"
+  },
+  {
+    "id": "l08",
+    "expected": "E você, encararia uma ameaça que agora tem rosto?",
+    "heard": "E você, encararia uma ameaça que agora tem rosto?",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "7705b0d77fe9c19d0c8d0100136b4aa5881b0b25c2b441360886ee8f0bce2d2b"
+  }
+]

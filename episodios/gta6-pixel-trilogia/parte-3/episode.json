@@ -1,0 +1,816 @@
+{
+  "schema_version": 1,
+  "editorial_order": "Terceiro episódio da minissérie gta6-pixel-trilogia; após parte-2 e parte-1 (ambos pixel-rpg); ordem pelos registros dos manifestos, sem uso de mtime.",
+  "steps": [
+    {
+      "id": "direction",
+      "kind": "review",
+      "inputs": [
+        "TREATMENT.md",
+        "FACTS.md",
+        "{lib}/styles/{style}/STYLE.md",
+        "{lib}/output/QUALITY-GUIDELINES-E-SE.md",
+        "{lib}/output/PROMPT-MESTRE-E-SE.md",
+        "{root}/config/canal.json"
+      ],
+      "outputs": [
+        "TREATMENT.md",
+        "FACTS.md"
+      ],
+      "cache": {
+        "params": [],
+        "env": [],
+        "manifest": [
+          "title",
+          "style",
+          "editorial_order",
+          "previous_episodes",
+          "exceptions"
+        ]
+      }
+    },
+    {
+      "id": "preflight",
+      "deps": [
+        "direction"
+      ],
+      "inputs": [
+        "{root}/tools/preflight.py",
+        "{root}/tools/tecnico.py",
+        "{root}/config/canal.json",
+        "{lib}/styles/{style}/STYLE.md"
+      ],
+      "outputs": [
+        "validation/preflight.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/tecnico.py",
+        "preflight",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "cache": {
+        "params": [
+          "width",
+          "height",
+          "fps",
+          "preferred_duration",
+          "scenes",
+          "lufs"
+        ],
+        "env": [
+          "lemo_root",
+          "python",
+          "node",
+          "ffmpeg",
+          "browser"
+        ],
+        "manifest": [
+          "style"
+        ]
+      }
+    },
+    {
+      "id": "voice",
+      "deps": [
+        "direction",
+        "preflight"
+      ],
+      "inputs": [
+        "lines.json",
+        "{lib}/core/tts/tts_zh.py",
+        "{root}/tools/voz.py",
+        "{root}/tools/cache.py"
+      ],
+      "outputs": [
+        "audio/voice/*.wav",
+        "audio/voice/dur.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/voz.py",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "timeout_seconds": 3600,
+      "cache": {
+        "params": [
+          "voice",
+          "rate",
+          "pitch"
+        ],
+        "env": [
+          "python",
+          "ffmpeg"
+        ],
+        "manifest": [],
+        "deps": [
+          "direction"
+        ]
+      }
+    },
+    {
+      "id": "voice-check",
+      "deps": [
+        "voice"
+      ],
+      "inputs": [
+        "lines.json",
+        "audio/voice/*.wav",
+        "{root}/tools/tecnico.py"
+      ],
+      "outputs": [
+        "validation/takes-asr.json",
+        "audio/voice/words-pt.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/tecnico.py",
+        "voice-check",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "cache": {
+        "params": [
+          "asr_model",
+          "asr_prompt"
+        ],
+        "env": [
+          "python"
+        ],
+        "manifest": []
+      }
+    },
+    {
+      "id": "timeline",
+      "deps": [
+        "voice-check"
+      ],
+      "inputs": [
+        "lines.json",
+        "audio/voice/dur.json",
+        "audio/voice/words-pt.json",
+        "tools/make_timeline.py",
+        "tools/common.py",
+        "{lib}/core/branding/ese-outro/ese-outro.js",
+        "{lib}/core/branding/ese-outro/ese-outro.config.json",
+        "{lib}/core/branding/ese-outro/tools/plan.mjs",
+        "sources/dependencies.json"
+      ],
+      "outputs": [
+        "timeline.json",
+        "audio/narracao-raw.wav",
+        "outro.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "tools/make_timeline.py"
+      ],
+      "cache": {
+        "params": [
+          "fps",
+          "preferred_duration",
+          "duration_range",
+          "scenes",
+          "outro_duration"
+        ],
+        "env": [
+          "python",
+          "ffmpeg"
+        ],
+        "manifest": []
+      }
+    },
+    {
+      "id": "events",
+      "deps": [
+        "timeline"
+      ],
+      "inputs": [
+        "index.html",
+        "src",
+        "timeline.json",
+        "outro.json",
+        "{lib}/core/render/*.mjs",
+        "{lib}/core/branding/ese-outro/ese-outro.js",
+        "{lib}/core/branding/ese-outro/ese-outro.config.json",
+        "tools/common.py",
+        "{lib}/core/lib.js",
+        "{lib}/core/branding/ese-outro/fonts",
+        "{lib}/assets/branding/logo-ese.png",
+        "{lib}/node_modules/playwright-core/package.json",
+        "{lib}/node_modules/playwright-core/lib",
+        "sources/dependencies.json"
+      ],
+      "outputs": [
+        "events.json"
+      ],
+      "command": [
+        "{node}",
+        "{lib}/core/render/events.mjs",
+        "{episode}",
+        "--size",
+        "{width}x{height}"
+      ],
+      "cache": {
+        "params": [
+          "width",
+          "height"
+        ],
+        "env": [
+          "node",
+          "browser"
+        ],
+        "manifest": []
+      }
+    },
+    {
+      "id": "audio",
+      "deps": [
+        "events"
+      ],
+      "inputs": [
+        "tools/make_audio.py",
+        "timeline.json",
+        "events.json",
+        "audio/narracao-raw.wav",
+        "{lib}/core/branding/ese-outro/audio",
+        "tools/common.py",
+        "{lib}/core/branding/ese-outro/audio/ese_outro_audio.py",
+        "{lib}/core/audio/sfx.py",
+        "src/shared/score.json",
+        "sources/dependencies.json"
+      ],
+      "outputs": [
+        "audio/narracao.wav",
+        "audio/musica.wav",
+        "audio/efeitos.wav",
+        "audio/ambiencia.wav",
+        "audio/mix.wav"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "tools/make_audio.py"
+      ],
+      "cache": {
+        "params": [],
+        "env": [
+          "python",
+          "ffmpeg"
+        ],
+        "manifest": []
+      }
+    },
+    {
+      "id": "audio-check",
+      "deps": [
+        "audio"
+      ],
+      "inputs": [
+        "timeline.json",
+        "audio/narracao.wav",
+        "audio/musica.wav",
+        "audio/efeitos.wav",
+        "audio/ambiencia.wav",
+        "audio/mix.wav",
+        "{root}/tools/audio_check.py",
+        "{root}/tools/tecnico.py"
+      ],
+      "outputs": [
+        "validation/audio-checks.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/tecnico.py",
+        "audio-check",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "cache": {
+        "params": [],
+        "env": [
+          "python",
+          "ffmpeg"
+        ],
+        "manifest": []
+      }
+    },
+    {
+      "id": "audio-review",
+      "kind": "review",
+      "deps": [
+        "audio-check"
+      ],
+      "inputs": [
+        "validation/audio-checks.json",
+        "audio/narracao.wav",
+        "audio/musica.wav",
+        "audio/efeitos.wav",
+        "audio/ambiencia.wav",
+        "audio/mix.wav",
+        "TREATMENT.md",
+        "validation/audio-review.md"
+      ],
+      "outputs": [
+        "validation/audio-review.md"
+      ],
+      "cache": {
+        "params": [],
+        "env": [],
+        "manifest": []
+      }
+    },
+    {
+      "id": "subtitles",
+      "deps": [
+        "timeline"
+      ],
+      "inputs": [
+        "timeline.json",
+        "{root}/tools/tecnico.py"
+      ],
+      "outputs": [
+        "{slug}.srt"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/tecnico.py",
+        "subtitles",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "cache": {
+        "params": [],
+        "env": [
+          "python"
+        ],
+        "manifest": []
+      }
+    },
+    {
+      "id": "readcheck",
+      "deps": [
+        "events",
+        "subtitles"
+      ],
+      "inputs": [
+        "index.html",
+        "src",
+        "timeline.json",
+        "outro.json",
+        "{lib}/core/render/*.mjs",
+        "{root}/tools/tecnico.py",
+        "tools/common.py",
+        "{lib}/core/lib.js",
+        "{lib}/core/branding/ese-outro/ese-outro.js",
+        "{lib}/core/branding/ese-outro/ese-outro.config.json",
+        "{lib}/core/branding/ese-outro/fonts",
+        "{lib}/assets/branding/logo-ese.png",
+        "{lib}/node_modules/playwright-core/package.json",
+        "{lib}/node_modules/playwright-core/lib"
+      ],
+      "outputs": [
+        "validation/readcheck.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/tecnico.py",
+        "readcheck",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "cache": {
+        "params": [
+          "width",
+          "height"
+        ],
+        "env": [
+          "python",
+          "node",
+          "browser"
+        ],
+        "manifest": []
+      }
+    },
+    {
+      "id": "proof",
+      "deps": [
+        "readcheck"
+      ],
+      "inputs": [
+        "index.html",
+        "src",
+        "timeline.json",
+        "tools/proof.py",
+        "{lib}/styles/{style}/poster.jpg",
+        "tools/common.py",
+        "{lib}/core/lib.js",
+        "{lib}/core/render/*.mjs",
+        "{lib}/core/branding/ese-outro/ese-outro.js",
+        "{lib}/core/branding/ese-outro/ese-outro.config.json",
+        "{lib}/core/branding/ese-outro/fonts",
+        "{lib}/assets/branding/logo-ese.png",
+        "{lib}/node_modules/playwright-core/package.json",
+        "{lib}/node_modules/playwright-core/lib",
+        "tools/check_page.mjs",
+        "{lib}/styles/pixel-rpg/DEMO.md",
+        "{lib}/styles/pixel-rpg/STYLE.md",
+        "G:/ese-producao/episodios/gta6-pixel-trilogia/parte-2/contact-sheet.jpg",
+        "sources/dependencies.json",
+        "outro.json",
+        "G:/ese-producao/episodios/gta6-pixel-trilogia/parte-1/contact-sheet.jpg"
+      ],
+      "outputs": [
+        "style-proof.jpg",
+        "contact-sheet.jpg",
+        "comparacao.jpg"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "tools/proof.py"
+      ],
+      "cache": {
+        "params": [
+          "width",
+          "height",
+          "fps"
+        ],
+        "env": [
+          "python",
+          "node",
+          "browser"
+        ],
+        "manifest": [
+          "style",
+          "previous_episodes"
+        ]
+      }
+    },
+    {
+      "id": "visual-review",
+      "kind": "review",
+      "deps": [
+        "proof"
+      ],
+      "inputs": [
+        "style-proof.jpg",
+        "contact-sheet.jpg",
+        "comparacao.jpg",
+        "TREATMENT.md",
+        "validation/visual-review.md"
+      ],
+      "outputs": [
+        "validation/visual-review.md"
+      ],
+      "cache": {
+        "params": [],
+        "env": [],
+        "manifest": [
+          "style",
+          "previous_episodes"
+        ]
+      }
+    },
+    {
+      "id": "render",
+      "deps": [
+        "visual-review",
+        "audio-review"
+      ],
+      "inputs": [
+        "index.html",
+        "src",
+        "timeline.json",
+        "outro.json",
+        "{lib}/core/render/*.mjs",
+        "{lib}/package-lock.json",
+        "tools/common.py",
+        "{lib}/core/lib.js",
+        "{lib}/core/branding/ese-outro/ese-outro.js",
+        "{lib}/core/branding/ese-outro/ese-outro.config.json",
+        "{lib}/core/branding/ese-outro/fonts",
+        "{lib}/assets/branding/logo-ese.png",
+        "{lib}/node_modules/playwright-core/package.json",
+        "{lib}/node_modules/playwright-core/lib"
+      ],
+      "outputs": [
+        "video-silent.mp4"
+      ],
+      "command": [
+        "{node}",
+        "{lib}/core/render/video.mjs",
+        "{episode}",
+        "--fps",
+        "{fps}",
+        "--workers",
+        "3",
+        "--size",
+        "{width}x{height}",
+        "--out",
+        "{episode}/video-silent.mp4"
+      ],
+      "timeout_seconds": 7200,
+      "cache": {
+        "params": [
+          "width",
+          "height",
+          "fps"
+        ],
+        "env": [
+          "node",
+          "browser",
+          "ffmpeg"
+        ],
+        "manifest": [],
+        "deps": [
+          "visual-review"
+        ]
+      }
+    },
+    {
+      "id": "master",
+      "deps": [
+        "render",
+        "audio"
+      ],
+      "inputs": [
+        "video-silent.mp4",
+        "audio/mix.wav",
+        "timeline.json",
+        "{root}/tools/tecnico.py",
+        "{root}/config/canal.json"
+      ],
+      "outputs": [
+        "{slug}.mp4",
+        "audio/mix-final-aac.wav"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/tecnico.py",
+        "master",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "cache": {
+        "params": [
+          "width",
+          "height",
+          "fps",
+          "lufs"
+        ],
+        "env": [
+          "python",
+          "ffmpeg"
+        ],
+        "manifest": [
+          "title"
+        ]
+      }
+    },
+    {
+      "id": "final-asr",
+      "deps": [
+        "master"
+      ],
+      "inputs": [
+        "audio/narracao.wav",
+        "audio/mix-final-aac.wav",
+        "timeline.json",
+        "{root}/tools/tecnico.py"
+      ],
+      "outputs": [
+        "validation/full-transcriptions.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/tecnico.py",
+        "final-asr",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "cache": {
+        "params": [
+          "asr_model",
+          "asr_prompt"
+        ],
+        "env": [
+          "python"
+        ],
+        "manifest": []
+      }
+    },
+    {
+      "id": "validate",
+      "deps": [
+        "final-asr",
+        "subtitles",
+        "readcheck"
+      ],
+      "inputs": [
+        "{slug}.mp4",
+        "{slug}.srt",
+        "timeline.json",
+        "events.json",
+        "audio",
+        "validation/full-transcriptions.json",
+        "tools/validate_extra.py",
+        "{lib}/core/branding/ese-outro/tools/*.py",
+        "{lib}/core/branding/ese-outro/tools/*.mjs",
+        "{lib}/core/branding/ese-outro/ese-outro.js",
+        "{root}/tools/tecnico.py",
+        "validation/audio-checks.json",
+        "validation/audio-review.md",
+        "index.html",
+        "src",
+        "tools/common.py",
+        "{lib}/core/lib.js",
+        "{lib}/core/render/*.mjs",
+        "{lib}/core/branding/ese-outro/ese-outro.config.json",
+        "{lib}/core/branding/ese-outro/fonts",
+        "{lib}/assets/branding/logo-ese.png",
+        "{lib}/node_modules/playwright-core/package.json",
+        "{lib}/node_modules/playwright-core/lib",
+        "sources/dependencies.json",
+        "outro.json",
+        "validation/page-checks.json",
+        "validation/proof-index.json",
+        "validation/sound-metrics.json",
+        "strips",
+        "validation/visual-review.md",
+        "{lib}/styles/pixel-rpg/STYLE.md"
+      ],
+      "outputs": [
+        "validation/technical-checks.json",
+        "poster.jpg",
+        "VALIDATION.md",
+        "validation/extra-checks.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/tecnico.py",
+        "validate",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "cache": {
+        "params": [
+          "width",
+          "height",
+          "fps"
+        ],
+        "env": [
+          "python",
+          "node",
+          "browser",
+          "ffmpeg"
+        ],
+        "manifest": []
+      }
+    },
+    {
+      "id": "deliver",
+      "kind": "review",
+      "deps": [
+        "validate"
+      ],
+      "inputs": [
+        "{slug}.mp4",
+        "{slug}.srt",
+        "poster.jpg",
+        "TREATMENT.md",
+        "FACTS.md",
+        "CREDITS",
+        "VALIDATION.md",
+        "REBUILD.md",
+        "validation/technical-checks.json",
+        "validation/final-review.md",
+        "validation/preflight.json",
+        "validation/audio-checks.json",
+        "validation/audio-review.md"
+      ],
+      "outputs": [
+        "validation/final-review.md",
+        "VALIDATION.md",
+        "REBUILD.md",
+        "CREDITS"
+      ],
+      "cache": {
+        "params": [],
+        "env": [],
+        "manifest": [
+          "title",
+          "exceptions"
+        ]
+      }
+    }
+  ],
+  "pipeline_revision": 2,
+  "title": "E se GTA 6 tivesse sido lançado em 1995? (Parte 3 — A Última Missão)",
+  "style": "pixel-rpg",
+  "previous_episodes": [
+    {
+      "slug": "parte-2",
+      "style": "pixel-rpg",
+      "record": "G:/ese-producao/episodios/gta6-pixel-trilogia/parte-2/TREATMENT.md",
+      "proof": "G:/ese-producao/episodios/gta6-pixel-trilogia/parte-2/contact-sheet.jpg",
+      "external": false
+    },
+    {
+      "slug": "parte-1",
+      "style": "pixel-rpg",
+      "record": "G:/ese-producao/episodios/gta6-pixel-trilogia/parte-1/TREATMENT.md",
+      "proof": "G:/ese-producao/episodios/gta6-pixel-trilogia/parte-1/contact-sheet.jpg",
+      "external": false
+    }
+  ],
+  "exceptions": [
+    {
+      "item": "fps",
+      "decision": "30 fps, com câmera em inteiros e sprites animados em passos de 10 fps (andar) e 15 fps (chamas/piscadas), em vez dos 24 fps (passos de 8/12 fps) do STYLE.",
+      "reason": "A vinheta oficial e o validador/preflight do canal fixam 30 fps; STYLE.md e validador não foram alterados. Decisão confirmada pelo usuário na Parte 1 (\"Manter 30 fps\") e mantida nas Partes 2 e 3."
+    },
+    {
+      "item": "resolução nativa",
+      "decision": "Framebuffer nativo 180×320 (retrato) ampliado ×6 com vizinho mais próximo até 1080×1920, em vez de 320×180 ×6.",
+      "reason": "Formato vertical obrigatório do canal; a lógica ×6 inteiro, paleta indexada e pixel-perfect do STYLE foi mantida."
+    },
+    {
+      "item": "loudness",
+      "decision": "−16 LUFS pelo contrato do canal; STYLE cita −14. Pico ≤ −1 dBTP.",
+      "reason": "Divergência registrada no tratamento; padrão do canal."
+    },
+    {
+      "item": "caixa de diálogo",
+      "decision": "Caixa de diálogo/legenda em x 10–160 e y 174–238 do framebuffer (x 60–960, y 1044–1428 px), não no quarto inferior da tela.",
+      "reason": "Contrato do canal para evitar as interfaces do Shorts (base ≤ 1440 px, coluna direita livre abaixo de 900 px)."
+    },
+    {
+      "item": "premissa fictícia",
+      "decision": "Porto Coral e o cartucho são ficção original, apenas inspirados na ideia de um mundo aberto dos anos 90; nenhum ativo de GTA é usado.",
+      "reason": "Regras de propriedade intelectual do brief."
+    },
+    {
+      "item": "estilo repetido",
+      "decision": "pixel-rpg repete o estilo dos dois episódios anteriores (parte-2 e parte-1).",
+      "reason": "Minissérie de três partes em um único estilo, pedido do usuário; muda a gramática (barco, ilha, sala de arquivos, farol, colapso e inundação de paleta, créditos sobre o mapa, quarto ao amanhecer) e a composição de cada cena."
+    }
+  ],
+  "params": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "voice": "pt-BR-AntonioNeural",
+    "rate": "+0%",
+    "pitch": "-2Hz",
+    "preferred_duration": 64,
+    "duration_range": [
+      60,
+      70
+    ],
+    "scenes": 8,
+    "outro_duration": 3,
+    "lufs": -16,
+    "asr_model": "small",
+    "asr_prompt": "Português brasileiro. Porto Coral, Seu Tonico, chave, Ilha Silêncio, barco, relógio, Marina, arquivo zero, arquivo um, farol, salvar por cima, arquivo novo, sol, amanhecer, quarto, cartucho. Canal E Se."
+  },
+  "dependencies": {
+    "picture": "Canvas 2D + framebuffer indexado próprio (src/shared), paleta ENDESGA-32 (livre), tudo desenhado em código; logotipo oficial do canal",
+    "audio": "numpy, scipy, soundfile, ese_outro_audio compartilhado; síntese chiptune própria, sem amostras",
+    "voice": "edge-tts via voz.py compartilhado",
+    "asr": "faster-whisper small via tecnico.py compartilhado",
+    "render": "Node + playwright-core + Chrome via core/render compartilhado",
+    "fonts": "fonte pixel própria desenhada em código (src/shared/font.js); Barlow Condensed (vinheta oficial, OFL)",
+    "artwork": "toda a arte é original, gerada por código (inclui retratos 32×32, a moto Gaivota e o barco Maria Luz); nenhum ativo de jogos existentes"
+  }
+}

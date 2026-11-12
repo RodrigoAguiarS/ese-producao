@@ -1,0 +1,396 @@
+{
+  "schema_version": 1,
+  "steps": {
+    "direction": {
+      "status": "passed",
+      "fingerprint": "42147ab1405085703df91230ab2e50143c188b55175ab68d94e9a31aea2616f9",
+      "outputs": {
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\TREATMENT.md": "e3cfea2bb2f3e34abb30e27cd3ccece4fc819f1a8bb0a71f645622c0223f6d82",
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\FACTS.md": "a3c2da42169f9e7567a890260bd0c67be8613c919993a96ff6dabf071f77262a"
+      },
+      "note": "Tratamento com três estruturas, comparação pós-DEMO (5/6 diferentes), FACTS com cálculos em tools/fisica.py, premissa interna 180 000 km verificada por Hill; exceções no manifesto.",
+      "approved_at": "2026-11-11T21:46:25.419872+00:00"
+    },
+    "preflight": {
+      "status": "passed",
+      "fingerprint": "d0951855a0f15bdae34ef009b37991374bb652c96e17b92089614d04fe638d66",
+      "started_at": "2026-11-11T21:46:25.577282+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/tecnico.py",
+        "preflight",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\validation\\preflight.json": "29dd2c306da538542730e81b369a2fd83a254be5f531ad21b420e94ece4955f3"
+      },
+      "log": "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\logs\\preflight-2c7054effb.log",
+      "elapsed_seconds": 0.359,
+      "finished_at": "2026-11-11T21:46:25.937058+00:00"
+    },
+    "voice": {
+      "status": "passed",
+      "fingerprint": "35e179667e6c0ad40370d6e84b59866e6fa0c5cc41ba47743d07e62419133147",
+      "started_at": "2026-11-11T21:51:07.564873+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/voz.py",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\audio\\voice\\S01A.wav": "c5a862ee9767f64bcfaf1413b890cb4225600ca3eb6948b17ef8b004d5ba733c",
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\audio\\voice\\S01B.wav": "a2047c3b32aa7346f8f85c2bd8649d939982768c1172c8dd88492b7ad83edec3",
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\audio\\voice\\S02A.wav": "2d1f1f5867823b7ebddf04f03b858a451851b5ee4525e881cbe2f01c24249cff",
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\audio\\voice\\S02B.wav": "6e57c5b88fe4fdbdc3ce7fc30942698d9629a0a07a6121405b1614527738879b",
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\audio\\voice\\S03A.wav": "cc784e777ae38751a5eb22709e50ea28cde9d74aa5135257ae36fd3dc7268141",
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\audio\\voice\\S03B.wav": "43b2dd9c1b1e085662770ed4d3c1e0e04eb9493bf31a67a14afd6cb4b3f3fd5c",
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\audio\\voice\\S04A.wav": "a8316494a21f74a52762c3cbec3303048c40685aa0a2481d6a77ff9e6bbcd415",
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\audio\\voice\\S04B.wav": "5bce26d9d33be7a81b1dd55168bcd37f3859c7d7416cb883c2d324c8d813c85d",
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\audio\\voice\\S04C.wav": "0d132858a86c9916053ade57f2cab6dd6081fbf5bc2da271676d32912974ca22",
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\audio\\voice\\S05A.wav": "916a7a76d10565e214b9ab157116606b4369111aa09385eeb2c258cb7a20d580",
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\audio\\voice\\S05B.wav": "c66c4580c5df5e0eea686d96f3572af61457e29bd7047597fcc0ff7e8293681c",
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\audio\\voice\\S06A.wav": "999a630059c1aca18be6aa25cf029021cd4adda77b60b0714d6737484cd23370",
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\audio\\voice\\S06B.wav": "b3297f4dcc1da0346d2fcc9d831279822b615a817aee993918155d03eb6fc501",
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\audio\\voice\\S07A.wav": "78250ea648e70e7f8f138687224d86d386267e0a086a6e1141fe961891cd9665",
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\audio\\voice\\S07B.wav": "a994b4f77ebdd3e63d86dbb0fa46088ecfa3e35c90f7be50cb9e2cc4593402f1",
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\audio\\voice\\S08A.wav": "904d58cd6d0e1a4263e3c8e71f656ff55ddbad2b17e333df6e2496b5a7ffe63e",
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\audio\\voice\\S08B.wav": "ad30b567ef54e837e4ddddef764865aecd3f9824631213a768a821d1b6a6a157",
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\audio\\voice\\S09A.wav": "dd437f248aa44a82097fb05ece37ed844c9764ad3bf531a5a09af15887f940bd",
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\audio\\voice\\S09B.wav": "9887802e03841f71ba28ac9ec3f6b4e1f2f191d3eafdb7c6b8e783dee756b4ab",
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\audio\\voice\\S10A.wav": "b7b0f709a1b5f93db31b04805fe87926b1cf97aa9fd9be3b2f3f0d6284a4abf4",
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\audio\\voice\\S10B.wav": "56ca1de68e06c0ad450e2ae85e225ab32f6b50db8bcbce7104dc09a8f861a480",
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\audio\\voice\\dur.json": "9a4b57432b4638c5e8468c387d4eb74c074dc554f73c8dfbc3d7f1271155934c"
+      },
+      "log": "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\logs\\voice-b7192df813.log",
+      "elapsed_seconds": 3.813,
+      "finished_at": "2026-11-11T21:51:11.421095+00:00"
+    },
+    "voice-check": {
+      "status": "passed",
+      "fingerprint": "b76c9f45fbfc2a3a7afe0358844f1d9b8bd402d24957c3d57c9d8f5437ce4ce7",
+      "started_at": "2026-11-11T21:51:11.611747+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/tecnico.py",
+        "voice-check",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\validation\\takes-asr.json": "2385f215178a1ed302da1fda2ee12c3cbf63481741f25aeb1319109fd4034d00",
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\audio\\voice\\words-pt.json": "c576f086ffa46858389ad09f94997ed232ee49752c57c0cce5ffbe831d9b598a"
+      },
+      "log": "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\logs\\voice-check-96b6f45a09.log",
+      "elapsed_seconds": 5.094,
+      "finished_at": "2026-11-11T21:51:16.740446+00:00"
+    },
+    "timeline": {
+      "status": "passed",
+      "fingerprint": "7c43ceea6307fc1573874c96d4e82d6d1c62aa942380c2fb786f084865ac01db",
+      "started_at": "2026-11-11T22:24:59.384083+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "tools/make_timeline.py"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\timeline.json": "cccb9cf9e568cee7a82070630608a21567e400f94261d187c340152dba6fc318",
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\audio\\narracao-raw.wav": "c7bf29c451be3405e32ffbf4f8a957b555d6203e1ccd1d8f07f4f0b18512790e",
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\outro.json": "504f0d043d04ad49f2bc37386a0294ff0914d78a3133ff4cbb2a2c5babdbb69f"
+      },
+      "log": "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\logs\\timeline-b3622ddd07.log",
+      "elapsed_seconds": 3.907,
+      "finished_at": "2026-11-11T22:25:03.294916+00:00"
+    },
+    "events": {
+      "status": "passed",
+      "fingerprint": "2bcdd356061edb74fe0bb8e66f0ff42955c52c7a4a92e5e4e883cff8ce367b36",
+      "started_at": "2026-11-11T22:28:42.317093+00:00",
+      "command": [
+        "C:\\Users\\Rodri\\AppData\\Local\\JetBrains\\IntelliJIdea2026.1\\acp-agents\\.runtimes\\node\\24.13.0\\bin\\node.exe",
+        "G:\\lemo-opuscar\\lemo-opuscar/core/render/events.mjs",
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas",
+        "--size",
+        "1080x1920"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\events.json": "3a949dce4e9d5df46e7232ab83cb472c3018dca3e4ad4a1fc5136e4b8b1b5a98"
+      },
+      "log": "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\logs\\events-7b49f32d16.log",
+      "elapsed_seconds": 1.344,
+      "finished_at": "2026-11-11T22:28:43.665268+00:00"
+    },
+    "audio": {
+      "status": "passed",
+      "fingerprint": "fc91f293d3ce3a1bbf8c705d68bd1bd326f9ad9e37c22ba3e4a784f2f026dd73",
+      "started_at": "2026-11-11T22:29:50.440326+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "tools/make_audio.py"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\audio\\narracao.wav": "ba4d26aa707e4a02b2c00df02d8431c4baee0ce868f3e1abd38631282a29f343",
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\audio\\musica.wav": "b78a9062fcc43c6c3ad851918aa49c460c91c1d286b1cf7f50cf0c5ccf0b4bb6",
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\audio\\efeitos.wav": "6d9f9afbf2d34d489aab4b8fbe6f22d038e4bad9e2713fd4bb67c2bca027be19",
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\audio\\ambiencia.wav": "ebb2dcc41e6c1e34f83a42c8077abbe1aed8769c501ad2e2634b60baef6fc831",
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\audio\\mix.wav": "777a1e5b88272e61bad538284cd86f29f1a10414c852258ce843c327b12c1bdf"
+      },
+      "log": "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\logs\\audio-850829d525.log",
+      "elapsed_seconds": 27.485,
+      "finished_at": "2026-11-11T22:30:17.950961+00:00"
+    },
+    "audio-check": {
+      "status": "passed",
+      "fingerprint": "e668d39143a4873b2f75912d794793024391f1d8c3c505d22654548782e30339",
+      "started_at": "2026-11-11T22:30:18.566594+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/tecnico.py",
+        "audio-check",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\validation\\audio-checks.json": "24970b3d0d282d15dede016922a55d67fcf7bb24729e63ae4e75bdbc7ee0252d"
+      },
+      "log": "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\logs\\audio-check-088c08bad9.log",
+      "elapsed_seconds": 3.39,
+      "finished_at": "2026-11-11T22:30:21.958428+00:00"
+    },
+    "subtitles": {
+      "status": "passed",
+      "fingerprint": "c2a92ca7c7ec7efa08157b4237558268a755439e912e85743f81241bc7e8fa0f",
+      "started_at": "2026-11-11T22:25:04.903405+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/tecnico.py",
+        "subtitles",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\terra-tivesse-duas-luas.srt": "53ec63b9c37074bbcb1b5ce2eab1fe770552211696701c688c349a97bb0fd805"
+      },
+      "log": "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\logs\\subtitles-182dd3aef2.log",
+      "elapsed_seconds": 0.172,
+      "finished_at": "2026-11-11T22:25:05.077670+00:00"
+    },
+    "readcheck": {
+      "status": "passed",
+      "fingerprint": "07e30d61ca06652a041e396e3949894af387292179e30502b5829ef967ea97db",
+      "started_at": "2026-11-11T22:28:44.029245+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/tecnico.py",
+        "readcheck",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\validation\\readcheck.json": "232572f2a977c628ed2aa178ddda53f6a0c2f04ced83e7a46aff37a8535e322f"
+      },
+      "log": "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\logs\\readcheck-3dfc437da4.log",
+      "elapsed_seconds": 48.078,
+      "finished_at": "2026-11-11T22:29:32.122568+00:00"
+    },
+    "proof": {
+      "status": "passed",
+      "fingerprint": "25b9ef013515a3800effefac76d5e79d2004027432c68e38569cda68c67fd69f",
+      "started_at": "2026-11-11T22:29:32.432567+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "tools/proof.py"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\style-proof.jpg": "4196f3a77433d1fef173566cd1abc73b8d22e9d91abf2cb80e9ec50993c2ae4c",
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\contact-sheet.jpg": "56f5fb1feb326f7f4c5aaf453b1eb8340bf6a2621938411758e1341e89b23886",
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\comparacao.jpg": "66ab6a084077b5afcff25794dba303a3cce91b2f249e0f8021fbd00e605997b6"
+      },
+      "log": "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\logs\\proof-b2c7cff211.log",
+      "elapsed_seconds": 16.985,
+      "finished_at": "2026-11-11T22:29:49.421423+00:00"
+    },
+    "visual-review": {
+      "status": "passed",
+      "fingerprint": "eabd71dcaaedae9e05a00e74645174bd42af3c45d83b137caa926a12f4bf9f70",
+      "outputs": {
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\validation\\visual-review.md": "61c119bfbb2247d4231e53221e840fb9cfd2675912c84a1d3fb5e71b41565f02"
+      },
+      "note": "Provas refeitas inspecionadas: transições sem quadro preto, legendas no início audível, trilho apagado antes da pergunta.",
+      "approved_at": "2026-11-11T22:30:36.295570+00:00"
+    },
+    "audio-review": {
+      "status": "passed",
+      "fingerprint": "340fe83dd3c465ce9722f3adfd58887af8caa6eaaaf1858b81f1c27755a1e243",
+      "outputs": {
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\validation\\audio-review.md": "1eb820030bb67917d4b719451f26f0df6eb4a6b11ca0c423abf9ccf991593964"
+      },
+      "note": "Mix refeita medida: música -20,0, efeitos -17,7, ambiência -22,0 dB; silêncios 0,0; 0 avisos; sem audição humana.",
+      "approved_at": "2026-11-11T22:30:37.014899+00:00"
+    },
+    "render": {
+      "status": "passed",
+      "fingerprint": "0cae5bcff0401f7316baef08a9b83247f3dd29d4d29254e5c7f2edab76fa204e",
+      "started_at": "2026-11-11T22:30:40.605635+00:00",
+      "command": [
+        "C:\\Users\\Rodri\\AppData\\Local\\JetBrains\\IntelliJIdea2026.1\\acp-agents\\.runtimes\\node\\24.13.0\\bin\\node.exe",
+        "G:\\lemo-opuscar\\lemo-opuscar/core/render/video.mjs",
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas",
+        "--fps",
+        "30",
+        "--workers",
+        "3",
+        "--size",
+        "1080x1920",
+        "--out",
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas/video-silent.mp4"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\video-silent.mp4": "8477c050888630cbbbbe82f6c21b7d99c0449ee78b87612d733b8fc2ab2bab1f"
+      },
+      "log": "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\logs\\render-9c7d9ccfa0.log",
+      "elapsed_seconds": 72.891,
+      "finished_at": "2026-11-11T22:31:53.491070+00:00"
+    },
+    "master": {
+      "status": "passed",
+      "fingerprint": "50ad705cec3b9104c581c830fad0d7a7e4b99a659dba0e40ab412f0f8a968562",
+      "started_at": "2026-11-11T22:31:54.858890+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/tecnico.py",
+        "master",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\terra-tivesse-duas-luas.mp4": "6d0221a1ae6add171cfa15feb29ec09c5cee2ce481dc5da361123672474f1722",
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\audio\\mix-final-aac.wav": "12aabd92f8b8f153fa211a94c90e77d2e34f93e1be3e448796f0efb804c31ccc"
+      },
+      "log": "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\logs\\master-ec245430e9.log",
+      "elapsed_seconds": 5.531,
+      "finished_at": "2026-11-11T22:32:00.395412+00:00"
+    },
+    "final-asr": {
+      "status": "passed",
+      "fingerprint": "6dc6258867e31221ca0719dbf593c3474d9d167e12f19545fbca70caad9d55de",
+      "started_at": "2026-11-11T22:32:01.498060+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/tecnico.py",
+        "final-asr",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\validation\\full-transcriptions.json": "5a6e838ca3713b17c53fa1a0ec2a2bc977fac485e00d65769f90160a273a245d"
+      },
+      "log": "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\logs\\final-asr-8dfb438c8c.log",
+      "elapsed_seconds": 32.453,
+      "finished_at": "2026-11-11T22:32:33.951897+00:00"
+    },
+    "validate": {
+      "status": "passed",
+      "fingerprint": "0d8b8cdf2966bfd3460a0d8b14901aaf232e60ce3115d88f97fb470591d75915",
+      "started_at": "2026-11-11T23:17:27.924040+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/tecnico.py",
+        "validate",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\validation\\technical-checks.json": "7feeace356cfa6a90268a01d1bbb23d64ccd820142b5bdf6d9dc8e83b98a130a",
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\poster.jpg": "1382343017f3da5ff013aec21b3fa93a129d8bd034bc07f4e46579615d9e1eaa",
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\VALIDATION.md": "695148052f71ff89e813b579b26b123db589ff7b38c35571cc5e845ca9b44400",
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\validation\\extra-checks.json": "19d702f262b688005cb0f3175a14f6d05c6a60bc336f03e49373af3402c86bd6"
+      },
+      "log": "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\logs\\validate-3e8c1e7718.log",
+      "elapsed_seconds": 14.172,
+      "finished_at": "2026-11-11T23:17:42.102066+00:00"
+    },
+    "deliver": {
+      "status": "passed",
+      "fingerprint": "3ab0a15f30007cc7496724621b7ad9661d5eb2ef8d309f775e2ebc81230f5ea4",
+      "outputs": {
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\validation\\final-review.md": "442e10c1a5a3b197f7117fbba481f3ddf877c5f57929b4182886da7a2fba2515",
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\VALIDATION.md": "695148052f71ff89e813b579b26b123db589ff7b38c35571cc5e845ca9b44400",
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\REBUILD.md": "1369250dfbd558d6fe5251c3f2ed6188ce50594fa03fdcb707605bc5b03e9e51",
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\CREDITS": "f204c61829773f30a9c192d84dc4773d98da6a14576cd062ddff463c891765e2"
+      },
+      "note": "Thumbnail refeita com a regra nova (E SE + título): texto igual ao título, margens e logo medidos; 34/34 oficiais e todos os checks do episódio.",
+      "approved_at": "2026-11-11T23:17:43.662148+00:00"
+    },
+    "thumbnail-v2": {
+      "status": "passed",
+      "fingerprint": "0d0fb89d541385a2d19f997620cf673972cd771920df3bf5d26dd47e1273fbf4",
+      "started_at": "2026-11-12T03:22:15.890416+00:00",
+      "command": [
+        "C:\\Users\\Rodri\\AppData\\Local\\JetBrains\\IntelliJIdea2026.1\\acp-agents\\.runtimes\\node\\24.13.0\\bin\\node.exe",
+        "tools/thumbnail_v2.mjs",
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\thumbnail.jpg": "8c53a4c4c9d7c12e4f2cf87df27bcd8afbcc54aab77dc19d6deec72d4a475f47",
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\stills\\thumb-base_15.2.jpg": "adf0050f24fb54219ae78a57437abcf03c7aff6c95ed8d28e045836ef76a4e80",
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\validation\\thumbnail-v2-layout.json": "ebb93755b7ed43982017070d92605263a3885d71484768ca287a81fae9c90c31"
+      },
+      "log": "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\logs\\thumbnail-v2-80d55892f5.log",
+      "elapsed_seconds": 2.797,
+      "finished_at": "2026-11-12T03:22:18.698587+00:00"
+    },
+    "thumbnail-v2-check": {
+      "status": "passed",
+      "fingerprint": "83148d18e7a5970f0f2e63823cd55d2d9d1bdf9124fceea17ef690e5e79039ee",
+      "started_at": "2026-11-12T03:22:19.007118+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "tools/thumbnail_v2_check.py"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\validation\\thumbnail-v2-checks.json": "5f7b141a592623b30b9343c342c35630f3cd1e3f71700e7865d5ee7a1933c8be",
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\validation\\thumb-270.jpg": "f8258490133aa9b9723c36889500cf95c1c4dccb38318b41a116635dea475496",
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\validation\\thumb-crop-2x3.jpg": "61f8d78bb3fb112b5425545bceee8cdd0d25ef6be8d31d8441166dbcce60b53c",
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\validation\\thumb-crop-3x4.jpg": "b62e43cddf75b4c1ab9990ad44e3b253b9b22b5d5dcddc9434c38c2d23d6f70c",
+        "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\validation\\thumb-crop-1x1.jpg": "6cc2dd6bf83bb3dea45a2cda9023af45287331bd69a96094f57c271da8de0a48"
+      },
+      "log": "G:\\ese-producao\\episodios\\terra-tivesse-duas-luas\\logs\\thumbnail-v2-check-1df6d8d5a5.log",
+      "elapsed_seconds": 0.578,
+      "finished_at": "2026-11-12T03:22:19.586748+00:00"
+    }
+  },
+  "updated_at": "2026-11-12T03:22:19.586748+00:00"
+}

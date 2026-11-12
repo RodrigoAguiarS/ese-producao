@@ -1,0 +1,125 @@
+{
+  "mp4_sha256": "c7cc84849eb4a1b00760b269819a4be812fe13bf7db86652f9ca02702eb0ef93",
+  "checks": [
+    {
+      "name": "formato 1080×1920, 30 fps, H.264",
+      "ok": true,
+      "evidence": "1080x1920 30/1 h264"
+    },
+    {
+      "name": "duração 110 s (±0,1)",
+      "ok": true,
+      "evidence": "110.000"
+    },
+    {
+      "name": "onze cenas contíguas cortadas no meio compasso (1 s a 120 bpm)",
+      "ok": true,
+      "evidence": "[0.0, 9.0, 18.0, 26.0, 34.0, 45.0, 54.0, 66.0, 77.0, 87.0, 97.0]"
+    },
+    {
+      "name": "vinheta dentro da duração (t0 = 107 s, sem avisos)",
+      "ok": true,
+      "evidence": "107.0"
+    },
+    {
+      "name": "stem narracao: 48 kHz, 110 s, finito, sem clipping",
+      "ok": true,
+      "evidence": "pico 0.810"
+    },
+    {
+      "name": "stem musica: 48 kHz, 110 s, finito, sem clipping",
+      "ok": true,
+      "evidence": "pico 0.232"
+    },
+    {
+      "name": "stem efeitos: 48 kHz, 110 s, finito, sem clipping",
+      "ok": true,
+      "evidence": "pico 0.339"
+    },
+    {
+      "name": "stem ambiencia: 48 kHz, 110 s, finito, sem clipping",
+      "ok": true,
+      "evidence": "pico 0.126"
+    },
+    {
+      "name": "stem mix: 48 kHz, 110 s, finito, sem clipping",
+      "ok": true,
+      "evidence": "pico 0.824"
+    },
+    {
+      "name": "legendas sem sobreposição e ≥ 1,8 s",
+      "ok": true,
+      "evidence": "28"
+    },
+    {
+      "name": "silêncio real 68.8–69.6 s (mix < −50 dBFS RMS)",
+      "ok": true,
+      "evidence": "-240.0 dBFS"
+    },
+    {
+      "name": "silêncio real 99.9–102.1 s (mix < −50 dBFS RMS)",
+      "ok": true,
+      "evidence": "-240.0 dBFS"
+    },
+    {
+      "name": "técnicas do estilo presentes no código",
+      "ok": true,
+      "evidence": "{'troca de paleta por tabela em degraus (hora vermelha ECLIPSE_STEPS[n]; céu escurecendo DK[dk])': True, 'revelação do Arauto por tabela numa região (máscara por pixel + revealLut em 4 degraus)': True, 'cor protegida (PROTECT, ouro 38–41) isenta das tabelas de revelação e de escurecimento': True, 'luz por índice: espinhos translúcidos da coroa (LIGHT[LIGHT[c]])': True, 'UI do jogo como narração: relógio do céu, menu sem hesitação, contador, janela de inimigo ?????, caixa muda': True, 'mosaico e redemoinho de encontro': True, 'batalha lateral com mensagens': True, 'caixa de diálogo digitada com ▼ e retratos': True, 'tremor 3–2–1 px': True, 'pós-processamento preserva a interface legível': True}"
+    },
+    {
+      "name": "cenários não usam os índices do ouro (world.js sem goldD/gold/goldL/goldW)",
+      "ok": true,
+      "evidence": "world.js"
+    },
+    {
+      "name": "motor e personagens da série idênticos aos Capítulos 1–5 (hash)",
+      "ok": true,
+      "evidence": "{'px.js': '809d8a93bf98', 'font.js': 'dca3efcdc098', 'ui.js': '51e636207d8f', 'chars.js': 'b17051a4453f', 'sheet.js': '6e44fe443d15', 'grupo.js': '27c68859b124', 'sheet2.js': 'eb9484785323', 'ceu.js': '90b49c370cf7', 'sheet3.js': 'f1c07d0e1ef7', 'muralha.js': 'f12aeec53d38', 'sheet4.js': '6284d99e7442', 'avesso.js': 'cd3134e3f6d2', 'sheet5.js': '49dda010694e'}"
+    },
+    {
+      "name": "cor protegida medida no framebuffer: no geral noturno final, o ouro só está na brasa de Ignira",
+      "ok": true,
+      "evidence": "{'t': 105.0, 'final': {'t': 105, 'count': 1, 'ember': [94, 177], 'sample': [[94, 177, 40]], 'bbox': [94, 177, 94, 177]}}"
+    },
+    {
+      "name": "todas as falas (narrador e personagens) no ROTEIRO-EDITAVEL.md com ORIGINAL, NOVO e PRONÚNCIA",
+      "ok": true,
+      "evidence": "28 falas (20 de personagens)"
+    },
+    {
+      "name": "tiras críticas geradas",
+      "ok": true,
+      "evidence": "['arauto-some.jpg', 'ceu-escurece.jpg', 'cipo-golpe.jpg', 'coluna-coroa.jpg', 'corrida.jpg', 'fendas-em-fila.jpg', 'final-vinheta.jpg', 'forja-vapor.jpg', 'hora-vermelha.jpg', 'inclinacao-vila.jpg', 'menu-decisao.jpg', 'nao-se-desfez.jpg', 'prata-ponte.jpg', 'rasgados-olham.jpg', 'redemoinho.jpg', 'retorno-terreno.jpg', 'revelacao-tabela.jpg', 'silencio-ignira.jpg', 'vale-leitura.jpg']"
+    },
+    {
+      "name": "caixa muda de Ignira fora da legenda e antes da pergunta",
+      "ok": true,
+      "evidence": "[99.79, 102.24]"
+    },
+    {
+      "name": "provas atuais (hash das fontes igual ao índice)",
+      "ok": true,
+      "evidence": "proof-index.json × fontes atuais"
+    },
+    {
+      "name": "determinismo: o mesmo instante gera o mesmo quadro",
+      "ok": true,
+      "evidence": "5b32fc1c0266 / 5b32fc1c0266"
+    },
+    {
+      "name": "nenhum quadro com luma média < 16 (cenas escuras acima do preto)",
+      "ok": true,
+      "evidence": "mínimo 24.7, 3300 quadros"
+    },
+    {
+      "name": "poster extraído do MP4 final (plano-assinatura: o Arauto revelado)",
+      "ok": true,
+      "evidence": "458339"
+    },
+    {
+      "name": "sem thumbnail gerado (pedido do usuário)",
+      "ok": true,
+      "evidence": "thumbnail.png ausente ou adicionado pelo usuário"
+    }
+  ]
+}

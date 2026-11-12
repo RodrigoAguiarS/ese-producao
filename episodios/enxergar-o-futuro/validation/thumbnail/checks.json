@@ -1,0 +1,101 @@
+{
+  "scope": "thumbnail only; no audiovisual review",
+  "checks": [
+    {
+      "name": "resolução e proporção",
+      "ok": true,
+      "evidence": "(1080, 1920); FFprobe do master existente"
+    },
+    {
+      "name": "JPEG qualidade 96",
+      "ok": true,
+      "evidence": "Quantização luminância <=10, renderer quality=96"
+    },
+    {
+      "name": "título integral",
+      "ok": true,
+      "evidence": "Apenas caixa e quebras de linha mudam: E se os seres humanos conseguissem enxergar o futuro?"
+    },
+    {
+      "name": "logo oficial 15%, quadrado",
+      "ok": true,
+      "evidence": "PNG oficial original; [788, 1229, 162, 162]"
+    },
+    {
+      "name": "logo na área segura",
+      "ok": true,
+      "evidence": "x=788..950, y=1229..1391; margem direita 130px e base 529px"
+    },
+    {
+      "name": "logo inteiro 2x3",
+      "ok": true,
+      "evidence": "recorte central y=150..1770; crop-2x3-270.jpg"
+    },
+    {
+      "name": "logo inteiro 3x4",
+      "ok": true,
+      "evidence": "recorte central y=240..1680; crop-3x4-270.jpg"
+    },
+    {
+      "name": "logo inteiro 1x1",
+      "ok": true,
+      "evidence": "recorte central y=420..1500; crop-1x1-270.jpg"
+    },
+    {
+      "name": "texto dentro da área segura",
+      "ok": true,
+      "evidence": [
+        {
+          "text": "E SE",
+          "x0": 379.8310546875,
+          "x1": 700.1689453125,
+          "y0": 266,
+          "y1": 434,
+          "size": 140
+        },
+        {
+          "text": "OS SERES HUMANOS",
+          "x0": 161.88427734375,
+          "x1": 918.11572265625,
+          "y0": 423,
+          "y1": 507,
+          "size": 70
+        },
+        {
+          "text": "CONSEGUISSEM",
+          "x0": 187.12744140625,
+          "x1": 892.87255859375,
+          "y0": 520.8,
+          "y1": 619.2,
+          "size": 82
+        },
+        {
+          "text": "ENXERGAR",
+          "x0": 212.051513671875,
+          "x1": 867.948486328125,
+          "y0": 612,
+          "y1": 738,
+          "size": 105
+        },
+        {
+          "text": "O FUTURO?",
+          "x0": 225.509765625,
+          "x1": 854.490234375,
+          "y0": 730,
+          "y1": 850,
+          "size": 100
+        }
+      ]
+    },
+    {
+      "name": "originais protegidos intactos",
+      "ok": true,
+      "evidence": {
+        "files": 127,
+        "changed": [],
+        "baseline": "legacy-before.json"
+      }
+    }
+  ],
+  "thumbnail_sha256": "82fca4405fa64c36d9b67de335f1195095cbbf1b23457f721a173488f854d79b"
+}

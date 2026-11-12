@@ -1,0 +1,19 @@
+{
+  "dv_dimorphos_m_s": 0.0027,
+  "desvio_10_anos_km": 2556.2,
+  "meta_dois_raios_km": 12742.0,
+  "anos_para_meta_com_um_impacto": 49.8,
+  "impactos_iguais_para_meta_em_10_anos": 4.98,
+  "fracao_do_diametro_coberta_em_10_anos": 0.201,
+  "massa_corpo_150m_kg": 4330000000.0,
+  "dv_impacto_tipo_dart_corpo_isolado_m_s": 0.00297,
+  "fator_massa_10x_diametro": 1000,
+  "fator_periodo_dimorphos": {
+    "antes_h": 11.921,
+    "mudanca_min": -33.0
+  },
+  "beta_intervalo": [
+    2.2,
+    4.9
+  ]
+}

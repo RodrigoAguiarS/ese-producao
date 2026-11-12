@@ -1,0 +1,6 @@
+{
+  "ok": true,
+  "tool": "core/render/readcheck.mjs",
+  "stdout": "OK  grupo1             at 7.20s   15 chars  need 2.50s  got 2.56s  \"GRUPO KAEL - - - - - -\"\nOK  titulo             at 16.32s   22 chars  need 2.97s  got 3.24s  \"A FLORESTA DOS ESQUECIDO\"\nOK  capitulo           at 16.32s    9 chars  need 2.10s  got 3.24s  \"CAPÍTULO 2\"\nOK  nomeIros           at 32.88s    4 chars  need 1.77s  got 5.04s  \"IROS\"\nOK  iros               at 33.64s   17 chars  need 2.63s  got 4.32s  \"Não toque nas runas!\"\nOK  nomeNara           at 43.08s    4 chars  need 1.77s  got 4.84s  \"NARA\"\nOK  nara               at 43.96s   15 chars  need 2.50s  got 4.00s  \"Nem mais um passo.\"\nOK  m8a                at 64.72s   13 chars  need 2.37s  got 2.44s  \"NOVOS ALIADOS!\"\nOK  grupo8             at 65.76s   12 chars  need 2.30s  got 12.24s  \"KAEL NARA IROS\"\nOK  m8b                at 67.32s   10 chars  need 2.17s  got 2.24s  \"SEM EFEITO!\"\nOK  m8c                at 69.92s   12 chars  need 2.30s  got 2.40s  \"SOMBRA PRESA!\"\nOK  m8d                at 72.64s   10 chars  need 2.17s  got 2.24s  \"CAMBALEOU!\"\nOK  m8e                at 75.32s    7 chars  need 1.97s  got 2.00s  \"IGNIRA!\"\nOK  ese-outro-pergunta at 97.88s   31 chars  need 3.57s  got 4.44s  \"E você, lutaria ao lado \"\n",
+  "stderr": ""
+}

@@ -1,0 +1,350 @@
+{
+  "schema_version": 1,
+  "steps": {
+    "direction": {
+      "status": "passed",
+      "fingerprint": "d6885ca7949ee11e4d2cea6c731f18253e013609891c0618d9447902dcdb0dc6",
+      "outputs": {
+        "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\TREATMENT.md": "34134aa7066552189bc18d3c0c2057e811c9c58999a90503b4bcb379cc60a45a",
+        "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\FACTS.md": "d43aabad349810cc02ffc8506d1e627441156ddc5660a53df3ca138281d16070"
+      },
+      "note": "TREATMENT atualizado com o registro das mudanças de execução (cenas 1, 5, 9, 10); estruturas e escolha mantidas.",
+      "approved_at": "2026-11-09T04:10:04.922969+00:00"
+    },
+    "preflight": {
+      "status": "passed",
+      "fingerprint": "c3483935a1532972f1f0830024dfe59f3fe03db0e511ee55882e97a4fa0ca10e",
+      "started_at": "2026-11-09T04:10:05.087435+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "tools/tecnico_s.py",
+        "preflight",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\gta6-pixel-missao-05"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\validation\\preflight.json": "cc1280f9d877711f8d082b0c97690ae4ce89398a2e9d2d1c10e38423846e3245"
+      },
+      "log": "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\logs\\preflight-f8bd495d86.log",
+      "elapsed_seconds": 0.328,
+      "finished_at": "2026-11-09T04:10:05.408405+00:00"
+    },
+    "voice": {
+      "status": "passed",
+      "fingerprint": "d35c848d0d4e398e6b860427c81febac47201adeab3eb7b1ea9685520f97d8f3",
+      "started_at": "2026-11-09T04:10:05.468561+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/voz.py",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\gta6-pixel-missao-05"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\audio\\voice\\s01.wav": "6b3b737742127265b8f2763a9eb5e34075857ed2623c769523788c27a95969dd",
+        "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\audio\\voice\\s02.wav": "87c015a24ade9f632abf5fc786fed3a17fa4bf3493da8b4a860f3ddff3f647c7",
+        "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\audio\\voice\\s03.wav": "30f78988a7375e46c61e71f29429d5de30e8672bebdc4a9f9498aaa1d7f9747a",
+        "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\audio\\voice\\s04a.wav": "d95ec376a680fd1a3de0cb46a5ed48e1879c1a01154abfd372eb3e93b1d723e6",
+        "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\audio\\voice\\s04b.wav": "deaa93b4cf393970114fedfd7de32ad1a798dd213bc7139c85d9980fc0e67342",
+        "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\audio\\voice\\s05.wav": "70083c3b0296400c0015aed2a8ba217b21c915a2ca6dfaa808a242a3964f3398",
+        "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\audio\\voice\\s06.wav": "35565c26210e3efb1d5ad125d6b66c01d7e2b303fbfcb5747d8c587f820b6c78",
+        "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\audio\\voice\\s07.wav": "057ba6356e5bfe9451a1e10c42025420a3ed04d5375073730a40a95d8045ef2a",
+        "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\audio\\voice\\s08.wav": "0e81aec7780c0f79e45f1b8afd155d334f5451962f048e00a7d0c5eaffc55173",
+        "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\audio\\voice\\s09.wav": "06d2c8c2510ee2dbc764b5f87f0e7e46b5d8d19a81a26d8800b97fa555388070",
+        "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\audio\\voice\\s10c.wav": "7ab610fa606c03945a396390e5b386d09cbbbe463bbf538e3de36f4f65d5e642",
+        "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\audio\\voice\\s10h.wav": "106a2f7b6caed465f285435b1c749fd11ccb8325207dd4b3f67182ec2450a87b",
+        "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\audio\\voice\\s10q.wav": "1a95839e633500e62e8d9e320c2a577dbab81a39e78209b33503e5e21ec88b10",
+        "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\audio\\voice\\dur.json": "2305a4e8de2964e95aaf905cda39482b6ae480f6540ce958ce905c26c1773756"
+      },
+      "log": "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\logs\\voice-954b05cfd7.log",
+      "elapsed_seconds": 0.25,
+      "finished_at": "2026-11-09T04:10:05.723059+00:00"
+    },
+    "voice-check": {
+      "status": "passed",
+      "fingerprint": "a0048df0996c963669a0c48da34486e770277b48ff0edd42adbbff175617ca4a",
+      "started_at": "2026-11-09T04:10:05.818162+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "tools/tecnico_s.py",
+        "voice-check",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\gta6-pixel-missao-05"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\validation\\takes-asr.json": "8383a29d12c1e3bfd1538df9835498aaf6a0931fb0c5efedba5861b074a39e0b",
+        "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\audio\\voice\\words-pt.json": "c816a7a4dadd2c1141c4e347483c14863f32cbd4185bc1852b10e318e68da74d"
+      },
+      "log": "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\logs\\voice-check-3cee739626.log",
+      "elapsed_seconds": 0.453,
+      "finished_at": "2026-11-09T04:10:06.273351+00:00"
+    },
+    "timeline": {
+      "status": "passed",
+      "fingerprint": "caf3199dfc9f58f1759bab0436db22d00695331bcc4eefff2dab7c22983c7818",
+      "started_at": "2026-11-09T04:10:06.384803+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "tools/make_timeline.py"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\timeline.json": "1435e44294b756cafc23db3393a49be2d0b91f2a2091ac5b922aa0d773423bbd",
+        "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\audio\\narracao-raw.wav": "290752987e0ec917de49540e2e1957abbf6898b214b1d4ecb24d803c4ab46c8d",
+        "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\outro.json": "8694c72a7bae02ae5ef734c27fb570e440d8106480c0bc3376e56c4ece4e9b9c"
+      },
+      "log": "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\logs\\timeline-965e52c202.log",
+      "elapsed_seconds": 3.156,
+      "finished_at": "2026-11-09T04:10:09.551974+00:00"
+    },
+    "events": {
+      "status": "passed",
+      "fingerprint": "97e8b775e1abd4a5ef378c270d86c2c6ad1ce80941ebb3dc5155b57d23fc330d",
+      "started_at": "2026-11-09T04:13:46.038617+00:00",
+      "command": [
+        "C:\\Users\\Rodri\\AppData\\Local\\JetBrains\\IntelliJIdea2026.1\\acp-agents\\.runtimes\\node\\24.13.0\\bin\\node.exe",
+        "G:\\lemo-opuscar\\lemo-opuscar/core/render/events.mjs",
+        "G:\\ese-producao\\episodios\\gta6-pixel-missao-05",
+        "--size",
+        "1080x1920"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\events.json": "5fb0d84cbaa7534f52fccaed3ee89a8c0f0c909205e72f9fdf131eb035ad1ce3"
+      },
+      "log": "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\logs\\events-f537d0ab87.log",
+      "elapsed_seconds": 1.14,
+      "finished_at": "2026-11-09T04:13:47.176639+00:00"
+    },
+    "audio": {
+      "status": "passed",
+      "fingerprint": "861c324d6d6953c813ad2826e1071c7666674ff4824af09350e52ada9d0f419e",
+      "started_at": "2026-11-09T04:14:41.680390+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "tools/make_audio.py"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\audio\\narracao.wav": "4133569574dd10d834e03f9dd4f2285448f529e75db6404eec0520b72a32212c",
+        "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\audio\\musica.wav": "3f684eabdaceac20f7a9062b71428df5e68dadebfc3308c11287b77cd529dedb",
+        "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\audio\\efeitos.wav": "7d7fa76fd35d59e600655f078fbd7660050b83147e5d93095b29c9c1955e5997",
+        "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\audio\\ambiencia.wav": "87f3380c5441b8e51b896ef075f8bacd59e7dcf7d1cb1233f39c178a0446c760",
+        "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\audio\\mix.wav": "a5c7047b5a141a046cbc24b6c1a4d88df3e72a3be3b0fc3d336c7f9e665680be"
+      },
+      "log": "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\logs\\audio-c91ebc3df2.log",
+      "elapsed_seconds": 5.672,
+      "finished_at": "2026-11-09T04:14:47.340500+00:00"
+    },
+    "audio-check": {
+      "status": "passed",
+      "fingerprint": "c9b7de4ca945981cd1e430f34e4de13a6c9d1b48f24c9418c364906af4db819a",
+      "started_at": "2026-11-09T04:14:47.887995+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "tools/tecnico_s.py",
+        "audio-check",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\gta6-pixel-missao-05"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\validation\\audio-checks.json": "cd0187646b9698a7af4c3142411817d4b8d275bde72b578bcca79f1ecfc0b726"
+      },
+      "log": "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\logs\\audio-check-c275c666ed.log",
+      "elapsed_seconds": 2.578,
+      "finished_at": "2026-11-09T04:14:50.475946+00:00"
+    },
+    "subtitles": {
+      "status": "passed",
+      "fingerprint": "e734283dbaea1a72e15fae8636cbf356eb516468e3283433b775a6c73c2e6a79",
+      "started_at": "2026-11-09T04:10:11.184741+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "tools/tecnico_s.py",
+        "subtitles",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\gta6-pixel-missao-05"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\gta6-pixel-missao-05.srt": "425af9328c0b4945d1f782da4ce11bdeeb0f2e52085c9bdf36f50637d2cba44a"
+      },
+      "log": "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\logs\\subtitles-9046997b4f.log",
+      "elapsed_seconds": 0.156,
+      "finished_at": "2026-11-09T04:10:11.368700+00:00"
+    },
+    "readcheck": {
+      "status": "passed",
+      "fingerprint": "606ec6c5d2330ad33c64dd1058409e55c17193cb0a25bccf0ae746235831623f",
+      "started_at": "2026-11-09T04:13:59.812101+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "tools/tecnico_s.py",
+        "readcheck",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\gta6-pixel-missao-05"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\validation\\readcheck.json": "7df8e6ce236b91f60db3aeefe3cf4bfde7bdb84eb51a5d23bcccee936c284412"
+      },
+      "log": "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\logs\\readcheck-5c8b74ba4f.log",
+      "elapsed_seconds": 5.172,
+      "finished_at": "2026-11-09T04:14:04.993996+00:00"
+    },
+    "proof": {
+      "status": "passed",
+      "fingerprint": "8a9bb088dd9b4a0150d49453a68f962bcb9b6756af69734a7a8940b3355f6412",
+      "started_at": "2026-11-09T04:14:05.615027+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "tools/proof.py"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\style-proof.jpg": "4f4a5e9441b838f844de633afd86688cf37ef80ffc0107b998fbdf35d940dc3c",
+        "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\contact-sheet.jpg": "92fcfb7a636ca8cb3a9e4982db3024e08824b893a226fda628fa58399aa19ebd",
+        "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\comparacao.jpg": "f52a5db908658fab2e84bb3565547eb0e3784e566f7606d196f7684ea7c1b098"
+      },
+      "log": "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\logs\\proof-d7ab7596f9.log",
+      "elapsed_seconds": 22.594,
+      "finished_at": "2026-11-09T04:14:28.209636+00:00"
+    },
+    "visual-review": {
+      "status": "passed",
+      "fingerprint": "a9e572b1d203e69996538e01dcde9a72eb83981624c6d45fbadafdb3d721cdee",
+      "outputs": {
+        "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\validation\\visual-review.md": "8606044b5530004048f83722f6cf326b9fb29eb86f8da098d9e335ffe977cfda"
+      },
+      "note": "Inspeção real registrada em visual-review.md; alterações posteriores: luzes de aviões distantes na cena 10 (pixels pequenos, vistos na tira cidade-final) e PAGE_INFO.",
+      "approved_at": "2026-11-09T04:14:40.683699+00:00"
+    },
+    "audio-review": {
+      "status": "passed",
+      "fingerprint": "90cfcfe78b076db2743361e849b83713a01090a911bcd0199073e3a51ba194ca",
+      "outputs": {
+        "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\validation\\audio-review.md": "57d525e16fe0598d26bbba927cbddc7470e1939d90c8f43905571e120bf1c26f"
+      },
+      "note": "Revisão por medições, stems e ASR; sem escuta humana (audio-review.md).",
+      "approved_at": "2026-11-09T04:14:51.144510+00:00"
+    },
+    "render": {
+      "status": "passed",
+      "fingerprint": "628e9ed5cf593f3f70c89c06beab2010b30f904742ba16e9c49cb1eed02b145d",
+      "started_at": "2026-11-09T04:14:55.627068+00:00",
+      "command": [
+        "C:\\Users\\Rodri\\AppData\\Local\\JetBrains\\IntelliJIdea2026.1\\acp-agents\\.runtimes\\node\\24.13.0\\bin\\node.exe",
+        "G:\\lemo-opuscar\\lemo-opuscar/core/render/video.mjs",
+        "G:\\ese-producao\\episodios\\gta6-pixel-missao-05",
+        "--fps",
+        "30",
+        "--workers",
+        "3",
+        "--size",
+        "1080x1920",
+        "--out",
+        "G:\\ese-producao\\episodios\\gta6-pixel-missao-05/video-silent.mp4"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\video-silent.mp4": "4b548a7b8629fe669b94419ca2db726f3c4828d8f469082fb323592a78fb4784"
+      },
+      "log": "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\logs\\render-476b077231.log",
+      "elapsed_seconds": 52.547,
+      "finished_at": "2026-11-09T04:15:48.166409+00:00"
+    },
+    "master": {
+      "status": "passed",
+      "fingerprint": "14d69a0363f7355b15a1a9cfc7a8fc7fad2f2df8a2b6f6f14d48c7d7eb7ed3ae",
+      "started_at": "2026-11-09T04:15:49.321435+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "tools/tecnico_s.py",
+        "master",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\gta6-pixel-missao-05"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\gta6-pixel-missao-05.mp4": "54056d98e01474fd9603d7fb2047108741a993e5bb37cc8697458a0c447aa281",
+        "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\audio\\mix-final-aac.wav": "569b399123d2b00a768504cb170e3b2c5d8689f7b2136980024d84ed921bcd6d"
+      },
+      "log": "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\logs\\master-fcf37cde71.log",
+      "elapsed_seconds": 4.016,
+      "finished_at": "2026-11-09T04:15:53.365206+00:00"
+    },
+    "final-asr": {
+      "status": "passed",
+      "fingerprint": "fdc42d96e59dd771357589d922d00c899246c0298e3cdd3711fbf9195fa01540",
+      "started_at": "2026-11-09T04:15:54.513195+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "tools/tecnico_s.py",
+        "final-asr",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\gta6-pixel-missao-05"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\validation\\full-transcriptions.json": "113ecb691653e9f470b76c55070e6ce3ecbef2036ce0389f23b47246490f4ddd"
+      },
+      "log": "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\logs\\final-asr-c809de78c2.log",
+      "elapsed_seconds": 0.531,
+      "finished_at": "2026-11-09T04:15:55.046663+00:00"
+    },
+    "validate": {
+      "status": "passed",
+      "fingerprint": "a41cb4e183ed03f5f3dfc42bd28d9a5e9a144bb97cd190c79445a8f1a070b11b",
+      "started_at": "2026-11-09T04:16:49.709840+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "tools/tecnico_s.py",
+        "validate",
+        "--root",
+        "G:\\ese-producao",
+        "--episode",
+        "G:\\ese-producao\\episodios\\gta6-pixel-missao-05"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\validation\\technical-checks.json": "2589c126ff9db8757bef7331feba068906df2a910b4ede35b79ea6f8662828ce",
+        "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\poster.jpg": "452399b99828ff707dfdd036754ceca3a56b4ef1c00b91a6783b7568e9e9c912",
+        "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\VALIDATION.md": "45abb03c78f8773b650428bc8bb96a0254587502cc0bf83f119b85b10fe1fa35",
+        "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\validation\\extra-checks.json": "7d5eb46d85b2e7f49d708cdd1f9e8d83b44e01a92104b3792b266e4e0fb6ed6c"
+      },
+      "log": "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\logs\\validate-33239d7874.log",
+      "elapsed_seconds": 26.171,
+      "finished_at": "2026-11-09T04:17:15.871980+00:00"
+    },
+    "deliver": {
+      "status": "passed",
+      "fingerprint": "599c6bb00dc6f6cdacf4fcb6106964e2b34845d2a77babb758aca803ad9ea6b2",
+      "outputs": {
+        "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\validation\\final-review.md": "e788211f3577a8260c9ae0eb56410b81aad75af3504561d53de1d20a204ce1c2",
+        "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\VALIDATION.md": "45abb03c78f8773b650428bc8bb96a0254587502cc0bf83f119b85b10fe1fa35",
+        "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\REBUILD.md": "973061d7691e373371b23f4f2aa111bca6a74f55e824594c6b948099b24a793e",
+        "G:\\ese-producao\\episodios\\gta6-pixel-missao-05\\CREDITS": "c87fc91566bbee5a71df171d71830378c55d67cc4b0dd63de8ef9672e6099518"
+      },
+      "note": "Revisão final registrada em final-review.md: final-sheet inspecionado, 46/46 complementares, 3 reprovações oficiais esperadas e declaradas; sem escuta humana.",
+      "approved_at": "2026-11-09T04:17:53.553635+00:00"
+    }
+  },
+  "updated_at": "2026-11-09T04:17:53.553635+00:00"
+}

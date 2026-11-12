@@ -1,0 +1,8 @@
+﻿{
+    "schema_version":  1,
+    "lemo_root":  "G:\\lemo-opuscar\\lemo-opuscar",
+    "python":  "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+    "node":  "C:\\Users\\Rodri\\AppData\\Local\\JetBrains\\IntelliJIdea2026.1\\acp-agents\\.runtimes\\node\\24.13.0\\bin\\node.exe",
+    "ffmpeg":  "C:\\Users\\Rodri\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg.Essentials_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.0.1-essentials_build\\bin\\ffmpeg.exe",
+    "browser":  ""
+}

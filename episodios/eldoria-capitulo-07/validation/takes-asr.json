@@ -1,0 +1,292 @@
+[
+  {
+    "id": "l01",
+    "expected": "Na manhã seguinte, as forjas de Vau-do-Ferro continuavam frias.",
+    "heard": "Na manhã seguinte, as forjas de Vau-do-Ferro continuavam frias",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "1599917cb6f69e84232eee09531904733dbe74ffd48e00a041935b9b39ef8dcd"
+  },
+  {
+    "id": "iros1",
+    "expected": "Ele não atacou. Só observou.",
+    "heard": "ele não atacou, só observou.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "081555f10e55e3ee688c24afe1f6045dde0834ab5cdb0ca3116ff0f4dc915e57"
+  },
+  {
+    "id": "thessa1",
+    "expected": "Então ele vai voltar.",
+    "heard": "Então, ele vai voltar.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "bbe43fac1dfc57796a1ba884947cb6cd17474432f592b9b87c95780907f03276"
+  },
+  {
+    "id": "kael1",
+    "expected": "Ignira, de onde veio a Chama?",
+    "heard": "Ignira, de onde veio a chama",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "80af690f5bfe9b181ced08a05b00d265ac0aab13a614c8e71c03f96a229aca59"
+  },
+  {
+    "id": "kael2",
+    "expected": "Por que você nunca fala do passado?",
+    "heard": "porque você nunca fala do passado.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "773191c2e48de5e2a787b0b8b85bc9e820b25ca7dd5bc42cc85531078d680511"
+  },
+  {
+    "id": "l02",
+    "expected": "Nas paredes do templo, Iros achou registros do Santuário de Aurin.",
+    "heard": "nas paredes do templo, Iros achou registros do santuário de Aurin.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "a5d0fc5c01ee9dc845478c48f7e276c28b8c37271690fa421d983d27199c6d8c"
+  },
+  {
+    "id": "iros2",
+    "expected": "Aqui, o céu vermelho. Ali, a Chama.",
+    "heard": "aqui, o céu vermelho, ali, a chama.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "f17fc74214daa4d569c2db23324e798de9d1b8677ea571b5b0695c5c3b64b9d8"
+  },
+  {
+    "id": "iros3",
+    "expected": "Falta o meio da história.",
+    "heard": "FALTA O MEIO DA HISTÓRIA",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "a051f0a93bf50133ad422f8d7b912fd2d0f7c8ae45e1d6235f4316db4c906fc2"
+  },
+  {
+    "id": "nara1",
+    "expected": "Olhem! Vem um vento frio do altar.",
+    "heard": "Olam, vem um vento frio do altar.",
+    "similarity": 0.9411764705882353,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "e39d3a1dce0d7c4c73375923e5171e80bd5166178ef35cc14996a5d5593869e4"
+  },
+  {
+    "id": "kael3",
+    "expected": "Uma escada para baixo.",
+    "heard": "uma escada para baixo.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "0f151db5bbf744dd756d20512d8c70fd09a75d602173f9620c88a9cec843c90e"
+  },
+  {
+    "id": "l03",
+    "expected": "Lá embaixo, uma porta trazia o sinal dos guardiões.",
+    "heard": "lá embaixo, uma porta trazia o sinal dos guardiões.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "156ebf46073209e53fa2be08b5189ee95cd25f6a309a76c44bab87cda74ef90c"
+  },
+  {
+    "id": "nara2",
+    "expected": "Você conhece esses símbolos, Thessa?",
+    "heard": "Você conhece esses símbolos, Thessa?",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "720b88ce737631670677cfea064da25a21c9f04511e9f3d2ec686b7f28b16c55"
+  },
+  {
+    "id": "thessa2",
+    "expected": "Alguns. Agora não.",
+    "heard": "alguns, agora não",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "41b1f0271b56aa2fc2b2ced4d7b505c8f80360ede97b3d97f3c095672e05f4f8"
+  },
+  {
+    "id": "iros4",
+    "expected": "Uma estátua… de uma guerreira.",
+    "heard": "uma estátua de uma guerreira.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "c37555e399bd04b0c656a631269aeab3dbbc54e716b1254edc000bed92074a4d"
+  },
+  {
+    "id": "kael4",
+    "expected": "Ignira está brilhando sozinha.",
+    "heard": "Ignira está brilando sozina",
+    "similarity": 0.96,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "651dccb6f1746e32463d3b7bd2ff63801d3c4009772988d551e65ff493fab233"
+  },
+  {
+    "id": "l04",
+    "expected": "Na base da estátua, um nome: Aurin.",
+    "heard": "na base da estátua, um nome, Aurin.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "83f1e8565841639a79b6a9970801314a7b529adcd71fa36035a0ecd2097b515f"
+  },
+  {
+    "id": "kael5",
+    "expected": "O que você quer me mostrar?",
+    "heard": "o que você quer me mostrar?",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "ecba51de7be6ca1e295feb73c3400bf5b729ceb732a4e89c732df5cc0f61ae55"
+  },
+  {
+    "id": "l05",
+    "expected": "A luz dourada despertou uma memória de mil anos.",
+    "heard": "A luz dourada despertou uma memória de mil anos.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "d9ce9bef0682ab1c4faf200dd3e6271c3f406b332737ca58d19e230b57a4af53"
+  },
+  {
+    "id": "l06",
+    "expected": "Mil anos atrás, o Avesso descia sobre Eldoria.",
+    "heard": "Mil anos atrás, o avesso descia sobre Eldoria.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "67c9284568d8d73371914eaff4607f7ad3118888372943097a5a5e7aa20e4b76"
+  },
+  {
+    "id": "l07",
+    "expected": "Aurin viu que logo não haveria fronteira entre eles.",
+    "heard": "Aurin viu que logo não haveria fronteira entre eles.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "66c9f768398d4684fca42a007953795fac6590a8bae5678f8d0529e24bbdf0f1"
+  },
+  {
+    "id": "l08",
+    "expected": "Aurin se tornou a Chama, e a Chama separou os dois mundos.",
+    "heard": "Aurin se tornou a chama e a chama separou os dois mundos.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "a14183bb5957615f4d90d1c602b8e564f790087abbe91a351f97b779810080d1"
+  },
+  {
+    "id": "l09",
+    "expected": "Dela, restou apenas a espada.",
+    "heard": "dela, restou apenas a espada.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "0fe5940bb31fd9ce0bae1f62fd47b70fba2ef87d4a567d44ec5c356f2f3c0e15"
+  },
+  {
+    "id": "kael6",
+    "expected": "Ignira… aquilo aconteceu de verdade?",
+    "heard": "Ignira. Aquilo aconteceu de verdade?",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "4c5db6de9ccdd1af07cac6ad68297772de3f10822803391518ab32b9905c0082"
+  },
+  {
+    "id": "ignira1",
+    "expected": "Aconteceu. Aurin se tornou a Chama.",
+    "heard": "Aconteceu. Aurin se tornou a chama.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "f2d207e5a421fbfd1be9c5323a3a55bc1812f36ae8b37499fd81590b96e61dfb"
+  },
+  {
+    "id": "kael7",
+    "expected": "Então a Chama… é ela.",
+    "heard": "então a chama é ela.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "4da9a083c49d777f754581fe4e6d2720091031370b8c04538e03e305ad9f4ced"
+  },
+  {
+    "id": "iros5",
+    "expected": "Ninguém nos contou o que a Chama era.",
+    "heard": "ninguém nos contou o que a chama era.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "4ec05163fcacd5e0a3b8f6acb6543e3a0747496b227ba168bb5d6c88d08725aa"
+  },
+  {
+    "id": "nara3",
+    "expected": "Então, reacender a Chama é o certo?",
+    "heard": "Então, reacender a chama, é o certo?",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "7d11be0caa04931ce9fb22a8fb6264116595ff803358af981ecd0e0f80a5f32c"
+  },
+  {
+    "id": "ignira2",
+    "expected": "Ela ainda espera.",
+    "heard": "Ela ainda espera.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "f25df03fca3de4f49f7c4150f288749d0626c974e2d29c32fc2e72240126920d"
+  },
+  {
+    "id": "l10",
+    "expected": "E você, reacenderia uma chama que um dia foi alguém?",
+    "heard": "E você, reacenderia uma chama que um dia foi alguém?",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "e7b43eb9ee50d117d5e258568d8d65667880d79160c25d794105a79b5f9ba2e6"
+  }
+]

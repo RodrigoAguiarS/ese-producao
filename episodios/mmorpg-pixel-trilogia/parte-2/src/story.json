@@ -1,0 +1,33 @@
+{
+  "targets": [
+    8,
+    7,
+    6,
+    6,
+    9,
+    6,
+    8,
+    9
+  ],
+  "titles": [
+    "O limiar",
+    "A caçadora",
+    "O xamã",
+    "O contrapeso",
+    "O Vigia Oco",
+    "A recompensa",
+    "O terceiro ritmo",
+    "Não era o fim"
+  ],
+  "silence_scenes": [
+    5,
+    7
+  ],
+  "question": "E se vencer não fosse a solução? Continue na Parte 3.",
+  "motif": [
+    62,
+    69,
+    72,
+    76
+  ]
+}

@@ -1,0 +1,361 @@
+[
+ {
+  "id": "l01",
+  "text": "Na manhã seguinte, a trilha dos guardiões subia pela neve.",
+  "critical_terms": [
+   "manhã",
+   "trilha",
+   "guardiões",
+   "neve"
+  ]
+ },
+ {
+  "id": "kael1",
+  "text": "Você ainda nos deve muitas respostas, Thessa.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "rate": "+0%",
+  "pitch": "+4Hz",
+  "critical_terms": [
+   "deve",
+   "respostas",
+   "Thessa"
+  ]
+ },
+ {
+  "id": "thessa1",
+  "text": "Eu sei. Por isso vou na frente.",
+  "voice": "pt-BR-FranciscaNeural",
+  "rate": "-6%",
+  "pitch": "-4Hz",
+  "critical_terms": [
+   "sei",
+   "frente"
+  ]
+ },
+ {
+  "id": "nara1",
+  "text": "Poupem o fôlego. O ar está ficando fino.",
+  "voice": "pt-BR-ThalitaMultilingualNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz",
+  "critical_terms": [
+   "fôlego",
+   "fino"
+  ]
+ },
+ {
+  "id": "iros1",
+  "text": "Última marca! O Santuário está acima.",
+  "voice": "it-IT-GiuseppeMultilingualNeural",
+  "rate": "+12%",
+  "pitch": "+0Hz",
+  "critical_terms": [
+   "marca",
+   "Santuário",
+   "acima"
+  ]
+ },
+ {
+  "id": "l02",
+  "text": "Nas montanhas do norte, o Santuário de Aurin surgiu entre a neve.",
+  "critical_terms": [
+   "montanhas",
+   "norte",
+   "Santuário",
+   "Aurin",
+   "neve"
+  ]
+ },
+ {
+  "id": "thessa2",
+  "text": "Nenhuma fumaça. Nenhuma luz.",
+  "voice": "pt-BR-FranciscaNeural",
+  "rate": "-6%",
+  "pitch": "-4Hz",
+  "critical_terms": [
+   "fumaça",
+   "luz"
+  ]
+ },
+ {
+  "id": "l03",
+  "text": "Por dentro, tudo estava congelado e em silêncio.",
+  "critical_terms": [
+   "congelado",
+   "silêncio"
+  ]
+ },
+ {
+  "id": "iros2",
+  "text": "Sinais dos guardiões em todas as colunas!",
+  "voice": "it-IT-GiuseppeMultilingualNeural",
+  "rate": "+12%",
+  "pitch": "+0Hz",
+  "critical_terms": [
+   "Sinais",
+   "guardiões",
+   "colunas"
+  ]
+ },
+ {
+  "id": "thessa3",
+  "text": "Os meus guardavam este lugar.",
+  "voice": "pt-BR-FranciscaNeural",
+  "rate": "-6%",
+  "pitch": "-4Hz",
+  "critical_terms": [
+   "meus",
+   "guardavam",
+   "lugar"
+  ]
+ },
+ {
+  "id": "l04",
+  "text": "No centro, o braseiro de pedra branca estava frio.",
+  "critical_terms": [
+   "centro",
+   "braseiro",
+   "pedra",
+   "branca",
+   "frio"
+  ]
+ },
+ {
+  "id": "kael2",
+  "text": "Foi aqui que a Chama ardeu por mil anos.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "rate": "+0%",
+  "pitch": "+4Hz",
+  "critical_terms": [
+   "Chama",
+   "ardeu",
+   "mil",
+   "anos"
+  ]
+ },
+ {
+  "id": "nara2",
+  "text": "A janela ficou vermelha!",
+  "voice": "pt-BR-ThalitaMultilingualNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz",
+  "critical_terms": [
+   "janela",
+   "vermelha"
+  ]
+ },
+ {
+  "id": "iros3",
+  "text": "Aqui, os dois mundos quase se tocam!",
+  "voice": "it-IT-GiuseppeMultilingualNeural",
+  "rate": "+12%",
+  "pitch": "+0Hz",
+  "critical_terms": [
+   "mundos",
+   "tocam"
+  ]
+ },
+ {
+  "id": "l05",
+  "text": "E, sob a luz vermelha, as fendas se abriram.",
+  "critical_terms": [
+   "luz",
+   "vermelha",
+   "fendas",
+   "abriram"
+  ]
+ },
+ {
+  "id": "thessa4",
+  "text": "Escudo à frente! Desta vez, eu guio.",
+  "voice": "pt-BR-FranciscaNeural",
+  "rate": "-6%",
+  "pitch": "-4Hz",
+  "critical_terms": [
+   "Escudo",
+   "frente",
+   "guio"
+  ]
+ },
+ {
+  "id": "kael3",
+  "text": "Então guie. Eu cuido da luz.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "rate": "+0%",
+  "pitch": "+4Hz",
+  "critical_terms": [
+   "guie",
+   "cuido",
+   "luz"
+  ]
+ },
+ {
+  "id": "thessa5",
+  "text": "Para trás, sombras!",
+  "voice": "pt-BR-FranciscaNeural",
+  "rate": "-6%",
+  "pitch": "-4Hz",
+  "critical_terms": [
+   "trás",
+   "sombras"
+  ]
+ },
+ {
+  "id": "nara3",
+  "text": "A seiva faz sombra sobre as fendas!",
+  "voice": "pt-BR-ThalitaMultilingualNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz",
+  "critical_terms": [
+   "seiva",
+   "sombra",
+   "fendas"
+  ]
+ },
+ {
+  "id": "iros4",
+  "text": "Estrelas na janela! Agora!",
+  "voice": "it-IT-GiuseppeMultilingualNeural",
+  "rate": "+12%",
+  "pitch": "+0Hz",
+  "critical_terms": [
+   "Estrelas",
+   "janela",
+   "Agora"
+  ]
+ },
+ {
+  "id": "kael4",
+  "text": "Vamos, Ignira!",
+  "voice": "en-US-BrianMultilingualNeural",
+  "rate": "+0%",
+  "pitch": "+4Hz",
+  "critical_terms": [
+   "Vamos",
+   "Ignira"
+  ]
+ },
+ {
+  "id": "l06",
+  "text": "Mas, a cada pulso vermelho, mais sombras surgiam.",
+  "critical_terms": [
+   "pulso",
+   "vermelho",
+   "sombras",
+   "surgiam"
+  ]
+ },
+ {
+  "id": "thessa6",
+  "text": "Kael! Mire a luz no meu escudo!",
+  "voice": "pt-BR-FranciscaNeural",
+  "rate": "-6%",
+  "pitch": "-4Hz",
+  "critical_terms": [
+   "Kael",
+   "Mire",
+   "luz",
+   "escudo"
+  ]
+ },
+ {
+  "id": "kael5",
+  "text": "Agora!",
+  "voice": "en-US-BrianMultilingualNeural",
+  "rate": "+0%",
+  "pitch": "+4Hz",
+  "critical_terms": [
+   "Agora"
+  ]
+ },
+ {
+  "id": "l07",
+  "text": "Com a última sombra desfeita, os quatro chegaram ao braseiro.",
+  "critical_terms": [
+   "sombra",
+   "desfeita",
+   "quatro",
+   "braseiro"
+  ]
+ },
+ {
+  "id": "nara4",
+  "text": "Kael, sua espada!",
+  "voice": "pt-BR-ThalitaMultilingualNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz",
+  "critical_terms": [
+   "Kael",
+   "espada"
+  ]
+ },
+ {
+  "id": "ignira1",
+  "text": "Os guardiões queriam libertar Aurin.",
+  "voice": "pt-BR-FranciscaNeural",
+  "rate": "-15%",
+  "pitch": "-8Hz",
+  "critical_terms": [
+   "guardiões",
+   "libertar",
+   "Aurin"
+  ]
+ },
+ {
+  "id": "thessa7",
+  "text": "Era ela… que os meus queriam salvar.",
+  "voice": "pt-BR-FranciscaNeural",
+  "rate": "-6%",
+  "pitch": "-4Hz",
+  "critical_terms": [
+   "ela",
+   "meus",
+   "salvar"
+  ]
+ },
+ {
+  "id": "ignira2",
+  "text": "Se a Chama voltar, ela continua presa.",
+  "voice": "pt-BR-FranciscaNeural",
+  "rate": "-15%",
+  "pitch": "-8Hz",
+  "critical_terms": [
+   "Chama",
+   "voltar",
+   "continua",
+   "presa"
+  ]
+ },
+ {
+  "id": "kael6",
+  "text": "E sem a Chama, os dois mundos se tocam.",
+  "voice": "en-US-BrianMultilingualNeural",
+  "rate": "+0%",
+  "pitch": "+4Hz",
+  "critical_terms": [
+   "Chama",
+   "mundos",
+   "tocam"
+  ]
+ },
+ {
+  "id": "ignira3",
+  "text": "Chegou a hora. A escolha é sua.",
+  "voice": "pt-BR-FranciscaNeural",
+  "rate": "-15%",
+  "pitch": "-8Hz",
+  "critical_terms": [
+   "hora",
+   "escolha"
+  ]
+ },
+ {
+  "id": "l08",
+  "text": "E você, salvaria o mundo ou quem o salvou?",
+  "critical_terms": [
+   "salvaria",
+   "mundo",
+   "salvou"
+  ]
+ }
+]

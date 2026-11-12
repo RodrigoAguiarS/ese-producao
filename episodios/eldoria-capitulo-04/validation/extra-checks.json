@@ -1,0 +1,120 @@
+{
+  "mp4_sha256": "0ec5471e021a736958dc99d9b7fb96406839db2999747a33ff401955ecbb9835",
+  "checks": [
+    {
+      "name": "formato 1080×1920, 30 fps, H.264",
+      "ok": true,
+      "evidence": "1080x1920 30/1 h264"
+    },
+    {
+      "name": "duração 105 s (±0,1)",
+      "ok": true,
+      "evidence": "105.000"
+    },
+    {
+      "name": "dez cenas contíguas cortadas no meio compasso (1 s a 120 bpm)",
+      "ok": true,
+      "evidence": "[0.0, 9.0, 19.0, 27.0, 39.0, 48.0, 56.0, 64.0, 80.0, 89.0]"
+    },
+    {
+      "name": "vinheta dentro da duração (t0 = 102 s, sem avisos)",
+      "ok": true,
+      "evidence": "102.0"
+    },
+    {
+      "name": "stem narracao: 48 kHz, 105 s, finito, sem clipping",
+      "ok": true,
+      "evidence": "pico 0.834"
+    },
+    {
+      "name": "stem musica: 48 kHz, 105 s, finito, sem clipping",
+      "ok": true,
+      "evidence": "pico 0.209"
+    },
+    {
+      "name": "stem efeitos: 48 kHz, 105 s, finito, sem clipping",
+      "ok": true,
+      "evidence": "pico 0.397"
+    },
+    {
+      "name": "stem ambiencia: 48 kHz, 105 s, finito, sem clipping",
+      "ok": true,
+      "evidence": "pico 0.060"
+    },
+    {
+      "name": "stem mix: 48 kHz, 105 s, finito, sem clipping",
+      "ok": true,
+      "evidence": "pico 0.850"
+    },
+    {
+      "name": "legendas sem sobreposição e ≥ 1,8 s",
+      "ok": true,
+      "evidence": "23"
+    },
+    {
+      "name": "silêncio real 26.0–26.5 s (mix < −50 dBFS RMS)",
+      "ok": true,
+      "evidence": "-240.0 dBFS"
+    },
+    {
+      "name": "silêncio real 55.0–55.5 s (mix < −50 dBFS RMS)",
+      "ok": true,
+      "evidence": "-240.0 dBFS"
+    },
+    {
+      "name": "técnicas do estilo presentes no código",
+      "ok": true,
+      "evidence": "{'paleta por tabela: brasas (EMBERS[n]) e noite por degraus (NIGHT[NSTEP8])': True, 'cor protegida (PROTECT, ouro 38–41) isenta das tabelas novas': True, 'zoom por mosaico (brasa → retratos; símbolo → escudo)': True, 'encounter swirl': True, 'batalha com turnos, cursor e janela de grupo com HP/MP': True, 'ficha de personagem (Thessa)': True, 'símbolo e escudo pelo mesmo anel de sol': True, 'caixa de diálogo digitada com ▼ e retratos': True, 'tremor 3–2–1 px': True, 'pós-processamento preserva a interface legível': True}"
+    },
+    {
+      "name": "cenários não usam os índices do ouro (world.js sem goldD/gold/goldL/goldW)",
+      "ok": true,
+      "evidence": "world.js"
+    },
+    {
+      "name": "motor e personagens da série idênticos aos Capítulos 1–3 (hash)",
+      "ok": true,
+      "evidence": "{'px.js': '809d8a93bf98', 'font.js': 'dca3efcdc098', 'ui.js': '51e636207d8f', 'chars.js': 'b17051a4453f', 'sheet.js': '6e44fe443d15', 'grupo.js': '27c68859b124', 'sheet2.js': 'eb9484785323', 'ceu.js': '90b49c370cf7', 'sheet3.js': 'f1c07d0e1ef7'}"
+    },
+    {
+      "name": "cor protegida medida no framebuffer: no geral noturno final, o ouro só está na brasa de Ignira",
+      "ok": true,
+      "evidence": "{'t': 100.0, 'final': {'t': 100, 'count': 1, 'ember': [74, 178], 'sample': [[74, 178, 40]], 'bbox': [74, 178, 74, 178]}}"
+    },
+    {
+      "name": "todas as falas (narrador e personagens) no ROTEIRO-EDITAVEL.md com ORIGINAL, NOVO e PRONÚNCIA",
+      "ok": true,
+      "evidence": "23 falas (14 de personagens)"
+    },
+    {
+      "name": "tiras críticas geradas",
+      "ok": true,
+      "evidence": "['brasa-mosaico.jpg', 'braseiros-apagam.jpg', 'cipo-nara.jpg', 'descida-escuridao.jpg', 'escudo-prata.jpg', 'estrada-aproximacao.jpg', 'fendas-escalada.jpg', 'final-vinheta.jpg', 'golpe-dourado-cipo.jpg', 'inclinacao-torre.jpg', 'lanca-atravessa.jpg', 'lanca-ficha.jpg', 'marcadores-silencio.jpg', 'match-cut-escudo.jpg', 'os-quatro.jpg', 'por-do-sol.jpg', 'redemoinho.jpg', 'simbolo-cai.jpg']"
+    },
+    {
+      "name": "provas atuais (hash das fontes igual ao índice)",
+      "ok": true,
+      "evidence": "proof-index.json × fontes atuais"
+    },
+    {
+      "name": "determinismo: o mesmo instante gera o mesmo quadro",
+      "ok": true,
+      "evidence": "4c91543a9e0e / 4c91543a9e0e"
+    },
+    {
+      "name": "nenhum quadro com luma média < 16 (cenas escuras acima do preto)",
+      "ok": true,
+      "evidence": "mínimo 24.7, 3150 quadros"
+    },
+    {
+      "name": "poster extraído do MP4 final (plano-assinatura)",
+      "ok": true,
+      "evidence": "490412"
+    },
+    {
+      "name": "sem thumbnail gerado (pedido do usuário)",
+      "ok": true,
+      "evidence": "thumbnail.png ausente ou adicionado pelo usuário"
+    }
+  ]
+}

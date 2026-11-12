@@ -1,0 +1,96 @@
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'G:\ese-producao\episodios\gta6-pixel-missao-03\gta6-pixel-missao-03.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    title           : Missão 03 — O Trem Fantasma
+    encoder         : Lavf63.1.101
+  Duration: 00:01:04.00, start: 0.000000, bitrate: 1754 kb/s
+  Chapters:
+    Chapter #0:0: start 0.000000, end 8.000000
+      Metadata:
+        title           : A previsão
+    Chapter #0:1: start 8.000000, end 14.000000
+      Metadata:
+        title           : A perseguição
+    Chapter #0:2: start 14.000000, end 21.000000
+      Metadata:
+        title           : O trem em movimento
+    Chapter #0:3: start 21.000000, end 28.000000
+      Metadata:
+        title           : Entrada no vagão
+    Chapter #0:4: start 28.000000, end 36.000000
+      Metadata:
+        title           : Os servidores
+    Chapter #0:5: start 36.000000, end 43.000000
+      Metadata:
+        title           : A descoberta
+    Chapter #0:6: start 43.000000, end 50.000000
+      Metadata:
+        title           : A previsão 003
+    Chapter #0:7: start 50.000000, end 64.000000
+      Metadata:
+        title           : O observador
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuvj420p(pc, bt470bg/unknown/unknown, progressive), 1080x1920 [SAR 1:1 DAR 9:16], 1552 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      encoder         : Lavc63.1.101 libx264
+    Side data:
+      ICC Profile: (456 bytes)
+  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 192 kb/s (default)
+    Metadata:
+      handler_name    : SoundHandler
+  Stream #0:2[0x3](eng): Data: bin_data (text / 0x74786574), 0 kb/s
+    Metadata:
+      handler_name    : SubtitleHandler
+Stream mapping:
+  Stream #0:0 -> #0:0 (h264 (native) -> wrapped_avframe (native))
+  Stream #0:1 -> #0:1 (aac (native) -> pcm_s16le (native))
+Press [q] to stop, [?] for help
+Output #0, null, to 'pipe:':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    title           : Missão 03 — O Trem Fantasma
+    encoder         : Lavf63.1.101
+  Chapters:
+    Chapter #0:0: start 0.000000, end 8.000000
+      Metadata:
+        title           : A previsão
+    Chapter #0:1: start 8.000000, end 14.000000
+      Metadata:
+        title           : A perseguição
+    Chapter #0:2: start 14.000000, end 21.000000
+      Metadata:
+        title           : O trem em movimento
+    Chapter #0:3: start 21.000000, end 28.000000
+      Metadata:
+        title           : Entrada no vagão
+    Chapter #0:4: start 28.000000, end 36.000000
+      Metadata:
+        title           : Os servidores
+    Chapter #0:5: start 36.000000, end 43.000000
+      Metadata:
+        title           : A descoberta
+    Chapter #0:6: start 43.000000, end 50.000000
+      Metadata:
+        title           : A previsão 003
+    Chapter #0:7: start 50.000000, end 64.000000
+      Metadata:
+        title           : O observador
+  Stream #0:0(und): Video: wrapped_avframe, yuvj420p(pc, bt470bg/unknown/unknown, progressive), 1080x1920 [SAR 1:1 DAR 9:16], q=2-31, 200 kb/s, 30 fps, 30 tbn (default)
+    Metadata:
+      encoder         : Lavc63.1.101 wrapped_avframe
+      handler_name    : VideoHandler
+    Side data:
+      ICC Profile: (456 bytes)
+  Stream #0:1(und): Audio: pcm_s16le, 48000 Hz, stereo, s16, 1536 kb/s (default)
+    Metadata:
+      encoder         : Lavc63.1.101 pcm_s16le
+      handler_name    : SoundHandler
+frame=  603 fps=0.0 q=-0.0 size=N/A time=00:00:20.13 bitrate=N/A speed=38.3x elapsed=0:00:00.52    
+frame= 1216 fps=1180 q=-0.0 size=N/A time=00:00:40.55 bitrate=N/A speed=39.3x elapsed=0:00:01.03    
+frame= 1756 fps=1131 q=-0.0 size=N/A time=00:00:58.66 bitrate=N/A speed=37.8x elapsed=0:00:01.55    
+[out#0/null @ 0000027436603e40] video:795KiB audio:12000KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame= 1920 fps=1128 q=-0.0 Lsize=N/A time=00:01:04.00 bitrate=N/A speed=37.6x elapsed=0:00:01.70    

@@ -1,0 +1,628 @@
+{
+  "duration": 64,
+  "fps": 30,
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "A ligação",
+      "t0": 0,
+      "t1": 8
+    },
+    {
+      "id": "s02",
+      "title": "A corrida",
+      "t0": 8,
+      "t1": 14
+    },
+    {
+      "id": "s03",
+      "title": "O bloqueio",
+      "t0": 14,
+      "t1": 21
+    },
+    {
+      "id": "s04",
+      "title": "Os perseguidores",
+      "t0": 21,
+      "t1": 28
+    },
+    {
+      "id": "s05",
+      "title": "A ponte",
+      "t0": 28,
+      "t1": 36
+    },
+    {
+      "id": "s06",
+      "title": "A carga",
+      "t0": 36,
+      "t1": 43
+    },
+    {
+      "id": "s07",
+      "title": "Projeto Oráculo",
+      "t0": 43,
+      "t1": 50
+    },
+    {
+      "id": "s08",
+      "title": "A próxima previsão",
+      "t0": 50,
+      "t1": 64
+    }
+  ],
+  "cues": [
+    {
+      "id": "s01",
+      "scene": "s01",
+      "t0": 0.25,
+      "speech_end": 3.41,
+      "t1": 4.01,
+      "text": "A foto nem esfriou. Outra ligação.",
+      "display": "subtitle",
+      "take_duration": 3.2597916666666666,
+      "source_onset": 0.03,
+      "voice_start": 0.22,
+      "words": [
+        {
+          "word": " A",
+          "start": 0.22,
+          "end": 0.36
+        },
+        {
+          "word": " foto",
+          "start": 0.36,
+          "end": 0.68
+        },
+        {
+          "word": " nem",
+          "start": 0.68,
+          "end": 0.98
+        },
+        {
+          "word": " esfriou.",
+          "start": 0.98,
+          "end": 1.52
+        },
+        {
+          "word": " Outra",
+          "start": 2.38,
+          "end": 2.82
+        },
+        {
+          "word": " ligação.",
+          "start": 2.82,
+          "end": 3.3
+        }
+      ]
+    },
+    {
+      "id": "s01v",
+      "scene": "s01",
+      "t0": 4.03,
+      "speech_end": 7.19,
+      "t1": 7.79,
+      "text": "Caminhão vermelho. Ponte. Três minutos.",
+      "display": "subtitle",
+      "take_duration": 3.2937083333333335,
+      "source_onset": 0.03,
+      "voice_start": 3.9999999999999996,
+      "words": [
+        {
+          "word": " Caminhão",
+          "start": 4.0,
+          "end": 4.6
+        },
+        {
+          "word": " vermelho,",
+          "start": 4.6,
+          "end": 5.42
+        },
+        {
+          "word": " ponte,",
+          "start": 5.44,
+          "end": 5.86
+        },
+        {
+          "word": " três",
+          "start": 6.2,
+          "end": 6.42
+        },
+        {
+          "word": " minutos.",
+          "start": 6.42,
+          "end": 6.88
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "scene": "s02",
+      "t0": 8.35,
+      "speech_end": 11.69,
+      "t1": 12.29,
+      "text": "Beto acelera. A voz já sabia seu caminho.",
+      "display": "subtitle",
+      "take_duration": 3.4494166666666666,
+      "source_onset": 0.02,
+      "voice_start": 8.33,
+      "words": [
+        {
+          "word": " Beto",
+          "start": 8.33,
+          "end": 8.75
+        },
+        {
+          "word": " Acelera.",
+          "start": 8.75,
+          "end": 9.21
+        },
+        {
+          "word": " A",
+          "start": 9.87,
+          "end": 10.23
+        },
+        {
+          "word": " voz",
+          "start": 10.23,
+          "end": 10.45
+        },
+        {
+          "word": " já",
+          "start": 10.45,
+          "end": 10.69
+        },
+        {
+          "word": " sabia",
+          "start": 10.69,
+          "end": 11.01
+        },
+        {
+          "word": " seu",
+          "start": 11.01,
+          "end": 11.23
+        },
+        {
+          "word": " caminho.",
+          "start": 11.23,
+          "end": 11.47
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "scene": "s03",
+      "t0": 14.35,
+      "speech_end": 18.09,
+      "t1": 18.69,
+      "text": "Os Corvos bloqueiam a rua. Ele passa pela brecha.",
+      "display": "subtitle",
+      "take_duration": 3.857458333333333,
+      "source_onset": 0.03,
+      "voice_start": 14.32,
+      "words": [
+        {
+          "word": " Os",
+          "start": 14.32,
+          "end": 14.52
+        },
+        {
+          "word": " corvos",
+          "start": 14.52,
+          "end": 14.94
+        },
+        {
+          "word": " bloqueiam",
+          "start": 14.94,
+          "end": 15.44
+        },
+        {
+          "word": " a",
+          "start": 15.44,
+          "end": 15.6
+        },
+        {
+          "word": " rua.",
+          "start": 15.6,
+          "end": 15.84
+        },
+        {
+          "word": " Ele",
+          "start": 16.84,
+          "end": 16.98
+        },
+        {
+          "word": " passa",
+          "start": 16.98,
+          "end": 17.3
+        },
+        {
+          "word": " pela",
+          "start": 17.3,
+          "end": 17.6
+        },
+        {
+          "word": " brecha.",
+          "start": 17.6,
+          "end": 18.02
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "scene": "s04",
+      "t0": 21.35,
+      "speech_end": 23.83,
+      "t1": 24.43,
+      "text": "Carros suspeitos tentam cercar o conversível.",
+      "display": "subtitle",
+      "take_duration": 2.610125,
+      "source_onset": 0.03,
+      "voice_start": 21.32,
+      "words": [
+        {
+          "word": " Carros",
+          "start": 21.32,
+          "end": 21.7
+        },
+        {
+          "word": " suspeitos",
+          "start": 21.7,
+          "end": 22.24
+        },
+        {
+          "word": " tentam",
+          "start": 22.24,
+          "end": 22.62
+        },
+        {
+          "word": " ser",
+          "start": 22.62,
+          "end": 22.82
+        },
+        {
+          "word": " caro",
+          "start": 22.82,
+          "end": 23.16
+        },
+        {
+          "word": " conversível.",
+          "start": 23.16,
+          "end": 23.76
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "scene": "s05",
+      "t0": 28.35,
+      "speech_end": 32.62,
+      "t1": 33.22,
+      "text": "Na ponte, ele corta a frente do caminhão. Por um segundo.",
+      "display": "subtitle",
+      "take_duration": 4.39425,
+      "source_onset": 0.03,
+      "voice_start": 28.32,
+      "words": [
+        {
+          "word": " Na",
+          "start": 28.32,
+          "end": 28.48
+        },
+        {
+          "word": " ponte,",
+          "start": 28.48,
+          "end": 28.96
+        },
+        {
+          "word": " ele",
+          "start": 29.24,
+          "end": 29.4
+        },
+        {
+          "word": " corta",
+          "start": 29.4,
+          "end": 29.82
+        },
+        {
+          "word": " frente",
+          "start": 29.82,
+          "end": 30.1
+        },
+        {
+          "word": " do",
+          "start": 30.1,
+          "end": 30.34
+        },
+        {
+          "word": " caminhão,",
+          "start": 30.34,
+          "end": 30.88
+        },
+        {
+          "word": " por",
+          "start": 31.44,
+          "end": 31.96
+        },
+        {
+          "word": " um",
+          "start": 31.96,
+          "end": 32.08
+        },
+        {
+          "word": " segundo.",
+          "start": 32.08,
+          "end": 32.46
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "scene": "s06",
+      "t0": 36.35,
+      "speech_end": 41.29,
+      "t1": 41.89,
+      "text": "Beto abre a carga. Cabos, máquinas... um experimento secreto.",
+      "display": "subtitle",
+      "take_duration": 5.063,
+      "source_onset": 0.03,
+      "voice_start": 36.32,
+      "words": [
+        {
+          "word": " Beto",
+          "start": 36.32,
+          "end": 36.74
+        },
+        {
+          "word": " abre",
+          "start": 36.74,
+          "end": 36.96
+        },
+        {
+          "word": " a",
+          "start": 36.96,
+          "end": 37.06
+        },
+        {
+          "word": " carga.",
+          "start": 37.06,
+          "end": 37.42
+        },
+        {
+          "word": " Cabos,",
+          "start": 38.16,
+          "end": 38.88
+        },
+        {
+          "word": " máquinas,",
+          "start": 39.12,
+          "end": 39.66
+        },
+        {
+          "word": " um",
+          "start": 40.02,
+          "end": 40.12
+        },
+        {
+          "word": " experimento",
+          "start": 40.12,
+          "end": 40.78
+        },
+        {
+          "word": " secreto.",
+          "start": 40.78,
+          "end": 41.28
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "scene": "s07",
+      "t0": 43.35,
+      "speech_end": 45.89,
+      "t1": 46.49,
+      "text": "O dispositivo acende: Projeto Oráculo.",
+      "display": "subtitle",
+      "take_duration": 2.653583333333333,
+      "source_onset": 0.03,
+      "voice_start": 43.32,
+      "words": [
+        {
+          "word": " O",
+          "start": 43.32,
+          "end": 43.42
+        },
+        {
+          "word": " dispositivo",
+          "start": 43.42,
+          "end": 44.18
+        },
+        {
+          "word": " acente.",
+          "start": 44.18,
+          "end": 44.62
+        },
+        {
+          "word": " Projeto",
+          "start": 44.86,
+          "end": 45.44
+        },
+        {
+          "word": " Oráculo.",
+          "start": 45.44,
+          "end": 45.82
+        }
+      ]
+    },
+    {
+      "id": "s08h",
+      "scene": "s08",
+      "t0": 52.49,
+      "speech_end": 54.71,
+      "t1": 55.31,
+      "text": "Outra previsão: um trem vai explodir.",
+      "display": "subtitle",
+      "take_duration": 2.348,
+      "source_onset": 0.03,
+      "voice_start": 52.46,
+      "words": [
+        {
+          "word": " Outra",
+          "start": 52.46,
+          "end": 52.78
+        },
+        {
+          "word": " Previsão.",
+          "start": 52.78,
+          "end": 53.28
+        },
+        {
+          "word": " Um",
+          "start": 53.56,
+          "end": 53.68
+        },
+        {
+          "word": " trem",
+          "start": 53.68,
+          "end": 53.92
+        },
+        {
+          "word": " vai",
+          "start": 53.92,
+          "end": 54.16
+        },
+        {
+          "word": " explodir.",
+          "start": 54.16,
+          "end": 54.68
+        }
+      ]
+    },
+    {
+      "id": "s08q",
+      "scene": "s08",
+      "t0": 55.33,
+      "speech_end": 57.15,
+      "t1": 57.75,
+      "text": "Você tentaria mudar esse futuro?",
+      "display": "question",
+      "take_duration": 1.9455833333333334,
+      "source_onset": 0.03,
+      "voice_start": 55.300000000000004,
+      "words": [
+        {
+          "word": " Você",
+          "start": 55.3,
+          "end": 55.56
+        },
+        {
+          "word": " tentaria",
+          "start": 55.56,
+          "end": 56.06
+        },
+        {
+          "word": " mudar",
+          "start": 56.06,
+          "end": 56.36
+        },
+        {
+          "word": " esse",
+          "start": 56.36,
+          "end": 56.64
+        },
+        {
+          "word": " futuro?",
+          "start": 56.64,
+          "end": 56.96
+        }
+      ]
+    },
+    {
+      "id": "s08c",
+      "scene": "s08",
+      "t0": 57.77,
+      "speech_end": 60.85,
+      "t1": 61.45,
+      "text": "Inscreva-se no E SE...? e descubra mais cenários incríveis!",
+      "display": "subtitle",
+      "take_duration": 3.213125,
+      "source_onset": 0.03,
+      "voice_start": 57.74,
+      "words": [
+        {
+          "word": " Inscreva",
+          "start": 57.74,
+          "end": 58.34
+        },
+        {
+          "word": "-se",
+          "start": 58.34,
+          "end": 58.44
+        },
+        {
+          "word": " no",
+          "start": 58.44,
+          "end": 58.6
+        },
+        {
+          "word": " e",
+          "start": 58.6,
+          "end": 58.72
+        },
+        {
+          "word": " se",
+          "start": 58.72,
+          "end": 58.8
+        },
+        {
+          "word": " descubra",
+          "start": 58.8,
+          "end": 59.38
+        },
+        {
+          "word": " mais",
+          "start": 59.38,
+          "end": 59.64
+        },
+        {
+          "word": " cenários",
+          "start": 59.64,
+          "end": 60.08
+        },
+        {
+          "word": " incríveis.",
+          "start": 60.08,
+          "end": 60.7
+        }
+      ]
+    }
+  ],
+  "outro": {
+    "enabled": true,
+    "duration": 3,
+    "t0": 61,
+    "question": "Você tentaria mudar esse futuro?"
+  },
+  "tempo": {
+    "bpm": 120,
+    "beat": 0.5,
+    "subdivision": 0.125
+  },
+  "sync": {},
+  "outro_plan": {
+    "enabled": true,
+    "total": 64,
+    "duration": 3,
+    "k": 1,
+    "t0": 61,
+    "shift": 0,
+    "shiftCap": 0.1500000000000002,
+    "narrativeEnd": 61,
+    "lock": 62,
+    "signatureAt": 61.35,
+    "popAt": 62.62,
+    "glintAt": 63.48,
+    "end": 64,
+    "warnings": []
+  }
+}

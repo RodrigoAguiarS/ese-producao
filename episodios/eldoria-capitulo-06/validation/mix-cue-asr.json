@@ -1,0 +1,142 @@
+[
+  {
+    "id": "l01",
+    "expected": "De volta a Eldoria, os quatro seguiam para o norte.",
+    "heard": "De volta a Eldoria, os quatro seguiam para o norte."
+  },
+  {
+    "id": "nara1",
+    "expected": "Pelo menos aqui ainda há vento.",
+    "heard": "pelo menos aqui ainda vento."
+  },
+  {
+    "id": "iros1",
+    "expected": "Luz vermelha? Ao meio-dia?",
+    "heard": "Luz vermelha ao meio-dia."
+  },
+  {
+    "id": "l02",
+    "expected": "A luz vermelha surgia fora de hora.",
+    "heard": "A luz vermelha surgia fora de hora."
+  },
+  {
+    "id": "iros2",
+    "expected": "O vermelho está descendo sobre aquele vale.",
+    "heard": "O vermelho está descendo sobre aquele vale."
+  },
+  {
+    "id": "kael1",
+    "expected": "É Vau-do-Ferro. Minha casa.",
+    "heard": "É Vau-do-Ferro. Minha Casa"
+  },
+  {
+    "id": "kael2",
+    "expected": "Odrin e Lia estão lá. Eu vou agora.",
+    "heard": "Odrin e Lia estão lá, eu vou agora!"
+  },
+  {
+    "id": "nara2",
+    "expected": "Ninguém vai sozinho.",
+    "heard": "Ninguém vai sozinho."
+  },
+  {
+    "id": "thessa1",
+    "expected": "Eu abro caminho.",
+    "heard": "Eu abro o caminho."
+  },
+  {
+    "id": "l03",
+    "expected": "Ao entardecer, o céu de Vau-do-Ferro já sangrava em reflexos.",
+    "heard": "Ao entardecer, o seu de Vau-do-Ferro já sangrava em reflexos."
+  },
+  {
+    "id": "kael3",
+    "expected": "Mestre Odrin!",
+    "heard": "mestre, Odrin"
+  },
+  {
+    "id": "thessa2",
+    "expected": "Água nas forjas! As brasas também são luz vermelha!",
+    "heard": "Água nas forjas. As brasas também são luz vermelha."
+  },
+  {
+    "id": "nara3",
+    "expected": "Sombras além da ponte!",
+    "heard": "sombras, além da ponte."
+  },
+  {
+    "id": "iros3",
+    "expected": "Elas abrem em fila… como se alguém as guiasse.",
+    "heard": "Elas abrem fila, como se alguém as guiasse."
+  },
+  {
+    "id": "thessa3",
+    "expected": "Ninguém passa desta ponte!",
+    "heard": "Ninguém passa desta ponte."
+  },
+  {
+    "id": "kael4",
+    "expected": "Lia! Atrás de mim!",
+    "heard": "Lia, atrás de mim"
+  },
+  {
+    "id": "l04",
+    "expected": "Com Ignira, Kael abriu caminho para os moradores.",
+    "heard": "Com o Ignira, Kael abriu o caminho para os moradores."
+  },
+  {
+    "id": "l05",
+    "expected": "Então, o céu escureceu.",
+    "heard": "Então, o céu escureceu."
+  },
+  {
+    "id": "l06",
+    "expected": "Entre as nuvens, surgiu o Arauto Rubro.",
+    "heard": "Entre as nuvens surgiu Arauto Rubro."
+  },
+  {
+    "id": "iros4",
+    "expected": "A coroa… é feita de vidro.",
+    "heard": "A coroa é feita de vidro."
+  },
+  {
+    "id": "nara4",
+    "expected": "As fendas estão se agitando!",
+    "heard": "As fendas estão se agitando."
+  },
+  {
+    "id": "kael5",
+    "expected": "Fiquem perto de mim!",
+    "heard": "Fiquem perto de mim."
+  },
+  {
+    "id": "kael6",
+    "expected": "A luz não funciona nele!",
+    "heard": "A luz não funciona nele."
+  },
+  {
+    "id": "l07",
+    "expected": "Então, o Arauto sumiu entre as sombras.",
+    "heard": "Então, o Arauto sumiu entre as sombras."
+  },
+  {
+    "id": "iros5",
+    "expected": "Esses ataques não são acaso. Alguém os guia.",
+    "heard": "esses ataques não são acaso. Alguém os guia."
+  },
+  {
+    "id": "thessa4",
+    "expected": "Então vamos descobrir quem.",
+    "heard": "Então, vamos descobrir quem."
+  },
+  {
+    "id": "kael7",
+    "expected": "Ignira… o que ele quer?",
+    "heard": "Ignira, o que ele quer?"
+  },
+  {
+    "id": "l08",
+    "expected": "E você, encararia uma ameaça que agora tem rosto?",
+    "heard": "E você, encararia uma ameaça que agora tem rosto?"
+  }
+]

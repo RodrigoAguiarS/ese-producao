@@ -1,0 +1,232 @@
+[
+  {
+    "id": "l01",
+    "expected": "Seguindo a pista de Céu-Alto, os três chegaram às terras de pedra vermelha.",
+    "heard": "Seguindo a pista de Céu-Alto, os três chegaram às terras de Pedra Vermelha.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "22fe2d2608e21d2d39c2dd4badf70ad46746c3b695d4f23713a418c9a5bfa622"
+  },
+  {
+    "id": "iros1",
+    "expected": "O ponto fica além da muralha!",
+    "heard": "O ponto fica além da muralha.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "5b1926b880740e5019b0a5255c8cd18eeeb4ead07283358a8a50d1e21ead61d7"
+  },
+  {
+    "id": "l02",
+    "expected": "Ali se erguia a Muralha de Pedrarrubra, que guarda as fronteiras de Eldoria.",
+    "heard": "Ali, Sergui, a muralha de Pedrarrubra, que guarda as fronteiras de Eldoria.",
+    "similarity": 0.9836065573770492,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "28b304ccde7423f17c44baa01a32ea9a35d6b9b6e6792f66ab26bc61b69c00cc"
+  },
+  {
+    "id": "l03",
+    "expected": "O entardecer se aproximava, e a fortaleza inteira entrou em alerta.",
+    "heard": "o entardecer se aproximava e a fortaleza inteira entrou em alerta.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "9c20d32776e76618cc3782c09440dd4a2683086adc9bd8bd1a57f1ce04d3ad61"
+  },
+  {
+    "id": "thessa1",
+    "expected": "Guardas, apaguem as brasas!",
+    "heard": "Guardas, apaguem as brasas",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "11035a793a94e22ab4f71e5953bcbe9db3a97104f28050b912858c334ce2ade7"
+  },
+  {
+    "id": "thessa2",
+    "expected": "Ninguém sobe na muralha ao entardecer.",
+    "heard": "Ninguém sobe na muralha ao entardecer.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "227045c03b6f153c4500fc929724fb561d561b18959b058e395ca64480741780"
+  },
+  {
+    "id": "kael1",
+    "expected": "Viemos ajudar.",
+    "heard": "VIEMOS AJUDAR",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "46618e9054a62b55d928ed8c3c27d145b9f23e473e89bc6387308494df91a4f8"
+  },
+  {
+    "id": "thessa3",
+    "expected": "Então fiquem atrás do meu escudo.",
+    "heard": "Então fiquem atrás do meu escudo.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "c94c76ff75e09ba5839fba51282154b7a6138f4f180cc41d59868eebb1076a31"
+  },
+  {
+    "id": "thessa4",
+    "expected": "Essa brasa… Onde achou essa espada?",
+    "heard": "Essa brasa, onde achou essa espada?",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "b0fc494cc0e8a04e2f296f8c137f8dfaa48b3fdc028be60ae02d05a59a2ecece"
+  },
+  {
+    "id": "kael2",
+    "expected": "Num templo em ruínas. Você a conhece?",
+    "heard": "num templo em ruínas. Você a conhece?",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "31412ab3164066bd6dacd772969784332781872b5b5ffbd69466855d9fb0ae37"
+  },
+  {
+    "id": "thessa5",
+    "expected": "Conheço histórias.",
+    "heard": "Conheço histórias",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "e4e9183bd303553f8943d7f02b3f5fcbb037e00c5cebfa082cd200d2f13cf262"
+  },
+  {
+    "id": "l04",
+    "expected": "Ao sol vermelho, Iros viu onde a luz tocaria primeiro.",
+    "heard": "ao sol vermelho. Iros viu onde a luz tocaria primeiro.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "5427bba56bf8170f3e421df319226dcdcae5d368b3bfd4da5b2c8db8fff90fbb"
+  },
+  {
+    "id": "iros2",
+    "expected": "Três pontos! É ali que as fendas vão abrir!",
+    "heard": "Três pontos. É ali que as fendas vão abrir.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "1c44b1905c7d95992d62336c21faac5f402473853b1b1720e1302299d2e9eacc"
+  },
+  {
+    "id": "l05",
+    "expected": "As fendas se abriram, e os espectros avançaram contra a muralha.",
+    "heard": "As fendas se abriram e os espectros avançaram contra a muralha.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "016e921827c722a6e17f4a1535e88093af6b9e812655dfdc6dd60c8221bc368b"
+  },
+  {
+    "id": "thessa6",
+    "expected": "Escudos à frente!",
+    "heard": "escudos à frente",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "1cd19a9dccb79f48d242fae24335683476556f8375bae8a6e3401f5b5edc5dcd"
+  },
+  {
+    "id": "l06",
+    "expected": "Armas comuns atravessavam as sombras.",
+    "heard": "armas comuns atravessavam as sombras.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "26cfd83b28813e2c72788526f39c358339f3dfe9d5d0b131c15353ba6f7bdaab"
+  },
+  {
+    "id": "iros3",
+    "expected": "Última luz! Agora, Kael!",
+    "heard": "Última luz. Agora, Kael.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "fe7ec7be7758708594313806668d08e81900df7e1ef4fbfd3d9a681d5f4b589b"
+  },
+  {
+    "id": "l07",
+    "expected": "Só a luz dourada de Ignira podia desfazê-los.",
+    "heard": "Só a luz dourada de Ignira podia desfazê-los.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "4c618fdaa88f2cc4337216872d0e0e7dc7beb85eb00c5c66fe6e5562ebcc42a0"
+  },
+  {
+    "id": "iros4",
+    "expected": "Esse é o sinal dos guardiões do Santuário!",
+    "heard": "Esse é o sinal dos Guardiões do Santuário.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "547d05c5d69cfa2d19950bcfce57710c99893a20a62320b2a21d0ce7017484cf"
+  },
+  {
+    "id": "nara1",
+    "expected": "Ela sabe mais do que diz.",
+    "heard": "Ela sabe mais do que diz.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "e9ce0613ea6a694813dc73a96ddaf4dcf576dbd509de285e6cf016f39f78fba2"
+  },
+  {
+    "id": "thessa7",
+    "expected": "Essa ameaça não vai parar aqui. Eu vou com vocês.",
+    "heard": "Essa ameaça não vai parar aqui. Eu vou com vocês.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "26af5f1961255b9476cc56dad264dffff58c9ae6c9e100ffc831b841dba341a7"
+  },
+  {
+    "id": "l08",
+    "expected": "No horizonte, a escuridão começava a subir.",
+    "heard": "no horizonte, a escuridão começava a subir.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "ae9e71a7658bbd95d8eaf5def3bfa79899ebeedc7e89f6c34d52bf32543bfd0c"
+  },
+  {
+    "id": "l09",
+    "expected": "E você, confiaria em quem guarda segredos?",
+    "heard": "E você, confiaria em quem guarda segredos?",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "e1ed25f5bfc5b165c22fa7a092f288b693efc9b8a41bd627606cedf9abf06b88"
+  }
+]

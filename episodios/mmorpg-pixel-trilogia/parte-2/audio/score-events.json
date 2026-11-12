@@ -1,0 +1,1578 @@
+[
+  {
+    "t": 0.1,
+    "note": 62,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 0.1,
+    "note": 38,
+    "duration": 0.65,
+    "instrument": "triangle",
+    "gain": 0.32,
+    "pan": 0
+  },
+  {
+    "t": 0.6,
+    "note": 69,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 0.85,
+    "note": 72,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 1.1,
+    "note": 38,
+    "duration": 0.65,
+    "instrument": "triangle",
+    "gain": 0.32,
+    "pan": 0
+  },
+  {
+    "t": 1.35,
+    "note": 76,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 1.6,
+    "note": 72,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 2.1,
+    "note": 65,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 2.1,
+    "note": 38,
+    "duration": 0.65,
+    "instrument": "triangle",
+    "gain": 0.32,
+    "pan": 0
+  },
+  {
+    "t": 2.6,
+    "note": 69,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 2.85,
+    "note": 74,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 3.1,
+    "note": 38,
+    "duration": 0.65,
+    "instrument": "triangle",
+    "gain": 0.32,
+    "pan": 0
+  },
+  {
+    "t": 3.35,
+    "note": 72,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 3.6,
+    "note": 69,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 4.1,
+    "note": 62,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 4.1,
+    "note": 41,
+    "duration": 0.65,
+    "instrument": "triangle",
+    "gain": 0.32,
+    "pan": 0
+  },
+  {
+    "t": 4.6,
+    "note": 69,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 4.85,
+    "note": 72,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 5.1,
+    "note": 41,
+    "duration": 0.65,
+    "instrument": "triangle",
+    "gain": 0.32,
+    "pan": 0
+  },
+  {
+    "t": 5.35,
+    "note": 76,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 5.6,
+    "note": 72,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 6.1,
+    "note": 65,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 6.1,
+    "note": 41,
+    "duration": 0.65,
+    "instrument": "triangle",
+    "gain": 0.32,
+    "pan": 0
+  },
+  {
+    "t": 6.6,
+    "note": 69,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 6.85,
+    "note": 74,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 7.1,
+    "note": 41,
+    "duration": 0.65,
+    "instrument": "triangle",
+    "gain": 0.32,
+    "pan": 0
+  },
+  {
+    "t": 7.35,
+    "note": 72,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 7.6,
+    "note": 69,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 8.1,
+    "note": 62,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 8.1,
+    "note": 38,
+    "duration": 0.65,
+    "instrument": "triangle",
+    "gain": 0.32,
+    "pan": 0
+  },
+  {
+    "t": 8.6,
+    "note": 69,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 8.85,
+    "note": 72,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 9.1,
+    "note": 38,
+    "duration": 0.65,
+    "instrument": "triangle",
+    "gain": 0.32,
+    "pan": 0
+  },
+  {
+    "t": 9.35,
+    "note": 76,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 9.6,
+    "note": 72,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 10.1,
+    "note": 65,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 10.1,
+    "note": 38,
+    "duration": 0.65,
+    "instrument": "triangle",
+    "gain": 0.32,
+    "pan": 0
+  },
+  {
+    "t": 10.6,
+    "note": 69,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 10.85,
+    "note": 74,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 11.1,
+    "note": 38,
+    "duration": 0.65,
+    "instrument": "triangle",
+    "gain": 0.32,
+    "pan": 0
+  },
+  {
+    "t": 11.35,
+    "note": 72,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 11.6,
+    "note": 69,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 12.1,
+    "note": 62,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 12.1,
+    "note": 41,
+    "duration": 0.65,
+    "instrument": "triangle",
+    "gain": 0.32,
+    "pan": 0
+  },
+  {
+    "t": 12.6,
+    "note": 69,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 12.85,
+    "note": 72,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 13.1,
+    "note": 41,
+    "duration": 0.65,
+    "instrument": "triangle",
+    "gain": 0.32,
+    "pan": 0
+  },
+  {
+    "t": 13.35,
+    "note": 76,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 13.6,
+    "note": 72,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 14.1,
+    "note": 65,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 14.1,
+    "note": 41,
+    "duration": 0.65,
+    "instrument": "triangle",
+    "gain": 0.32,
+    "pan": 0
+  },
+  {
+    "t": 14.6,
+    "note": 69,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 15.1,
+    "note": 62,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 15.1,
+    "note": 38,
+    "duration": 0.65,
+    "instrument": "triangle",
+    "gain": 0.32,
+    "pan": 0
+  },
+  {
+    "t": 15.6,
+    "note": 69,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 15.725,
+    "note": 81,
+    "duration": 0.17,
+    "instrument": "wave",
+    "gain": 0.11,
+    "pan": 0.33
+  },
+  {
+    "t": 15.85,
+    "note": 72,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 16.1,
+    "note": 38,
+    "duration": 0.65,
+    "instrument": "triangle",
+    "gain": 0.32,
+    "pan": 0
+  },
+  {
+    "t": 16.35,
+    "note": 76,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 16.6,
+    "note": 72,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 16.725,
+    "note": 84,
+    "duration": 0.17,
+    "instrument": "wave",
+    "gain": 0.11,
+    "pan": 0.33
+  },
+  {
+    "t": 17.1,
+    "note": 65,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 17.1,
+    "note": 38,
+    "duration": 0.65,
+    "instrument": "triangle",
+    "gain": 0.32,
+    "pan": 0
+  },
+  {
+    "t": 17.6,
+    "note": 69,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 17.725,
+    "note": 81,
+    "duration": 0.17,
+    "instrument": "wave",
+    "gain": 0.11,
+    "pan": 0.33
+  },
+  {
+    "t": 17.85,
+    "note": 74,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 18.1,
+    "note": 38,
+    "duration": 0.65,
+    "instrument": "triangle",
+    "gain": 0.32,
+    "pan": 0
+  },
+  {
+    "t": 18.35,
+    "note": 72,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 18.6,
+    "note": 69,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 18.725,
+    "note": 81,
+    "duration": 0.17,
+    "instrument": "wave",
+    "gain": 0.11,
+    "pan": 0.33
+  },
+  {
+    "t": 19.1,
+    "note": 62,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 19.1,
+    "note": 41,
+    "duration": 0.65,
+    "instrument": "triangle",
+    "gain": 0.32,
+    "pan": 0
+  },
+  {
+    "t": 19.6,
+    "note": 69,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 19.725,
+    "note": 81,
+    "duration": 0.17,
+    "instrument": "wave",
+    "gain": 0.11,
+    "pan": 0.33
+  },
+  {
+    "t": 19.85,
+    "note": 72,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 20.1,
+    "note": 41,
+    "duration": 0.65,
+    "instrument": "triangle",
+    "gain": 0.32,
+    "pan": 0
+  },
+  {
+    "t": 20.35,
+    "note": 76,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 20.6,
+    "note": 72,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 20.725,
+    "note": 84,
+    "duration": 0.17,
+    "instrument": "wave",
+    "gain": 0.11,
+    "pan": 0.33
+  },
+  {
+    "t": 21.1,
+    "note": 62,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 21.1,
+    "note": 38,
+    "duration": 0.65,
+    "instrument": "triangle",
+    "gain": 0.32,
+    "pan": 0
+  },
+  {
+    "t": 21.6,
+    "note": 69,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 21.725,
+    "note": 81,
+    "duration": 0.17,
+    "instrument": "wave",
+    "gain": 0.11,
+    "pan": 0.33
+  },
+  {
+    "t": 21.85,
+    "note": 72,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 22.1,
+    "note": 38,
+    "duration": 0.65,
+    "instrument": "triangle",
+    "gain": 0.32,
+    "pan": 0
+  },
+  {
+    "t": 22.35,
+    "note": 76,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 22.6,
+    "note": 72,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 22.725,
+    "note": 84,
+    "duration": 0.17,
+    "instrument": "wave",
+    "gain": 0.11,
+    "pan": 0.33
+  },
+  {
+    "t": 23.1,
+    "note": 65,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 23.1,
+    "note": 38,
+    "duration": 0.65,
+    "instrument": "triangle",
+    "gain": 0.32,
+    "pan": 0
+  },
+  {
+    "t": 23.6,
+    "note": 69,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 23.725,
+    "note": 81,
+    "duration": 0.17,
+    "instrument": "wave",
+    "gain": 0.11,
+    "pan": 0.33
+  },
+  {
+    "t": 23.85,
+    "note": 74,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 24.1,
+    "note": 38,
+    "duration": 0.65,
+    "instrument": "triangle",
+    "gain": 0.32,
+    "pan": 0
+  },
+  {
+    "t": 24.35,
+    "note": 72,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 24.6,
+    "note": 69,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 24.725,
+    "note": 81,
+    "duration": 0.17,
+    "instrument": "wave",
+    "gain": 0.11,
+    "pan": 0.33
+  },
+  {
+    "t": 25.1,
+    "note": 62,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 25.1,
+    "note": 41,
+    "duration": 0.65,
+    "instrument": "triangle",
+    "gain": 0.32,
+    "pan": 0
+  },
+  {
+    "t": 25.6,
+    "note": 69,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 25.725,
+    "note": 81,
+    "duration": 0.17,
+    "instrument": "wave",
+    "gain": 0.11,
+    "pan": 0.33
+  },
+  {
+    "t": 25.85,
+    "note": 72,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 26.1,
+    "note": 41,
+    "duration": 0.65,
+    "instrument": "triangle",
+    "gain": 0.32,
+    "pan": 0
+  },
+  {
+    "t": 26.35,
+    "note": 76,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 26.6,
+    "note": 72,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 26.725,
+    "note": 84,
+    "duration": 0.17,
+    "instrument": "wave",
+    "gain": 0.11,
+    "pan": 0.33
+  },
+  {
+    "t": 27.5,
+    "note": 62,
+    "duration": 0.18,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 27.5,
+    "note": 38,
+    "duration": 0.65,
+    "instrument": "triangle",
+    "gain": 0.32,
+    "pan": 0
+  },
+  {
+    "t": 28.0,
+    "note": 69,
+    "duration": 0.18,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 28.125,
+    "note": 81,
+    "duration": 0.17,
+    "instrument": "wave",
+    "gain": 0.11,
+    "pan": 0.33
+  },
+  {
+    "t": 28.25,
+    "note": 72,
+    "duration": 0.18,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 28.5,
+    "note": 38,
+    "duration": 0.65,
+    "instrument": "triangle",
+    "gain": 0.32,
+    "pan": 0
+  },
+  {
+    "t": 28.75,
+    "note": 76,
+    "duration": 0.18,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 29.0,
+    "note": 72,
+    "duration": 0.18,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 29.125,
+    "note": 84,
+    "duration": 0.17,
+    "instrument": "wave",
+    "gain": 0.11,
+    "pan": 0.33
+  },
+  {
+    "t": 29.25,
+    "note": 57,
+    "duration": 0.35,
+    "instrument": "wave",
+    "gain": 0.14,
+    "pan": 0.3
+  },
+  {
+    "t": 29.5,
+    "note": 65,
+    "duration": 0.18,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 29.5,
+    "note": 38,
+    "duration": 0.65,
+    "instrument": "triangle",
+    "gain": 0.32,
+    "pan": 0
+  },
+  {
+    "t": 30.0,
+    "note": 69,
+    "duration": 0.18,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 30.125,
+    "note": 81,
+    "duration": 0.17,
+    "instrument": "wave",
+    "gain": 0.11,
+    "pan": 0.33
+  },
+  {
+    "t": 30.25,
+    "note": 74,
+    "duration": 0.18,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 30.5,
+    "note": 38,
+    "duration": 0.65,
+    "instrument": "triangle",
+    "gain": 0.32,
+    "pan": 0
+  },
+  {
+    "t": 30.75,
+    "note": 72,
+    "duration": 0.18,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 31.0,
+    "note": 69,
+    "duration": 0.18,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 31.125,
+    "note": 81,
+    "duration": 0.17,
+    "instrument": "wave",
+    "gain": 0.11,
+    "pan": 0.33
+  },
+  {
+    "t": 31.25,
+    "note": 57,
+    "duration": 0.35,
+    "instrument": "wave",
+    "gain": 0.14,
+    "pan": 0.3
+  },
+  {
+    "t": 31.5,
+    "note": 62,
+    "duration": 0.18,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 31.5,
+    "note": 41,
+    "duration": 0.65,
+    "instrument": "triangle",
+    "gain": 0.32,
+    "pan": 0
+  },
+  {
+    "t": 32.0,
+    "note": 69,
+    "duration": 0.18,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 32.125,
+    "note": 81,
+    "duration": 0.17,
+    "instrument": "wave",
+    "gain": 0.11,
+    "pan": 0.33
+  },
+  {
+    "t": 32.25,
+    "note": 72,
+    "duration": 0.18,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 32.5,
+    "note": 41,
+    "duration": 0.65,
+    "instrument": "triangle",
+    "gain": 0.32,
+    "pan": 0
+  },
+  {
+    "t": 32.75,
+    "note": 76,
+    "duration": 0.18,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 33.0,
+    "note": 72,
+    "duration": 0.18,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 33.125,
+    "note": 84,
+    "duration": 0.17,
+    "instrument": "wave",
+    "gain": 0.11,
+    "pan": 0.33
+  },
+  {
+    "t": 33.25,
+    "note": 57,
+    "duration": 0.35,
+    "instrument": "wave",
+    "gain": 0.14,
+    "pan": 0.3
+  },
+  {
+    "t": 33.5,
+    "note": 65,
+    "duration": 0.18,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 33.5,
+    "note": 41,
+    "duration": 0.65,
+    "instrument": "triangle",
+    "gain": 0.32,
+    "pan": 0
+  },
+  {
+    "t": 34.0,
+    "note": 69,
+    "duration": 0.18,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 34.125,
+    "note": 81,
+    "duration": 0.17,
+    "instrument": "wave",
+    "gain": 0.11,
+    "pan": 0.33
+  },
+  {
+    "t": 34.25,
+    "note": 74,
+    "duration": 0.18,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 34.5,
+    "note": 41,
+    "duration": 0.65,
+    "instrument": "triangle",
+    "gain": 0.32,
+    "pan": 0
+  },
+  {
+    "t": 34.75,
+    "note": 72,
+    "duration": 0.18,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 35.0,
+    "note": 69,
+    "duration": 0.18,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 35.125,
+    "note": 81,
+    "duration": 0.17,
+    "instrument": "wave",
+    "gain": 0.11,
+    "pan": 0.33
+  },
+  {
+    "t": 35.25,
+    "note": 57,
+    "duration": 0.35,
+    "instrument": "wave",
+    "gain": 0.14,
+    "pan": 0.3
+  },
+  {
+    "t": 35.5,
+    "note": 62,
+    "duration": 0.18,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 35.5,
+    "note": 45,
+    "duration": 0.65,
+    "instrument": "triangle",
+    "gain": 0.32,
+    "pan": 0
+  },
+  {
+    "t": 36.35,
+    "note": 62,
+    "duration": 0.28,
+    "instrument": "triangle",
+    "gain": 0.22,
+    "pan": 0.2
+  },
+  {
+    "t": 36.475,
+    "note": 65,
+    "duration": 0.28,
+    "instrument": "triangle",
+    "gain": 0.22,
+    "pan": -0.2
+  },
+  {
+    "t": 36.6,
+    "note": 69,
+    "duration": 0.28,
+    "instrument": "triangle",
+    "gain": 0.22,
+    "pan": 0.2
+  },
+  {
+    "t": 36.725,
+    "note": 74,
+    "duration": 0.28,
+    "instrument": "triangle",
+    "gain": 0.22,
+    "pan": -0.2
+  },
+  {
+    "t": 36.85,
+    "note": 76,
+    "duration": 0.28,
+    "instrument": "triangle",
+    "gain": 0.22,
+    "pan": 0.2
+  },
+  {
+    "t": 36.975,
+    "note": 81,
+    "duration": 0.28,
+    "instrument": "triangle",
+    "gain": 0.22,
+    "pan": -0.2
+  },
+  {
+    "t": 36.35,
+    "note": 62,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 36.35,
+    "note": 38,
+    "duration": 0.65,
+    "instrument": "triangle",
+    "gain": 0.32,
+    "pan": 0
+  },
+  {
+    "t": 36.85,
+    "note": 69,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 36.975,
+    "note": 81,
+    "duration": 0.17,
+    "instrument": "wave",
+    "gain": 0.11,
+    "pan": 0.33
+  },
+  {
+    "t": 37.1,
+    "note": 72,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 37.35,
+    "note": 38,
+    "duration": 0.65,
+    "instrument": "triangle",
+    "gain": 0.32,
+    "pan": 0
+  },
+  {
+    "t": 37.6,
+    "note": 76,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 37.85,
+    "note": 72,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 37.975,
+    "note": 84,
+    "duration": 0.17,
+    "instrument": "wave",
+    "gain": 0.11,
+    "pan": 0.33
+  },
+  {
+    "t": 38.35,
+    "note": 65,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 38.35,
+    "note": 38,
+    "duration": 0.65,
+    "instrument": "triangle",
+    "gain": 0.32,
+    "pan": 0
+  },
+  {
+    "t": 38.85,
+    "note": 69,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 38.975,
+    "note": 81,
+    "duration": 0.17,
+    "instrument": "wave",
+    "gain": 0.11,
+    "pan": 0.33
+  },
+  {
+    "t": 39.1,
+    "note": 74,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 39.35,
+    "note": 38,
+    "duration": 0.65,
+    "instrument": "triangle",
+    "gain": 0.32,
+    "pan": 0
+  },
+  {
+    "t": 39.6,
+    "note": 72,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 39.85,
+    "note": 69,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 39.975,
+    "note": 81,
+    "duration": 0.17,
+    "instrument": "wave",
+    "gain": 0.11,
+    "pan": 0.33
+  },
+  {
+    "t": 40.35,
+    "note": 62,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 40.35,
+    "note": 41,
+    "duration": 0.65,
+    "instrument": "triangle",
+    "gain": 0.32,
+    "pan": 0
+  },
+  {
+    "t": 40.85,
+    "note": 69,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 40.975,
+    "note": 81,
+    "duration": 0.17,
+    "instrument": "wave",
+    "gain": 0.11,
+    "pan": 0.33
+  },
+  {
+    "t": 41.1,
+    "note": 72,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 41.35,
+    "note": 41,
+    "duration": 0.65,
+    "instrument": "triangle",
+    "gain": 0.32,
+    "pan": 0
+  },
+  {
+    "t": 41.6,
+    "note": 76,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 41.85,
+    "note": 72,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 41.975,
+    "note": 84,
+    "duration": 0.17,
+    "instrument": "wave",
+    "gain": 0.11,
+    "pan": 0.33
+  },
+  {
+    "t": 42.35,
+    "note": 65,
+    "duration": 0.26,
+    "instrument": "pulse",
+    "gain": 0.19,
+    "pan": -0.28
+  },
+  {
+    "t": 42.35,
+    "note": 41,
+    "duration": 0.65,
+    "instrument": "triangle",
+    "gain": 0.32,
+    "pan": 0
+  },
+  {
+    "t": 43.5,
+    "note": 38,
+    "duration": 1.1,
+    "instrument": "triangle",
+    "gain": 0.24,
+    "pan": 0
+  },
+  {
+    "t": 45.0,
+    "note": 74,
+    "duration": 0.45,
+    "instrument": "wave",
+    "gain": 0.12,
+    "pan": 0.35
+  },
+  {
+    "t": 45.5,
+    "note": 45,
+    "duration": 1.1,
+    "instrument": "triangle",
+    "gain": 0.24,
+    "pan": 0
+  },
+  {
+    "t": 47.5,
+    "note": 48,
+    "duration": 1.1,
+    "instrument": "triangle",
+    "gain": 0.24,
+    "pan": 0
+  },
+  {
+    "t": 48.0,
+    "note": 77,
+    "duration": 0.45,
+    "instrument": "wave",
+    "gain": 0.12,
+    "pan": 0.35
+  },
+  {
+    "t": 49.5,
+    "note": 38,
+    "duration": 1.1,
+    "instrument": "triangle",
+    "gain": 0.24,
+    "pan": 0
+  },
+  {
+    "t": 51.1,
+    "note": 38,
+    "duration": 1.1,
+    "instrument": "triangle",
+    "gain": 0.24,
+    "pan": 0
+  },
+  {
+    "t": 52.6,
+    "note": 74,
+    "duration": 0.45,
+    "instrument": "wave",
+    "gain": 0.12,
+    "pan": 0.35
+  },
+  {
+    "t": 53.1,
+    "note": 45,
+    "duration": 1.1,
+    "instrument": "triangle",
+    "gain": 0.24,
+    "pan": 0
+  },
+  {
+    "t": 55.1,
+    "note": 48,
+    "duration": 1.1,
+    "instrument": "triangle",
+    "gain": 0.24,
+    "pan": 0
+  },
+  {
+    "t": 55.6,
+    "note": 77,
+    "duration": 0.45,
+    "instrument": "wave",
+    "gain": 0.12,
+    "pan": 0.35
+  },
+  {
+    "t": 57.1,
+    "note": 38,
+    "duration": 1.1,
+    "instrument": "triangle",
+    "gain": 0.24,
+    "pan": 0
+  },
+  {
+    "t": 58.6,
+    "note": 74,
+    "duration": 0.45,
+    "instrument": "wave",
+    "gain": 0.12,
+    "pan": 0.35
+  },
+  {
+    "t": 59.1,
+    "note": 45,
+    "duration": 1.1,
+    "instrument": "triangle",
+    "gain": 0.24,
+    "pan": 0
+  }
+]

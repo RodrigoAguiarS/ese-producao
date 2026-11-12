@@ -1,0 +1,98 @@
+{
+  "bpm": 120,
+  "key": "si dórico (meio tom acima no risco dourado)",
+  "form": "passacaglia sobre Si–Lá–Sol–Fá♯ (2 s por nota)",
+  "motif": "B-D-E-F# · A-F# (série, transposto)",
+  "silences": [
+    [
+      26.0,
+      26.5
+    ],
+    [
+      55.0,
+      55.5
+    ]
+  ],
+  "sections": [
+    [
+      0,
+      9,
+      "baixo de pedra; motivo em pulso 25 % (Kael) no compasso 3; staccato de Nara; arpejo de Iros espaçado"
+    ],
+    [
+      9,
+      19,
+      "motivo aberto em pulso 50 % com eco; pedal sob o título; sino de alarme (J-cut, foley)"
+    ],
+    [
+      19,
+      26,
+      "marcha de caixa LFSR em colcheias; baixo em semínimas"
+    ],
+    [
+      26,
+      26.5,
+      "silêncio total (último braseiro)"
+    ],
+    [
+      27,
+      39,
+      "trompa de Thessa: quatro notas longas (Fá♯–Mi–Ré–Dó♯)"
+    ],
+    [
+      39,
+      48,
+      "baixo e trompa piano; motivo até a dominante"
+    ],
+    [
+      48,
+      55,
+      "fiadas saem por faixa de luz: trompa, acorde, arpejo, baixo"
+    ],
+    [
+      55,
+      55.5,
+      "silêncio total (a luz toca o marcador)"
+    ],
+    [
+      56,
+      62.9,
+      "marcha crescendo até o redemoinho"
+    ],
+    [
+      64,
+      75.52,
+      "batalha a quatro vozes"
+    ],
+    [
+      75.52,
+      77.5,
+      "batalha meio tom acima (risco dourado)"
+    ],
+    [
+      77.5,
+      79.5,
+      "corte seco: um compasso só de baixo"
+    ],
+    [
+      80,
+      89,
+      "baixo grave sozinho; motivo em caixa de música até a dominante depois do sino baixo"
+    ],
+    [
+      89,
+      92.7,
+      "as quatro vozes empilhadas"
+    ],
+    [
+      94.0,
+      97.8,
+      "motivo lento uma oitava acima, termina na dominante (Fá♯) antes da pergunta"
+    ],
+    [
+      96.6,
+      105,
+      "pad grave passa-baixa 260 Hz"
+    ]
+  ]
+}

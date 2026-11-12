@@ -1,0 +1,215 @@
+{
+  "duration": 64,
+  "fps": 24,
+  "native": [
+    180,
+    320
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "title": "O golpe retorna",
+      "t0": 0,
+      "t1": 8,
+      "narrative_end": 8
+    },
+    {
+      "id": "s2",
+      "title": "O animal e os canais",
+      "t0": 8,
+      "t1": 16.5,
+      "narrative_end": 16.5
+    },
+    {
+      "id": "s3",
+      "title": "A via elevada",
+      "t0": 16.5,
+      "t1": 23.5,
+      "narrative_end": 23.5
+    },
+    {
+      "id": "s4",
+      "title": "Proteger",
+      "t0": 23.5,
+      "t1": 29.5,
+      "narrative_end": 29.5
+    },
+    {
+      "id": "s5",
+      "title": "Ligar e curar",
+      "t0": 29.5,
+      "t1": 36.5,
+      "narrative_end": 36.5
+    },
+    {
+      "id": "s6",
+      "title": "Três comandos",
+      "t0": 36.5,
+      "t1": 44.5,
+      "narrative_end": 44.5
+    },
+    {
+      "id": "s7",
+      "title": "O vale em paz",
+      "t0": 44.5,
+      "t1": 51.5,
+      "narrative_end": 51.5
+    },
+    {
+      "id": "s8",
+      "title": "Aventura salva",
+      "t0": 51.5,
+      "t1": 64,
+      "narrative_end": 61.0
+    }
+  ],
+  "cues": [
+    {
+      "id": "p3_01",
+      "scene": 1,
+      "t0": 0.04,
+      "speech_end": 1.642688,
+      "t1": 3.248333,
+      "text": "Uma espada pode piorar tudo?"
+    },
+    {
+      "id": "p3_02",
+      "scene": 1,
+      "t0": 3.248333,
+      "speech_end": 6.762937,
+      "t1": 7.498333,
+      "text": "Nilo golpeia. A montanha devolve o impacto."
+    },
+    {
+      "id": "p3_03",
+      "scene": 2,
+      "t0": 8.5,
+      "speech_end": 11.592562,
+      "t1": 12.833333,
+      "text": "Bren entende: a criatura responde a três ritmos."
+    },
+    {
+      "id": "p3_04",
+      "scene": 2,
+      "t0": 12.833333,
+      "speech_end": 14.862396,
+      "t1": 16.416667,
+      "text": "É preciso devolver água aos canais."
+    },
+    {
+      "id": "p3_05",
+      "scene": 3,
+      "t0": 16.54,
+      "speech_end": 18.431771,
+      "t1": 19.873333,
+      "text": "Iara e Fio alcançam a comporta."
+    },
+    {
+      "id": "p3_06",
+      "scene": 3,
+      "t0": 19.873333,
+      "speech_end": 21.828271,
+      "t1": 23.415,
+      "text": "Uma flecha libera o canal elevado."
+    },
+    {
+      "id": "p3_07",
+      "scene": 4,
+      "t0": 23.54,
+      "speech_end": 25.644271,
+      "t1": 27.29,
+      "text": "Nilo protege o grupo com a braçadeira."
+    },
+    {
+      "id": "p3_08",
+      "scene": 5,
+      "t0": 29.54,
+      "speech_end": 31.501583,
+      "t1": 32.956667,
+      "text": "Bren liga as colunas com um raio."
+    },
+    {
+      "id": "p3_09",
+      "scene": 5,
+      "t0": 32.956667,
+      "speech_end": 34.688896,
+      "t1": 36.081667,
+      "text": "E cura Nilo entre os pulsos."
+    },
+    {
+      "id": "p3_10",
+      "scene": 6,
+      "t0": 37.0,
+      "speech_end": 38.860125,
+      "t1": 40.25,
+      "text": "Três comandos no mesmo ritmo."
+    },
+    {
+      "id": "p3_11",
+      "scene": 6,
+      "t0": 40.25,
+      "speech_end": 43.558708,
+      "t1": 44.333333,
+      "text": "A água retorna. O selo se estabiliza."
+    },
+    {
+      "id": "p3_12",
+      "scene": 7,
+      "t0": 44.54,
+      "speech_end": 45.990542,
+      "t1": 47.456667,
+      "text": "O Ressonante adormece."
+    },
+    {
+      "id": "p3_13",
+      "scene": 7,
+      "t0": 47.456667,
+      "speech_end": 49.927354,
+      "t1": 50.998333,
+      "text": "Na vila, Nilo devolve a chave a Ada."
+    },
+    {
+      "id": "p3_14",
+      "scene": 8,
+      "t0": 51.54,
+      "speech_end": 53.698146,
+      "t1": 55.331667,
+      "text": "Que aventura você viveria nesse mundo?"
+    },
+    {
+      "id": "p3_15",
+      "scene": 8,
+      "t0": 55.331667,
+      "speech_end": 56.505625,
+      "t1": 58.248333,
+      "text": "Inscreva-se no E SE...?"
+    }
+  ],
+  "outro": {
+    "enabled": true,
+    "duration": 3,
+    "t0": 61,
+    "question": "Que aventura você viveria nesse mundo?"
+  },
+  "silences": [
+    [
+      8,
+      8.45
+    ],
+    [
+      36.5,
+      36.95
+    ]
+  ],
+  "music": {
+    "bpm": 120,
+    "beat": 0.5,
+    "motif": [
+      62,
+      69,
+      72,
+      76
+    ]
+  },
+  "source": "Actual take samples; speech_end is last audible sample, never subtitle end."
+}

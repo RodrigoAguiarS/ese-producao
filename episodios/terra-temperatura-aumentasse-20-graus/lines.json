@@ -1,0 +1,45 @@
+[
+  {
+    "id": "S1",
+    "text": "Imagine: em um segundo, o ar de toda a Terra fica vinte graus mais quente.",
+    "asr": "Imagine, em um segundo, o ar de toda a Terra fica 20 graus mais quente.",
+    "rate": "+6%"
+  },
+  {
+    "id": "S2",
+    "text": "Uma cidade a trinta graus saltaria para cinquenta. Ruas esvaziariam, enquanto todos buscariam sombra e refrigeração.",
+    "asr": "Uma cidade a 30 graus saltaria para 50. Ruas esvaziariam, enquanto todos buscariam sombra e refrigeração.",
+    "rate": "+6%"
+  },
+  {
+    "id": "S3",
+    "text": "Milhões de aparelhos ligados ao mesmo tempo elevariam a demanda. Redes sobrecarregadas poderiam apagar bairros inteiros.",
+    "rate": "+6%"
+  },
+  {
+    "id": "S4",
+    "text": "E o perigo não seria só o termômetro: com muita umidade, o suor evapora pior, dificultando resfriar o corpo.",
+    "rate": "+6%"
+  },
+  {
+    "id": "S5",
+    "text": "Florestas e plantações perderiam água. Onde a vegetação já estivesse seca, o risco de incêndio aumentaria — não em todo lugar.",
+    "rate": "+6%"
+  },
+  {
+    "id": "S6",
+    "text": "Os oceanos não ferveriam de repente. Mas, se o calor persistisse, absorveriam energia gradualmente, pressionando ecossistemas marinhos.",
+    "rate": "+6%"
+  },
+  {
+    "id": "S7",
+    "text": "Depois de dias ou semanas, agricultura, água, hospitais e transportes enfrentariam uma crise cada vez mais conectada.",
+    "rate": "+6%"
+  },
+  {
+    "id": "S8",
+    "text": "E se o planeta esquentasse vinte graus de uma só vez... quanto tempo conseguiríamos resistir?",
+    "asr": "E se o planeta esquentasse 20 graus de uma só vez, quanto tempo conseguiríamos resistir?",
+    "rate": "+10%"
+  }
+]

@@ -1,0 +1,282 @@
+[
+  {
+    "id": "l01",
+    "expected": "No Santuário de Aurin, a escolha ainda esperava por Kael.",
+    "heard": "no santuário de Aurin, a escolha ainda esperava por Kael.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "5d6f5d8f04e565405d2ef32cd5315be678ef5537f42b77e8ed9c6d2e03e64def"
+  },
+  {
+    "id": "kael1",
+    "expected": "Nenhum dos dois.",
+    "heard": "nenhum dos dois.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "1eef60b2b138d16c05a978761b749aae739d228172943968cf2d9849eed6839d"
+  },
+  {
+    "id": "kael2",
+    "expected": "Se eu reacender, Aurin fica presa para sempre.",
+    "heard": "Se eu reacender, Aurin fica presa para sempre.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "73d174b0bb480a18a62a89aaf12c59320d23f6d7dc04ec538e89b497f1f7445a"
+  },
+  {
+    "id": "kael3",
+    "expected": "Salvar um mundo não pode ser condenar alguém.",
+    "heard": "salvar um mundo não pode ser condenar alguém.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "b762addd94d5ae1dae3ec768616bff305edd7d11ffdb88635f392280b51f193a"
+  },
+  {
+    "id": "iros1",
+    "expected": "Sem a Chama, as fendas vão se abrir em todo lugar.",
+    "heard": "Sem a chama, as fendas vão se abrir em todo lugar.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "e95e380ecca7c9fa7b9a3d79d9bda12704735de042372620171c5c0a5bc39f09"
+  },
+  {
+    "id": "thessa1",
+    "expected": "Minha família errou. Esse erro não decide por nós.",
+    "heard": "minha família errou, esse erro não decide por nós.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "faef87eb2d98ed30efa2d867c22d71389f92c5333f81b6aaf8c300136aa0b81f"
+  },
+  {
+    "id": "nara1",
+    "expected": "Tanta gente lutou por isso. Não decida por medo.",
+    "heard": "tanta gente lutou por isso, não descida por medo.",
+    "similarity": 0.987012987012987,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "55cd8d61c458b1e95dd4ff7b7844712f5272351b3e76cf2f080e9d791f28ce6a"
+  },
+  {
+    "id": "kael4",
+    "expected": "Ignira, existe outro caminho?",
+    "heard": "Ignira, existe outro caminho?",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "882411d50f9d82d21bf64971cb98b57db1aac2b69bb45938a07c43fe81eecb95"
+  },
+  {
+    "id": "ignira1",
+    "expected": "Aurin estava sozinha.",
+    "heard": "Aurin estava sozinha.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "86a729814870c765147361abf3a21512eafee66888461f2d487ac2838e1293d1"
+  },
+  {
+    "id": "l02",
+    "expected": "Os quatro reuniram tudo o que tinham aprendido na jornada.",
+    "heard": "Os quatro reuniram tudo que tinham aprendido na jornada.",
+    "similarity": 0.9894736842105263,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "5e1a6c1c8e0cf8130e5e631b37bd24261507ca35187336f0d4df907d013c38bf"
+  },
+  {
+    "id": "iros2",
+    "expected": "Nos registros, os guardiões fizeram um círculo sobre o sinal.",
+    "heard": "Nos registros, os guardiões fizeram um círculo sobre o sinal.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "702f39c0d4613aa15d0994945c0179e87eed6f9330027d0eee999bf4d6b63e2b"
+  },
+  {
+    "id": "thessa2",
+    "expected": "E o meu sol tem o centro vazio.",
+    "heard": "e o meu sol tem o centro vazio.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "f1323c85f77576dd63e5e62dbeafc47ff218a62644195ae2da32151b2fa41f5f"
+  },
+  {
+    "id": "iros3",
+    "expected": "Um anel sem ninguém no centro! A fronteira pode ser um círculo.",
+    "heard": "um anel sem ninguém no centro, a fronteira pode ser um círculo.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "fc18074b24e3102138224a4becea28085d4e6c4e6b695f97073dfdb9bd4d9f09"
+  },
+  {
+    "id": "kael5",
+    "expected": "Eles não tinham a luz da Chama. Nós temos Ignira.",
+    "heard": "eles não tinham a luz da chama. Nós temos Ignira.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "56edac364a36b9e40eb52561206490943793ced76ba848b6acb23a1a90c00218"
+  },
+  {
+    "id": "l03",
+    "expected": "No momento decisivo, a fronteira entre os mundos começou a ceder.",
+    "heard": "No momento decisivo, a fronteira entre os mundos começou a ceder.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "d27fc389fdfa9edc6cd12fc9d2f14955018e48e0b724de0d2b29965dac567e85"
+  },
+  {
+    "id": "thessa3",
+    "expected": "Ele voltou.",
+    "heard": "ele voltou.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "fba894daef0212b01b502d256bbf12167f9924a6ec76b1040d3a1ead2a307302"
+  },
+  {
+    "id": "nara2",
+    "expected": "Fendas em volta do anel!",
+    "heard": "fendas em volta do anel.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "3fd2e60beaf9b9c6f08912cf8b25d15ab66be210176b037dadeb6144feb1e48b"
+  },
+  {
+    "id": "thessa4",
+    "expected": "Ninguém atravessa este círculo!",
+    "heard": "Ninguém atravessa este círculo.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "71b516b8ca1d453ceb0f682fe294b9114fa15906ce397deea189a2f4f682dd77"
+  },
+  {
+    "id": "nara3",
+    "expected": "Seiva sobre as fendas!",
+    "heard": "seiva sobri, as fendas",
+    "similarity": 0.9444444444444444,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "f70d5a9c0ba1838588d03c517de846002615bcfea565ba6cab7f52cb5abcae0d"
+  },
+  {
+    "id": "iros4",
+    "expected": "No próximo pulso, haverá estrelas. Agora!",
+    "heard": "no próximo pulso, haverá estrelas. Agora!",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "b98c8a853315e8701431247435d1f410e39b01127c5f6ded10c8ff8e04f31da3"
+  },
+  {
+    "id": "kael6",
+    "expected": "Segurem firme! Eu levo a luz!",
+    "heard": "Segurem firme, eu levo a luz.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "6adbfe000ac23d93ba3bb162a1075cb71647c3f105afadceedd5e31829dbe4cf"
+  },
+  {
+    "id": "l04",
+    "expected": "Com Ignira, Kael levou a última brasa até o braseiro.",
+    "heard": "com Ignira, Kael levou a última brasa até o braseiro.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "a5e1aac5b8a9ad699bd323bcc0e9e36b6e8313eccae0a97fd4d546f08c0c9860"
+  },
+  {
+    "id": "ignira2",
+    "expected": "Estou pronta, Kael.",
+    "heard": "Estou pronta, Kael.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "f77e8ba1affa50e8dfa0c7e7a1307da6de5a51f88ad11da6f406d6aa39b00593"
+  },
+  {
+    "id": "kael7",
+    "expected": "Obrigado, Ignira.",
+    "heard": "Obrigado, Ignira.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "e464792e87aba1be0586411bb15cf3011621f27390a9b8124013a2b2c04c5407"
+  },
+  {
+    "id": "kael8",
+    "expected": "Desta vez, ninguém fica sozinho.",
+    "heard": "Desta vez, ninguém fica sozinho.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "0a89b0c87174926016bc5891a046d0f96c20a3e2f67672378e4035744aeeaac1"
+  },
+  {
+    "id": "iros5",
+    "expected": "Ele repete o gesto dela! É o reflexo de Aurin!",
+    "heard": "ele repete o gesto dela, é o reflexo de Aurin.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "59f1abc65cc02bfa329c209a9951e1f23be37368c19ee2b8b84c67a2f9a7dd8c"
+  },
+  {
+    "id": "l05",
+    "expected": "Ao amanhecer, o futuro já não dependia de uma só pessoa.",
+    "heard": "Ao amanhecer, o futuro já não dependia de uma só pessoa.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "af820ebef17f85397467d70b320ca2a87648a9125058a8fea49e62f86796b90a"
+  },
+  {
+    "id": "l06",
+    "expected": "E você, deixaria alguém salvar o mundo sozinho?",
+    "heard": "e você, deixaria alguém salvar o mundo sozinho?",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "7585212e8497f9abcf3c27e8d024f26f38d7fc37bfe270326df4302ffd092051"
+  }
+]

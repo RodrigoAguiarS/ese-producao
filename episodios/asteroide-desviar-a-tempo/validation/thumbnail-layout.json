@@ -1,0 +1,30 @@
+{
+  "logo": {
+    "x": 788,
+    "y": 1229,
+    "w": 162,
+    "h": 162
+  },
+  "text": [
+    "E SE",
+    "um asteroide",
+    "estivesse vindo em",
+    "direção à Terra —",
+    "daria para desviá-lo",
+    "a tempo?"
+  ],
+  "title": "E se um asteroide estivesse vindo em direção à Terra — daria para desviá-lo a tempo?",
+  "textBox": [
+    96,
+    264,
+    967,
+    990
+  ],
+  "subject": [
+    134,
+    1012,
+    700,
+    1428
+  ],
+  "moment": "cena 4 (a apagada e o DESVIAR): a rocha, o empurrão laranja, a rota de colisão tracejada e a rota desviada passando acima da Terra"
+}

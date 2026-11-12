@@ -1,0 +1,132 @@
+[
+  {
+    "id": "s01",
+    "expected": "Objetivo final: o Centro Oráculo, sob a Torre Meridiana.",
+    "heard": "Objetivo final, o Centro Oráculo, sob a Torre Meridiana.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "6b3b737742127265b8f2763a9eb5e34075857ed2623c769523788c27a95969dd"
+  },
+  {
+    "id": "s02",
+    "expected": "Beto desce ao subsolo e atravessa câmeras, lasers e portas.",
+    "heard": "Beto desceu subsolo e atravessa câmeras, lasers e portas.",
+    "similarity": 0.968421052631579,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "87c015a24ade9f632abf5fc786fed3a17fa4bf3493da8b4a860f3ddff3f647c7"
+  },
+  {
+    "id": "s03",
+    "expected": "Nos monitores, tudo foi registrado: a maleta, o caminhão, o trem, a emboscada.",
+    "heard": "Nos monitores, tudo foi registrado, a maleta, o caminhão, o trem, a emboscada.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "30f78988a7375e46c61e71f29429d5de30e8672bebdc4a9f9498aaa1d7f9747a"
+  },
+  {
+    "id": "s04a",
+    "expected": "Uma gravação antiga mostra a sala do observador.",
+    "heard": "Uma gravação antiga mostra a sala do observador.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "d95ec376a680fd1a3de0cb46a5ed48e1879c1a01154abfd372eb3e93b1d723e6"
+  },
+  {
+    "id": "s04b",
+    "expected": "Era ele. O amigo que traiu Beto observava cada passo desde o início.",
+    "heard": "Era Ele. O amigo que traiu Beto observava cada passo desde o início.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "deaa93b4cf393970114fedfd7de32ad1a798dd213bc7139c85d9980fc0e67342"
+  },
+  {
+    "id": "s05",
+    "expected": "O Oráculo não via o futuro. Criava situações para induzir escolhas. Beto era o teste.",
+    "heard": "O oráculo não via o futuro. Criava situações para induzir escolhas. Beto era o teste.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "70083c3b0296400c0015aed2a8ba217b21c915a2ca6dfaa808a242a3964f3398"
+  },
+  {
+    "id": "s06",
+    "expected": "A fotografia não era profecia. Era uma simulação para fazê-lo acreditar no destino.",
+    "heard": "A fotografia não era profecia. Era uma simulação para fazê-lo acreditar no destino.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "35565c26210e3efb1d5ad125d6b66c01d7e2b303fbfcb5747d8c587f820b6c78"
+  },
+  {
+    "id": "s07",
+    "expected": "Alarme. O sistema sabe que Beto descobriu a verdade.",
+    "heard": "Alarme. O sistema sabe que Beto descobriu a verdade.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "057ba6356e5bfe9451a1e10c42025420a3ed04d5375073730a40a95d8045ef2a"
+  },
+  {
+    "id": "s08",
+    "expected": "No núcleo, o sistema aposta que ele vai desistir.",
+    "heard": "No núcleo, o sistema aposta que ele vai desistir.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "0e81aec7780c0f79e45f1b8afd155d334f5451962f048e00a7d0c5eaffc55173"
+  },
+  {
+    "id": "s09",
+    "expected": "Beto aperta o botão. O Oráculo se apaga. Previsão inválida.",
+    "heard": "Beto aperta o botão. O Oráculo se apaga. Previsão inválida.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "06d2c8c2510ee2dbc764b5f87f0e7e46b5d8d19a81a26d8800b97fa555388070"
+  },
+  {
+    "id": "s10h",
+    "expected": "O futuro nunca esteve escrito. Alguém apenas queria que ele parecesse inevitável.",
+    "heard": "O futuro nunca esteve escrito. Alguém apenas queria que ele parecesse inevitável.",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "106a2f7b6caed465f285435b1c749fd11ccb8325207dd4b3f67182ec2450a87b"
+  },
+  {
+    "id": "s10q",
+    "expected": "E você, deixaria alguém escolher por você?",
+    "heard": "E você, deixaria alguém escolher por você?",
+    "similarity": 1.0,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "1a95839e633500e62e8d9e320c2a577dbab81a39e78209b33503e5e21ec88b10"
+  },
+  {
+    "id": "s10c",
+    "expected": "Inscreva-se no E SE...? e descubra mais cenários incríveis!",
+    "heard": "Inscreva-se no isse e descubra mais cenários incríveis.",
+    "similarity": 0.967032967032967,
+    "numeric_ok": true,
+    "critical_ok": true,
+    "ok": true,
+    "audio_sha256": "7ab610fa606c03945a396390e5b386d09cbbbe463bbf538e3de36f4f65d5e642"
+  }
+]

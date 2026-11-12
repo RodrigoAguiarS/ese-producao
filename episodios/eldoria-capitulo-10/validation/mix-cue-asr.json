@@ -1,0 +1,142 @@
+[
+  {
+    "id": "l01",
+    "expected": "No Santuário de Aurin, a escolha ainda esperava por Kael.",
+    "heard": "No Santuário de Aurin, a escolha ainda esperava por Kael."
+  },
+  {
+    "id": "kael1",
+    "expected": "Nenhum dos dois.",
+    "heard": "nenhum dos dois"
+  },
+  {
+    "id": "kael2",
+    "expected": "Se eu reacender, Aurin fica presa para sempre.",
+    "heard": "Se eu reacender, Aurin fica presa para sempre."
+  },
+  {
+    "id": "kael3",
+    "expected": "Salvar um mundo não pode ser condenar alguém.",
+    "heard": "salvar um mundo não pode ser condenar alguém"
+  },
+  {
+    "id": "iros1",
+    "expected": "Sem a Chama, as fendas vão se abrir em todo lugar.",
+    "heard": "Sem a chama, as fendas vão se abrir em todo lugar."
+  },
+  {
+    "id": "thessa1",
+    "expected": "Minha família errou. Esse erro não decide por nós.",
+    "heard": "Minha família errou, esse erro não decide por nós."
+  },
+  {
+    "id": "nara1",
+    "expected": "Tanta gente lutou por isso. Não decida por medo.",
+    "heard": "Tanta gente lutou por isso. Não decida por medo."
+  },
+  {
+    "id": "kael4",
+    "expected": "Ignira, existe outro caminho?",
+    "heard": "Ignira, existe outro caminho?"
+  },
+  {
+    "id": "ignira1",
+    "expected": "Aurin estava sozinha.",
+    "heard": "Aurin estava sozinha"
+  },
+  {
+    "id": "l02",
+    "expected": "Os quatro reuniram tudo o que tinham aprendido na jornada.",
+    "heard": "Os quatro reuniram tudo que tinham aprendido na jornada."
+  },
+  {
+    "id": "iros2",
+    "expected": "Nos registros, os guardiões fizeram um círculo sobre o sinal.",
+    "heard": "Nos registros, os guardiões fizeram um círculo sobre o sinal."
+  },
+  {
+    "id": "thessa2",
+    "expected": "E o meu sol tem o centro vazio.",
+    "heard": "e o meu sol tem um centro vazio."
+  },
+  {
+    "id": "iros3",
+    "expected": "Um anel sem ninguém no centro! A fronteira pode ser um círculo.",
+    "heard": "um anel sem ninguém no centro. A fronteira pode ser um círculo."
+  },
+  {
+    "id": "kael5",
+    "expected": "Eles não tinham a luz da Chama. Nós temos Ignira.",
+    "heard": "eles não tinham a luz da chama. Nós temos Ignira."
+  },
+  {
+    "id": "l03",
+    "expected": "No momento decisivo, a fronteira entre os mundos começou a ceder.",
+    "heard": "No momento decisivo, a fronteira entre os mundos começou a ceder."
+  },
+  {
+    "id": "thessa3",
+    "expected": "Ele voltou.",
+    "heard": "Ele voltou."
+  },
+  {
+    "id": "nara2",
+    "expected": "Fendas em volta do anel!",
+    "heard": "Fendas em volta do Anel"
+  },
+  {
+    "id": "thessa4",
+    "expected": "Ninguém atravessa este círculo!",
+    "heard": "Ninguém atravessa este círculo."
+  },
+  {
+    "id": "nara3",
+    "expected": "Seiva sobre as fendas!",
+    "heard": "seiva sobré as fendas."
+  },
+  {
+    "id": "iros4",
+    "expected": "No próximo pulso, haverá estrelas. Agora!",
+    "heard": "No próximo pulso, haverá estrelas. Agora!"
+  },
+  {
+    "id": "kael6",
+    "expected": "Segurem firme! Eu levo a luz!",
+    "heard": "Segurem firme. Eu levo a luz."
+  },
+  {
+    "id": "l04",
+    "expected": "Com Ignira, Kael levou a última brasa até o braseiro.",
+    "heard": "com Ignira, Kael levou a última brasa até o Braseiro."
+  },
+  {
+    "id": "ignira2",
+    "expected": "Estou pronta, Kael.",
+    "heard": "Estou pronta, Kael!"
+  },
+  {
+    "id": "kael7",
+    "expected": "Obrigado, Ignira.",
+    "heard": "Obrigado, Ignira."
+  },
+  {
+    "id": "kael8",
+    "expected": "Desta vez, ninguém fica sozinho.",
+    "heard": "Desta vez, ninguém fica sozinho."
+  },
+  {
+    "id": "iros5",
+    "expected": "Ele repete o gesto dela! É o reflexo de Aurin!",
+    "heard": "Ele repete o gesto dela. É o reflexo de Aurin."
+  },
+  {
+    "id": "l05",
+    "expected": "Ao amanhecer, o futuro já não dependia de uma só pessoa.",
+    "heard": "Ao amanhecer, o futuro já não dependia de uma só pessoa."
+  },
+  {
+    "id": "l06",
+    "expected": "E você, deixaria alguém salvar o mundo sozinho?",
+    "heard": "E você, deixaria alguém salvar o mundo sozinho?"
+  }
+]

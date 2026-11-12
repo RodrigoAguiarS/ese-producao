@@ -1,0 +1,125 @@
+{
+  "version": "vardelia-v1",
+  "status": "preproduction-assets-only",
+  "generator": "tools/build_resources.py",
+  "runtime": {
+    "python": "3.11.9",
+    "Pillow": "13.0.0"
+  },
+  "files": [
+    {
+      "path": "assets/effects.json",
+      "sha256": "d1d781a5348dce6c66c0438bfbf743b2007f71d1d4b3843014e5965681dc6f70"
+    },
+    {
+      "path": "assets/effects.png",
+      "sha256": "9299266e7452b8c92de27fa09420a4d39517ac1ea6fdfd20832cbe893ecfa60c",
+      "mode": "P",
+      "size": [
+        256,
+        32
+      ]
+    },
+    {
+      "path": "assets/environments/forest.png",
+      "sha256": "dcc2a9af5de418c719f8e89b4323c20cfab2b49e0d0e7d4f4e119ea1142b1493",
+      "mode": "P",
+      "size": [
+        320,
+        180
+      ]
+    },
+    {
+      "path": "assets/environments/gate.png",
+      "sha256": "24f525324d31aba23d12cd55f03c2ca381d7da755f8a1366de8370b0e46f0d30",
+      "mode": "P",
+      "size": [
+        320,
+        180
+      ]
+    },
+    {
+      "path": "assets/environments/village.png",
+      "sha256": "28c8f8aee899e3c348e13999273fa56bf593ec6c801cc4500faf81389afb9e69",
+      "mode": "P",
+      "size": [
+        320,
+        180
+      ]
+    },
+    {
+      "path": "assets/model-sheet.png",
+      "sha256": "1ef22c0845878e0c9b2ee833274215fbccaebb491e4857e2614d767e3c3d3094",
+      "mode": "P",
+      "size": [
+        2048,
+        800
+      ]
+    },
+    {
+      "path": "assets/portraits.json",
+      "sha256": "5b98b80a333e163f039e047579e1596c45033f4a5340a673fd20b241d3b3d657"
+    },
+    {
+      "path": "assets/portraits.png",
+      "sha256": "7bb352f281ee22cc4f2b0193489d2b363c82a6d654344047e70081b95e500834",
+      "mode": "P",
+      "size": [
+        128,
+        160
+      ]
+    },
+    {
+      "path": "assets/sprites/enemies.json",
+      "sha256": "d56e9a41b46dee2c9117b814780d5efd0dc2554b266a1446b52a067778cf765f"
+    },
+    {
+      "path": "assets/sprites/enemies.png",
+      "sha256": "427ec88f856eeaa62f09d0dbf022c966bfd8a9956756847ae32288df4c82f0e2",
+      "mode": "P",
+      "size": [
+        160,
+        64
+      ]
+    },
+    {
+      "path": "assets/sprites/nilo.json",
+      "sha256": "63930ea7964d948e560be18b78c601b43ffd2ae00f50e7f8b6ee82527ca86a76"
+    },
+    {
+      "path": "assets/sprites/nilo.png",
+      "sha256": "345aa702b388c6144f95302e456689e88912990f34ffb25ed5cb850ee90cfa46",
+      "mode": "P",
+      "size": [
+        256,
+        160
+      ]
+    },
+    {
+      "path": "assets/sprites/party.json",
+      "sha256": "adfd73ec02f9f3ec5a6b0e1210504d91209b3f9954aab2508a141ad577b98bcf"
+    },
+    {
+      "path": "assets/sprites/party.png",
+      "sha256": "15b8271ace65f7209bc7acda79424cfa23c83910da38585e351b954d3b38b4fb",
+      "mode": "P",
+      "size": [
+        128,
+        40
+      ]
+    },
+    {
+      "path": "assets/ui.png",
+      "sha256": "ea93805c8f660b4a64ba905b8d06d780ee94a4e98a945aa05baba504a468f359",
+      "mode": "P",
+      "size": [
+        160,
+        64
+      ]
+    }
+  ],
+  "limits": [
+    "No episode animation or final frames.",
+    "Future font, layered scenery, Fio and bosses still require implementation."
+  ]
+}

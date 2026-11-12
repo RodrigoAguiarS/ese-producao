@@ -1,0 +1,222 @@
+Você está trabalhando no projeto:
+
+G:\ese-producao
+
+TAREFA:
+Produzir a MISSÃO 03 da série de GTA em Pixel Art 16 bits do canal E SE...?.
+
+TÍTULO:
+O Trem Fantasma
+
+ESTILO OFICIAL:
+16-bit Pixel RPG (pixel-rpg).
+
+CONTEXTO:
+
+A minissérie original foi criada pelo Claude Code.
+
+A Missão 01 — O Último Carregamento — também foi produzida anteriormente.
+
+A Missão 02 — A Ligação do Amanhã — continua essa história.
+
+Agora você deverá produzir a Missão 03, utilizando a estrutura e os recursos já existentes.
+
+ANTES DE PRODUZIR:
+
+1. Leia PRODUCAO.md.
+2. Localize e examine os arquivos da Missão 01 e da Missão 02.
+3. Leia os documentos de continuidade da série.
+4. Verifique quais personagens, sprites, cenários, veículos e animações podem ser reutilizados.
+5. Identifique a implementação do episódio anterior que funcionou corretamente.
+6. Confirme a resolução e a proporção do MP4 da Missão 02 utilizando ffprobe.
+7. Preserve a arquitetura e as configurações oficiais do pipeline.
+
+IMPORTANTE:
+
+Os arquivos existentes são a fonte de verdade para nomes, aparência dos personagens, localização dos acontecimentos e eventos já estabelecidos.
+
+Não invente continuidade incompatível com os episódios anteriores.
+
+Se houver diferenças entre o roteiro abaixo e a história efetivamente produzida na Missão 02, preserve o que foi mostrado no vídeo e adapte apenas os detalhes necessários.
+
+HISTÓRIA:
+
+O protagonista investiga uma previsão encontrada no final da Missão 02.
+
+Um trem será destruído à meia-noite.
+
+O protagonista descobre que esse trem transporta equipamentos secretos do Projeto Oráculo.
+
+Ele precisa alcançar a composição ferroviária antes que seja tarde demais.
+
+ROTEIRO — 8 CENAS:
+
+CENA 1 — A PREVISÃO
+
+O protagonista observa o dispositivo recuperado na missão anterior.
+
+Uma mensagem aparece:
+
+"TREM 07 — DESTRUIÇÃO PREVISTA: 00:00."
+
+O relógio indica que faltam poucos minutos.
+
+CENA 2 — A PERSEGUIÇÃO
+
+O protagonista utiliza uma motocicleta para alcançar o trem.
+
+Mostre deslocamento pelas ruas da cidade e aproximação dos trilhos.
+
+CENA 3 — O TREM EM MOVIMENTO
+
+O trem percorre uma região industrial da cidade.
+
+O protagonista acompanha a composição de motocicleta.
+
+Mostre movimentação real do trem, dos vagões e do cenário.
+
+CENA 4 — ENTRADA NO VAGÃO
+
+O protagonista alcança um ponto de acesso ao trem e entra em um dos vagões.
+
+A motocicleta fica para trás.
+
+Dentro do vagão existem caixas, equipamentos tecnológicos e sinais de uma operação clandestina.
+
+CENA 5 — OS SERVIDORES
+
+O protagonista encontra uma área repleta de computadores e equipamentos secretos.
+
+Os servidores armazenam dados e previsões sobre milhares de pessoas.
+
+Uma identificação aparece:
+
+"PROJETO ORÁCULO."
+
+CENA 6 — A DESCOBERTA
+
+Ao acessar um terminal, o protagonista encontra seu próprio nome.
+
+O sistema apresenta registros de todas as suas missões anteriores.
+
+Isso revela que seus movimentos estão sendo monitorados.
+
+CENA 7 — A PREVISÃO 003
+
+A tela muda para um alerta:
+
+"PREVISÃO 003 — ALVO SERÁ ELIMINADO."
+
+A data da previsão corresponde à próxima missão.
+
+O protagonista percebe que o Projeto Oráculo prevê sua morte.
+
+CENA 8 — O OBSERVADOR
+
+Uma câmera de segurança acompanha o protagonista dentro do vagão.
+
+Em uma sala desconhecida, uma figura misteriosa observa as imagens.
+
+O episódio termina com a pergunta:
+
+"E se alguém já soubesse como sua história termina?"
+
+Integre a vinheta oficial E SE...? nos últimos três segundos.
+
+DIREÇÃO AUDIOVISUAL:
+
+O resultado deve parecer um gameplay cinematográfico de um jogo de mundo aberto em 16 bits.
+
+Priorize:
+
+- Animações reais de personagens.
+- Movimento da motocicleta.
+- Trem com deslocamento perceptível.
+- Cenários industriais.
+- Câmera acompanhando a ação.
+- Interação com terminais.
+- HUD consistente.
+- Efeitos sonoros retrô.
+- Suspense crescente.
+
+Não produza uma apresentação de imagens estáticas com zoom.
+
+Não utilize conteúdo protegido da Rockstar Games ou de outras franquias.
+
+FORMATO OBRIGATÓRIO:
+
+- YouTube Shorts.
+- 1080 × 1920.
+- Proporção 9:16 vertical.
+- 30 FPS.
+- Duração-alvo de 64 segundos.
+- Oito cenas.
+- Narração em português brasileiro.
+- Legendas sincronizadas.
+- Vinheta oficial nos últimos três segundos.
+
+Não produza conteúdo horizontal.
+
+Não utilize barras pretas para simular formato vertical.
+
+Utilize enquadramento nativo para Shorts.
+
+REAPROVEITAMENTO:
+
+Reutilize ao máximo os arquivos já produzidos.
+
+Não regenere sprites, personagens, veículos ou ambientes se existirem recursos adequados.
+
+Não altere vídeos anteriores.
+
+Não modifique a biblioteca oficial Lemo-Opuscar.
+
+Utilize o estilo oficial pixel-rpg.
+
+Siga integralmente PRODUCAO.md.
+
+PERSISTÊNCIA:
+
+Depois de produzir o vídeo, atualize a documentação de continuidade da série.
+
+Registre:
+
+- Os acontecimentos da Missão 03.
+- Os novos locais apresentados.
+- O trem e seus recursos visuais.
+- Os equipamentos do Projeto Oráculo.
+- A descoberta sobre o monitoramento.
+- A previsão de morte do protagonista.
+- O gancho para a Missão 04 — Traição na Cidade.
+
+A documentação deverá permitir que outra sessão do Codex ou Claude continue a série sem depender do histórico desta conversa.
+
+SALVAR EM:
+
+G:\ese-producao\episodios\gta6-pixel-missao-03\
+
+VALIDAÇÃO:
+
+Antes de concluir:
+
+1. Confirme com ffprobe que o vídeo está em 1080 × 1920, 9:16 e 30 FPS.
+2. Verifique a duração final.
+3. Confirme as oito cenas.
+4. Inspecione o enquadramento vertical.
+5. Confirme a movimentação do trem e dos veículos.
+6. Verifique narração, legendas e sincronização.
+7. Confirme a vinheta oficial.
+8. Confirme a continuidade narrativa com a Missão 02.
+9. Atualize VALIDATION.md com os resultados efetivamente verificados.
+
+ENTREGA:
+
+- MP4 final.
+- VALIDATION.md.
+- Recursos reutilizáveis.
+- Documentação de continuidade atualizada.
+- Resumo dos arquivos criados ou alterados.
+
+Não solicite aprovação intermediária.
+
+Execute a produção completa utilizando a infraestrutura existente, priorizando o reaproveitamento e o consumo eficiente de tokens.

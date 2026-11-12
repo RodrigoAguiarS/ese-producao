@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "steps": {
+    "thumbnail": {
+      "status": "passed",
+      "fingerprint": "af6cc2199d32ffbf679b545455a08323255086523d5511548f4fdee30d4da370",
+      "started_at": "2026-11-12T02:01:52.898754+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/thumbnail_stage.py",
+        "G:\\ese-producao\\episodios\\fungos-desaparecessem-terra-remake"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\fungos-desaparecessem-terra-remake\\thumbnail.jpg": "cf08505cf26e555b836a5c63646730c82f982deee2a714e795fc0fc53d2a9056",
+        "G:\\ese-producao\\episodios\\fungos-desaparecessem-terra-remake\\validation\\thumbnail\\browser.json": "baff1f52845c5b8a925d0e6afe4e2588cd1157972929eabb08e034132818a382",
+        "G:\\ese-producao\\episodios\\fungos-desaparecessem-terra-remake\\validation\\thumbnail\\checks.json": "10a86c8c53c13aca4342d68703570a009b1e8d751e840323d6cf07df1cfed0e6",
+        "G:\\ese-producao\\episodios\\fungos-desaparecessem-terra-remake\\validation\\thumbnail\\commands.log": "546ab0573601f8346f6b21f3bb1e2040f50dab47b4811101cb4045302674fb9e",
+        "G:\\ese-producao\\episodios\\fungos-desaparecessem-terra-remake\\validation\\thumbnail\\crop-1x1-270.jpg": "da2e1032900752a157fe7317198dba7f84fbffd1eb859d040ae058bf5c5fcfcf",
+        "G:\\ese-producao\\episodios\\fungos-desaparecessem-terra-remake\\validation\\thumbnail\\crop-2x3-270.jpg": "7e8ef888dd295fe144a622ff6df0c6f0b38786b1fbb40fa36d222f7b5b7fe336",
+        "G:\\ese-producao\\episodios\\fungos-desaparecessem-terra-remake\\validation\\thumbnail\\crop-3x4-270.jpg": "d1a381052c21ca5be296a1387f612161aedfe16dc2ee572a58182c8b692e89d8",
+        "G:\\ese-producao\\episodios\\fungos-desaparecessem-terra-remake\\validation\\thumbnail\\layout.json": "3d31a3dc592bfd0443a58234c9c01a627fec109bcdbad611438343d298c8f53d",
+        "G:\\ese-producao\\episodios\\fungos-desaparecessem-terra-remake\\validation\\thumbnail\\legacy-before.json": "26a15786b8ecf17c1698948158e87d6f8e146a86cd7259da983c1f4f8c67d2fb",
+        "G:\\ese-producao\\episodios\\fungos-desaparecessem-terra-remake\\validation\\thumbnail\\mp4-1.43.jpg": "d6c87ff21bf004542a00b02344fbceb2458e42b252affb18208f7215f134c859",
+        "G:\\ese-producao\\episodios\\fungos-desaparecessem-terra-remake\\validation\\thumbnail\\mp4-11.52.jpg": "177e056c2f8e9a717990c8ca089e1ca0eb622d5177c0f92182c821cc8f27faf8",
+        "G:\\ese-producao\\episodios\\fungos-desaparecessem-terra-remake\\validation\\thumbnail\\mp4-26.38.jpg": "3a4de2e8c449873d7015c5a804c08969bdeb64d387888d2982b59fb7c9e89fea",
+        "G:\\ese-producao\\episodios\\fungos-desaparecessem-terra-remake\\validation\\thumbnail\\mp4-52.25.jpg": "ce946d1f56b69de375a2e28002d06a8d212f9777edb70329184bc68fb4f207d5",
+        "G:\\ese-producao\\episodios\\fungos-desaparecessem-terra-remake\\validation\\thumbnail\\mp4-7.77.jpg": "f2758ad054dfb031e613fd6d6bc5ce91840862ca679812eb528d43819d82e364",
+        "G:\\ese-producao\\episodios\\fungos-desaparecessem-terra-remake\\validation\\thumbnail\\mp4-8.8.jpg": "810d3f8f0fda793288a4743891fcfbffa107aae7ea8e6d35bedfa219496f96ec",
+        "G:\\ese-producao\\episodios\\fungos-desaparecessem-terra-remake\\validation\\thumbnail\\mp4-contact.jpg": "c710f033c542170eeaf62e11deb766f5d616d7dc93570742b286181cc462b914",
+        "G:\\ese-producao\\episodios\\fungos-desaparecessem-terra-remake\\validation\\thumbnail\\reduced-270.jpg": "72475b03531e1b34f3bccdd4726eceb640ae0fa95a99ae93b95becd439479122",
+        "G:\\ese-producao\\episodios\\fungos-desaparecessem-terra-remake\\validation\\thumbnail\\thumbnail-before-17fb47df7b71.jpg": "17fb47df7b71d8c43359738df3e505bea7dc0f8bce3aed7bdcf67150a24cf464",
+        "G:\\ese-producao\\episodios\\fungos-desaparecessem-terra-remake\\validation\\thumbnail\\thumbnail-before-5771eb31d3cb.jpg": "5771eb31d3cbbac93c1e4198cc24cd700ccc231cff68fe49c853de517e5db9d4",
+        "G:\\ese-producao\\episodios\\fungos-desaparecessem-terra-remake\\validation\\thumbnail\\thumbnail-before-76ea4e175f1a.jpg": "76ea4e175f1acf6f526f904a4244f276f1b7c5edacb21223c8efc0af454352f4",
+        "G:\\ese-producao\\episodios\\fungos-desaparecessem-terra-remake\\validation\\thumbnail\\video-probe.json": "e1b2320593e3858a242f6147855c8cd7c370eb9a30ef56d254736327589174aa"
+      },
+      "log": "G:\\ese-producao\\episodios\\fungos-desaparecessem-terra-remake\\logs\\thumbnail-234d8564ce.log",
+      "elapsed_seconds": 4.796,
+      "finished_at": "2026-11-12T02:01:57.713512+00:00"
+    },
+    "thumbnail-publish": {
+      "status": "passed",
+      "fingerprint": "775dbb2c55005d9256ef5f74c5a174530aaea8d95379d87d4c609f5af10b4243",
+      "started_at": "2026-11-12T02:02:44.499934+00:00",
+      "command": [
+        "G:\\lemo-opuscar\\lemo-opuscar\\.venv\\Scripts\\python.exe",
+        "-B",
+        "G:\\ese-producao/tools/publish_thumbnail.py",
+        "G:\\ese-producao\\episodios\\fungos-desaparecessem-terra-remake"
+      ],
+      "outputs": {
+        "G:\\ese-producao\\episodios\\fungos-desaparecessem-terra-remake\\validation\\thumbnail-delivery.json": "85f16d1088169e3976bef27ddab68bb5a7965eb241834d5d43785c68b4e78e5b"
+      },
+      "log": "G:\\ese-producao\\episodios\\fungos-desaparecessem-terra-remake\\logs\\thumbnail-publish-5918b9f03b.log",
+      "elapsed_seconds": 0.437,
+      "finished_at": "2026-11-12T02:02:44.967800+00:00"
+    }
+  },
+  "updated_at": "2026-11-12T02:02:44.967800+00:00"
+}

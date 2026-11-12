@@ -1,0 +1,48 @@
+A Última Chama de Eldoria — Capítulo 10: A Última Chama (final da primeira temporada)
+Canal E SE...? · série original · estilo 16-bit Pixel RPG (pixel-rpg)
+
+Criado nesta produção, em código (src/, tools/):
+  - direção e roteiro; decisões de cânone do desfecho tomadas pelo usuário (o anel de centro vazio, o Arauto como reflexo de Aurin,
+    Ignira apagada);
+  - cenários: o contraplano de frente para Kael, o salão de lado ao pé dos degraus, o close de Ignira diante da janela dividida, o anel
+    visto de cima, a parede alta até a janela, o geral elevado com o anel em perspectiva, a boca do braseiro, a janela em contra-plongée,
+    o amanhecer no patamar do Santuário;
+  - o desfecho (src/serie/desfecho.js): Ignira sem a brasa, a brasa deslizando pela lâmina, o anel aceso em ouro, a inundação dourada,
+    a mão de vidro do Arauto e o vidro rachando, a janela de ITENS, a miniatura por mosaico, o retrato grande, o céu do amanhecer;
+  - interface: título, menu recusado, ITENS, janela de inimigo ARAUTO RUBRO → REFLEXO DE AURIN, mensagens;
+  - animação, partitura e efeitos sonoros.
+  Nenhum asset, personagem, interface, fonte, melodia ou efeito de jogo existente.
+Personagens, paleta, fonte de pixels e interface da série: referência criada nos Capítulos 1–9 (src/serie/px.js, font.js, ui.js, chars.js,
+  sheet.js, grupo.js, sheet2.js, ceu.js, sheet3.js, muralha.js, sheet4.js, avesso.js, sheet5.js, coroa.js, sheet6.js, aurin.js, sheet7.js,
+  registros.js, sheet8.js, santuario.js, sheet9.js), usadas sem alteração. Aurin (Cap. 7) e o Arauto Rubro (Cap. 6) são os desenhos da série.
+  Acréscimos deste capítulo em src/serie/desfecho.js e src/serie/sheet10.js.
+Música e efeitos: síntese própria (pulso, triângulo de 4 bits, ruído LFSR, sino e caixa de música de tabela de onda, trompa de pulso, eco):
+  - tools/chip.py: primitivas da série;
+  - tools/make_audio.py: partitura deste capítulo. "A roda", em si dórico, sobre o Motivo da Chama da série (BÍBLIA §7), resolvido na
+    tônica; o motivo do Arauto (Cap. 6).
+  - O único som orgânico (a expiração de Aurin) também é síntese própria, sem bitcrush.
+
+Vozes: Microsoft Edge TTS via edge-tts (serviço online). Uso sujeito aos termos do serviço Microsoft; ferramenta compartilhada
+  G:/ese-producao/tools/voz.py.
+  Narrador: pt-BR-AntonioNeural · Kael: en-US-BrianMultilingualNeural (lendo pt-BR) · Iros: it-IT-GiuseppeMultilingualNeural (lendo pt-BR)
+  · Nara: pt-BR-ThalitaMultilingualNeural · Thessa: pt-BR-FranciscaNeural · Ignira: pt-BR-FranciscaNeural (−15 %, −8 Hz). Aurin: sem voz.
+Reconhecimento de fala (verificação): faster-whisper, modelo "small" (MIT).
+
+Vinheta oficial E SE...?: componente do canal (core/branding/ese-outro), usado sem alteração.
+  Logotipo E SE...? — material do canal.
+  Barlow Condensed SemiBold — SIL Open Font License 1.1 (core/branding/ese-outro/fonts), usada pela vinheta para a pergunta final.
+  Assinatura sonora — síntese própria do canal (ese_outro_audio.py).
+
+Ferramentas: Lemo-Opuscar (core/render: servidor, still, events, readcheck, video, page; branding/ese-outro/tools/plan.mjs) usado somente
+  para leitura; Playwright/Chromium; FFmpeg; Python (numpy, scipy, soundfile, Pillow, edge-tts, faster-whisper); Node.
+
+Fatos científicos: nenhum (exceção do usuário para a série; ver FACTS.md). Eldoria, os guardiões, a Chama, Aurin e o Arauto são fictícios.
+Thumbnail: não gerado (o usuário adiciona thumbnail.png).
+
+Referências de direção (só gramática; nada copiado):
+  - o final de O Retorno do Rei (Peter Jackson, 2003): o clímax resolvido por uma renúncia, o companheiro no último passo, o silêncio
+    depois do perigo e o amanhecer;
+  - o final de Final Fantasy X (Square, 2001), como gramática de jogo para uma despedida: poucos gestos, a luz que se desfaz em
+    partículas, o tema que volta resolvido.
+
+O responsável pela publicação responde pelos materiais usados no vídeo.

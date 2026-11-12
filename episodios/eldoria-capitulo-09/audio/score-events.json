@@ -1,0 +1,101 @@
+{
+  "bpm": 120,
+  "key": "lá dórico (dominante Mi); reflexo em si dórico",
+  "form": "o pulso da janela: trompa × pulso fora de fase → marcha em fase → motivo inteiro na revelação → arpejo abafado → silêncio real → Chama × Avesso alternando com a janela → bumbo acelerando → batalha (inversão nos pulsos vermelhos, +1 tom no reflexo) → silêncio real → coração e flauta → as duas versões juntas paradas em Mi, o motivo do Arauto no mesmo Mi",
+  "motif": "Lá–Dó–Ré–Mi · Sol–Mi (69,72,74,76,79,76)",
+  "inversion": "Lá–Fá♯–Mi–Ré · Si–Ré (69,66,64,62,59,62); no fim termina em Mi",
+  "arauto": "Si–Fá–Mi (71,65,64), sino de vidro",
+  "key_change_at": 79.2,
+  "silences": [
+    [
+      36,
+      36.7
+    ],
+    [
+      82,
+      82.7
+    ]
+  ],
+  "sections": [
+    [
+      0,
+      9,
+      "trompa à frente, pulso atrás fora de fase"
+    ],
+    [
+      9,
+      18,
+      "marcha em fase"
+    ],
+    [
+      18,
+      27,
+      "motivo inteiro; zumbido frio"
+    ],
+    [
+      27,
+      36,
+      "arpejo abafado"
+    ],
+    [
+      36,
+      36.7,
+      "silêncio total"
+    ],
+    [
+      36.7,
+      45,
+      "pedal"
+    ],
+    [
+      45,
+      54,
+      "Chama × Avesso alternando"
+    ],
+    [
+      54,
+      61,
+      "bumbo acelerando"
+    ],
+    [
+      61,
+      79.2,
+      "batalha em lá"
+    ],
+    [
+      79.2,
+      82,
+      "reflexo: si dórico"
+    ],
+    [
+      82,
+      82.7,
+      "silêncio total"
+    ],
+    [
+      82.7,
+      89,
+      "pedal baixo"
+    ],
+    [
+      89,
+      102,
+      "coração; flauta por fala de Ignira"
+    ],
+    [
+      102,
+      104.8,
+      "flauta"
+    ],
+    [
+      104.5,
+      107.4,
+      "as duas versões; Arauto; param em Mi"
+    ],
+    [
+      104.8,
+      115.0,
+      "pad grave passa-baixa 260 Hz (corta depois da pergunta)"
+    ]
+  ]
+}

@@ -1,0 +1,162 @@
+[
+  {
+    "id": "l01",
+    "expected": "Na manhã seguinte, a trilha dos guardiões subia pela neve.",
+    "heard": "Na manhã seguinte, a trilha dos guardiões subia pela neve."
+  },
+  {
+    "id": "kael1",
+    "expected": "Você ainda nos deve muitas respostas, Thessa.",
+    "heard": "Você ainda nos deve muitas respostas, Thessa."
+  },
+  {
+    "id": "thessa1",
+    "expected": "Eu sei. Por isso vou na frente.",
+    "heard": "Eu sei, por isso vou na frente."
+  },
+  {
+    "id": "nara1",
+    "expected": "Poupem o fôlego. O ar está ficando fino.",
+    "heard": "poupem o fôlego, o ar está ficando fino"
+  },
+  {
+    "id": "iros1",
+    "expected": "Última marca! O Santuário está acima.",
+    "heard": "Última marca. O Santuário está acima."
+  },
+  {
+    "id": "l02",
+    "expected": "Nas montanhas do norte, o Santuário de Aurin surgiu entre a neve.",
+    "heard": "Nas montanhas do norte, o santuário de Aurin surgiu entre a neve."
+  },
+  {
+    "id": "thessa2",
+    "expected": "Nenhuma fumaça. Nenhuma luz.",
+    "heard": "nenhuma fumaça, nenhuma luz."
+  },
+  {
+    "id": "l03",
+    "expected": "Por dentro, tudo estava congelado e em silêncio.",
+    "heard": "Por dentro, tudo estava congelado em silêncio."
+  },
+  {
+    "id": "iros2",
+    "expected": "Sinais dos guardiões em todas as colunas!",
+    "heard": "sinais dos guardiões em todas as colunas."
+  },
+  {
+    "id": "thessa3",
+    "expected": "Os meus guardavam este lugar.",
+    "heard": "os meus guardavam este lugar."
+  },
+  {
+    "id": "l04",
+    "expected": "No centro, o braseiro de pedra branca estava frio.",
+    "heard": "No centro, o Braseiro de Pedra Branca estava frio"
+  },
+  {
+    "id": "kael2",
+    "expected": "Foi aqui que a Chama ardeu por mil anos.",
+    "heard": "foi aqui que a chama ardeu por mil anos."
+  },
+  {
+    "id": "nara2",
+    "expected": "A janela ficou vermelha!",
+    "heard": "a janela ficou vermelha"
+  },
+  {
+    "id": "iros3",
+    "expected": "Aqui, os dois mundos quase se tocam!",
+    "heard": "Aqui, os dois mundos quase se tocam."
+  },
+  {
+    "id": "l05",
+    "expected": "E, sob a luz vermelha, as fendas se abriram.",
+    "heard": "e, sob a luz vermelha, as fendas se abriram."
+  },
+  {
+    "id": "thessa4",
+    "expected": "Escudo à frente! Desta vez, eu guio.",
+    "heard": "escudo à frente. Desta vez, é o Gil."
+  },
+  {
+    "id": "kael3",
+    "expected": "Então guie. Eu cuido da luz.",
+    "heard": "Então, Gui, eu cuido da luz."
+  },
+  {
+    "id": "thessa5",
+    "expected": "Para trás, sombras!",
+    "heard": "para trás sombras."
+  },
+  {
+    "id": "nara3",
+    "expected": "A seiva faz sombra sobre as fendas!",
+    "heard": "a seiva faz sombras sobre as fendas."
+  },
+  {
+    "id": "iros4",
+    "expected": "Estrelas na janela! Agora!",
+    "heard": "Estrelas na janela. Agora!"
+  },
+  {
+    "id": "kael4",
+    "expected": "Vamos, Ignira!",
+    "heard": "Vamos, Ignira!"
+  },
+  {
+    "id": "l06",
+    "expected": "Mas, a cada pulso vermelho, mais sombras surgiam.",
+    "heard": "Mas, a cada pulso vermelho, mais sombra surgiam."
+  },
+  {
+    "id": "thessa6",
+    "expected": "Kael! Mire a luz no meu escudo!",
+    "heard": "Kael, mire a luz no meu escudo"
+  },
+  {
+    "id": "kael5",
+    "expected": "Agora!",
+    "heard": "Agora!"
+  },
+  {
+    "id": "l07",
+    "expected": "Com a última sombra desfeita, os quatro chegaram ao braseiro.",
+    "heard": "Com a última sombra desfeita, os quatro chegaram ao Braseiro."
+  },
+  {
+    "id": "nara4",
+    "expected": "Kael, sua espada!",
+    "heard": "Kael, sua espada"
+  },
+  {
+    "id": "ignira1",
+    "expected": "Os guardiões queriam libertar Aurin.",
+    "heard": "Os guardiões queriam libertar Aurin"
+  },
+  {
+    "id": "thessa7",
+    "expected": "Era ela… que os meus queriam salvar.",
+    "heard": "Era ela que os meus queriam salvar."
+  },
+  {
+    "id": "ignira2",
+    "expected": "Se a Chama voltar, ela continua presa.",
+    "heard": "Se a chama voltar, ela continua presa."
+  },
+  {
+    "id": "kael6",
+    "expected": "E sem a Chama, os dois mundos se tocam.",
+    "heard": "e sem a chama, os dois mundos se tocam."
+  },
+  {
+    "id": "ignira3",
+    "expected": "Chegou a hora. A escolha é sua.",
+    "heard": "Chegou a hora. A escolha é sua."
+  },
+  {
+    "id": "l08",
+    "expected": "E você, salvaria o mundo ou quem o salvou?",
+    "heard": "E você, salvaria o mundo ou quem o salvou?"
+  }
+]

@@ -1,0 +1,49 @@
+{
+  "title": "E se a Terra parasse por cinco segundos?",
+  "display_text": "E SE A TERRA PARASSE POR CINCO SEGUNDOS?",
+  "text_bounds": [
+    {
+      "text": "E SE",
+      "x0": 420.0180130004883,
+      "x1": 659.9819869995117,
+      "y0": 317,
+      "y1": 412,
+      "size": 134
+    },
+    {
+      "text": "A TERRA PARASSE",
+      "x0": 171.40005493164062,
+      "x1": 908.5999450683594,
+      "y0": 452,
+      "y1": 525,
+      "size": 100
+    },
+    {
+      "text": "POR CINCO",
+      "x0": 307.61602783203125,
+      "x1": 772.3839721679688,
+      "y0": 559,
+      "y1": 636,
+      "size": 106
+    },
+    {
+      "text": "SEGUNDOS?",
+      "x0": 234.8125,
+      "x1": 845.1875,
+      "y0": 675,
+      "y1": 764,
+      "size": 125
+    }
+  ],
+  "logo": {
+    "x": 828,
+    "y": 1235,
+    "width": 162,
+    "height": 162
+  },
+  "source_scene": 5,
+  "source_time": 37.009,
+  "subject": "original continuous wireframe coastal wave and buildings, original globe inset and projector",
+  "science_note": "HIPÓTESE / ILUSTRAÇÃO",
+  "locked_value": "5 s (hypothetical interval, not a wave prediction)"
+}

@@ -1,0 +1,121 @@
+{
+  "file": "thumbnail.jpg",
+  "sha256": "f0abd16fb9c0cde40cb0f90cd6fd32c2b297f77676f33ea5f681be45871be755",
+  "source_frame": {
+    "file": "stills/thumbnail-source.jpg",
+    "rendered_from": "página do episódio, código atual de src/, sem legendas",
+    "mp4_reference": "campo-magnetico-desaparecesse.mp4",
+    "time_seconds": 6.7,
+    "scene": 1,
+    "moment": "cascas do campo verde-água desviam partículas âmbar ao redor da Terra"
+  },
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "title": "E se o campo magnético da Terra desaparecesse por 24 horas?",
+  "displayed_text": "E SE o campo magnético da Terra desaparecesse por 24 horas?",
+  "typography": "IM Fell English",
+  "logo": {
+    "source": "logo-ese.png (Lemo/assets/branding; dependência somente de leitura)",
+    "source_px": {
+      "width": 1254,
+      "height": 1254
+    },
+    "bounds_px": [
+      788,
+      1229,
+      950,
+      1391
+    ],
+    "safe_crop_checks": {
+      "2x3": true,
+      "3x4": true,
+      "1x1": true
+    }
+  },
+  "subject_bounds_estimate_px": [
+    250,
+    940,
+    715,
+    1410
+  ],
+  "logo_clear_of_subject": true,
+  "previews": {
+    "2x3": {
+      "path": "validation/thumbnail-previews/2x3.jpg",
+      "crop_px": [
+        0,
+        150,
+        1080,
+        1770
+      ],
+      "preview_px": [
+        270,
+        405
+      ],
+      "logo_inside_crop": true
+    },
+    "3x4": {
+      "path": "validation/thumbnail-previews/3x4.jpg",
+      "crop_px": [
+        0,
+        240,
+        1080,
+        1680
+      ],
+      "preview_px": [
+        270,
+        360
+      ],
+      "logo_inside_crop": true
+    },
+    "1x1": {
+      "path": "validation/thumbnail-previews/1x1.jpg",
+      "crop_px": [
+        0,
+        420,
+        1080,
+        1500
+      ],
+      "preview_px": [
+        270,
+        270
+      ],
+      "logo_inside_crop": true
+    }
+  },
+  "checks": [
+    {
+      "name": "resolução, proporção e formato",
+      "ok": true,
+      "evidence": "1080x1920, JPEG quality 95; proporção 1080:1920"
+    },
+    {
+      "name": "texto derivado literalmente do título de episode.json",
+      "ok": true,
+      "evidence": "E SE o campo magnético da Terra desaparecesse por 24 horas?"
+    },
+    {
+      "name": "logo oficial em dimensão e posição definidas",
+      "ok": true,
+      "evidence": "162x162 px em x=788, y=1229; margem direita 130 px"
+    },
+    {
+      "name": "logo dentro da zona segura vertical e dos recortes centrais",
+      "ok": true,
+      "evidence": "inteiro nos recortes 2:3, 3:4 e 1:1; y=1229–1391 px"
+    },
+    {
+      "name": "logo à direita, sem cobrir a Terra de papel na zona segura",
+      "ok": true,
+      "evidence": "Terra estimada x=250–715, y=940–1410; separação horizontal de 73 px"
+    },
+    {
+      "name": "pré-visualizações reduzidas",
+      "ok": true,
+      "evidence": "{\"2x3\": [270, 405], \"3x4\": [270, 360], \"1x1\": [270, 270]}"
+    }
+  ],
+  "previous_thumbnail_preserved_as": null
+}

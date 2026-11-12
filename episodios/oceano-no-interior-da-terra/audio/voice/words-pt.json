@@ -1,0 +1,510 @@
+{
+  "s01": [
+    {
+      "word": " E",
+      "start": 0.0,
+      "end": 0.16
+    },
+    {
+      "word": " se",
+      "start": 0.16,
+      "end": 0.26
+    },
+    {
+      "word": " houvesse",
+      "start": 0.26,
+      "end": 0.76
+    },
+    {
+      "word": " outro",
+      "start": 0.76,
+      "end": 0.96
+    },
+    {
+      "word": " oceano",
+      "start": 0.96,
+      "end": 1.44
+    },
+    {
+      "word": " dentro",
+      "start": 1.44,
+      "end": 1.74
+    },
+    {
+      "word": " da",
+      "start": 1.74,
+      "end": 1.98
+    },
+    {
+      "word": " terra?",
+      "start": 1.98,
+      "end": 2.3
+    },
+    {
+      "word": " Mas",
+      "start": 3.06,
+      "end": 3.46
+    },
+    {
+      "word": " sem",
+      "start": 3.46,
+      "end": 3.7
+    },
+    {
+      "word": " uma",
+      "start": 3.7,
+      "end": 3.94
+    },
+    {
+      "word": " única",
+      "start": 3.94,
+      "end": 4.34
+    },
+    {
+      "word": " onda.",
+      "start": 4.34,
+      "end": 4.64
+    }
+  ],
+  "s02": [
+    {
+      "word": " Entre",
+      "start": 0.0,
+      "end": 0.26
+    },
+    {
+      "word": " 410",
+      "start": 0.26,
+      "end": 1.02
+    },
+    {
+      "word": " e",
+      "start": 1.02,
+      "end": 1.48
+    },
+    {
+      "word": " 660",
+      "start": 1.48,
+      "end": 2.46
+    },
+    {
+      "word": " quilômetros,",
+      "start": 2.46,
+      "end": 3.1
+    },
+    {
+      "word": " minerais",
+      "start": 3.4,
+      "end": 3.94
+    },
+    {
+      "word": " podem",
+      "start": 3.94,
+      "end": 4.2
+    },
+    {
+      "word": " armazenar",
+      "start": 4.2,
+      "end": 4.78
+    },
+    {
+      "word": " água.",
+      "start": 4.78,
+      "end": 5.04
+    }
+  ],
+  "s03": [
+    {
+      "word": " Na",
+      "start": 0.0,
+      "end": 0.18
+    },
+    {
+      "word": " ringwoodita,",
+      "start": 0.18,
+      "end": 0.88
+    },
+    {
+      "word": " hidrogênio",
+      "start": 1.06,
+      "end": 1.6
+    },
+    {
+      "word": " fica",
+      "start": 1.6,
+      "end": 1.8
+    },
+    {
+      "word": " ligado",
+      "start": 1.8,
+      "end": 2.24
+    },
+    {
+      "word": " à",
+      "start": 2.24,
+      "end": 2.32
+    },
+    {
+      "word": " estrutura",
+      "start": 2.32,
+      "end": 2.78
+    },
+    {
+      "word": " cristalina.",
+      "start": 2.78,
+      "end": 3.42
+    },
+    {
+      "word": " Não",
+      "start": 4.2,
+      "end": 4.56
+    },
+    {
+      "word": " são",
+      "start": 4.56,
+      "end": 4.84
+    },
+    {
+      "word": " cavernas",
+      "start": 4.84,
+      "end": 5.46
+    },
+    {
+      "word": " inundadas.",
+      "start": 5.46,
+      "end": 6.0
+    }
+  ],
+  "s04": [
+    {
+      "word": " Um",
+      "start": 0.0,
+      "end": 0.14
+    },
+    {
+      "word": " diamante",
+      "start": 0.14,
+      "end": 0.66
+    },
+    {
+      "word": " brasileiro",
+      "start": 0.66,
+      "end": 1.2
+    },
+    {
+      "word": " revelou",
+      "start": 1.2,
+      "end": 1.64
+    },
+    {
+      "word": " esse",
+      "start": 1.64,
+      "end": 1.84
+    },
+    {
+      "word": " mineral",
+      "start": 1.84,
+      "end": 2.2
+    },
+    {
+      "word": " hidratado.",
+      "start": 2.2,
+      "end": 2.88
+    },
+    {
+      "word": " Evidência",
+      "start": 3.64,
+      "end": 4.34
+    },
+    {
+      "word": " local,",
+      "start": 4.34,
+      "end": 4.62
+    },
+    {
+      "word": " não",
+      "start": 5.02,
+      "end": 5.16
+    },
+    {
+      "word": " um",
+      "start": 5.16,
+      "end": 5.32
+    },
+    {
+      "word": " mapa",
+      "start": 5.32,
+      "end": 5.52
+    },
+    {
+      "word": " global.",
+      "start": 5.52,
+      "end": 5.86
+    }
+  ],
+  "s05": [
+    {
+      "word": " A",
+      "start": 0.0,
+      "end": 0.1
+    },
+    {
+      "word": " capacidade",
+      "start": 0.1,
+      "end": 0.8
+    },
+    {
+      "word": " pode",
+      "start": 0.8,
+      "end": 1.04
+    },
+    {
+      "word": " equivaler",
+      "start": 1.04,
+      "end": 1.58
+    },
+    {
+      "word": " a",
+      "start": 1.58,
+      "end": 1.66
+    },
+    {
+      "word": " vários",
+      "start": 1.66,
+      "end": 1.94
+    },
+    {
+      "word": " oceanos.",
+      "start": 1.94,
+      "end": 2.66
+    },
+    {
+      "word": " A",
+      "start": 3.48,
+      "end": 3.64
+    },
+    {
+      "word": " quantidade",
+      "start": 3.64,
+      "end": 4.0
+    },
+    {
+      "word": " real",
+      "start": 4.0,
+      "end": 4.58
+    },
+    {
+      "word": " ainda",
+      "start": 4.58,
+      "end": 4.94
+    },
+    {
+      "word": " é",
+      "start": 4.94,
+      "end": 5.12
+    },
+    {
+      "word": " incerta.",
+      "start": 5.12,
+      "end": 5.58
+    }
+  ],
+  "s06": [
+    {
+      "word": " Mudanças",
+      "start": 0.0,
+      "end": 0.62
+    },
+    {
+      "word": " dos",
+      "start": 0.62,
+      "end": 0.72
+    },
+    {
+      "word": " minerais",
+      "start": 0.72,
+      "end": 1.22
+    },
+    {
+      "word": " podem",
+      "start": 1.22,
+      "end": 1.48
+    },
+    {
+      "word": " liberar",
+      "start": 1.48,
+      "end": 1.92
+    },
+    {
+      "word": " água",
+      "start": 1.92,
+      "end": 2.18
+    },
+    {
+      "word": " e",
+      "start": 2.18,
+      "end": 2.32
+    },
+    {
+      "word": " favorecer",
+      "start": 2.32,
+      "end": 2.78
+    },
+    {
+      "word": " fusão",
+      "start": 2.78,
+      "end": 3.2
+    },
+    {
+      "word": " parcial.",
+      "start": 3.2,
+      "end": 3.64
+    }
+  ],
+  "s07": [
+    {
+      "word": " Mas",
+      "start": 0.0,
+      "end": 0.24
+    },
+    {
+      "word": " fazê",
+      "start": 0.24,
+      "end": 0.62
+    },
+    {
+      "word": "-la",
+      "start": 0.62,
+      "end": 0.68
+    },
+    {
+      "word": " subir",
+      "start": 0.68,
+      "end": 0.94
+    },
+    {
+      "word": " toda",
+      "start": 0.94,
+      "end": 1.3
+    },
+    {
+      "word": " de",
+      "start": 1.3,
+      "end": 1.54
+    },
+    {
+      "word": " repente",
+      "start": 1.54,
+      "end": 1.92
+    },
+    {
+      "word": " é",
+      "start": 1.92,
+      "end": 2.1
+    },
+    {
+      "word": " ficção.",
+      "start": 2.1,
+      "end": 2.54
+    },
+    {
+      "word": " Não",
+      "start": 3.18,
+      "end": 3.68
+    },
+    {
+      "word": " há",
+      "start": 3.68,
+      "end": 3.88
+    },
+    {
+      "word": " previsão",
+      "start": 3.88,
+      "end": 4.34
+    },
+    {
+      "word": " de",
+      "start": 4.34,
+      "end": 4.48
+    },
+    {
+      "word": " dilúvio.",
+      "start": 4.48,
+      "end": 4.96
+    }
+  ],
+  "s08q": [
+    {
+      "word": " Que",
+      "start": 0.0,
+      "end": 0.12
+    },
+    {
+      "word": " segredos",
+      "start": 0.12,
+      "end": 0.7
+    },
+    {
+      "word": " cabem",
+      "start": 0.7,
+      "end": 1.08
+    },
+    {
+      "word": " numa",
+      "start": 1.08,
+      "end": 1.2
+    },
+    {
+      "word": " pedra?",
+      "start": 1.2,
+      "end": 1.7
+    }
+  ],
+  "s08c": [
+    {
+      "word": " Inscreva",
+      "start": 0.0,
+      "end": 0.54
+    },
+    {
+      "word": "-se",
+      "start": 0.54,
+      "end": 0.68
+    },
+    {
+      "word": " no",
+      "start": 0.68,
+      "end": 0.82
+    },
+    {
+      "word": " isse",
+      "start": 0.82,
+      "end": 1.1
+    },
+    {
+      "word": " e",
+      "start": 1.1,
+      "end": 1.38
+    },
+    {
+      "word": " descubra",
+      "start": 1.38,
+      "end": 1.98
+    },
+    {
+      "word": " mais",
+      "start": 1.98,
+      "end": 2.22
+    },
+    {
+      "word": " cenários",
+      "start": 2.22,
+      "end": 2.64
+    },
+    {
+      "word": " incríveis.",
+      "start": 2.64,
+      "end": 3.26
+    }
+  ]
+}

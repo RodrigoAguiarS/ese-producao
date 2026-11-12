@@ -1,0 +1,16 @@
+{
+  "source_episode": "G:\\ese-producao\\episodios\\gta6-pixel-missao-01",
+  "files": {
+    "src\\shared\\px.js": "c01df4add62f3f6848d86b9d76c89b527c9cb9385211f0690c70e9e31eb33a48",
+    "src\\shared\\font.js": "9523f32e7a2bc526b82cffa7bf01e93ee729df9365aa37ef83d78e91749f68e3",
+    "src\\shared\\ui.js": "27bbfcd726640a58f320e95414c3e8b553b2d4efa20619013fce3968c0196567",
+    "src\\shared\\sprites.js": "6865cd7e1d04563f68c1ff7a8327c314f53a7d9d5e1afe7ea30a5ef5bb63b34e",
+    "src\\shared\\extra.js": "b8a6743daa76f0cd04413687a450c3bef44b99bdb534655d41b173f3b2b76775",
+    "src\\scenes\\lot.js": "a4116ad1b8c3f62531832a8baab0b8235cdb657f91a323299949868f9c7c1484",
+    "src\\scenes\\chase.js": "6ed0933798a2d4c32c5d5513bf53be67d1ffd269de33778962a460d0996d6eed",
+    "src\\scenes\\orla.js": "b777b22bd2ae3ea644c289a8b2f841bce2b13db1c872e90220e70c06f3c469d9",
+    "src\\scenes\\alley.js": "477e09315dd1e43643096fd8e3abd6341885cfb291df1135b65ceff3f950f796",
+    "tools\\make_audio.py": "fda3157e6fac78636f2b7dee62348ca5e3758bae29c0cd3bd171e82b5b9f37e7"
+  },
+  "note": "Somente primitivas, sprites e ambientes; novas tomadas/traçados/score na Missão 02."
+}

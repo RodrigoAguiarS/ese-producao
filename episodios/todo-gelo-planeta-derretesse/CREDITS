@@ -1,0 +1,14 @@
+E se todo o gelo do planeta derretesse? — créditos e licenças
+
+Direção, animação e partitura: procedurais, autorais deste episódio.
+Motor isométrico: styles/iso-infographic/demo/engine.js, biblioteca Lemo-Opuscar (somente leitura).
+Vinheta oficial E SE...?: core/branding/ese-outro (logotipo do canal; assinatura sonora de síntese própria).
+Fonte: Bahnschrift (fonte do sistema Windows). Barlow Condensed SemiBold, SIL OFL 1.1 (vinheta).
+Voz: edge-tts, pt-BR-AntonioNeural.
+Linhas de costa: Natural Earth 1:110m, ne_110m_coastline, domínio público (https://www.naturalearthdata.com/about/terms-of-use/), lido de output/terra-com-aneis/src/coastlines.geojson (cópia local, somente leitura). Visão padrão, sem limites políticos. Só costas: sem fronteiras nem nomes de países. Sem China em quadro (globo limitado a longitudes ≤ 62°; centro entre −46° e −30°; regiões América do Sul, Golfo/Flórida, Europa Ocidental).
+Relevo: esquemático, autoria deste filme; não é modelo de elevação.
+Sem fotos, texturas, footage ou APIs pagas.
+Pesquisa: ver FACTS.md.
+Os responsáveis pelo canal respondem pelo uso do material no filme.
+
+Thumbnail (thumbnail.jpg, 2026-11-11): recomposição da cena 3 com recursos do próprio episódio: quadro real da página (index.html, src/, timeline.json, assets/; render(31.14) salvo em stills/thumb-base_31.14.jpg por {lib}/core/render/still.mjs), fonte Bahnschrift (sistema, como no filme), logotipo oficial {lib}/assets/branding/logo-ese.png (somente leitura, não alterado). Nenhuma imagem externa.

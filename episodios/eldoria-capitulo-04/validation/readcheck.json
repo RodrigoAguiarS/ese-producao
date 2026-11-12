@@ -1,0 +1,6 @@
+{
+  "ok": true,
+  "tool": "core/render/readcheck.mjs",
+  "stdout": "OK  titulo             at 14.84s    8 chars  need 2.03s  got 3.52s  \"A MURALHA\"\nOK  capitulo           at 14.84s    9 chars  need 2.10s  got 3.52s  \"CAPÍTULO 4\"\nOK  ficha              at 27.80s   15 chars  need 2.50s  got 2.84s  \"THESSA ESCUDEIRA\"\nOK  m1                 at 64.80s   10 chars  need 2.17s  got 2.44s  \"SEM EFEITO!\"\nOK  m2                 at 68.44s   10 chars  need 2.17s  got 2.44s  \"REPELIDOS!\"\nOK  m3                 at 71.24s   12 chars  need 2.30s  got 2.44s  \"CIPÓ DE SEIVA!\"\nOK  m4                 at 76.64s   10 chars  need 2.17s  got 2.44s  \"DESFEITOS!\"\nOK  m5                 at 93.32s   20 chars  need 2.83s  got 3.20s  \"THESSA ENTROU NO GRUPO!\"\nOK  ese-outro-pergunta at 98.32s   36 chars  need 3.90s  got 4.00s  \"E você, confiaria em que\"\n",
+  "stderr": ""
+}

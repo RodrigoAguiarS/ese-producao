@@ -1,0 +1,757 @@
+{
+ "schema_version": 1,
+ "editorial_order": "Após eldoria-capitulo-05 (pixel-rpg) e eldoria-capitulo-04 (pixel-rpg), conforme ordem editorial explícita dos manifestos (o Cap. 5 registra o Cap. 4 e o Cap. 3 antes dele); sem uso de mtime. Sexto capítulo da série original 'A Última Chama de Eldoria' (bíblia em episodios/eldoria-temporada).",
+ "steps": [
+  {
+   "id": "direction",
+   "kind": "review",
+   "inputs": [
+    "TREATMENT.md",
+    "FACTS.md",
+    "{lib}/styles/{style}/STYLE.md",
+    "{lib}/output/QUALITY-GUIDELINES-E-SE.md",
+    "{lib}/output/PROMPT-MESTRE-E-SE.md",
+    "{root}/config/canal.json"
+   ],
+   "outputs": [
+    "TREATMENT.md",
+    "FACTS.md"
+   ],
+   "cache": {
+    "params": [],
+    "env": [],
+    "manifest": [
+     "title",
+     "style",
+     "editorial_order",
+     "previous_episodes",
+     "exceptions"
+    ]
+   }
+  },
+  {
+   "id": "preflight",
+   "deps": [
+    "direction"
+   ],
+   "inputs": [
+    "{root}/tools/preflight.py",
+    "{root}/tools/tecnico.py",
+    "{root}/config/canal.json",
+    "{lib}/styles/{style}/STYLE.md"
+   ],
+   "outputs": [
+    "validation/preflight.json"
+   ],
+   "command": [
+    "{python}",
+    "-B",
+    "{root}/tools/tecnico.py",
+    "preflight",
+    "--root",
+    "{root}",
+    "--episode",
+    "{episode}"
+   ],
+   "cache": {
+    "params": [
+     "width",
+     "height",
+     "fps",
+     "preferred_duration",
+     "scenes",
+     "lufs"
+    ],
+    "env": [
+     "lemo_root",
+     "python",
+     "node",
+     "ffmpeg",
+     "browser"
+    ],
+    "manifest": [
+     "style"
+    ]
+   }
+  },
+  {
+   "id": "voice",
+   "deps": [
+    "direction",
+    "preflight"
+   ],
+   "inputs": [
+    "lines.json",
+    "{lib}/core/tts/tts_zh.py",
+    "{root}/tools/voz.py",
+    "{root}/tools/cache.py"
+   ],
+   "outputs": [
+    "audio/voice/*.wav",
+    "audio/voice/dur.json"
+   ],
+   "command": [
+    "{python}",
+    "-B",
+    "{root}/tools/voz.py",
+    "--root",
+    "{root}",
+    "--episode",
+    "{episode}"
+   ],
+   "timeout_seconds": 3600,
+   "cache": {
+    "params": [
+     "voice",
+     "rate",
+     "pitch"
+    ],
+    "env": [
+     "python",
+     "ffmpeg"
+    ],
+    "manifest": [],
+    "deps": [
+     "direction"
+    ]
+   }
+  },
+  {
+   "id": "voice-check",
+   "deps": [
+    "voice"
+   ],
+   "inputs": [
+    "lines.json",
+    "audio/voice/*.wav",
+    "{root}/tools/tecnico.py"
+   ],
+   "outputs": [
+    "validation/takes-asr.json",
+    "audio/voice/words-pt.json"
+   ],
+   "command": [
+    "{python}",
+    "-B",
+    "{root}/tools/tecnico.py",
+    "voice-check",
+    "--root",
+    "{root}",
+    "--episode",
+    "{episode}"
+   ],
+   "cache": {
+    "params": [
+     "asr_model",
+     "asr_prompt"
+    ],
+    "env": [
+     "python"
+    ],
+    "manifest": []
+   }
+  },
+  {
+   "id": "timeline",
+   "deps": [
+    "voice-check"
+   ],
+   "inputs": [
+    "lines.json",
+    "audio/voice/dur.json",
+    "audio/voice/words-pt.json",
+    "tools/make_timeline.py",
+    "tools/common.py",
+    "{lib}/core/branding/ese-outro/tools/plan.mjs",
+    "tools/plano.py"
+   ],
+   "outputs": [
+    "timeline.json",
+    "audio/narracao-raw.wav",
+    "outro.json"
+   ],
+   "command": [
+    "{python}",
+    "-B",
+    "tools/make_timeline.py"
+   ],
+   "cache": {
+    "params": [
+     "fps",
+     "preferred_duration",
+     "duration_range",
+     "scenes",
+     "outro_duration"
+    ],
+    "env": [
+     "python",
+     "ffmpeg"
+    ],
+    "manifest": []
+   }
+  },
+  {
+   "id": "events",
+   "deps": [
+    "timeline"
+   ],
+   "inputs": [
+    "index.html",
+    "src",
+    "timeline.json",
+    "outro.json",
+    "{lib}/core/render/*.mjs",
+    "{lib}/core/branding/ese-outro/ese-outro.js",
+    "{lib}/core/branding/ese-outro/ese-outro.config.json",
+    "{lib}/assets/branding/logo-ese.png",
+    "{lib}/core/branding/ese-outro/fonts/BarlowCondensed-SemiBold.ttf",
+    "falas-texto.json"
+   ],
+   "outputs": [
+    "events.json"
+   ],
+   "command": [
+    "{node}",
+    "{lib}/core/render/events.mjs",
+    "{episode}",
+    "--size",
+    "{width}x{height}"
+   ],
+   "cache": {
+    "params": [
+     "width",
+     "height"
+    ],
+    "env": [
+     "node",
+     "browser"
+    ],
+    "manifest": []
+   }
+  },
+  {
+   "id": "audio",
+   "deps": [
+    "events"
+   ],
+   "inputs": [
+    "tools/make_audio.py",
+    "timeline.json",
+    "events.json",
+    "audio/narracao-raw.wav",
+    "{lib}/core/branding/ese-outro/audio",
+    "tools/common.py",
+    "tools/chip.py",
+    "lines.json"
+   ],
+   "outputs": [
+    "audio/narracao.wav",
+    "audio/musica.wav",
+    "audio/efeitos.wav",
+    "audio/ambiencia.wav",
+    "audio/mix.wav",
+    "audio/score-events.json"
+   ],
+   "command": [
+    "{python}",
+    "-B",
+    "tools/make_audio.py"
+   ],
+   "cache": {
+    "params": [],
+    "env": [
+     "python",
+     "ffmpeg"
+    ],
+    "manifest": []
+   }
+  },
+  {
+   "id": "audio-check",
+   "deps": [
+    "audio"
+   ],
+   "inputs": [
+    "timeline.json",
+    "audio/narracao.wav",
+    "audio/musica.wav",
+    "audio/efeitos.wav",
+    "audio/ambiencia.wav",
+    "audio/mix.wav",
+    "{root}/tools/audio_check.py",
+    "{root}/tools/tecnico.py"
+   ],
+   "outputs": [
+    "validation/audio-checks.json"
+   ],
+   "command": [
+    "{python}",
+    "-B",
+    "{root}/tools/tecnico.py",
+    "audio-check",
+    "--root",
+    "{root}",
+    "--episode",
+    "{episode}"
+   ],
+   "cache": {
+    "params": [],
+    "env": [
+     "python",
+     "ffmpeg"
+    ],
+    "manifest": []
+   }
+  },
+  {
+   "id": "audio-review",
+   "kind": "review",
+   "deps": [
+    "audio-check"
+   ],
+   "inputs": [
+    "validation/audio-checks.json",
+    "audio/narracao.wav",
+    "audio/musica.wav",
+    "audio/efeitos.wav",
+    "audio/ambiencia.wav",
+    "audio/mix.wav",
+    "TREATMENT.md",
+    "validation/audio-review.md"
+   ],
+   "outputs": [
+    "validation/audio-review.md"
+   ],
+   "cache": {
+    "params": [],
+    "env": [],
+    "manifest": []
+   }
+  },
+  {
+   "id": "subtitles",
+   "deps": [
+    "timeline"
+   ],
+   "inputs": [
+    "timeline.json",
+    "{root}/tools/tecnico.py"
+   ],
+   "outputs": [
+    "{slug}.srt"
+   ],
+   "command": [
+    "{python}",
+    "-B",
+    "{root}/tools/tecnico.py",
+    "subtitles",
+    "--root",
+    "{root}",
+    "--episode",
+    "{episode}"
+   ],
+   "cache": {
+    "params": [],
+    "env": [
+     "python"
+    ],
+    "manifest": []
+   }
+  },
+  {
+   "id": "readcheck",
+   "deps": [
+    "events",
+    "subtitles"
+   ],
+   "inputs": [
+    "index.html",
+    "src",
+    "timeline.json",
+    "outro.json",
+    "{lib}/core/render/*.mjs",
+    "{root}/tools/tecnico.py",
+    "{lib}/assets/branding/logo-ese.png",
+    "{lib}/core/branding/ese-outro/fonts/BarlowCondensed-SemiBold.ttf",
+    "falas-texto.json"
+   ],
+   "outputs": [
+    "validation/readcheck.json"
+   ],
+   "command": [
+    "{python}",
+    "-B",
+    "{root}/tools/tecnico.py",
+    "readcheck",
+    "--root",
+    "{root}",
+    "--episode",
+    "{episode}"
+   ],
+   "cache": {
+    "params": [
+     "width",
+     "height"
+    ],
+    "env": [
+     "python",
+     "node",
+     "browser"
+    ],
+    "manifest": []
+   }
+  },
+  {
+   "id": "proof",
+   "deps": [
+    "readcheck"
+   ],
+   "inputs": [
+    "index.html",
+    "src",
+    "timeline.json",
+    "tools/proof.py",
+    "tools/goldcheck.mjs",
+    "{lib}/styles/{style}/poster.jpg",
+    "tools/common.py",
+    "outro.json",
+    "{lib}/core/render/still.mjs",
+    "falas-texto.json",
+    "G:/ese-producao/episodios/eldoria-capitulo-04/contact-sheet.jpg",
+    "G:/ese-producao/episodios/eldoria-capitulo-05/contact-sheet.jpg"
+   ],
+   "outputs": [
+    "style-proof.jpg",
+    "contact-sheet.jpg",
+    "comparacao.jpg",
+    "validation/proof-index.json",
+    "strips/*.jpg",
+    "stills/ref/*.jpg",
+    "validation/gold-check.json"
+   ],
+   "command": [
+    "{python}",
+    "-B",
+    "tools/proof.py"
+   ],
+   "cache": {
+    "params": [
+     "width",
+     "height",
+     "fps"
+    ],
+    "env": [
+     "python",
+     "node",
+     "browser"
+    ],
+    "manifest": [
+     "style",
+     "previous_episodes"
+    ]
+   }
+  },
+  {
+   "id": "visual-review",
+   "kind": "review",
+   "deps": [
+    "proof"
+   ],
+   "inputs": [
+    "style-proof.jpg",
+    "contact-sheet.jpg",
+    "comparacao.jpg",
+    "TREATMENT.md",
+    "validation/visual-review.md",
+    "strips/*.jpg",
+    "stills/ref/*.jpg",
+    "validation/gold-check.json"
+   ],
+   "outputs": [
+    "validation/visual-review.md"
+   ],
+   "cache": {
+    "params": [],
+    "env": [],
+    "manifest": [
+     "style",
+     "previous_episodes"
+    ]
+   }
+  },
+  {
+   "id": "render",
+   "deps": [
+    "visual-review",
+    "audio-review"
+   ],
+   "inputs": [
+    "index.html",
+    "src",
+    "timeline.json",
+    "outro.json",
+    "{lib}/core/render/*.mjs",
+    "{lib}/package-lock.json",
+    "{lib}/assets/branding/logo-ese.png",
+    "{lib}/core/branding/ese-outro/fonts/BarlowCondensed-SemiBold.ttf",
+    "falas-texto.json"
+   ],
+   "outputs": [
+    "video-silent.mp4"
+   ],
+   "command": [
+    "{node}",
+    "{lib}/core/render/video.mjs",
+    "{episode}",
+    "--fps",
+    "{fps}",
+    "--workers",
+    "3",
+    "--size",
+    "{width}x{height}",
+    "--out",
+    "{episode}/video-silent.mp4"
+   ],
+   "timeout_seconds": 7200,
+   "cache": {
+    "params": [
+     "width",
+     "height",
+     "fps"
+    ],
+    "env": [
+     "node",
+     "browser",
+     "ffmpeg"
+    ],
+    "manifest": [],
+    "deps": [
+     "visual-review"
+    ]
+   }
+  },
+  {
+   "id": "master",
+   "deps": [
+    "render",
+    "audio"
+   ],
+   "inputs": [
+    "video-silent.mp4",
+    "audio/mix.wav",
+    "timeline.json",
+    "{root}/tools/tecnico.py",
+    "{root}/config/canal.json"
+   ],
+   "outputs": [
+    "{slug}.mp4",
+    "audio/mix-final-aac.wav"
+   ],
+   "command": [
+    "{python}",
+    "-B",
+    "{root}/tools/tecnico.py",
+    "master",
+    "--root",
+    "{root}",
+    "--episode",
+    "{episode}"
+   ],
+   "cache": {
+    "params": [
+     "width",
+     "height",
+     "fps",
+     "lufs"
+    ],
+    "env": [
+     "python",
+     "ffmpeg"
+    ],
+    "manifest": [
+     "title"
+    ]
+   }
+  },
+  {
+   "id": "final-asr",
+   "deps": [
+    "master"
+   ],
+   "inputs": [
+    "audio/narracao.wav",
+    "audio/mix-final-aac.wav",
+    "timeline.json",
+    "{root}/tools/tecnico.py"
+   ],
+   "outputs": [
+    "validation/full-transcriptions.json"
+   ],
+   "command": [
+    "{python}",
+    "-B",
+    "{root}/tools/tecnico.py",
+    "final-asr",
+    "--root",
+    "{root}",
+    "--episode",
+    "{episode}"
+   ],
+   "cache": {
+    "params": [
+     "asr_model",
+     "asr_prompt"
+    ],
+    "env": [
+     "python"
+    ],
+    "manifest": []
+   }
+  },
+  {
+   "id": "validate",
+   "deps": [
+    "final-asr",
+    "subtitles",
+    "readcheck"
+   ],
+   "inputs": [
+    "{slug}.mp4",
+    "{slug}.srt",
+    "timeline.json",
+    "events.json",
+    "audio",
+    "validation/full-transcriptions.json",
+    "tools/validate_extra.py",
+    "{lib}/core/branding/ese-outro/tools/*.py",
+    "{lib}/core/branding/ese-outro/tools/*.mjs",
+    "{lib}/core/branding/ese-outro/ese-outro.js",
+    "{root}/tools/tecnico.py",
+    "validation/audio-checks.json",
+    "validation/audio-review.md",
+    "tools/common.py",
+    "validation/proof-index.json",
+    "src",
+    "{lib}/core/render/still.mjs",
+    "validation/gold-check.json",
+    "falas-texto.json"
+   ],
+   "outputs": [
+    "validation/technical-checks.json",
+    "poster.jpg",
+    "VALIDATION.md",
+    "validation/extra-checks.json"
+   ],
+   "command": [
+    "{python}",
+    "-B",
+    "{root}/tools/tecnico.py",
+    "validate",
+    "--root",
+    "{root}",
+    "--episode",
+    "{episode}"
+   ],
+   "cache": {
+    "params": [
+     "width",
+     "height",
+     "fps"
+    ],
+    "env": [
+     "python",
+     "node",
+     "browser",
+     "ffmpeg"
+    ],
+    "manifest": []
+   }
+  },
+  {
+   "id": "deliver",
+   "kind": "review",
+   "deps": [
+    "validate"
+   ],
+   "inputs": [
+    "{slug}.mp4",
+    "{slug}.srt",
+    "poster.jpg",
+    "TREATMENT.md",
+    "FACTS.md",
+    "CREDITS",
+    "VALIDATION.md",
+    "REBUILD.md",
+    "validation/technical-checks.json",
+    "validation/final-review.md",
+    "validation/preflight.json",
+    "validation/audio-checks.json",
+    "validation/audio-review.md"
+   ],
+   "outputs": [
+    "validation/final-review.md",
+    "VALIDATION.md",
+    "REBUILD.md",
+    "CREDITS"
+   ],
+   "cache": {
+    "params": [],
+    "env": [],
+    "manifest": [
+     "title",
+     "exceptions"
+    ]
+   }
+  }
+ ],
+ "pipeline_revision": 2,
+ "title": "A Última Chama de Eldoria — Capítulo 6: A Coroa de Vidro",
+ "style": "pixel-rpg",
+ "previous_episodes": [
+  {
+   "slug": "eldoria-capitulo-05",
+   "style": "pixel-rpg",
+   "record": "G:/ese-producao/episodios/eldoria-capitulo-05/TREATMENT.md",
+   "proof": "G:/ese-producao/episodios/eldoria-capitulo-05/contact-sheet.jpg",
+   "external": false
+  },
+  {
+   "slug": "eldoria-capitulo-04",
+   "style": "pixel-rpg",
+   "record": "G:/ese-producao/episodios/eldoria-capitulo-04/TREATMENT.md",
+   "proof": "G:/ese-producao/episodios/eldoria-capitulo-04/contact-sheet.jpg",
+   "external": false
+  }
+ ],
+ "exceptions": [
+  "Estilo repetido dos dois episódios anteriores (eldoria-capitulo-05 e -04, pixel-rpg): escolha manual do usuário e continuidade obrigatória da série. Composições, câmera, animação e partitura são novas; comparação com os dois capítulos no teste dos seis aspectos (TREATMENT §13).",
+  "STYLE §5 saída a 24 fps: 30 fps exigidos pelo validador oficial da vinheta e por config/canal.json (precedente dos Capítulos 1–5). Sprites em passos de 8–12 fps, brilhos a 15 fps; câmera em pixels inteiros. STYLE.md e validador não alterados.",
+  "STYLE §7 −14 LUFS: −16 LUFS e TP ≤ −1 dBTP pelo contrato do canal e master compartilhado.",
+  "STYLE §1 quadro 320×180 horizontal: canal pede 1080×1920; framebuffer vertical nativo 180×320 escalado ×6, sem barras (motor da série).",
+  "STYLE §4 caixa de diálogo no quarto inferior: posicionada acima de y 1440 px (zona segura do Shorts); abaixo dela o cenário continua sem informação essencial.",
+  "Canal, vinheta sem convite falado: a voz termina na pergunta final; botão INSCREVA-SE permanece (precedente dos Capítulos 1–5).",
+  "Canal, pesquisa científica: exceção do usuário de 2026-11-10 para a série A Última Chama de Eldoria (nenhuma afirmação científica no roteiro); FACTS.md declara tudo como ficção.",
+  "Thumbnail não gerado a pedido do usuário (thumbnail.png será adicionado manualmente); poster.jpg continua entregue por exigência dos guias.",
+  "Duração 110 s (preferência do canal 90 s) e 11 cenas: pedidas pelo usuário; dentro de 90–120 s e 8–12 cenas.",
+  "Personagens falados com vozes próprias desde o Cap. 4 (aprovado pelo usuário em 2026-11-10); Kael e Iros usam vozes Edge multilíngues lendo pt-BR; o narrador do canal continua pt-BR-AntonioNeural. Ignira não fala neste capítulo (caixa com '…', sem voz); Odrin e Lia aparecem sem voz.",
+  "STYLE §2/§3 revelação por tabela: a figura do Arauto é desenhada nas nuvens e revelada por troca de tabela de cores numa região do quadro (apresentação com duas tabelas e máscara por pixel, recurso do motor da série); o ouro 38–41 é isento."
+ ],
+ "params": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+0%",
+  "pitch": "-2Hz",
+  "preferred_duration": 110,
+  "duration_range": [
+   90,
+   120
+  ],
+  "scenes": 11,
+  "outro_duration": 3,
+  "lufs": -16,
+  "asr_model": "small",
+  "asr_prompt": "Eldoria, Vau-do-Ferro, Kael, Nara, Iros, Thessa, Odrin, Lia, Ignira, Arauto Rubro, fendas, forjas, ponte, vidro, sombras, coroa, Rasgados"
+ }
+}

@@ -1,0 +1,23 @@
+Episódio: E se uma inteligência artificial controlasse todas as cidades?
+
+ARTE E ANIMAÇÃO
+- Arte urbana, ícones, veículos, pessoas, redes e composições: desenho procedural original deste episódio em Canvas 2D.
+- Técnica do motor isométrico: `styles/iso-infographic/demo/engine.js`, Lemo-Opuscar, usado em leitura como infraestrutura técnica; nenhuma história, plano, propriedade ou timeline do demo foi copiada.
+- Sem fotos, mapas, texturas, modelos 3D, marcas ou footage externos.
+
+MARCA
+- Vinheta oficial E SE...?: `core/branding/ese-outro/`, componente e ativos oficiais do canal.
+- Barlow Condensed SemiBold da vinheta: SIL Open Font License 1.1; licença em `core/branding/ese-outro/fonts/OFL-Barlow.txt`.
+
+ÁUDIO
+- Narração: Microsoft Edge TTS, voz `pt-BR-AntonioNeural`; serviço online gratuito conforme ambiente existente.
+- Música, ambiência e foley: síntese procedural original por NumPy/SciPy, sem samples externos.
+- Assinatura sonora: componente oficial E SE...? em `core/branding/ese-outro/audio/`.
+
+PESQUISA
+- NIST, AI Risk Management Framework: https://www.nist.gov/itl/ai-risk-management-framework
+- CISA, Critical Infrastructure Security and Resilience: https://www.cisa.gov/topics/critical-infrastructure-security-and-resilience
+
+DEPENDÊNCIAS
+- Python, NumPy, SciPy, SoundFile, Pillow, faster-whisper, Node.js, Playwright/Chromium e FFmpeg do ambiente local registrado em `sources/dependencies.json`.
+- Biblioteca `G:/lemo-opuscar/lemo-opuscar` consumida somente em leitura.

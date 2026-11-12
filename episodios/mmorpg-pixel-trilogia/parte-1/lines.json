@@ -1,0 +1,111 @@
+[
+  {
+    "id": "s1-hook",
+    "scene": 1,
+    "text": "E se World of Warcraft tivesse sido lançado em 1995?",
+    "say": "E se World of Warcraft tivesse sido lançado em mil novecentos e noventa e cinco?",
+    "voice": "pt-BR-AntonioNeural",
+    "rate": "+0%",
+    "pitch": "-2Hz"
+  },
+  {
+    "id": "s1-disclaimer",
+    "scene": 1,
+    "text": "Uma fantasia de 16 bits, hipotética e não oficial.",
+    "voice": "pt-BR-AntonioNeural",
+    "rate": "+0%",
+    "pitch": "-2Hz",
+    "say": "Uma fantasia de dezesseis bits, hipotética e não oficial."
+  },
+  {
+    "id": "s2-classes",
+    "scene": 2,
+    "text": "Guerreiro, caçador ou xamã?",
+    "voice": "pt-BR-AntonioNeural",
+    "rate": "+0%",
+    "pitch": "-2Hz"
+  },
+  {
+    "id": "s2-choice",
+    "scene": 2,
+    "text": "Nilo será um guerreiro.",
+    "voice": "pt-BR-AntonioNeural",
+    "rate": "+0%",
+    "pitch": "-2Hz"
+  },
+  {
+    "id": "s3-quest",
+    "scene": 3,
+    "text": "Na Vila das Eclusas, sua primeira missão leva ao bosque.",
+    "voice": "pt-BR-AntonioNeural",
+    "rate": "+0%",
+    "pitch": "-2Hz"
+  },
+  {
+    "id": "s4-battle",
+    "scene": 4,
+    "text": "Criaturas atacam. Nilo aprende a defender e contra-atacar.",
+    "voice": "pt-BR-AntonioNeural",
+    "rate": "+0%",
+    "pitch": "-2Hz"
+  },
+  {
+    "id": "s5-loot",
+    "scene": 5,
+    "text": "Nilo ganha experiência, sobe de nível e equipa uma braçadeira rara.",
+    "voice": "pt-BR-AntonioNeural",
+    "rate": "+0%",
+    "pitch": "-2Hz"
+  },
+  {
+    "id": "s6-pulse",
+    "scene": 6,
+    "text": "Então, o chão treme. A montanha acende em vermelho.",
+    "voice": "pt-BR-AntonioNeural",
+    "rate": "+0%",
+    "pitch": "-2Hz"
+  },
+  {
+    "id": "s7-warning",
+    "scene": 7,
+    "text": "Uma guardiã avisa: uma criatura ancestral desperta.",
+    "voice": "pt-BR-AntonioNeural",
+    "rate": "+0%",
+    "pitch": "-2Hz"
+  },
+  {
+    "id": "s7-party",
+    "scene": 7,
+    "text": "Para salvar o reino, reúna aventureiros e entre na masmorra esquecida.",
+    "voice": "pt-BR-AntonioNeural",
+    "rate": "+0%",
+    "pitch": "-2Hz"
+  },
+  {
+    "id": "s8-cliffhanger",
+    "scene": 8,
+    "text": "Mas o verdadeiro desafio estava escondido nas profundezas daquela montanha...",
+    "voice": "pt-BR-AntonioNeural",
+    "rate": "+0%",
+    "pitch": "-2Hz"
+  },
+  {
+    "id": "s8-question",
+    "scene": 8,
+    "text": "Você vem descobrir na Parte 2?",
+    "say": "Você vem descobrir na parte dois?",
+    "voice": "pt-BR-AntonioNeural",
+    "rate": "+0%",
+    "pitch": "-2Hz"
+  },
+  {
+    "id": "s8-cta",
+    "scene": 8,
+    "text": "Inscreva-se no E SE...?",
+    "say": "Inscreva-se no E Se!",
+    "voice": "pt-BR-AntonioNeural",
+    "rate": "+0%",
+    "pitch": "-2Hz",
+    "asr": "Inscreva-se no IC."
+  }
+]

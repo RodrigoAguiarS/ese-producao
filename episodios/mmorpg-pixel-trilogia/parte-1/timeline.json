@@ -1,0 +1,199 @@
+{
+  "duration": 67.75,
+  "fps": 24,
+  "native": [
+    180,
+    320
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "title": "O console impossível",
+      "t0": 0,
+      "t1": 10.25,
+      "narrative_end": 10.25
+    },
+    {
+      "id": "s2",
+      "title": "A escolha",
+      "t0": 10.25,
+      "t1": 16.5,
+      "narrative_end": 16.5
+    },
+    {
+      "id": "s3",
+      "title": "Vila das Eclusas",
+      "t0": 16.5,
+      "t1": 22.5,
+      "narrative_end": 22.5
+    },
+    {
+      "id": "s4",
+      "title": "Bosque das Nervuras",
+      "t0": 22.5,
+      "t1": 28.5,
+      "narrative_end": 28.5
+    },
+    {
+      "id": "s5",
+      "title": "A primeira recompensa",
+      "t0": 28.5,
+      "t1": 35.5,
+      "narrative_end": 35.5
+    },
+    {
+      "id": "s6",
+      "title": "O pulso vermelho",
+      "t0": 35.5,
+      "t1": 41.5,
+      "narrative_end": 41.5
+    },
+    {
+      "id": "s7",
+      "title": "A guardiã",
+      "t0": 41.5,
+      "t1": 51.75,
+      "narrative_end": 51.75
+    },
+    {
+      "id": "s8",
+      "title": "O limiar",
+      "t0": 51.75,
+      "t1": 67.75,
+      "narrative_end": 64.75
+    }
+  ],
+  "cues": [
+    {
+      "id": "s1-hook",
+      "scene": 1,
+      "t0": 0.04,
+      "speech_end": 4.597604,
+      "t1": 5.373333,
+      "text": "E se World of Warcraft tivesse sido lançado em 1995?"
+    },
+    {
+      "id": "s1-disclaimer",
+      "scene": 1,
+      "t0": 5.373333,
+      "speech_end": 9.294125,
+      "t1": 10.04,
+      "text": "Uma fantasia de 16 bits, hipotética e não oficial."
+    },
+    {
+      "id": "s2-classes",
+      "scene": 2,
+      "t0": 10.29,
+      "speech_end": 12.234708,
+      "t1": 13.498333,
+      "text": "Guerreiro, caçador ou xamã?"
+    },
+    {
+      "id": "s2-choice",
+      "scene": 2,
+      "t0": 13.498333,
+      "speech_end": 14.779875,
+      "t1": 16.415,
+      "text": "Nilo será um guerreiro."
+    },
+    {
+      "id": "s3-quest",
+      "scene": 3,
+      "t0": 16.54,
+      "speech_end": 19.913,
+      "t1": 21.29,
+      "text": "Na Vila das Eclusas, sua primeira missão leva ao bosque."
+    },
+    {
+      "id": "s4-battle",
+      "scene": 4,
+      "t0": 22.54,
+      "speech_end": 26.779312,
+      "t1": 27.54,
+      "text": "Criaturas atacam. Nilo aprende a defender e contra-atacar."
+    },
+    {
+      "id": "s5-loot",
+      "scene": 5,
+      "t0": 28.54,
+      "speech_end": 32.511833,
+      "t1": 33.956667,
+      "text": "Nilo ganha experiência, sobe de nível e equipa uma braçadeira rara."
+    },
+    {
+      "id": "s6-pulse",
+      "scene": 6,
+      "t0": 36.0,
+      "speech_end": 40.097896,
+      "t1": 40.833333,
+      "text": "Então, o chão treme. A montanha acende em vermelho."
+    },
+    {
+      "id": "s7-warning",
+      "scene": 7,
+      "t0": 41.54,
+      "speech_end": 44.788896,
+      "t1": 46.123333,
+      "text": "Uma guardiã avisa: uma criatura ancestral desperta."
+    },
+    {
+      "id": "s7-party",
+      "scene": 7,
+      "t0": 46.123333,
+      "speech_end": 50.022729,
+      "t1": 51.706667,
+      "text": "Para salvar o reino, reúna aventureiros e entre na masmorra esquecida."
+    },
+    {
+      "id": "s8-cliffhanger",
+      "scene": 8,
+      "t0": 52.25,
+      "speech_end": 56.259938,
+      "t1": 58.375,
+      "text": "Mas o verdadeiro desafio estava escondido nas profundezas daquela montanha..."
+    },
+    {
+      "id": "s8-question",
+      "scene": 8,
+      "t0": 58.375,
+      "speech_end": 60.340875,
+      "t1": 61.625,
+      "text": "Você vem descobrir na Parte 2?"
+    },
+    {
+      "id": "s8-cta",
+      "scene": 8,
+      "t0": 61.625,
+      "speech_end": 62.8305,
+      "t1": 64.541667,
+      "text": "Inscreva-se no E SE...?"
+    }
+  ],
+  "outro": {
+    "enabled": true,
+    "duration": 3,
+    "t0": 64.75,
+    "question": "Você vem descobrir na Parte 2?"
+  },
+  "silences": [
+    [
+      35.5,
+      35.95
+    ],
+    [
+      51.75,
+      52.2
+    ]
+  ],
+  "music": {
+    "bpm": 120,
+    "beat": 0.5,
+    "motif": [
+      62,
+      69,
+      72,
+      76
+    ]
+  },
+  "source": "Actual take samples; speech_end is last audible sample, never subtitle end."
+}

@@ -1,0 +1,368 @@
+{
+  "duration": 105.0,
+  "fps": 30,
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "A CHEGADA",
+      "t0": 0.0,
+      "t1": 10.0
+    },
+    {
+      "id": "s02",
+      "title": "A AMEAÇA",
+      "t0": 10.0,
+      "t1": 20.0
+    },
+    {
+      "id": "s03",
+      "title": "O CONFRONTO",
+      "t0": 20.0,
+      "t1": 30.0
+    },
+    {
+      "id": "s04",
+      "title": "PRIMEIRO ATAQUE",
+      "t0": 30.0,
+      "t1": 37.5
+    },
+    {
+      "id": "s05",
+      "title": "COLISÃO",
+      "t0": 37.5,
+      "t1": 47.5
+    },
+    {
+      "id": "s06",
+      "title": "VELOCIDADE CONTRA FORÇA",
+      "t0": 47.5,
+      "t1": 57.5
+    },
+    {
+      "id": "s07",
+      "title": "COMBATE AÉREO",
+      "t0": 57.5,
+      "t1": 70.0
+    },
+    {
+      "id": "s08",
+      "title": "A FALSA CALMARIA",
+      "t0": 70.0,
+      "t1": 80.0
+    },
+    {
+      "id": "s09",
+      "title": "O ATAQUE FATAL",
+      "t0": 80.0,
+      "t1": 90.0
+    },
+    {
+      "id": "s10",
+      "title": "A QUEDA",
+      "t0": 90.0,
+      "t1": 105.0
+    }
+  ],
+  "cues": [
+    {
+      "id": "S01A",
+      "scene": "s01",
+      "t0": 2.5,
+      "speech_end": 6.58,
+      "t1": 7.18,
+      "text": "Sobre Pouso das Gralhas, Rhaenys e Meleys, a Rainha Vermelha.",
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " sobre",
+          "start": 0.0,
+          "end": 0.28
+        },
+        {
+          "word": " Pouso",
+          "start": 0.28,
+          "end": 0.76
+        },
+        {
+          "word": " das",
+          "start": 0.76,
+          "end": 0.9
+        },
+        {
+          "word": " Gralhas,",
+          "start": 0.9,
+          "end": 1.48
+        },
+        {
+          "word": " Rhaenys",
+          "start": 1.8,
+          "end": 2.28
+        },
+        {
+          "word": " e",
+          "start": 2.28,
+          "end": 2.38
+        },
+        {
+          "word": " Meleys,",
+          "start": 2.38,
+          "end": 2.88
+        },
+        {
+          "word": " Rainha",
+          "start": 3.04,
+          "end": 3.52
+        },
+        {
+          "word": " Vermelha",
+          "start": 3.52,
+          "end": 4.08
+        }
+      ]
+    },
+    {
+      "id": "S02A",
+      "scene": "s02",
+      "t0": 13.125,
+      "speech_end": 18.475,
+      "t1": 19.075,
+      "text": "Entre as nuvens, Aemond esperava. Em Vhagar, a maior dragão viva.",
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " Entre",
+          "start": 0.0,
+          "end": 0.28
+        },
+        {
+          "word": " as",
+          "start": 0.28,
+          "end": 0.48
+        },
+        {
+          "word": " nuvens,",
+          "start": 0.48,
+          "end": 0.92
+        },
+        {
+          "word": " Aemond",
+          "start": 1.32,
+          "end": 1.58
+        },
+        {
+          "word": " esperava,",
+          "start": 1.58,
+          "end": 2.26
+        },
+        {
+          "word": " Em",
+          "start": 3.06,
+          "end": 3.4
+        },
+        {
+          "word": " Vhagar,",
+          "start": 3.4,
+          "end": 3.9
+        },
+        {
+          "word": " a",
+          "start": 4.16,
+          "end": 4.2
+        },
+        {
+          "word": " maior",
+          "start": 4.2,
+          "end": 4.42
+        },
+        {
+          "word": " dragão",
+          "start": 4.42,
+          "end": 4.96
+        },
+        {
+          "word": " viva.",
+          "start": 4.96,
+          "end": 5.36
+        }
+      ]
+    },
+    {
+      "id": "S03A",
+      "scene": "s03",
+      "t0": 24.375,
+      "speech_end": 27.455,
+      "t1": 28.055,
+      "text": "Ela podia recuar. Não recuou.",
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " ela",
+          "start": 0.0,
+          "end": 0.22
+        },
+        {
+          "word": " podia",
+          "start": 0.22,
+          "end": 0.7
+        },
+        {
+          "word": " recuar.",
+          "start": 0.7,
+          "end": 1.3
+        },
+        {
+          "word": " Não",
+          "start": 2.1,
+          "end": 2.48
+        },
+        {
+          "word": " recuou.",
+          "start": 2.48,
+          "end": 3.1
+        }
+      ]
+    },
+    {
+      "id": "S06A",
+      "scene": "s06",
+      "t0": 49.375,
+      "speech_end": 51.015,
+      "t1": 51.615,
+      "text": "Velocidade contra força.",
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " Velocidade",
+          "start": 0.0,
+          "end": 0.78
+        },
+        {
+          "word": " Contra",
+          "start": 0.78,
+          "end": 1.2
+        },
+        {
+          "word": " Força",
+          "start": 1.2,
+          "end": 1.66
+        }
+      ]
+    },
+    {
+      "id": "S10A",
+      "scene": "s10",
+      "t0": 91.25,
+      "speech_end": 93.91,
+      "t1": 94.51,
+      "text": "A Rainha que Nunca Foi caiu com sua dragão.",
+      "display": "subtitle",
+      "words": [
+        {
+          "word": " Rainha",
+          "start": 0.0,
+          "end": 0.66
+        },
+        {
+          "word": " que",
+          "start": 0.66,
+          "end": 0.8
+        },
+        {
+          "word": " Nunca",
+          "start": 0.8,
+          "end": 1.24
+        },
+        {
+          "word": " Foi",
+          "start": 1.24,
+          "end": 1.42
+        },
+        {
+          "word": " Caiu",
+          "start": 1.42,
+          "end": 1.82
+        },
+        {
+          "word": " Com",
+          "start": 1.82,
+          "end": 1.94
+        },
+        {
+          "word": " Sua",
+          "start": 1.94,
+          "end": 2.26
+        },
+        {
+          "word": " Dragão",
+          "start": 2.26,
+          "end": 2.64
+        }
+      ]
+    },
+    {
+      "id": "S10B",
+      "scene": "s10",
+      "t0": 97.5,
+      "speech_end": 99.11,
+      "t1": 99.71,
+      "text": "E se ela tivesse recuado?",
+      "display": "question",
+      "words": [
+        {
+          "word": " E",
+          "start": 0.0,
+          "end": 0.2
+        },
+        {
+          "word": " se",
+          "start": 0.2,
+          "end": 0.3
+        },
+        {
+          "word": " ela",
+          "start": 0.3,
+          "end": 0.5
+        },
+        {
+          "word": " tivesse",
+          "start": 0.5,
+          "end": 0.9
+        },
+        {
+          "word": " recuado?",
+          "start": 0.9,
+          "end": 1.56
+        }
+      ]
+    }
+  ],
+  "outro": {
+    "enabled": true,
+    "duration": 3,
+    "t0": 102.0,
+    "question": "E se ela tivesse recuado?"
+  },
+  "outro_plan": {
+    "enabled": true,
+    "total": 105,
+    "duration": 3,
+    "k": 1,
+    "t0": 102,
+    "shift": 0,
+    "shiftCap": 0.1500000000000002,
+    "narrativeEnd": 102,
+    "lock": 103,
+    "signatureAt": 102.35,
+    "popAt": 103.62,
+    "glintAt": 104.48,
+    "end": 105,
+    "warnings": []
+  },
+  "tempo": {
+    "bpm": 96,
+    "bar": 2.5,
+    "beat": 0.625,
+    "grid_zero": 0.0
+  },
+  "asr_words_present": true
+}
