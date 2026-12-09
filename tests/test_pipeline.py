@@ -11,7 +11,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 from cache import atomic_json, read_json
-from pipeline import Pipeline, backup, lock, new_episode
+from pipeline import Pipeline, backup, decide, lock, new_episode
 
 
 class PipelineTests(unittest.TestCase):
@@ -165,6 +165,40 @@ class PipelineTests(unittest.TestCase):
         (self.episode / 'input.txt').write_text('visual changed')
         self.run_step()
         self.assertEqual((self.episode / 'count.txt').read_text(), '2')
+
+    def decided_chain(self, review_scope):
+        """direction (lê DECISOES.md) → voice (identidade inclui direction) → audio-review humano."""
+        (self.episode / 'DECISOES.md').write_text('- D001 [pedido]: fixture\n', encoding='utf-8')
+        (self.episode / 'TREATMENT.md').write_text('Tratamento de fixture.', encoding='utf-8')
+        (self.episode / 'line.txt').write_text('fala um', encoding='utf-8')
+        (self.episode / 'audio-review.md').write_text('Fixture: medições simuladas para teste.', encoding='utf-8')
+        self.steps = [
+            {'id': 'direction', 'kind': 'review', 'inputs': ['TREATMENT.md', 'DECISOES.md'], 'outputs': ['TREATMENT.md'], 'cache': {}},
+            {'id': 'voice', 'deps': ['direction'], 'inputs': ['line.txt'], 'outputs': ['voice.txt'], 'cache': {'deps': ['direction']},
+             'command': ['{python}', '-c', 'from pathlib import Path;Path("voice.txt").write_text(Path("line.txt").read_text())']},
+            {'id': 'audio-review', 'kind': 'review', 'deps': ['voice'], 'cache': review_scope,
+             'inputs': ['voice.txt', 'audio-review.md'], 'outputs': ['audio-review.md'], 'review': {'human': True}}]
+        self.write_manifest()
+        self.pipeline().approve('direction', 'Direção da fixture revista.')
+        self.run_step('voice')
+        self.pipeline().approve('audio-review', 'Audição simulada da fixture.', human=True)
+        self.assertEqual(self.pipeline().inspect('audio-review')['status'], 'passed')
+        with contextlib.redirect_stdout(io.StringIO()):
+            decide(self.root, 'teste', 'Decisão registrada depois da audição.')
+        self.pipeline().approve('direction', 'Direção igual; só registro de decisão.')
+        self.run_step('voice')
+        return self.pipeline()
+
+    def test_decision_after_direction_keeps_human_audio_review_when_audio_is_identical(self):
+        p = self.decided_chain({'deps': []})
+        self.assertEqual(p.inspect('audio-review')['status'], 'passed')
+        (self.episode / 'line.txt').write_text('fala dois', encoding='utf-8')
+        self.run_step('voice')
+        self.assertEqual(self.pipeline().inspect('audio-review')['status'], 'stale')
+
+    def test_decision_after_direction_drops_review_that_inherits_dep_identity(self):
+        # comportamento dos manifestos antigos: a identidade da direção atravessa a cadeia
+        self.assertEqual(self.decided_chain({}).inspect('audio-review')['status'], 'stale')
 
     def test_invalid_cache_scope_rejected(self):
         for scope in (None, {'deps': ['unknown']}, {'params': 'fps'}, {'env': ['python', 'python']},
@@ -682,6 +716,10 @@ class TechnicalTests(unittest.TestCase):
         self.assertNotIn('audio-review', by_id['render']['deps'])
         self.assertIn('audio-review', by_id['master']['deps'])
         self.assertTrue(by_id['audio-review']['review']['human'])
+        # revisões: identidade = arquivos revisados; dependências só bloqueiam (decidir não derruba a audição humana)
+        for sid in ('audio-review', 'visual-review'):
+            self.assertEqual(by_id[sid]['cache']['deps'], [], sid)
+        self.assertIn('validation/proof-index.json', by_id['visual-review']['inputs'])
         self.assertNotIn('prototype-review', by_id['voice']['deps'])
         self.assertEqual([s['id'] for s in template['optional_steps']['prototype']],
                          ['prototype', 'prototype-check', 'prototype-review'])

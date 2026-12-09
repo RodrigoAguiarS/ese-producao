@@ -357,7 +357,8 @@
       "cache": {
         "params": [],
         "env": [],
-        "manifest": []
+        "manifest": [],
+        "deps": []
       },
       "review": {
         "human": true,
@@ -481,6 +482,7 @@
         "proof"
       ],
       "inputs": [
+        "validation/proof-index.json",
         "style-proof.jpg",
         "contact-sheet.jpg",
         "comparacao.jpg",
@@ -499,7 +501,8 @@
         "manifest": [
           "style",
           "previous_episodes"
-        ]
+        ],
+        "deps": []
       },
       "review": {
         "inspected_min": 8,
