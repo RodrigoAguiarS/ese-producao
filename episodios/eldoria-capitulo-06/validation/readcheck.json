@@ -1,6 +1,0 @@
-{
-  "ok": true,
-  "tool": "core/render/readcheck.mjs",
-  "stdout": "OK  titulo             at 4.80s   13 chars  need 2.37s  got 3.40s  \"A COROA DE VIDRO\"\nOK  capitulo           at 4.80s    9 chars  need 2.10s  got 3.40s  \"CAPÍTULO 6\"\nOK  relogio            at 12.88s   12 chars  need 2.30s  got 4.84s  \"RELÓGIO DO CÉU\"\nOK  menu4              at 28.60s   14 chars  need 2.43s  got 2.56s  \"IR AGORA ESPERAR\"\nOK  m1                 at 54.60s   16 chars  need 2.57s  got 2.64s  \"RASGADOS NA PONTE!\"\nOK  m2                 at 57.72s   10 chars  need 2.17s  got 2.52s  \"REPELIDOS!\"\nOK  m3                 at 61.60s   10 chars  need 2.17s  got 2.52s  \"DESFEITOS!\"\nOK  m4                 at 62.92s   21 chars  need 2.90s  got 3.04s  \"MORADORES A SALVO! 12/12\"\nOK  boss               at 78.28s   18 chars  need 2.70s  got 3.32s  \"ARAUTO RUBRO HP ?????\"\nOK  m5                 at 84.32s   12 chars  need 2.30s  got 2.60s  \"NÃO SE DESFEZ!\"\nOK  ignira-silencio    at 100.36s    1 chars  need 1.57s  got 1.84s  \"…\"\nOK  ese-outro-pergunta at 102.76s   41 chars  need 4.23s  got 4.56s  \"E você, encararia uma am\"\n",
-  "stderr": ""
-}

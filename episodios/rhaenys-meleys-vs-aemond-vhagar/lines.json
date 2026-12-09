@@ -1,8 +1,0 @@
-[
-  {"id": "S01A", "text": "Sobre Pouso das Gralhas, Rhaenys e Meleys, a Rainha Vermelha.", "say": "Sobre Pouso das Gralhas, Rênis e Mélis, a Rainha Vermelha.", "rate": "-6%"},
-  {"id": "S02A", "text": "Entre as nuvens, Aemond esperava. Em Vhagar, a maior dragão viva.", "say": "Entre as nuvens, Êmond esperava. Em Vágar, a maior dragão viva.", "rate": "-6%"},
-  {"id": "S03A", "text": "Ela podia recuar. Não recuou.", "rate": "-10%"},
-  {"id": "S06A", "text": "Velocidade contra força.", "rate": "-6%"},
-  {"id": "S10A", "text": "A Rainha que Nunca Foi caiu com sua dragão.", "rate": "-10%"},
-  {"id": "S10B", "text": "E se ela tivesse recuado?", "rate": "-6%"}
-]

@@ -1,7 +1,0 @@
-## Thumbnail — tarefa isolada de 2026-11-11
-
-thumbnail.jpg: recomposição estática do plano-assinatura da cena 6, o túnel de visões dentro de visões (quadros do master em 39,1 e 41,7 s). Importação direta de src/s6.js, kit.js, paper.js, stage.js, lib.js e post.js, todos deste episódio; mesma silhueta articulada, seis folhas de anéis e acento verde-água. Câmera, enquadramento e balanço da luz ajustados somente na composição de thumbnail. As margens sólidas das folhas foram estendidas na memória para preencher o novo enquadramento, preservando os recortes e suas proporções. Nenhum arquivo-fonte antigo foi alterado.
-
-Fonte IM Fell English regular, core/fonts/f7.woff2, SIL OFL 1.1, já creditada acima. Título renderizado como folhas de letras com o motor de papel original. three.js e shaders de sombra, translucência, DoF e bloom: ferramentas MIT existentes. PNG oficial E SE...? em assets/branding/logo-ese.png, sem redesenho/distorção, 162 × 162 em (788,1229). Sem fotografia, imagem gerada por IA, downloads ou nova afirmação científica.
-
-Código autoral e manifesto em G:/ese-producao/episodios/enxergar-o-futuro/; infraestrutura compartilhada em G:/ese-producao/tools/static_thumbnail_render.cjs, thumbnail_stage.py, check_thumbnail.py e publish_thumbnail.py. Node/playwright-core/Chromium, Python/Pillow e FFmpeg/FFprobe existentes. Render estático com supersampling 2× em GPU NVIDIA RTX 3060, ANGLE D3D11. Recursos e executáveis declarados em episode.json; detalhes de inspeção em validation/final-review.md.

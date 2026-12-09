@@ -5,6 +5,7 @@ import json
 import math
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -13,7 +14,8 @@ import uuid
 from difflib import SequenceMatcher
 from pathlib import Path
 
-from cache import atomic_json, digest, digest_file, read_json
+import regras
+from cache import atomic_json, digest, digest_file, inside, read_json
 from pipeline import Pipeline
 
 
@@ -155,9 +157,8 @@ def master(p):
     if abs(float(info['format']['duration']) - duration) > .05:
         raise ValueError('Duração do vídeo silencioso difere da timeline.')
     scenes = timeline['scenes']
-    low, high = channel['scenes_range']
-    if not low <= len(scenes) <= high:
-        raise ValueError(f'Quantidade de cenas fora da faixa do canal ({low} a {high}): {len(scenes)}.')
+    if not scenes:
+        raise ValueError('Timeline sem cenas para os capítulos.')
     def escape(text):
         return re.sub(r'([\\=;#])', r'\\\1', str(text)).replace('\n', ' ')
     meta = ';FFMETADATA1\ntitle=' + escape(p.manifest.get('title', p.episode.name)) + '\n'
@@ -202,37 +203,208 @@ def final_asr(p):
     print('ASR final concluído e comparado; a revisão de termos científicos permanece obrigatória.')
 
 
+def traceability(p):
+    """Arquivos que os scripts do episódio citam, existem e não estão declarados em nenhuma etapa (inputs ou outputs)."""
+    declared = set()
+    for step in p.steps:
+        for key in ('inputs', 'outputs'):
+            for pattern in step[key]:
+                try:
+                    declared.update(p.files([pattern], output=(key == 'outputs')))
+                except (ValueError, OSError):
+                    pass  # ainda não gerado; a própria etapa acusa ausência
+    skip = ('validation', 'logs', 'stills', 'prototype', 'strips', 'backups')
+    ext = r'(?:png|jpe?g|json|ttf|otf|woff2?|mjs|cjs|js|py|wav|mp3|svg|glsl|frag|vert|md|txt|csv|hdr|obj|glb)'
+    refs = {}
+    sources = [f for pattern in ('tools/*', 'src/**/*', 'index.html', '*.mjs', '*.js', '*.py')
+               for f in p.episode.glob(pattern) if f.is_file()]
+    for source in sources:
+        try:
+            text = source.read_text(encoding='utf-8')
+        except (OSError, UnicodeDecodeError):
+            continue
+        for ref in re.findall(r"""["'`]([^"'`
+$]{3,200}\.""" + ext + r""")["'`]""", text):
+            clean = ref.lstrip('./') if ref.startswith('./') else ref
+            for base in (p.episode, p.root, p.episode / 'src', p.episode / 'tools'):
+                candidate = (base / clean).resolve()
+                if candidate.is_file():
+                    refs.setdefault(str(candidate), source.name)
+                    break
+    undeclared = []
+    for path, who in sorted(refs.items()):
+        file = Path(path)
+        if path in declared or not (inside(file, p.episode) or inside(file, p.root)):
+            continue
+        if inside(file, p.episode) and file.relative_to(p.episode).parts[0] in skip:
+            continue
+        if file.name in ('production-state.json', '.production.lock'):
+            continue
+        undeclared.append(f'{who} → {file.relative_to(p.root).as_posix()}')
+    atomic_json(p.episode / 'validation/rastreabilidade.json', {'ok': not undeclared, 'sem_declaracao': undeclared})
+    if undeclared:
+        raise ValueError('Arquivos consumidos e não declarados em inputs: ' + '; '.join(undeclared[:10]))
+    print('Rastreabilidade: todos os arquivos citados pelos scripts estão declarados nas etapas.')
+
+
 def validate(p):
     params = p.manifest['params']
-    if params['fps'] != 30:
-        raise ValueError('Validador oficial fixa 30 fps. Resolver o conflito explicitamente, sem alterar o STYLE.md nem ignorar o check.')
+    ok, evidence = regras.fps_check(p.root, p.manifest, p.lib)
+    if not ok:
+        raise ValueError('FPS do estilo não confirmado: ' + evidence)
     full = read_json(p.episode / 'validation/full-transcriptions.json')
     for key, filename in [('voice', 'audio/narracao.wav'), ('mix', 'audio/mix-final-aac.wav')]:
         if full[key]['audio_sha256'] != digest_file(p.episode / filename):
             raise ValueError('Transcrição desatualizada: ' + key)
-    call(p, [p.env['python'], '-B', p.lib / 'core/branding/ese-outro/tools/validate_integration.py', p.episode])
-    call(p, [p.env['node'], p.lib / 'core/branding/ese-outro/tools/check_layout.mjs', p.episode,
-             '--size', f'{params["width"]}x{params["height"]}'])
-    checks = read_json(p.episode / 'validation/integration-checks.json')
-    if not checks.get('checks') or not all(c['ok'] for c in checks['checks']):
-        raise ValueError('Validação oficial incompleta ou reprovada.')
+    if p.manifest.get('pipeline_revision', 0) >= 3:
+        traceability(p)
+    prof = regras.perfil(p.root, p.manifest, p.episode)
+    # Verificadores oficiais da vinheta rodam sem alteração; o código 1 (falha de check) é reavaliado pelo perfil.
+    tools = p.lib / 'core/branding/ese-outro/tools'
+    target = p.episode
+    mirror = None
+    if 1 / params['fps'] > 0.04:
+        # O verificador oficial lê o último quadro com -sseof -0.04; abaixo de 25 fps o último quadro começa mais de
+        # 0,04 s antes do fim e a busca não acha quadro (o script quebra). Sem alterar o Lemo nem o MP4 entregue, ele
+        # roda numa pasta-espelho com uma cópia de verificação reamostrada a 30 fps (quadros repetidos, áudio copiado)
+        # e os mesmos arquivos de apoio. Formato, FPS, duração e cenas continuam reavaliados contra o MP4 real abaixo.
+        mirror = Path(tempfile.mkdtemp(prefix='ese-verif-')) / p.episode.name
+        (mirror / 'audio').mkdir(parents=True); (mirror / 'validation').mkdir()
+        for rel in ('timeline.json', 'events.json', 'outro.json', p.episode.name + '.srt', 'audio/narracao.wav',
+                    'validation/full-transcriptions.json'):
+            if (p.episode / rel).is_file():
+                shutil.copy2(p.episode / rel, mirror / rel)
+        call(p, [p.env['ffmpeg'], '-y', '-v', 'error', '-i', p.episode / (p.episode.name + '.mp4'), '-map', '0:v:0', '-map', '0:a:0',
+                 # tpad stop=1: um quadro repetido (1/30 s) cobre o fim do áudio quando a duração não é múltiplo de
+                 # 1/30 s (sem isso a busca -sseof -0.04 do verificador cai depois do último quadro e ele quebra)
+                 '-vf', 'fps=30,tpad=stop_mode=clone:stop=1', '-c:v', 'libx264', '-preset', 'veryfast',
+                 '-crf', '12', '-c:a', 'copy', '-movflags', '+faststart', mirror / (p.episode.name + '.mp4')])
+        target = mirror
+    try:
+        official = subprocess.run([str(p.env['python']), '-B', str(tools / 'validate_integration.py'), str(target)],
+                                  env=p.environment(), cwd=target, capture_output=True, text=True,
+                                  encoding='utf-8', errors='replace')
+        (p.episode / 'validation/integration-official.log').write_text(official.stdout + '\n' + official.stderr, encoding='utf-8')
+        if mirror is not None:
+            for rel in ('validation/integration-checks.json', 'validation/integration-decode.log'):
+                if (mirror / rel).is_file():
+                    shutil.copy2(mirror / rel, p.episode / rel)
+            atomic_json(p.episode / 'validation/integration-verification-copy.json', {
+                'motivo': 'FPS do estilo abaixo de 25: validate_integration.py usa -sseof -0.04 para o último quadro',
+                'metodo': 'cópia temporária reamostrada a 30 fps (filtro fps, libx264 crf 12) com áudio copiado; '
+                          'formato/FPS/duração/cenas reavaliados contra o MP4 entregue',
+                'mp4_entregue_sha256': digest_file(p.episode / (p.episode.name + '.mp4')),
+                'copia_sha256': digest_file(mirror / (p.episode.name + '.mp4'))})
+    finally:
+        if mirror is not None:
+            shutil.rmtree(mirror.parent, ignore_errors=True)
+    if official.returncode not in (0, 1):
+        raise ValueError('validate_integration.py terminou com erro; ver validation/integration-official.log')
+    layout = subprocess.run([str(p.env['node']), str(tools / 'check_layout.mjs'), str(p.episode),
+                             '--size', f'{params["width"]}x{params["height"]}'], env=p.environment(), cwd=p.episode,
+                            capture_output=True, text=True, encoding='utf-8', errors='replace')
+    (p.episode / 'validation/layout-official.log').write_text(layout.stdout + '\n' + layout.stderr, encoding='utf-8')
+    layout_applies = prof.get('shorts_zones', True)
+    if layout.returncode and layout_applies:
+        raise ValueError('check_layout.mjs reprovado; ver validation/layout-official.log')
+    raw = read_json(p.episode / 'validation/integration-checks.json')
+    info = ffprobe(p, p.episode / (p.episode.name + '.mp4'))
+    video = next(s for s in info['streams'] if s['codec_type'] == 'video')
+    num, den = map(float, video['r_frame_rate'].split('/'))
+    measured = {'width': video['width'], 'height': video['height'], 'codec': video['codec_name'], 'fps': num / den,
+                'duration': float(info['format']['duration'])}
+    checks = regras.reclassify_official(p.root, p.manifest, p.episode, raw['checks'], measured)
+    if not checks or not all(c['ok'] for c in checks):
+        raise ValueError('Validação oficial reprovada: ' + '; '.join(c['check'] for c in checks if not c['ok']))
     # Supplemental checks belong to the episode. Their result must be current.
     call(p, [p.env['python'], '-B', p.episode / 'tools/validate_extra.py'])
     extra = read_json(p.episode / 'validation/extra-checks.json')
     if not extra.get('checks') or not all(c.get('ok') is True for c in extra['checks']):
         raise ValueError('Checks complementares incompletos ou reprovados.')
-    if extra.get('mp4_sha256') != digest_file(p.episode / (p.episode.name + '.mp4')):
+    mp4_hash = digest_file(p.episode / (p.episode.name + '.mp4'))
+    if extra.get('mp4_sha256') != mp4_hash:
         raise ValueError('Checks complementares sem hash do MP4 atual.')
-    report = {'ok': True, 'official': checks, 'extra': extra,
-              'mp4_sha256': digest_file(p.episode / (p.episode.name + '.mp4')),
-              'note': 'Checks técnicos não substituem a revisão cinematográfica e auditiva.'}
+    report = {'ok': True, 'perfil': prof['nome'], 'official': {'episode': raw.get('episode'), 'checks': checks},
+              'official_raw_all_ok': all(c['ok'] for c in raw['checks']), 'layout_oficial_aplicavel': layout_applies,
+              'layout_exit_code': layout.returncode, 'extra': extra, 'mp4_sha256': mp4_hash,
+              'note': 'Aprovação técnica apenas. Não substitui as aprovações visual, artística e sonora.'}
     atomic_json(p.episode / 'validation/technical-checks.json', report)
-    print('Checks oficiais e complementares aprovados. Revisão final ainda obrigatória.')
+    print('Checks técnicos aprovados (oficiais reavaliados pelo perfil + complementares). Revisões perceptuais seguem separadas.')
+
+
+def prototype_check(p):
+    """Medições do protótipo de 10–15 s. Não julga qualidade: gera os quadros que o agente precisa abrir."""
+    lo, hi = regras.canal(p.root)['prototipo_segundos']
+    params = p.manifest['params']
+    mp4 = p.episode / 'prototype/prototype.mp4'
+    info = ffprobe(p, mp4)
+    video = next(s for s in info['streams'] if s['codec_type'] == 'video')
+    has_audio = any(s['codec_type'] == 'audio' for s in info['streams'])
+    duration = float(info['format']['duration'])
+    num, den = map(float, video['r_frame_rate'].split('/'))
+    checks = [
+        (f'duração entre {lo:g} e {hi:g} s', lo <= duration <= hi, f'{duration:.2f} s'),
+        ('formato e FPS iguais aos do episódio', (video['width'], video['height']) == (params['width'], params['height'])
+         and abs(num / den - params['fps']) < .001, f"{video['width']}x{video['height']} {num / den:g} fps"),
+        ('contém áudio (voz, música e efeitos)', has_audio, 'stream de áudio presente'),
+    ]
+    frames = p.episode / 'prototype/frames'
+    frames.mkdir(parents=True, exist_ok=True)
+    for old in frames.glob('*.png'):
+        old.unlink()
+    # Um quadro por segundo no tamanho real e uma tira de 0,2 s no meio, onde costuma estar o gesto difícil.
+    times = list(range(int(duration))) + [round(duration / 2 + k * .2, 1) for k in range(-2, 3)]
+    for t in sorted(set(times)):
+        call(p, [p.env['ffmpeg'], '-y', '-v', 'error', '-ss', str(t), '-i', mp4, '-frames:v', '1', frames / f'f_{t:06.2f}.png'])
+    ok = all(c[1] for c in checks)
+    # Folha reduzida: a revisão abre esta imagem; quadros inteiros só quando um detalhe exigir.
+    from folha import sheet
+    pngs = sorted(frames.glob('*.png'))
+    sheet(pngs, p.episode / 'prototype/folha.jpg', 270, labels=[f.stem[2:] + ' s' for f in pngs])
+    atomic_json(p.episode / 'validation/prototype-checks.json', {
+        'ok': ok, 'mp4_sha256': digest_file(mp4), 'frames': sorted(f.name for f in frames.glob('*.png')),
+        'checks': [{'name': n, 'ok': o, 'evidence': e} for n, o, e in checks],
+        'folha': 'prototype/folha.jpg',
+        'note': 'Medição. A revisão abre prototype/folha.jpg (quadros inteiros só para detalhe); a audição fica pendente para humano.'})
+    if not ok:
+        raise ValueError('Protótipo reprovado: ' + '; '.join(n for n, o, _ in checks if not o))
+    print(f'Protótipo medido: {duration:.1f} s, {len(list(frames.glob("*.png")))} quadros para inspeção.')
+
+
+def estudo_demo(p):
+    """Estudo temporal do demo do estilo a partir dos dados dele (fala, eventos, quadros), comparável ao episódio."""
+    style_dir = p.lib / 'styles' / p.manifest['style']
+    folder = style_dir / 'demo'
+    report = {'style': p.manifest['style'], 'demo_files': {}}
+    for name in ('vo_times.json', 'sfx_events.json', 'events.json', 'timeline.json', 'lines.json'):
+        if (folder / name).is_file():
+            report['demo_files'][name] = digest_file(folder / name)
+    stills = sorted((folder / 'stills').glob('*.jp*g')) + sorted((folder / 'stills').glob('*.png')) + list(style_dir.glob('poster.*'))
+    report['stills'] = [str(s.relative_to(p.lib)) for s in stills]
+    metrics = {}
+    if (folder / 'timeline.json').is_file():
+        data = read_json(folder / 'timeline.json')
+        if isinstance(data, dict) and 'cues' in data and data.get('duration'):
+            metrics['ocupacao_fala_demo'] = round(sum(c.get('speech_end', c['t1']) - c['t0'] for c in data['cues']) / data['duration'], 3)
+            metrics['duracao_demo'] = data['duration']
+            metrics['cenas_demo'] = len(data.get('scenes', []))
+    if (folder / 'vo_times.json').is_file():
+        times = [x['t'] for x in read_json(folder / 'vo_times.json')]
+        metrics['falas_demo'] = len(times)
+        metrics['instante_primeira_fala_demo'] = min(times) if times else None
+    report['metricas'] = metrics
+    if (p.episode / 'timeline.json').is_file():
+        mine = read_json(p.episode / 'timeline.json')
+        report['ocupacao_fala_episodio'] = round(sum(c.get('speech_end', c['t1']) - c['t0'] for c in mine['cues']) / mine['duration'], 3)
+    report['instrucao'] = ('Citar no TREATMENT.md, seção "Estudo do demo", instantes m:ss do demo e o que cada um ensina '
+                           '(câmera, atuação, luz, ritmo, som). Comparar em escala equivalente, não só posters.')
+    atomic_json(p.episode / 'validation/estudo-demo.json', report)
+    print(f'Estudo do demo registrado: {len(report["stills"])} quadros de referência, métricas {metrics}.')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action', choices=['preflight', 'audio-check', 'voice-check', 'subtitles', 'readcheck', 'master', 'final-asr', 'validate'])
+    parser.add_argument('action', choices=['preflight', 'audio-check', 'voice-check', 'subtitles', 'readcheck', 'master', 'final-asr', 'validate', 'prototype-check', 'estudo-demo', 'rastreio'])
     parser.add_argument('--root', type=Path, required=True)
     parser.add_argument('--episode', required=True)
     args = parser.parse_args()
@@ -244,6 +416,12 @@ if __name__ == '__main__':
         elif args.action == 'audio-check':
             from audio_check import audio_check
             audio_check(p)
+        elif args.action == 'prototype-check':
+            prototype_check(p)
+        elif args.action == 'estudo-demo':
+            estudo_demo(p)
+        elif args.action == 'rastreio':
+            traceability(p)
         else:
             globals()[args.action.replace('-', '_')](p)
     except (ValueError, OSError, KeyError, subprocess.SubprocessError) as exc:

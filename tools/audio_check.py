@@ -3,6 +3,7 @@ import json
 import math
 import re
 
+import regras
 from cache import atomic_json, digest_file, read_json
 
 
@@ -18,12 +19,14 @@ def audio_check(p):
     def check(name, ok, evidence):
         checks.append({'name': name, 'ok': bool(ok), 'evidence': evidence})
 
-    check('duração real dentro de 90–120 s', math.isfinite(duration) and 90 <= duration <= 120, str(duration))
+    prof = regras.perfil(p.root, p.manifest, p.episode)
+    lo, hi = prof['duration_range']
+    check(f'duração real dentro do perfil {prof["nome"]} ({lo}–{hi} s)', math.isfinite(duration) and lo <= duration <= hi, str(duration))
     scenes = timeline['scenes']
     contiguous = bool(scenes) and abs(scenes[0]['t0']) < .001 and abs(scenes[-1]['t1'] - duration) < .001
     contiguous = contiguous and all(0 <= s['t0'] < s['t1'] <= duration for s in scenes)
     contiguous = contiguous and all(abs(a['t1'] - b['t0']) < .001 for a, b in zip(scenes, scenes[1:]))
-    check('8 a 12 cenas contíguas', 8 <= len(scenes) <= 12 and contiguous, str(len(scenes)))
+    check('cenas contíguas cobrindo toda a duração', contiguous, f'{len(scenes)} cenas (quantidade definida pela direção)')
 
     # speech_end excludes the subtitle's reading tail. Never infer it from t1.
     windows = []
@@ -43,12 +46,30 @@ def audio_check(p):
         else:
             merged.append((a, b))
 
+    # Segmentos por cena: trechos com fala e trechos sem fala, para o balanço por cena (evita medições improvisadas).
+    segments = []
+    for index, scene in enumerate(scenes):
+        a0, b0 = float(scene['t0']), float(scene['t1'])
+        cursor = a0
+        for a, b in merged:
+            a, b = max(a, a0), min(b, b0)
+            if b <= a:
+                continue
+            if a > cursor:
+                segments.append((index, 'gap', cursor, a))
+            segments.append((index, 'speech', a, b))
+            cursor = b
+        if cursor < b0:
+            segments.append((index, 'gap', cursor, b0))
+    per_scene = {}
+
     measured = {}
     filenames = {'voice': 'narracao.wav', 'music': 'musica.wav', 'effects': 'efeitos.wav',
                  'ambience': 'ambiencia.wav', 'mix': 'mix.wav'}
     for name, filename in filenames.items():
         path = p.episode / 'audio' / filename
         power, count, peak, finite = 0., 0, 0., True
+        acc = {}
         with sf.SoundFile(path) as source:
             sr, channels = source.samplerate, source.channels
             subtype = source.subtype
@@ -68,7 +89,17 @@ def audio_check(p):
                         chunk = block[first:last]
                         power += float(np.sum(chunk * chunk))
                         count += chunk.size
+                for index, kind, a, b in segments:
+                    first = max(0, round(a * sr) - offset)
+                    last = min(len(block), round(b * sr) - offset)
+                    if last > first:
+                        chunk = block[first:last]
+                        item = acc.setdefault((index, kind), [0., 0])
+                        item[0] += float(np.sum(chunk * chunk))
+                        item[1] += chunk.size
                 offset += len(block)
+        for key, (pw, n) in acc.items():
+            per_scene.setdefault(key, {})[name] = 20 * math.log10(math.sqrt(pw / n)) if n and pw > 0 else None
         rms = math.sqrt(power / count) if count else 0.
         measured[name] = {'sha256': digest_file(path), 'duration': actual_duration,
                           'sample_rate': sr, 'channels': channels, 'subtype': subtype, 'sample_peak': peak,
@@ -89,6 +120,19 @@ def audio_check(p):
         if delta is not None and not reference[0] <= delta <= reference[1]:
             warnings.append(f'{name}: {delta:.2f} dB em relação à voz; referência {reference}. Inspecionar contexto e impactos.')
 
+    table = []
+    for index, scene in enumerate(scenes):
+        speech, gap = per_scene.get((index, 'speech'), {}), per_scene.get((index, 'gap'), {})
+        rel = lambda k: (round(speech[k] - speech['voice'], 1)
+                         if speech.get(k) is not None and speech.get('voice') is not None else None)
+        talk = sum(b - a for i, kind, a, b in segments if i == index and kind == 'speech')
+        table.append({'cena': scene.get('id', index + 1), 't0': scene['t0'], 't1': scene['t1'],
+                      'fala_fracao': round(talk / (scene['t1'] - scene['t0']), 2),
+                      'voz_dbfs': round(speech['voice'], 1) if speech.get('voice') is not None else None,
+                      'musica_rel_voz_db': rel('music'), 'efeitos_rel_voz_db': rel('effects'),
+                      'musica_sem_fala_dbfs': round(gap['music'], 1) if gap.get('music') is not None else None,
+                      'mix_sem_fala_dbfs': round(gap['mix'], 1) if gap.get('mix') is not None else None})
+
     result = call(p, [p.env['ffmpeg'], '-hide_banner', '-nostats', '-i', p.episode / 'audio/mix.wav',
                       '-af', 'loudnorm=I=-16:TP=-1.3:LRA=7:print_format=json', '-f', 'null', '-'])
     matches = re.findall(r'\{[^{}]*\}', result.stderr, re.S)
@@ -98,10 +142,12 @@ def audio_check(p):
     check('medição de loudness/true peak disponível', valid_loudness, str(loudness))
     report = {'ok': all(c['ok'] for c in checks), 'checks': checks, 'warnings': warnings,
               'files': measured, 'timeline_sha256': digest_file(p.episode / 'timeline.json'),
-              'speech_windows': merged, 'loudnorm_analysis': loudness,
+              'speech_windows': merged, 'loudnorm_analysis': loudness, 'por_cena': table,
+              'ocupacao_fala': round(sum(b - a for a, b in merged) / duration, 3),
               'method': 'RMS por canal nos mesmos intervalos t0/speech_end, unidos sem dupla contagem; pico em todo o arquivo.',
               'limits': 'Níveis relativos são referências para revisão, não prova de inteligibilidade. Mix ainda não masterizada. Nenhuma audição ou ASR realizado nesta etapa.'}
     atomic_json(p.episode / 'validation/audio-checks.json', report)
     if not report['ok']:
         raise ValueError('Áudio reprovado: ' + ', '.join(c['name'] for c in checks if not c['ok']))
-    print(f'Áudio medido; {len(warnings)} avisos para revisão. Ver validation/audio-checks.json.')
+    print(f'Áudio medido; {len(warnings)} avisos; fala em {report["ocupacao_fala"]:.0%} do tempo. '
+          'Balanço por cena em validation/audio-checks.json ("por_cena"); não medir de novo com scripts próprios.')

@@ -1,0 +1,19 @@
+{
+  "hooks": {
+    "PreCompact": [
+      {
+        "hooks": [
+          { "type": "command", "command": "python -B tools/contexto.py", "timeout": 20 }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "compact|resume|startup",
+        "hooks": [
+          { "type": "command", "command": "python -B tools/contexto.py", "timeout": 20 }
+        ]
+      }
+    ]
+  }
+}

@@ -1,20 +1,62 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "language": "pt-BR",
-  "width": 1080,
-  "height": 1920,
-  "fps": 30,
-  "fps_policy": "O STYLE.md escolhido prevalece. Ajustar episode.json antes da produção.",
-  "preferred_duration": 90,
-  "duration_range": [90, 120],
-  "scenes": 8,
-  "scenes_range": [8, 12],
-  "voice": "pt-BR-AntonioNeural",
+  "perfil_padrao": "short-vertical",
+  "perfis": {
+    "short-vertical": {
+      "width": 1080,
+      "height": 1920,
+      "preferred_duration": 90,
+      "duration_range": [
+        90,
+        180
+      ],
+      "shorts_zones": true
+    },
+    "documentario-vertical": {
+      "width": 1080,
+      "height": 1920,
+      "preferred_duration": 285,
+      "duration_range": [
+        240,
+        300
+      ],
+      "shorts_zones": true
+    },
+    "horizontal": {
+      "width": 1920,
+      "height": 1080,
+      "preferred_duration": 240,
+      "duration_range": [
+        90,
+        360
+      ],
+      "shorts_zones": false
+    }
+  },
+  "fps_policy": "O FPS é o de saída declarado pelo STYLE.md (ou DEMO.md); sem declaração, 24 fps do DIRECTOR.md. Nunca um valor do canal. Cada episódio cita a linha em params.fps_evidence.",
+  "voice_provider": "elevenlabs",
+  "voice": "oJebhZNaPllxk6W0LSBA",
+  "elevenlabs": {
+    "model_id": "eleven_multilingual_v2",
+    "voice_settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "speed": 1.0
+    },
+    "max_new_characters": 0
+  },
   "rate": "+0%",
   "pitch": "-2Hz",
   "lufs": -16,
   "true_peak_max": -1,
   "official_outro": true,
   "outro_duration": 3,
-  "note": "Referência operacional; consultar os guias originais. Não resolve conflitos nem autoriza exceções artísticas."
+  "plano_max_segundos": 15,
+  "estudo_demo_min_instantes": 1,
+  "prototipo_segundos": [
+    10,
+    15
+  ],
+  "note": "Única fonte de formato, duração e perfil. A quantidade de cenas e de planos vem da direção do episódio (TREATMENT.md), não do canal."
 }

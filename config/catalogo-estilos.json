@@ -1,0 +1,701 @@
+{
+  "schema_version": 1,
+  "fonte": "styles/README.md do Lemo + pastas styles/*/STYLE.md",
+  "total": 99,
+  "com_recomendacao_editorial": 66,
+  "estilos": [
+    {
+      "slug": "archive-lighttable",
+      "nome": "Archive Light Table",
+      "categoria": "Instruments & Evidence",
+      "demo": "Two Seconds Short",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "art-deco",
+      "nome": "Art Deco",
+      "categoria": "Graphic & Type",
+      "demo": "Midnight at the Starlight Hotel",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "ascii-crt",
+      "nome": "CRT ASCII Terminal",
+      "categoria": "Film & Tape",
+      "demo": "Tranquility.log",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "assembly-line-diagram",
+      "nome": "Assembly-Line Diagram",
+      "categoria": "Line Diagrams",
+      "demo": "The Disassembly Line",
+      "recomendacao_editorial": false
+    },
+    {
+      "slug": "backrooms",
+      "nome": "Liminal Found Footage",
+      "categoria": "Film & Tape",
+      "demo": "Night Shift Orientation",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "bauhaus-shapes",
+      "nome": "Bauhaus Shapes",
+      "categoria": "Graphic & Type",
+      "demo": "COMPOUND",
+      "recomendacao_editorial": false
+    },
+    {
+      "slug": "blueprint",
+      "nome": "Blueprint",
+      "categoria": "Line Diagrams",
+      "demo": "Patent Pending: The Cloud Catcher",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "brick-toy",
+      "nome": "Brick Toy",
+      "categoria": "3D & Miniature",
+      "demo": "Rocket from Spare Parts",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "briefing-board",
+      "nome": "Engineering Briefing Board",
+      "categoria": "Instruments & Evidence",
+      "demo": "The Ship Decides",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "caption-news",
+      "nome": "Caption News",
+      "categoria": "Edit & Documentary",
+      "demo": "The Bee Ledger",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "cel-anime-80s",
+      "nome": "80s Cel Anime",
+      "categoria": "Cartoons",
+      "demo": "City Lights, 1987",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "chalkboard",
+      "nome": "Chalkboard",
+      "categoria": "Sketch & Board",
+      "demo": "The Story of Chinese Characters",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "circuit-board",
+      "nome": "Circuit Board",
+      "categoria": "Light & Lines",
+      "demo": "Seven Milliseconds",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "city-symphony",
+      "nome": "City Symphony",
+      "categoria": "Edit & Documentary",
+      "demo": "One Day in New York",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "colored-pencil",
+      "nome": "Colored-Pencil Science Illustration",
+      "categoria": "Painting & Illustration",
+      "demo": "The Other Half",
+      "recomendacao_editorial": false
+    },
+    {
+      "slug": "comic-history",
+      "nome": "Comic History Cartoon ✦",
+      "categoria": "Cartoons",
+      "demo": "One Piece of Paper",
+      "recomendacao_editorial": false
+    },
+    {
+      "slug": "countdown",
+      "nome": "Live Countdown Split-screen",
+      "categoria": "Edit & Documentary",
+      "demo": "Counting Itself Down",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "crayon-book",
+      "nome": "Crayon Picture Book",
+      "categoria": "Painting & Illustration",
+      "demo": "The Moon Can't Sleep",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "crayon-world",
+      "nome": "Crayon World 3D",
+      "categoria": "3D & Miniature",
+      "demo": "The Butterfly",
+      "recomendacao_editorial": false
+    },
+    {
+      "slug": "dark-documentary",
+      "nome": "Radar Sweep Documentary",
+      "categoria": "Instruments & Evidence",
+      "demo": "Catching the Moon",
+      "recomendacao_editorial": false
+    },
+    {
+      "slug": "dark-keynote",
+      "nome": "Dark Tech Keynote",
+      "categoria": "Screens & Interfaces",
+      "demo": "Room to Think",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "data-physical",
+      "nome": "Data Physicalization",
+      "categoria": "Data & Maps",
+      "demo": "Two Spirals",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "dataviz",
+      "nome": "Data Storytelling",
+      "categoria": "Data & Maps",
+      "demo": "A Hundred Summers",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "desktop-flythrough",
+      "nome": "Tabletop App Flythrough",
+      "categoria": "Screens & Interfaces",
+      "demo": "Before the Ding",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "double-exposure",
+      "nome": "Double Exposure",
+      "categoria": "Film & Tape",
+      "demo": "Mountains and Seas",
+      "recomendacao_editorial": false
+    },
+    {
+      "slug": "engraving",
+      "nome": "Copperplate Engraving",
+      "categoria": "Print & Printmaking",
+      "demo": "The Honeybee, Plate VII",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "firefly-pointillism",
+      "nome": "Firefly Pointillism",
+      "categoria": "Light & Lines",
+      "demo": "Shine Back",
+      "recomendacao_editorial": false
+    },
+    {
+      "slug": "flat-space-explainer",
+      "nome": "Scale Zoom Explainer",
+      "categoria": "Graphic & Type",
+      "demo": "The Long Way Down",
+      "recomendacao_editorial": false
+    },
+    {
+      "slug": "flow-field",
+      "nome": "Flow-field Wind Lines",
+      "categoria": "Light & Lines",
+      "demo": "Typhoon Yagi over Qiongzhou",
+      "recomendacao_editorial": false
+    },
+    {
+      "slug": "game-show",
+      "nome": "Rhythm Game Show",
+      "categoria": "Games",
+      "demo": "Rhythm of AI, 1997 → 2026",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "gilded-illumination",
+      "nome": "Gilded Illumination",
+      "categoria": "Traditional Crafts",
+      "demo": "Borrowed Light",
+      "recomendacao_editorial": false
+    },
+    {
+      "slug": "glass-product",
+      "nome": "Glass Product Render",
+      "categoria": "3D & Miniature",
+      "demo": "Aura — Hear the Light",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "halftone-dossier",
+      "nome": "Halftone Dossier",
+      "categoria": "Print & Printmaking",
+      "demo": "Case File: Chubby",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "hardcore-info",
+      "nome": "Line-Art Cutaway",
+      "categoria": "Line Diagrams",
+      "demo": "Where Is Your Phone's Antenna?",
+      "recomendacao_editorial": false
+    },
+    {
+      "slug": "hd-2d",
+      "nome": "2.5D Pixel Art",
+      "categoria": "Games",
+      "demo": "The Lampbearer",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "hologram-hud",
+      "nome": "Sci-fi Hologram HUD",
+      "categoria": "Screens & Interfaces",
+      "demo": "Volt · Spec Scan",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "impasto",
+      "nome": "Impasto Oil Painting",
+      "categoria": "Painting & Illustration",
+      "demo": "The Colour of Rain",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "ink-wash",
+      "nome": "Chinese Ink Wash",
+      "categoria": "Traditional Crafts",
+      "demo": "The Swordsman and the River",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "instruction-manual",
+      "nome": "Instruction Manual Art",
+      "categoria": "Line Diagrams",
+      "demo": "Step Ten",
+      "recomendacao_editorial": false
+    },
+    {
+      "slug": "ipad-sketch",
+      "nome": "Tablet Sketch Explainer",
+      "categoria": "Sketch & Board",
+      "demo": "From Cherry to Cup",
+      "recomendacao_editorial": false
+    },
+    {
+      "slug": "iso-infographic",
+      "nome": "Isometric Infographic",
+      "categoria": "Line Diagrams",
+      "demo": "From Bean to Cup",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "isometric-picture-book",
+      "nome": "Isometric People Scene",
+      "categoria": "3D & Miniature",
+      "demo": "Seventy-Two Seats",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "kino-montage",
+      "nome": "Constructivist Montage",
+      "categoria": "Edit & Documentary",
+      "demo": "410 Days",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "lidar-survey",
+      "nome": "LiDAR Survey",
+      "categoria": "Instruments & Evidence",
+      "demo": "The Fields Under the Forest",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "living-screencast",
+      "nome": "Mascot Screencast",
+      "categoria": "Screens & Interfaces",
+      "demo": "Clawd Moves In",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "lowpoly-island",
+      "nome": "Low-poly Isometric Island",
+      "categoria": "3D & Miniature",
+      "demo": "The Island That Grew",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "manga-panels",
+      "nome": "Manga Panels ✦",
+      "categoria": "Cartoons",
+      "demo": "KOMA ONE: Thirty Frames a Second",
+      "recomendacao_editorial": false
+    },
+    {
+      "slug": "map-explainer",
+      "nome": "3D Map Explainer",
+      "categoria": "Data & Maps",
+      "demo": "Strait of Hormuz",
+      "recomendacao_editorial": false
+    },
+    {
+      "slug": "marker-paper",
+      "nome": "Marker on Paper",
+      "categoria": "Sketch & Board",
+      "demo": "How Far Can You See?",
+      "recomendacao_editorial": false
+    },
+    {
+      "slug": "memphis-diorama",
+      "nome": "Memphis Diorama",
+      "categoria": "3D & Miniature",
+      "demo": "Four Seasons in Pomelo Town",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "microgame",
+      "nome": "Microgame Frenzy",
+      "categoria": "Games",
+      "demo": "Five-Second Astronaut",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "microscope",
+      "nome": "Under the Microscope",
+      "categoria": "Instruments & Evidence",
+      "demo": "Measured Blue",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "midcentury-toon",
+      "nome": "Mid-century Cartoon",
+      "categoria": "Cartoons",
+      "demo": "Meet Pip",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "neon-tubes",
+      "nome": "Neon Tubes",
+      "categoria": "Light & Lines",
+      "demo": "Midnight Snack",
+      "recomendacao_editorial": false
+    },
+    {
+      "slug": "news-package",
+      "nome": "Broadcast News Package",
+      "categoria": "Edit & Documentary",
+      "demo": "The Week in AI",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "newsreel",
+      "nome": "1920s Newsreel",
+      "categoria": "Edit & Documentary",
+      "demo": "Knock-Knee Alert",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "one-bit-dither",
+      "nome": "1-bit Dither",
+      "categoria": "Screens & Interfaces",
+      "demo": "The Moon's Fax",
+      "recomendacao_editorial": false
+    },
+    {
+      "slug": "one-line",
+      "nome": "One-line Drawing",
+      "categoria": "Sketch & Board",
+      "demo": "The Line That Never Lifted",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "oscilloscope-math",
+      "nome": "Oscilloscope Math",
+      "categoria": "Light & Lines",
+      "demo": "The Gibbs Phenomenon",
+      "recomendacao_editorial": false
+    },
+    {
+      "slug": "paper-lantern",
+      "nome": "Paper-cut Lightbox",
+      "categoria": "Traditional Crafts",
+      "demo": "The Last Night Train",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "paper-popup",
+      "nome": "Paper Pop-up Book",
+      "categoria": "3D & Miniature",
+      "demo": "Pip's Paper Adventure",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "papercut-red",
+      "nome": "Red Paper-cut",
+      "categoria": "Traditional Crafts",
+      "demo": "Nian Comes to Town",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "pen-plotter",
+      "nome": "Pen Plotter",
+      "categoria": "Line Diagrams",
+      "demo": "8848.86",
+      "recomendacao_editorial": false
+    },
+    {
+      "slug": "pictogram-motion",
+      "nome": "Pictogram Motion",
+      "categoria": "Graphic & Type",
+      "demo": "Left Behind",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "pip-simulation",
+      "nome": "Blob Simulation",
+      "categoria": "Data & Maps",
+      "demo": "Is Faster Better?",
+      "recomendacao_editorial": false
+    },
+    {
+      "slug": "pixel-rpg",
+      "nome": "16-bit Pixel RPG",
+      "categoria": "Games",
+      "demo": "The Last Save Point",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "pop-art",
+      "nome": "Pop Art",
+      "categoria": "Print & Printmaking",
+      "demo": "The Same Banana",
+      "recomendacao_editorial": false
+    },
+    {
+      "slug": "precise-mechanism",
+      "nome": "Color-Coded Mechanism",
+      "categoria": "Line Diagrams",
+      "demo": "Three Systems Keep the Time",
+      "recomendacao_editorial": false
+    },
+    {
+      "slug": "printed-long-take",
+      "nome": "Scratchboard Long Take",
+      "categoria": "Print & Printmaking",
+      "demo": "Thirty-Three Cranes",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "risograph",
+      "nome": "Risograph Print",
+      "categoria": "Print & Printmaking",
+      "demo": "Sunday Ride",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "rubber-hose",
+      "nome": "1930s Rubber Hose Cartoon",
+      "categoria": "Cartoons",
+      "demo": "Coffee Cup Chase",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "satellite-briefing",
+      "nome": "Satellite Briefing",
+      "categoria": "Instruments & Evidence",
+      "demo": "The Map Still Says Sea",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "scifi-toon",
+      "nome": "Sci-Fi Sitcom Toon",
+      "categoria": "Cartoons",
+      "demo": "Coffee Run",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "scratch-film",
+      "nome": "Scratch Film",
+      "categoria": "Film & Tape",
+      "demo": "The Night Climb",
+      "recomendacao_editorial": false
+    },
+    {
+      "slug": "security-xray",
+      "nome": "Security X-ray",
+      "categoria": "Instruments & Evidence",
+      "demo": "Night Shift at Lane 3",
+      "recomendacao_editorial": false
+    },
+    {
+      "slug": "shadow-puppet",
+      "nome": "Shadow Puppetry",
+      "categoria": "Traditional Crafts",
+      "demo": "Hou Yi Shoots the Suns",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "silent-film",
+      "nome": "1920s Silent Film",
+      "categoria": "Film & Tape",
+      "demo": "The Runaway Loaf",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "silhouette-rhythm",
+      "nome": "Silhouette Rhythm",
+      "categoria": "Graphic & Type",
+      "demo": "Half a Beat",
+      "recomendacao_editorial": false
+    },
+    {
+      "slug": "silkscreen-poster",
+      "nome": "Silkscreen Travel Poster",
+      "categoria": "Print & Printmaking",
+      "demo": "The Long Way Home",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "sketchnote",
+      "nome": "Sketchnote",
+      "categoria": "Sketch & Board",
+      "demo": "How Bees Make Honey",
+      "recomendacao_editorial": false
+    },
+    {
+      "slug": "spreadsheet",
+      "nome": "Spreadsheet Film",
+      "categoria": "Screens & Interfaces",
+      "demo": "The Hidden Column",
+      "recomendacao_editorial": false
+    },
+    {
+      "slug": "spy-titles",
+      "nome": "60s Spy Title Sequence",
+      "categoria": "Graphic & Type",
+      "demo": "The Velvet Cipher",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "stained-glass",
+      "nome": "Stained Glass",
+      "categoria": "Traditional Crafts",
+      "demo": "The Dragon of the East Window",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "stick-explainer",
+      "nome": "Stick-figure Explainer",
+      "categoria": "Sketch & Board",
+      "demo": "Six Hands Away",
+      "recomendacao_editorial": false
+    },
+    {
+      "slug": "swiss-motion",
+      "nome": "Swiss Motion Graphics",
+      "categoria": "Graphic & Type",
+      "demo": "Five Rules for a Poster",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "teardown",
+      "nome": "Exploded Teardown",
+      "categoria": "Line Diagrams",
+      "demo": "21 Keys, Opened",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "telestrator",
+      "nome": "Sports Telestrator",
+      "categoria": "Edit & Documentary",
+      "demo": "Freeze Frame",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "text-flash-cuts",
+      "nome": "Text Flash Cuts ✦",
+      "categoria": "Graphic & Type",
+      "demo": "Behind You",
+      "recomendacao_editorial": false
+    },
+    {
+      "slug": "thermal-camera",
+      "nome": "Thermal Camera",
+      "categoria": "Instruments & Evidence",
+      "demo": "A Building on a Winter Night",
+      "recomendacao_editorial": false
+    },
+    {
+      "slug": "tilt-shift",
+      "nome": "Tilt-Shift Miniature",
+      "categoria": "3D & Miniature",
+      "demo": "Toy Town Rush Hour",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "transit-map",
+      "nome": "Transit Map",
+      "categoria": "Data & Maps",
+      "demo": "6 Kilometres",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "ukiyoe",
+      "nome": "Ukiyo-e",
+      "categoria": "Traditional Crafts",
+      "demo": "Toward the Mountain",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "urban-sketch",
+      "nome": "Urban Sketch · Pen & Wash",
+      "categoria": "Painting & Illustration",
+      "demo": "Where the Wind Went",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "vintage-collage",
+      "nome": "Vintage Engraving Collage",
+      "categoria": "Print & Printmaking",
+      "demo": "The Inverted Jenny",
+      "recomendacao_editorial": false
+    },
+    {
+      "slug": "visual-investigation",
+      "nome": "Visual Investigation",
+      "categoria": "Edit & Documentary",
+      "demo": "The Hindenburg: Four Minutes, 32 Seconds",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "watercolor",
+      "nome": "Watercolor Brush",
+      "categoria": "Painting & Illustration",
+      "demo": "Follow the Rain",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "white-model",
+      "nome": "Projection-Mapped Model",
+      "categoria": "Data & Maps",
+      "demo": "How a Flattened City Grew Back",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "whiteboard",
+      "nome": "Whiteboard Explainer",
+      "categoria": "Sketch & Board",
+      "demo": "Einstein in Your Pocket",
+      "recomendacao_editorial": true
+    },
+    {
+      "slug": "woodcut",
+      "nome": "Woodcut Print",
+      "categoria": "Print & Printmaking",
+      "demo": "The Bell Founder",
+      "recomendacao_editorial": true
+    }
+  ]
+}

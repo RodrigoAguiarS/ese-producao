@@ -11,23 +11,45 @@
         "{lib}/styles/{style}/STYLE.md",
         "{lib}/output/QUALITY-GUIDELINES-E-SE.md",
         "{lib}/output/PROMPT-MESTRE-E-SE.md",
-        "{root}/config/canal.json"
+        "{root}/config/canal.json",
+        "DECISOES.md",
+        "validation/estudo-demo.json",
+        "{lib}/DIRECTOR.md",
+        "{lib}/TECHNIQUE.md",
+        "{lib}/styles/{style}/DEMO.md",
+        "{root}/tools/regras.py"
       ],
       "outputs": [
         "TREATMENT.md",
         "FACTS.md"
       ],
       "cache": {
-        "params": [],
+        "params": [
+          "preferred_duration",
+          "duration_range"
+        ],
         "env": [],
         "manifest": [
           "title",
           "style",
+          "perfil",
           "editorial_order",
           "previous_episodes",
           "exceptions"
         ]
-      }
+      },
+      "review": {
+        "read": [
+          "{lib}/DIRECTOR.md",
+          "{lib}/TECHNIQUE.md",
+          "{lib}/styles/{style}/STYLE.md",
+          "{lib}/styles/{style}/DEMO.md"
+        ],
+        "checks": [
+          "tratamento"
+        ]
+      },
+      "deps": []
     },
     {
       "id": "preflight",
@@ -38,7 +60,12 @@
         "{root}/tools/preflight.py",
         "{root}/tools/tecnico.py",
         "{root}/config/canal.json",
-        "{lib}/styles/{style}/STYLE.md"
+        "{lib}/styles/{style}/STYLE.md",
+        "{root}/tools/regras.py",
+        "TREATMENT.md",
+        "validation/estudo-demo.json",
+        "{lib}/DIRECTOR.md",
+        "{lib}/styles/{style}/DEMO.md"
       ],
       "outputs": [
         "validation/preflight.json"
@@ -59,8 +86,9 @@
           "height",
           "fps",
           "preferred_duration",
-          "scenes",
-          "lufs"
+          "lufs",
+          "fps_evidence",
+          "duration_range"
         ],
         "env": [
           "lemo_root",
@@ -70,7 +98,9 @@
           "browser"
         ],
         "manifest": [
-          "style"
+          "style",
+          "perfil",
+          "exceptions"
         ]
       }
     },
@@ -88,7 +118,8 @@
       ],
       "outputs": [
         "audio/voice/*.wav",
-        "audio/voice/dur.json"
+        "audio/voice/dur.json",
+        "validation/voice-usage.json"
       ],
       "command": [
         "{python}",
@@ -104,7 +135,9 @@
         "params": [
           "voice",
           "rate",
-          "pitch"
+          "pitch",
+          "voice_provider",
+          "elevenlabs"
         ],
         "env": [
           "python",
@@ -269,7 +302,8 @@
         "audio/ambiencia.wav",
         "audio/mix.wav",
         "{root}/tools/audio_check.py",
-        "{root}/tools/tecnico.py"
+        "{root}/tools/tecnico.py",
+        "{root}/tools/regras.py"
       ],
       "outputs": [
         "validation/audio-checks.json"
@@ -285,12 +319,20 @@
         "{episode}"
       ],
       "cache": {
-        "params": [],
+        "params": [
+          "fps_evidence",
+          "duration_range",
+          "preferred_duration"
+        ],
         "env": [
           "python",
           "ffmpeg"
         ],
-        "manifest": []
+        "manifest": [
+          "perfil",
+          "exceptions",
+          "style"
+        ]
       }
     },
     {
@@ -316,6 +358,10 @@
         "params": [],
         "env": [],
         "manifest": []
+      },
+      "review": {
+        "human": true,
+        "inspected_min": 2
       }
     },
     {
@@ -403,7 +449,8 @@
       "outputs": [
         "style-proof.jpg",
         "contact-sheet.jpg",
-        "comparacao.jpg"
+        "comparacao.jpg",
+        "strips/*.jpg"
       ],
       "command": [
         "{python}",
@@ -438,7 +485,10 @@
         "contact-sheet.jpg",
         "comparacao.jpg",
         "TREATMENT.md",
-        "validation/visual-review.md"
+        "validation/visual-review.md",
+        "strips/*.jpg",
+        "{lib}/DIRECTOR.md",
+        "{lib}/TECHNIQUE.md"
       ],
       "outputs": [
         "validation/visual-review.md"
@@ -450,13 +500,22 @@
           "style",
           "previous_episodes"
         ]
+      },
+      "review": {
+        "inspected_min": 8,
+        "coverage": [
+          "strips/*.jpg"
+        ],
+        "read": [
+          "{lib}/DIRECTOR.md",
+          "{lib}/TECHNIQUE.md"
+        ]
       }
     },
     {
       "id": "render",
       "deps": [
-        "visual-review",
-        "audio-review"
+        "visual-review"
       ],
       "inputs": [
         "index.html",
@@ -464,7 +523,11 @@
         "timeline.json",
         "outro.json",
         "{lib}/core/render/*.mjs",
-        "{lib}/package-lock.json"
+        "{lib}/package-lock.json",
+        "{lib}/core/branding/ese-outro/ese-outro.js",
+        "{lib}/core/branding/ese-outro/ese-outro.config.json",
+        "{lib}/core/branding/ese-outro/fonts/BarlowCondensed-SemiBold.ttf",
+        "{lib}/assets/branding/logo-ese.png"
       ],
       "outputs": [
         "video-silent.mp4"
@@ -495,16 +558,15 @@
           "ffmpeg"
         ],
         "manifest": [],
-        "deps": [
-          "visual-review"
-        ]
+        "deps": []
       }
     },
     {
       "id": "master",
       "deps": [
         "render",
-        "audio"
+        "audio",
+        "audio-review"
       ],
       "inputs": [
         "video-silent.mp4",
@@ -540,6 +602,10 @@
         ],
         "manifest": [
           "title"
+        ],
+        "deps": [
+          "render",
+          "audio"
         ]
       }
     },
@@ -598,13 +664,15 @@
         "{lib}/core/branding/ese-outro/ese-outro.js",
         "{root}/tools/tecnico.py",
         "validation/audio-checks.json",
-        "validation/audio-review.md"
+        "validation/audio-review.md",
+        "{root}/tools/regras.py"
       ],
       "outputs": [
         "validation/technical-checks.json",
         "poster.jpg",
         "VALIDATION.md",
-        "validation/extra-checks.json"
+        "validation/extra-checks.json",
+        "validation/rastreabilidade.json"
       ],
       "command": [
         "{python}",
@@ -620,7 +688,10 @@
         "params": [
           "width",
           "height",
-          "fps"
+          "fps",
+          "fps_evidence",
+          "duration_range",
+          "preferred_duration"
         ],
         "env": [
           "python",
@@ -628,7 +699,11 @@
           "browser",
           "ffmpeg"
         ],
-        "manifest": []
+        "manifest": [
+          "perfil",
+          "exceptions",
+          "style"
+        ]
       }
     },
     {
@@ -650,7 +725,11 @@
         "validation/final-review.md",
         "validation/preflight.json",
         "validation/audio-checks.json",
-        "validation/audio-review.md"
+        "validation/audio-review.md",
+        "youtube.md",
+        "validation/youtube-checks.json",
+        "DECISOES.md",
+        "validation/visual-review.md"
       ],
       "outputs": [
         "validation/final-review.md",
@@ -665,8 +744,127 @@
           "title",
           "exceptions"
         ]
+      },
+      "review": {
+        "inspected_min": 3
       }
     }
   ],
-  "pipeline_revision": 2
+  "pipeline_revision": 5,
+  "optional_steps": {
+    "prototype": [
+      {
+        "id": "prototype",
+        "deps": [
+          "preflight"
+        ],
+        "inputs": [
+          "index.html",
+          "src",
+          "tools/prototype.py",
+          "lines.json",
+          "{lib}/core/render/*.mjs",
+          "{root}/tools/regras.py"
+        ],
+        "outputs": [
+          "prototype/prototype.mp4"
+        ],
+        "command": [
+          "{python}",
+          "-B",
+          "tools/prototype.py"
+        ],
+        "timeout_seconds": 3600,
+        "cache": {
+          "params": [
+            "width",
+            "height",
+            "fps",
+            "voice",
+            "rate",
+            "pitch",
+            "lufs"
+          ],
+          "env": [
+            "python",
+            "node",
+            "browser",
+            "ffmpeg"
+          ],
+          "manifest": [
+            "style",
+            "perfil"
+          ]
+        }
+      },
+      {
+        "id": "prototype-check",
+        "deps": [
+          "prototype"
+        ],
+        "inputs": [
+          "prototype/prototype.mp4",
+          "{root}/tools/tecnico.py",
+          "{root}/tools/regras.py"
+        ],
+        "outputs": [
+          "validation/prototype-checks.json",
+          "prototype/frames/*.png",
+          "prototype/folha.jpg"
+        ],
+        "command": [
+          "{python}",
+          "-B",
+          "{root}/tools/tecnico.py",
+          "prototype-check",
+          "--root",
+          "{root}",
+          "--episode",
+          "{episode}"
+        ],
+        "cache": {
+          "params": [
+            "width",
+            "height",
+            "fps"
+          ],
+          "env": [
+            "python",
+            "ffmpeg"
+          ],
+          "manifest": []
+        }
+      },
+      {
+        "id": "prototype-review",
+        "kind": "review",
+        "deps": [
+          "prototype-check"
+        ],
+        "inputs": [
+          "validation/prototype-checks.json",
+          "TREATMENT.md",
+          "validation/estudo-demo.json",
+          "validation/prototype-review.md",
+          "prototype/folha.jpg"
+        ],
+        "outputs": [
+          "validation/prototype-review.md"
+        ],
+        "review": {
+          "inspected_min": 1,
+          "coverage": [
+            "prototype/folha.jpg"
+          ]
+        },
+        "cache": {
+          "params": [],
+          "env": [],
+          "manifest": [
+            "style"
+          ]
+        }
+      }
+    ]
+  }
 }

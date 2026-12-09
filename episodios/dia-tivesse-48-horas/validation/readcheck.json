@@ -1,6 +1,0 @@
-{
-  "ok": true,
-  "tool": "core/render/readcheck.mjs",
-  "stdout": "OK  praca-48           at 0.00s    7 chars  need 1.97s  got 4.20s  \"48 HORAS\"\nOK  velocidade         at 0.00s   11 chars  need 2.23s  got 2.92s  \"×1 TEMPO REAL\"\nOK  velocidade         at 2.92s   14 chars  need 2.43s  got 5.08s  \"×600 TIME-LAPSE\"\nOK  velocidade         at 8.00s   16 chars  need 2.57s  got 8.04s  \"×5.400 TIME-LAPSE\"\nOK  velocidade         at 16.04s   16 chars  need 2.57s  got 13.48s  \"×1.200 TIME-LAPSE\"\nOK  velocidade         at 29.52s   14 chars  need 2.43s  got 11.52s  \"×300 TIME-LAPSE\"\nOK  park-hoje          at 36.84s    9 chars  need 2.10s  got 4.20s  \"HOJE: 21 KM\"\nOK  park-48            at 36.84s    8 chars  need 2.03s  got 4.20s  \"48 H: ~5 KM\"\nOK  park-escala        at 36.84s   24 chars  need 3.10s  got 4.20s  \"ACHATAMENTO EXAGERADO 10\"\nOK  velocidade         at 52.52s   16 chars  need 2.57s  got 10.52s  \"×1.800 TIME-LAPSE\"\nOK  mare-placa         at 56.04s   27 chars  need 3.30s  got 7.00s  \"PREAMAR A CADA 26 H (HOJ\"\nOK  velocidade         at 63.04s   16 chars  need 2.57s  got 6.48s  \"×3.600 TIME-LAPSE\"\nOK  velocidade         at 69.52s   16 chars  need 2.57s  got 10.00s  \"×2.400 TIME-LAPSE\"\nOK  ese-outro-pergunta at 103.60s   41 chars  need 4.23s  got 4.72s  \"24 horas de sol, 24 de n\"\n",
-  "stderr": ""
-}

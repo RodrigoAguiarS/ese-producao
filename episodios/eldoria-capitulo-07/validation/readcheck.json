@@ -1,6 +1,0 @@
-{
-  "ok": true,
-  "tool": "core/render/readcheck.mjs",
-  "stdout": "OK  titulo             at 1.60s   12 chars  need 2.30s  got 3.60s  \"O NOME DE AURIN\"\nOK  capitulo           at 1.60s    9 chars  need 2.10s  got 3.60s  \"CAPÍTULO 7\"\nOK  m1                 at 32.20s   15 chars  need 2.50s  got 2.72s  \"PASSAGEM ANTIGA!\"\nOK  nome               at 51.04s    5 chars  need 1.83s  got 3.00s  \"AURIN\"\nOK  aurin1             at 67.32s   23 chars  need 3.03s  got 3.20s  \"Os dois mundos vão se to\"\nOK  aurin2             at 76.24s   23 chars  need 3.03s  got 3.56s  \"Então eu serei a frontei\"\nOK  ese-outro-pergunta at 107.56s   43 chars  need 4.37s  got 4.76s  \"E você, reacenderia uma \"\n",
-  "stderr": ""
-}

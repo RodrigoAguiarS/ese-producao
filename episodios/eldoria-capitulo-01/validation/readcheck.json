@@ -1,6 +1,0 @@
-{
-  "ok": true,
-  "tool": "core/render/readcheck.mjs",
-  "stdout": "OK  titulo             at 7.20s   21 chars  need 2.90s  got 4.24s  \"A ÚLTIMA CHAMA DE ELDORI\"\nOK  capitulo           at 7.20s   32 chars  need 3.63s  got 4.24s  \"CAPÍTULO 1 · A NOITE EM \"\nOK  m5a                at 42.52s   17 chars  need 2.63s  got 2.72s  \"Rasgados surgiram!\"\nOK  menu               at 43.00s   23 chars  need 3.03s  got 9.04s  \"ATACAR PROTEGER ITEM FUG\"\nOK  status             at 43.00s    4 chars  need 1.77s  got 12.64s  \"KAEL\"\nOK  m5b                at 45.60s   10 chars  need 2.17s  got 2.32s  \"SEM EFEITO!\"\nOK  m5c                at 49.32s   16 chars  need 2.57s  got 2.64s  \"O ferro atravessa!\"\nOK  kael               at 52.40s   15 chars  need 2.50s  got 2.88s  \"Lia! Atrás de mim!\"\nOK  m6                 at 58.72s   15 chars  need 2.50s  got 2.60s  \"Kael protege Lia!\"\nOK  status7            at 62.60s    8 chars  need 2.03s  got 7.44s  \"KAEL 6/40\"\nOK  m7                 at 66.92s   21 chars  need 2.90s  got 3.08s  \"Moradores salvos: 12/12\"\nOK  m8                 at 77.80s    8 chars  need 2.03s  got 2.16s  \"ITEM: ???\"\nOK  ese-outro-pergunta at 95.88s   27 chars  need 3.30s  got 3.44s  \"E você, empunharia essa \"\n",
-  "stderr": ""
-}

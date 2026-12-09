@@ -1,6 +1,0 @@
-{
-  "ok": true,
-  "tool": "core/render/readcheck.mjs",
-  "stdout": "OK  scene-title-0      at 0.00s   16 chars  need 2.57s  got 7.00s  \"01  CIDADE PERFEITA\"\nOK  scene-title-1      at 7.00s   11 chars  need 2.23s  got 7.04s  \"02  FIM DO CAOS\"\nOK  scene-title-2      at 14.04s   16 chars  need 2.57s  got 8.48s  \"03  CIDADE QUE PENSA\"\nOK  scene-title-3      at 22.52s   19 chars  need 2.77s  got 8.00s  \"04  CONTROLE INVISÍVEL\"\nOK  scene-title-4      at 30.52s   23 chars  need 3.03s  got 7.52s  \"05  DECISÕES QUESTIONÁVE\"\nOK  scene-title-5      at 38.04s   20 chars  need 2.83s  got 9.00s  \"06  HUMANOS SEM CONTROLE\"\nOK  scene-title-6      at 47.04s   14 chars  need 2.43s  got 8.00s  \"07  EFEITO DOMINÓ\"\nOK  scene-title-7      at 55.04s   15 chars  need 2.50s  got 8.96s  \"08  QUEM CONTROLA?\"\n",
-  "stderr": ""
-}

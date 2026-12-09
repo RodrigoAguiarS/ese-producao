@@ -1,7 +1,0 @@
-TÍTULO: E se uma inteligência artificial controlasse todas as cidades?
-SLUG: ia-controlasse-todas-cidades
-ESTILO: iso-infographic
-FORMATO: 1080×1920, 30 fps, 64 s, oito cenas, pt-BR, legendas e vinheta oficial nos últimos três segundos.
-REQUISITOS: progressão de benefícios de administração automatizada para riscos de concentração tecnológica; cidades isométricas animadas; plausibilidade sem apresentar especulação como fato; produção completa sem aprovação intermediária.
-
-O brief detalhado permanece preservado na conversa de origem; este arquivo registra os requisitos operacionais consumidos pela produção.

@@ -1,7 +1,0 @@
-## Thumbnail — tarefa isolada de 2026-11-11
-
-thumbnail.jpg: recomposição estática da chegada da aquarela na prancha V (cena 5; quadros do master em 33,8 e 34,7 segundos). Recursos do próprio episódio, importados sem alteração: HD.D e HD.C de src/scenes.js; animais, árvore broadleaf e gramíneas de src/creatures.js; posicionamento, hachuras, aquarela e folha de src/kit.js e src/engine/. Motor de gravura MIT, conforme créditos originais. Câmera/composição novas para a thumbnail; nenhuma composição de outro episódio foi copiada.
-
-Papel creme #f1e8d2, tinta quente #1c1510, linhas de espessura variável e aquarela transparente sob a tinta. Os dois animais são formas hipotéticas do episódio, não novas espécies identificadas nem reconstruções anatômicas rigorosas. A nota “formas hipotéticas” mantém essa distinção. Fonte IM Fell English regular e itálico, core/fonts/f7.woff2 e f6.woff2, SIL OFL 1.1. Logo oficial assets/branding/logo-ese.png, sem redesenho ou distorção, 162 × 162 em (788,1229).
-
-Código autoral e manifesto em G:/ese-producao/episodios/dinossauros-nunca-extintos/; infraestrutura compartilhada em G:/ese-producao/tools/static_thumbnail_render.cjs, thumbnail_stage.py, check_thumbnail.py e publish_thumbnail.py. Dependências locais existentes: Python/Pillow, Node/playwright-core/Chromium e FFmpeg/FFprobe. Sem downloads, imagens externas, geração de imagem por IA ou novas afirmações científicas. Recursos e executáveis declarados em episode.json; evidências em validation/thumbnail/ e validation/final-review.md.

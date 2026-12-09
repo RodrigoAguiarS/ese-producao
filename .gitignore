@@ -1,10 +1,12 @@
 config/ambiente.local.json
 cache/
 backups/
+# Episódios são conteúdo local; versionar apenas a infraestrutura do produtor.
+/episodios/
 **/__pycache__/
 **/.production.lock
 **/logs/
 **/*.mp4
 **/*.wav
 **/*.mp3
-# Fontes, tratamento, estado e relatórios NÃO são ignorados globalmente.
+# Fora de episodios/, fontes, estado e relatórios seguem as regras acima.

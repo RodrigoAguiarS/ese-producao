@@ -1,6 +1,0 @@
-{
-  "ok": true,
-  "tool": "core/render/readcheck.mjs",
-  "stdout": "OK  titulo             at 1.60s   16 chars  need 2.57s  got 3.60s  \"A MENTIRA DE THESSA\"\nOK  capitulo           at 1.60s    9 chars  need 2.10s  got 3.60s  \"CAPÍTULO 8\"\nOK  grupo              at 66.52s   18 chars  need 2.70s  got 14.48s  \"KAEL NARA IROS THESSA\"\nOK  m1                 at 97.16s   16 chars  need 2.57s  got 2.80s  \"THESSA GUIA O GRUPO\"\nOK  ese-outro-pergunta at 107.56s   40 chars  need 4.17s  got 4.76s  \"E você, perdoaria uma me\"\n",
-  "stderr": ""
-}

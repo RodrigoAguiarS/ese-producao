@@ -1,6 +1,0 @@
-{
-  "ok": true,
-  "tool": "core/render/readcheck.mjs",
-  "stdout": "OK  titulo             at 23.32s    9 chars  need 2.10s  got 3.24s  \"O CÉU-ALTO\"\nOK  capitulo           at 23.32s    9 chars  need 2.10s  got 3.24s  \"CAPÍTULO 3\"\nOK  iros1              at 30.60s   20 chars  need 2.83s  got 3.44s  \"Bem-vindos a Céu-Alto!\"\nOK  nara1              at 34.12s   19 chars  need 2.77s  got 3.72s  \"Ele sempre fala assim?\"\nOK  reg                at 43.00s   13 chars  need 2.37s  got 2.76s  \"REGISTRO DO CÉU\"\nOK  fora               at 49.60s   11 chars  need 2.23s  got 2.36s  \"FORA DE HORA!\"\nOK  m1                 at 63.64s   13 chars  need 2.37s  got 2.48s  \"TRÊS RASGADOS!\"\nOK  m2                 at 67.52s   11 chars  need 2.23s  got 2.36s  \"SOL: 2 TURNOS\"\nOK  m3                 at 70.24s   12 chars  need 2.30s  got 2.48s  \"NARA PROTEGE!\"\nOK  m4                 at 73.76s   12 chars  need 2.30s  got 2.56s  \"SOMBRA PRESA!\"\nOK  iros2              at 84.20s   19 chars  need 2.77s  got 3.52s  \"Foi provocado. Daqui.\"\nOK  iros3              at 88.40s   14 chars  need 2.43s  got 3.20s  \"Eu vou com vocês.\"\nOK  ese-outro-pergunta at 97.88s   43 chars  need 4.37s  got 4.44s  \"E você, deixaria sua cas\"\n",
-  "stderr": ""
-}

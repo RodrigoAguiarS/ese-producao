@@ -1,4 +1,5 @@
 import contextlib
+import copy
 import io
 import json
 import shutil
@@ -232,7 +233,193 @@ class PipelineTests(unittest.TestCase):
         self.assertFalse((self.episode / 'production-state.json').exists())
 
 
+class TemplateCacheTests(unittest.TestCase):
+    """Actual template graph, synthetic bytes and historical checkpoints only.
+
+    No media, inspection, audition or production approval occurs in this fixture.
+    """
+    tearDown = PipelineTests.tearDown
+    write_manifest = PipelineTests.write_manifest
+    pipeline = PipelineTests.pipeline
+    run_step = PipelineTests.run_step
+
+    def setUp(self):
+        PipelineTests.setUp(self)
+        template = read_json(Path(__file__).resolve().parents[1] / 'config/pipeline-template.json')
+        self.steps = copy.deepcopy(template['steps'])
+        # Exercise the explicitly activated optional prototype as well.
+        self.steps[2:2] = copy.deepcopy(template['optional_steps']['prototype'])
+        next(s for s in self.steps if s['id'] == 'voice')['deps'].append('prototype-review')
+        self.write_manifest()
+        data = read_json(self.episode / 'episode.json')
+        data.update(style='fixture', params={'width': 1080, 'height': 1920, 'fps': 24})
+        atomic_json(self.episode / 'episode.json', data)
+        p = self.pipeline()
+        # Materialize declarations, including globs; no real Lemo paths are used.
+        for step in self.steps:
+            for pattern in step['inputs'] + step['outputs']:
+                raw = Path(p.expand(pattern).replace('*', 'sample'))
+                path = raw if raw.is_absolute() else self.episode / raw
+                if path.name in ('src', 'audio'):
+                    path = path / 'sample.txt'
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text('fixture: ' + path.name, encoding='utf-8')
+        (self.episode / 'src/used.js').write_text('used module')
+        (self.episode / 'src/later.js').write_text('outside prototype')
+        (self.episode / 'assets').mkdir()
+        (self.episode / 'assets/used.png').write_bytes(b'visual fixture')
+        # Episode-specific resources must be declared by their actual consumers.
+        p.by_id['render']['inputs'].append('assets/used.png')
+        atomic_json(self.episode / 'episode.json', p.manifest)
+        self.seed_all()
+
+    def seed(self, p, sid):
+        step = p.by_id[sid]
+        p.state['steps'][sid] = {'status': 'passed', 'fingerprint': p.fingerprint(step),
+                                'outputs': p.files(step['outputs'], output=True)}
+
+    def seed_all(self):
+        p = self.pipeline()
+        for sid in p.order(list(p.by_id)):
+            self.seed(p, sid)
+        p.save()
+
+    def renew_fixture(self, sid):
+        p = self.pipeline()
+        self.seed(p, sid)
+        p.save()
+
+    def test_combined_report_blocks_but_preserves_render_and_downstream_cache(self):
+        p = self.pipeline()
+        keys = {sid: p.fingerprint(p.by_id[sid]) for sid in ('render', 'master', 'final-asr', 'validate')}
+        (self.episode / 'validation/visual-review.md').write_text('changed report')
+        p = self.pipeline()
+        self.assertEqual(p.inspect('visual-review')['status'], 'stale')
+        for sid in ('render', 'master', 'final-asr', 'validate', 'deliver'):
+            self.assertEqual(p.inspect(sid)['status'], 'blocked', sid)
+        with self.assertRaisesRegex(ValueError, 'Revisão necessária: visual-review'):
+            self.run_step('deliver')
+        self.renew_fixture('visual-review')
+        p = self.pipeline()
+        for sid, key in keys.items():
+            self.assertEqual(p.fingerprint(p.by_id[sid]), key, sid)
+            self.assertEqual(p.inspect(sid)['status'], 'passed', sid)
+        self.assertEqual(p.inspect('deliver')['status'], 'stale')
+        # Any attempted command execution would fail: all expensive steps must hit cache.
+        from unittest.mock import patch
+        with patch('pipeline.execute', side_effect=AssertionError('Unexpected processing')):
+            self.run_step('validate')
+
+    def test_render_effective_inputs_still_invalidate(self):
+        p = self.pipeline()
+        key = p.fingerprint(p.by_id['render'])
+        for pattern in ('src/used.js', 'assets/used.png', 'timeline.json', 'outro.json',
+                        '{lib}/core/render/sample.mjs',
+                        '{lib}/core/branding/ese-outro/ese-outro.js',
+                        '{lib}/core/branding/ese-outro/ese-outro.config.json',
+                        '{lib}/core/branding/ese-outro/fonts/BarlowCondensed-SemiBold.ttf',
+                        '{lib}/assets/branding/logo-ese.png'):
+            with self.subTest(input=pattern):
+                path = Path(p.expand(pattern))
+                path = path if path.is_absolute() else self.episode / path
+                before = path.read_bytes()
+                path.write_bytes(before + b'changed')
+                self.assertNotEqual(p.fingerprint(p.by_id['render']), key)
+                self.assertNotEqual(p.inspect('render')['status'], 'passed')
+                path.write_bytes(before)
+        p.manifest['params']['fps'] = 60
+        self.assertNotEqual(p.fingerprint(p.by_id['render']), key)
+        p.manifest['params']['fps'] = 24
+        p.env['browser'] = 'different-browser'
+        self.assertNotEqual(p.fingerprint(p.by_id['render']), key)
+
+    def scope_prototype(self):
+        p = self.pipeline()
+        # Dedicated entry + complete module/resource closure, not a time range
+        # of the full page: importing later.js would require declaring it too.
+        step = p.by_id['prototype']
+        step['inputs'].remove('src')
+        step['inputs'] += ['src/used.js', 'assets/used.png']
+        atomic_json(self.episode / 'episode.json', p.manifest)
+        self.seed_all()
+
+    def test_precise_prototype_ignores_unconsumed_module(self):
+        self.scope_prototype()
+        (self.episode / 'src/later.js').write_text('later scene changed')
+        p = self.pipeline()
+        for sid in ('prototype', 'prototype-check', 'prototype-review'):
+            self.assertEqual(p.inspect(sid)['status'], 'passed', sid)
+        self.assertEqual(p.inspect('events')['status'], 'stale')
+        self.assertNotEqual(p.inspect('render')['status'], 'passed')
+
+    def test_precise_prototype_real_input_invalidates_checks_and_reviews(self):
+        self.scope_prototype()
+        for name in ('src/used.js', 'assets/used.png', 'tools/prototype.py'):
+            with self.subTest(input=name):
+                path = self.episode / name
+                before = path.read_bytes()
+                path.write_bytes(before + b'changed')
+                p = self.pipeline()
+                self.assertEqual(p.inspect('prototype')['status'], 'stale')
+                for sid in ('prototype-check', 'prototype-review', 'voice', 'deliver'):
+                    self.assertEqual(p.inspect(sid)['status'], 'blocked', sid)
+                # Even byte-identical regenerated media must renew its dependent
+                # checks: their identities also include the producer fingerprint.
+                self.renew_fixture('prototype')
+                self.assertEqual(self.pipeline().inspect('prototype-check')['status'], 'stale')
+                self.renew_fixture('prototype-check')
+                self.assertEqual(self.pipeline().inspect('prototype-review')['status'], 'stale')
+                path.write_bytes(before)
+                self.seed_all()
+
+    def test_prototype_default_remains_conservative(self):
+        (self.episode / 'src/later.js').write_text('later scene changed')
+        p = self.pipeline()
+        self.assertEqual(p.inspect('prototype')['status'], 'stale')
+        self.assertEqual(p.inspect('prototype-check')['status'], 'blocked')
+
+    def test_audio_report_does_not_rebuild_master_or_asr_but_renews_validation(self):
+        (self.episode / 'validation/audio-review.md').write_text('changed measurements')
+        self.assertEqual(self.pipeline().inspect('master')['status'], 'blocked')
+        self.renew_fixture('audio-review')
+        p = self.pipeline()
+        self.assertEqual(p.inspect('master')['status'], 'passed')
+        self.assertEqual(p.inspect('final-asr')['status'], 'passed')
+        # Validation adapters may consume this report; preserve conservative inputs.
+        self.assertEqual(p.inspect('validate')['status'], 'stale')
+        self.assertEqual(p.inspect('deliver')['status'], 'blocked')
+
+    def test_human_audio_gate_blocks_even_with_reusable_master(self):
+        p = self.pipeline()
+        before = p.fingerprint(p.by_id['master'])
+        p.state['steps']['audio-review']['status'] = 'agent-reviewed'
+        p.save()
+        for sid in ('master', 'final-asr', 'validate', 'deliver'):
+            self.assertEqual(p.inspect(sid)['status'], 'blocked', sid)
+        self.assertEqual(p.inspect('audio-review')['status'], 'pending-human')
+        self.assertEqual(p.fingerprint(p.by_id['master']), before)
+        with self.assertRaisesRegex(ValueError, 'humana'):
+            self.run_step('deliver')
+
+
 class VoiceTests(unittest.TestCase):
+    def test_new_episode_inherits_channel_voice_and_requires_explicit_spending_limit(self):
+        original = Path(__file__).resolve().parents[1]
+        channel = read_json(original / 'config/canal.json')
+        with tempfile.TemporaryDirectory(prefix='ese-voice-default-') as tmp:
+            root = Path(tmp); (root / 'config').mkdir(); (root / 'episodios').mkdir()
+            for name in ('canal.json', 'pipeline-template.json'):
+                shutil.copyfile(original / 'config' / name, root / 'config' / name)
+            with contextlib.redirect_stdout(io.StringIO()):
+                new_episode(root, 'voice-default')
+            manifest = read_json(root / 'episodios/voice-default/episode.json')
+            self.assertEqual(manifest['params']['voice_provider'], 'elevenlabs')
+            self.assertEqual(manifest['params']['voice'], channel['voice'])
+            self.assertEqual(manifest['params']['elevenlabs']['max_new_characters'], 0)
+            step = next(step for step in manifest['steps'] if step['id'] == 'voice')
+            self.assertTrue({'voice_provider', 'elevenlabs'}.issubset(step['cache']['params']))
+            self.assertIn('validation/voice-usage.json', step['outputs'])
+
     def test_per_take_cache_and_pitch_invalidation_without_network(self):
         from voz import generate
         with tempfile.TemporaryDirectory(prefix='ese-voice-tests-') as tmp:
@@ -267,12 +454,186 @@ class VoiceTests(unittest.TestCase):
                 self.assertEqual(counter.read_text(), '4')
 
 
+class ElevenLabsTests(unittest.TestCase):
+    """Remote replies and decoder are simulated; never spends API credits."""
+    def setUp(self):
+        from unittest.mock import patch
+        import subprocess
+        self.real_run = subprocess.run
+        self.tmp = tempfile.TemporaryDirectory(prefix='ese-eleven-tests-')
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        self.episode = self.root / 'episodios/teste'; self.episode.mkdir(parents=True)
+        (self.root / 'config').mkdir()
+        self.params = {'voice_provider': 'elevenlabs', 'voice': 'JBFqnCBsd6RMkjVDRZzb',
+                       'elevenlabs': {'max_new_characters': 1000}}
+        self.lines = [{'id': 'a', 'text': 'Primeira fala.'}, {'id': 'b', 'text': 'Segunda fala.'}]
+        atomic_json(self.root / 'config/ambiente.local.json', {
+            'lemo_root': str(self.root / 'readonly-lib'), 'ffmpeg': 'fake-ffmpeg'})
+        self.save()
+        self.net = patch('voz.urllib.request.urlopen', side_effect=self.reply).start()
+        self.key = patch('voz.elevenlabs_api_key', return_value='test-only-secret').start()
+        self.local = patch('voz.subprocess.run', side_effect=self.decode).start()
+        self.addCleanup(patch.stopall)
+
+    def save(self):
+        atomic_json(self.episode / 'episode.json', {'params': self.params})
+        atomic_json(self.episode / 'lines.json', self.lines)
+
+    def reply(self, request, timeout):
+        response = io.BytesIO(b'fake-mp3')
+        response.headers = {'Content-Type': 'audio/mpeg', 'character-cost': '13', 'request-id': 'fixture'}
+        self.assertEqual(request.get_method(), 'POST')
+        self.assertEqual(json.loads(request.data)['model_id'], self.params['elevenlabs'].get('model_id', 'eleven_multilingual_v2'))
+        return response
+
+    def decode(self, command, **kwargs):
+        from types import SimpleNamespace
+        if '-version' in command:
+            return SimpleNamespace(stdout='ffmpeg fixture\n')
+        with wave.open(command[-1], 'wb') as audio:
+            audio.setnchannels(1); audio.setsampwidth(2); audio.setframerate(24000)
+            audio.writeframes(b'\0\0' * 2400)
+        return SimpleNamespace(returncode=0)
+
+    def run_voice(self, plan=False):
+        from voz import generate
+        with contextlib.redirect_stdout(io.StringIO()) as output:
+            generate(self.root, self.episode, plan_only=plan)
+        return output.getvalue()
+
+    def test_plan_is_read_only_and_never_uses_network_or_secret(self):
+        before = sorted(str(p) for p in self.root.rglob('*'))
+        plan = json.loads(self.run_voice(plan=True))
+        self.assertEqual(plan['new_characters'], sum(len(line['text']) for line in self.lines))
+        self.assertEqual(before, sorted(str(p) for p in self.root.rglob('*')))
+        self.net.assert_not_called(); self.key.assert_not_called(); self.local.assert_not_called()
+
+    def test_budget_blocks_entire_batch_before_any_paid_request(self):
+        for limit in (0, len(self.lines[0]['text'])):
+            self.params['elevenlabs']['max_new_characters'] = limit; self.save()
+            with self.assertRaisesRegex(ValueError, 'teto autorizado'):
+                self.run_voice()
+        self.net.assert_not_called(); self.key.assert_not_called()
+
+    def test_cache_reuses_speech_and_regenerates_only_changed_line(self):
+        self.run_voice(); self.run_voice()
+        self.assertEqual(self.net.call_count, 2)
+        self.lines[0]['say'] = 'Texto falado corrigido.'; self.save(); self.run_voice()
+        self.assertEqual(self.net.call_count, 3)
+        self.params['elevenlabs']['max_new_characters'] = 0; self.save()
+        self.key.side_effect = ValueError('key must not be needed for cached speech')
+        self.run_voice()
+        self.assertEqual(self.net.call_count, 3)
+        self.assertEqual(read_json(self.episode / 'audio/voice/dur.json'), {'a': 0.1, 'b': 0.1})
+        for path in (self.root / 'cache').rglob('*.json'):
+            self.assertNotIn('test-only-secret', path.read_text())
+        self.assertNotIn('test-only-secret', (self.episode / 'validation/voice-usage.json').read_text())
+
+    def test_model_voice_and_settings_participate_in_cache_identity(self):
+        self.run_voice()
+        self.params['elevenlabs']['model_id'] = 'eleven_flash_v2_5'; self.save(); self.run_voice()
+        self.assertEqual(self.net.call_count, 4)
+        self.params['elevenlabs']['voice_settings'] = {'speed': 1.1}; self.save(); self.run_voice()
+        self.assertEqual(self.net.call_count, 6)
+        self.lines[0]['voice'] = 'EXAVITQu4vr4xnSDxMaL'; self.save(); self.run_voice()
+        self.assertEqual(self.net.call_count, 7)
+
+    def test_identical_takes_are_purchased_only_once(self):
+        self.lines[1]['text'] = self.lines[0]['text']
+        self.params['elevenlabs']['max_new_characters'] = len(self.lines[0]['text']); self.save()
+        self.run_voice()
+        self.assertEqual(self.net.call_count, 1)
+
+    def test_failed_conversion_keeps_purchased_audio_for_resume(self):
+        good_decode = self.decode
+        def fail_decode(command, **kwargs):
+            if '-version' not in command:
+                raise subprocess_error
+            return good_decode(command, **kwargs)
+        import subprocess
+        subprocess_error = subprocess.CalledProcessError(1, 'fake-ffmpeg')
+        self.local.side_effect = fail_decode
+        with self.assertRaises(subprocess.CalledProcessError):
+            self.run_voice()
+        self.assertEqual(self.net.call_count, 1)
+        self.local.side_effect = good_decode
+        self.run_voice()
+        self.assertEqual(self.net.call_count, 2)  # only the second line is still missing
+
+    def test_unknown_network_result_blocks_paid_retry(self):
+        import urllib.error
+        self.net.side_effect = urllib.error.URLError('timeout')
+        with self.assertRaisesRegex(ValueError, 'incertos'):
+            self.run_voice()
+        with self.assertRaisesRegex(ValueError, 'histórico/consumo'):
+            self.run_voice()
+        self.assertEqual(self.net.call_count, 1)
+
+    def test_server_failure_also_blocks_automatic_paid_retry(self):
+        import urllib.error
+        self.net.side_effect = urllib.error.HTTPError('https://api.elevenlabs.io', 500, 'Server error', {}, None)
+        with self.assertRaisesRegex(ValueError, 'HTTP 500'):
+            self.run_voice()
+        with self.assertRaisesRegex(ValueError, 'histórico/consumo'):
+            self.run_voice()
+        self.assertEqual(self.net.call_count, 1)
+
+    def test_payment_failure_does_not_retry_or_switch_provider(self):
+        import urllib.error
+        self.net.side_effect = urllib.error.HTTPError('https://api.elevenlabs.io', 402, 'Payment required', {}, None)
+        with self.assertRaisesRegex(ValueError, 'HTTP 402'):
+            self.run_voice()
+        self.assertEqual(self.net.call_count, 1)
+        self.assertFalse((self.episode / 'audio/voice/dur.json').exists())
+
+    def test_settings_and_edge_line_overrides_are_validated_before_spending(self):
+        self.params['elevenlabs']['voice_settings'] = {'speed': float('nan')}
+        # Write without atomic_json, which intentionally rejects NaN itself.
+        (self.episode / 'episode.json').write_text(json.dumps({'params': self.params}), encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, 'inválido'):
+            self.run_voice()
+        self.params['elevenlabs'].pop('voice_settings'); self.lines[0]['pitch'] = '-2Hz'; self.save()
+        with self.assertRaisesRegex(ValueError, 'rate/pitch'):
+            self.run_voice()
+        self.net.assert_not_called()
+
+    def test_real_ffmpeg_decodes_speech_fixture_and_trims_only_edges(self):
+        import math
+        import struct
+        cfg = read_json(Path(__file__).resolve().parents[1] / 'config/ambiente.local.json')
+        ffmpeg = cfg.get('ffmpeg', '')
+        if not Path(ffmpeg).is_file():
+            self.skipTest('FFmpeg local não disponível')
+        source = self.root / 'synthetic.wav'
+        samples = [0] * 4800 + [int(6000 * math.sin(2 * math.pi * 440 * i / 24000)) for i in range(24000)] + [0] * 4800
+        with wave.open(str(source), 'wb') as audio:
+            audio.setnchannels(1); audio.setsampwidth(2); audio.setframerate(24000)
+            audio.writeframes(struct.pack('<' + 'h' * len(samples), *samples))
+        mp3 = self.root / 'synthetic.mp3'
+        self.real_run([ffmpeg, '-y', '-v', 'error', '-i', str(source), str(mp3)], check=True, capture_output=True)
+        def reply(request, timeout):
+            response = io.BytesIO(mp3.read_bytes())
+            response.headers = {'Content-Type': 'audio/mpeg'}
+            return response
+        self.net.side_effect = reply
+        self.local.side_effect = lambda command, **kw: self.real_run([ffmpeg] + command[1:], **kw)
+        self.run_voice()
+        for lid in ('a', 'b'):
+            with wave.open(str(self.episode / 'audio/voice' / (lid + '.wav')), 'rb') as audio:
+                self.assertEqual((audio.getnchannels(), audio.getsampwidth(), audio.getframerate()), (1, 2, 24000))
+                self.assertGreater(audio.getnframes() / audio.getframerate(), 0.9)
+                self.assertLess(audio.getnframes() / audio.getframerate(), 1.3)
+
+
 class TechnicalTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory(prefix='ese-technical-tests-')
         self.path = Path(self.tmp.name)
         from types import SimpleNamespace
-        self.p = SimpleNamespace(episode=self.path)
+        (self.path / 'config').mkdir()
+        shutil.copyfile(Path(__file__).resolve().parents[1] / 'config/canal.json', self.path / 'config/canal.json')
+        self.p = SimpleNamespace(episode=self.path, root=self.path, manifest={'params': {}})
 
     def tearDown(self):
         self.tmp.cleanup()
@@ -305,8 +666,9 @@ class TechnicalTests(unittest.TestCase):
 
     def test_final_validation_rejects_fps_conflict(self):
         from tecnico import validate
-        self.p.manifest = {'params': {'fps': 24}}
-        with self.assertRaisesRegex(ValueError, '30 fps'):
+        self.p.lib = self.path / 'library'
+        self.p.manifest = {'style': 'test', 'params': {'fps': 24}}
+        with self.assertRaisesRegex(ValueError, 'FPS do estilo não confirmado'):
             validate(self.p)
 
     def test_template_has_only_intentional_author_adapters(self):
@@ -317,8 +679,12 @@ class TechnicalTests(unittest.TestCase):
             self.assertIn('{root}/tools/tecnico.py', by_id[sid]['command'])
         self.assertEqual(by_id['audio']['deps'], ['events'])
         self.assertIn('visual-review', by_id['render']['deps'])
-        self.assertIn('audio-review', by_id['render']['deps'])
-        self.assertNotIn('audio-review', by_id['render']['cache']['deps'])
+        self.assertNotIn('audio-review', by_id['render']['deps'])
+        self.assertIn('audio-review', by_id['master']['deps'])
+        self.assertTrue(by_id['audio-review']['review']['human'])
+        self.assertNotIn('prototype-review', by_id['voice']['deps'])
+        self.assertEqual([s['id'] for s in template['optional_steps']['prototype']],
+                         ['prototype', 'prototype-check', 'prototype-review'])
         self.assertIn('preflight', by_id['voice']['deps'])
         self.assertIn('{root}/tools/audio_check.py', by_id['audio-check']['inputs'])
         self.assertEqual(by_id['deliver']['kind'], 'review')
@@ -328,12 +694,13 @@ class TechnicalTests(unittest.TestCase):
         from unittest.mock import patch
         self.p.root = self.path
         self.p.lib = self.path / 'library'
-        self.p.manifest = {'style': 'test', 'params': {'fps': 24, 'width': 1080, 'height': 1920}}
+        self.p.manifest = {'style': 'test', 'params': {'fps': None, 'width': 1080, 'height': 1920,
+                                                       'preferred_duration': 90, 'lufs': -16}}
         def fake_doctor(root):
             print(json.dumps({'checks': [{'item': 'fixture diagnostic', 'ok': True}]}))
             return 0
         with patch('preflight.doctor', side_effect=fake_doctor):
-            with self.assertRaisesRegex(ValueError, '30 fps'):
+            with self.assertRaisesRegex(ValueError, 'params.fps ausente'):
                 preflight(self.p)
         self.assertFalse(read_json(self.path / 'validation/preflight.json')['ok'])
         self.assertFalse((self.path / 'audio').exists())
@@ -365,6 +732,8 @@ class TechnicalTests(unittest.TestCase):
         self.assertAlmostEqual(report['files']['music']['relative_to_voice_db'], -20, places=3)
         self.assertIn('Nenhuma audição', report['limits'])
         self.assertIn('sha256', report['files']['mix'])
+        self.assertEqual(len(report['por_cena']), 8)
+        self.assertAlmostEqual(report['por_cena'][0]['musica_rel_voz_db'], -20, places=0)
 
     def test_audio_check_rejects_clipped_mix_and_records_failure(self):
         import numpy as np
@@ -416,7 +785,7 @@ class TechnicalTests(unittest.TestCase):
 
     def test_new_episode_never_overwrites_existing_folder(self):
         root = self.path
-        (root / 'config').mkdir(); (root / 'episodios').mkdir()
+        (root / 'config').mkdir(exist_ok=True); (root / 'episodios').mkdir()
         original = Path(__file__).resolve().parents[1]
         for name in ('canal.json', 'pipeline-template.json'):
             shutil.copyfile(original / 'config' / name, root / 'config' / name)
@@ -425,6 +794,161 @@ class TechnicalTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'já existe'):
             new_episode(root, 'novo')
         self.assertTrue((root / 'episodios/novo/episode.json').is_file())
+
+
+class NobelCatalogTests(unittest.TestCase):
+    def setUp(self):
+        from catalogo import NOBEL_COLUMNS
+        self.tmp = tempfile.TemporaryDirectory(prefix='ese-nobel-tests-')
+        self.root = Path(self.tmp.name)
+        for name in ('config', 'episodios', 'tools', 'library'):
+            (self.root / name).mkdir()
+        atomic_json(self.root / 'config/ambiente.local.json', {
+            'lemo_root': str(self.root / 'library'), 'python': sys.executable})
+        original = Path(__file__).resolve().parents[1]
+        for name in ('canal.json', 'pipeline-template.json'):
+            shutil.copyfile(original / 'config' / name, self.root / 'config' / name)
+        self.columns = NOBEL_COLUMNS
+        self.row = dict(zip(NOBEL_COLUMNS, ('1', '1901', '1901', 'Wilhelm Conrad Röntgen',
+            'Raios X', 'E se...? Víssemos através do corpo?', 'Pauta editorial preservada.',
+            '[Nobel](https://www.nobelprize.org/prizes/physics/1901/summary/)',
+            'PENDENTE', '—', '—', '—', '—')))
+        self.write_catalog()
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def write_catalog(self):
+        header = '| ' + ' | '.join(self.columns) + ' |\n'
+        row = '| ' + ' | '.join(self.row[c] for c in self.columns) + ' |\n'
+        (self.root / 'NOBEL-FISICA.md').write_text(
+            '# Série\n\n## Diretrizes permanentes da série\n\n- Fotografias reais identificadas.\n\n'
+            '## Catálogo cronológico\n\n' + header + row +
+            '\n## Anos sem premiação\n\n| 1916 | Sem prêmio | fonte |\n', encoding='utf-8')
+
+    def rows(self):
+        from catalogo import nobel_read
+        return nobel_read(self.root)[1]
+
+    def cli(self, *args):
+        from unittest.mock import patch
+        from pipeline import main
+        with patch.object(sys, 'argv', ['pipeline.py', '--root', str(self.root), *args]), \
+                contextlib.redirect_stdout(io.StringIO()):
+            return main()
+
+    def make_delivered_fixture(self):
+        """Mídia sintética: teste de estados/hashes, sem render ou aprovação de produção."""
+        ep = self.root / 'episodios/teste'
+        ep.mkdir()
+        (ep / 'validation').mkdir()
+        (ep / 'input.txt').write_text('initial')
+        (ep / 'fixture.py').write_text(
+            'from pathlib import Path\nimport sys,json,hashlib\n'
+            'if sys.argv[1]=="master": Path("teste.mp4").write_bytes(b"synthetic-video")\n'
+            'else: Path("validation/extra-checks.json").write_text(json.dumps('
+            '{"mp4_sha256":hashlib.sha256(Path("teste.mp4").read_bytes()).hexdigest()}))\n')
+        (ep / 'validation/final-review.md').write_text('Synthetic final review')
+        scope = {'params': [], 'env': [], 'manifest': []}
+        steps = [
+            {'id': 'master', 'inputs': ['input.txt', 'fixture.py'], 'outputs': ['teste.mp4'],
+             'command': ['{python}', 'fixture.py', 'master'], 'cache': scope},
+            {'id': 'validate', 'deps': ['master'], 'inputs': ['teste.mp4', 'fixture.py'],
+             'outputs': ['validation/extra-checks.json'],
+             'command': ['{python}', 'fixture.py', 'validate'], 'cache': scope},
+            {'id': 'deliver', 'kind': 'review', 'deps': ['validate'],
+             'inputs': ['teste.mp4', 'validation/extra-checks.json'],
+             'outputs': ['validation/final-review.md'], 'cache': scope}]
+        atomic_json(ep / 'episode.json', {'schema_version': 1, 'title': self.row['Título'],
+            'params': {}, 'serie': {'id': 'a-fisica-do-nobel', 'episodio': '1901'}, 'steps': steps})
+        self.cli('run', 'teste', 'validate')
+        return ep
+
+    def test_status_is_read_only_and_year_without_prize_is_not_episode(self):
+        from catalogo import nobel_summary
+        path = self.root / 'NOBEL-FISICA.md'
+        before = path.read_bytes()
+        self.assertEqual(self.cli('nobel', 'status'), 0)
+        self.assertEqual(path.read_bytes(), before)
+        self.assertEqual(nobel_summary(self.rows())['proximo']['ID'], '1901')
+        self.assertEqual(len(self.rows()), 1)
+
+    def test_new_links_once_and_records_brief_without_running(self):
+        self.cli('new', 'rontgen', '--nobel', '1901')
+        ep = self.root / 'episodios/rontgen'
+        manifest = read_json(ep / 'episode.json')
+        self.assertEqual(manifest['serie']['episodio'], '1901')
+        self.assertEqual(manifest['perfil'], 'short-vertical')
+        self.assertEqual(manifest['params']['duration_range'], [90, 180])
+        self.assertFalse(read_json(ep / 'production-state.json')['steps'])
+        self.assertIn('Wilhelm Conrad Röntgen', (ep / 'DECISOES.md').read_text(encoding='utf-8'))
+        self.assertIn('Fotografias reais identificadas.', (ep / 'DECISOES.md').read_text(encoding='utf-8'))
+        self.assertEqual(self.rows()[0]['Status'], 'EM PRODUÇÃO')
+        with self.assertRaisesRegex(ValueError, 'já vinculado'):
+            self.cli('new', 'duplicado', '--nobel', '1901')
+        self.assertFalse((self.root / 'episodios/duplicado').exists())
+
+    def test_wrong_profile_rejected_before_creating_folder(self):
+        with self.assertRaisesRegex(ValueError, 'short-vertical'):
+            self.cli('new', 'errado', '--nobel', '1901', '--perfil', 'horizontal')
+        self.assertFalse((self.root / 'episodios/errado').exists())
+
+    def test_validate_alone_is_not_produced_deliver_updates_automatically(self):
+        ep = self.make_delivered_fixture()
+        self.assertEqual(self.rows()[0]['Status'], 'EM PRODUÇÃO')
+        self.cli('approve', 'teste', 'deliver', '--note', 'Synthetic review for tests only')
+        row = self.rows()[0]
+        self.assertEqual(row['Status'], 'PRODUZIDO')
+        self.assertEqual(row['Vídeo'], 'episodios/teste/teste.mp4')
+        self.assertEqual(self.cli('nobel', 'check'), 0)
+        before = (self.root / 'NOBEL-FISICA.md').read_bytes()
+        self.cli('nobel', 'sync')
+        self.assertEqual((self.root / 'NOBEL-FISICA.md').read_bytes(), before)
+        self.assertIn('Pauta editorial preservada.', before.decode('utf-8'))
+        self.assertIn('| 1916 | Sem prêmio | fonte |', before.decode('utf-8'))
+        (ep / 'teste.mp4').write_bytes(b'tampered')
+        with self.assertRaisesRegex(ValueError, 'Evidência de conclusão inválida'):
+            self.cli('nobel', 'check')
+        self.cli('nobel', 'sync')
+        self.assertEqual(self.rows()[0]['Status'], 'EM PRODUÇÃO')
+
+    def test_stale_input_is_not_current_completion_historical_import_keeps_prior_delivery(self):
+        ep = self.make_delivered_fixture()
+        self.cli('approve', 'teste', 'deliver', '--note', 'Synthetic review for tests only')
+        (ep / 'input.txt').write_text('changed after delivery')
+        self.cli('nobel', 'sync')
+        self.assertEqual(self.rows()[0]['Status'], 'EM PRODUÇÃO')
+        self.cli('nobel', 'sync', '--importar-historico')
+        self.assertEqual(self.rows()[0]['Status'], 'PRODUZIDO')
+        self.assertTrue(self.rows()[0]['Evidência'].startswith('histórico:'))
+        self.cli('nobel', 'sync')
+        self.assertEqual(self.rows()[0]['Status'], 'PRODUZIDO')
+        (ep / 'validation/final-review.md').write_text('changed review')
+        self.cli('nobel', 'sync')
+        self.assertEqual(self.rows()[0]['Status'], 'EM PRODUÇÃO')
+
+    def test_publication_requires_explicit_valid_url_and_completed_delivery(self):
+        self.make_delivered_fixture()
+        self.cli('approve', 'teste', 'deliver', '--note', 'Synthetic review for tests only')
+        self.row = self.rows()[0]
+        self.row['Publicação'] = 'not-a-url'
+        self.write_catalog()
+        with self.assertRaisesRegex(ValueError, 'URL de publicação inválida'):
+            self.cli('nobel', 'sync')
+        self.row['Publicação'] = 'https://www.youtube.com/watch?v=fixture'
+        self.write_catalog()
+        self.cli('nobel', 'sync')
+        self.assertEqual(self.rows()[0]['Status'], 'PUBLICADO')
+
+    def test_duplicate_manifest_for_same_entry_fails_without_changing_catalog(self):
+        self.make_delivered_fixture()
+        other = self.root / 'episodios/duplicado'
+        other.mkdir()
+        atomic_json(other / 'episode.json', {'serie': {'id': 'a-fisica-do-nobel', 'episodio': '1901'}})
+        before = (self.root / 'NOBEL-FISICA.md').read_bytes()
+        with self.assertRaisesRegex(ValueError, 'Dois manifestos'):
+            self.cli('nobel', 'sync')
+        self.assertEqual((self.root / 'NOBEL-FISICA.md').read_bytes(), before)
 
 
 if __name__ == '__main__':

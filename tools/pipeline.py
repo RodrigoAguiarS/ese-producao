@@ -215,9 +215,11 @@ class Pipeline:
             outputs = self.files(step['outputs'], output=True)
         except (ValueError, OSError, KeyError):
             outputs = None
-        status = 'passed' if (old.get('status') == 'passed' and old.get('fingerprint') == key
-                              and outputs is not None and outputs == old.get('outputs')) else 'stale'
+        current = old.get('fingerprint') == key and outputs is not None and outputs == old.get('outputs')
+        status = 'passed' if (old.get('status') == 'passed' and current) else 'stale'
         reason = 'Insumos e saídas conferidos por SHA-256.' if status == 'passed' else 'Sem resultado válido para os insumos atuais.'
+        if old.get('status') == 'agent-reviewed' and current:
+            status, reason = 'pending-human', 'Inspeção do agente registrada; falta a aprovação humana (audição/decisão perceptual).'
         if old.get('status') in ('failed', 'running'):
             reason = 'Execução anterior falhou ou foi interrompida; reexecutar esta etapa.'
         memo[sid] = {'id': sid, 'status': status, 'reason': reason}
@@ -252,6 +254,9 @@ class Pipeline:
                 self.record({'step': sid, 'event': 'cache_hit'})
                 print('CACHE ' + sid, flush=True)
                 continue
+            if current['status'] == 'pending-human':
+                raise ValueError(sid + ': aguardando aprovação humana. O agente não pode ouvir nem decidir isto; peça ao usuário '
+                                 'e aguarde `approve --human`.')
             if current['status'] in ('missing', 'blocked'):
                 raise ValueError(sid + ': ' + current['reason'])
             if step.get('kind') == 'review':
@@ -287,7 +292,23 @@ class Pipeline:
             self.save(); self.record({'step': sid, 'event': 'completed', 'elapsed_seconds': record['elapsed_seconds']})
             print('PASS ' + sid + f' ({record["elapsed_seconds"]} s)', flush=True)
 
-    def approve(self, sid, note):
+    def resolve_glob(self, pattern):
+        raw = Path(self.expand(pattern))
+        raw = raw if raw.is_absolute() else self.episode / raw
+        return sorted(Path(p) for p in glob.glob(str(raw), recursive=True) if Path(p).is_file())
+
+    def label(self, path):
+        for base in (self.episode, self.lib):
+            if inside(path, base):
+                return str(path.relative_to(base)).replace('\\', '/')
+        return str(path)
+
+    @staticmethod
+    def md_section(text, title):
+        match = re.search(r'^#+\s*' + re.escape(title) + r'[^\n]*\n(.*?)(?=^#+\s|\Z)', text, re.I | re.S | re.M)
+        return match.group(1) if match else None
+
+    def approve(self, sid, note, inspected=(), read=(), human=False):
         step = self.by_id.get(sid)
         if not step or step.get('kind') != 'review':
             raise ValueError('approve aceita somente uma etapa kind=review.')
@@ -296,15 +317,159 @@ class Pipeline:
         for dep in step.get('deps', []):
             if self.inspect(dep)['status'] != 'passed':
                 raise ValueError('Dependência sem evidência válida: ' + dep)
-        # Approval never claims that a model/human actually viewed or listened.
+        rule = step.get('review', {})
+        evidence = {}
+        if rule:
+            evidence = self.review_evidence(sid, rule, inspected, read)
+        # A aprovação registra o que foi declarado como inspecionado; nunca prova que alguém viu ou ouviu.
         key = self.fingerprint(step)
         outputs = self.files(step['outputs'], output=True)
-        self.state['steps'][sid] = {'status': 'passed', 'fingerprint': key, 'outputs': outputs,
-                                  'note': note, 'approved_at': now()}
-        self.save(); self.record({'step': sid, 'event': 'review_recorded', 'note': note})
+        status = 'agent-reviewed' if (rule.get('human') and not human) else 'passed'
+        self.state['steps'][sid] = {'status': status, 'fingerprint': key, 'outputs': outputs, 'note': note,
+                                  'by': 'human' if human else 'agent', 'evidence': evidence, 'approved_at': now()}
+        self.save(); self.record({'step': sid, 'event': 'review_recorded', 'note': note, 'by': 'human' if human else 'agent'})
+        return status
+
+    def report_files(self, sid, rule, text):
+        """Arquivos citados na seção "Evidências inspecionadas" do relatório (caminho relativo ou nome único)."""
+        seen = self.md_section(text, 'Evidências inspecionadas') or ''
+        names = re.findall(r'[\w./\\-]+\.(?:png|jpe?g|webp|gif|mp4|wav|json|md|srt)\b', seen, re.I)
+        pool = {}
+        for pattern in list(rule.get('coverage', [])) + list(self.by_id[sid]['inputs']):
+            try:
+                for f in self.resolve_glob(pattern):
+                    pool.setdefault(f.name, set()).add(f)
+            except (ValueError, KeyError):
+                pass
+        found = []
+        for name in dict.fromkeys(names):
+            direct = self.episode / name
+            if direct.is_file():
+                found.append(str(direct))
+            elif len(pool.get(Path(name).name, ())) == 1:
+                found.append(str(next(iter(pool[Path(name).name]))))
+        return found
+
+    def sheet_sources(self, files):
+        """Imagens cobertas por folhas inspecionadas (validation/folhas), desde que a folha não tenha mudado."""
+        index = self.episode / 'validation/folhas/indice.json'
+        if not index.is_file():
+            return set()
+        covered = set()
+        for name, info in read_json(index).items():
+            label = 'validation/folhas/' + name
+            if files.get(label) and files[label] == info.get('sha256'):
+                covered.update(info.get('fontes', []))
+        return covered
+
+    def review_evidence(self, sid, rule, inspected, read):
+        """Confere o que o revisor declarou ter aberto/lido contra o relatório e contra a cobertura exigida."""
+        if not inspected and (rule.get('inspected_min', 0) or rule.get('coverage')):
+            report = next((self.episode / o for o in self.by_id[sid]['outputs'] if o.endswith('.md')), None)
+            if report and report.is_file():
+                inspected = self.report_files(sid, rule, report.read_text(encoding='utf-8'))
+        files = {}
+        for pattern in inspected:
+            found = self.resolve_glob(pattern)
+            if not found:
+                raise ValueError('Evidência declarada não existe: ' + pattern)
+            files.update({self.label(f): digest_file(f) for f in found})
+        if len(files) < rule.get('inspected_min', 0):
+            raise ValueError(f'{sid}: declare ao menos {rule["inspected_min"]} arquivos inspecionados com --inspected '
+                             f'(recebidos {len(files)}).')
+        report_path = next((self.episode / o for o in self.by_id[sid]['outputs'] if o.endswith('.md')), None)
+        text = report_path.read_text(encoding='utf-8') if report_path and report_path.is_file() else ''
+        if rule.get('inspected_min', 0) or rule.get('coverage'):
+            seen = self.md_section(text, 'Evidências inspecionadas')
+            skipped = self.md_section(text, 'Não inspecionado')
+            if seen is None or skipped is None:
+                raise ValueError(f'{sid}: o relatório precisa das seções "Evidências inspecionadas" e "Não inspecionado".')
+            missing = [n for n in files if Path(n).name not in seen]
+            if missing:
+                raise ValueError(f'{sid}: o relatório não lista estas evidências: ' + ', '.join(missing[:8]))
+            covered = self.sheet_sources(files)
+            for pattern in rule.get('coverage', []):
+                unopened = [self.label(f) for f in self.resolve_glob(pattern)
+                            if self.label(f) not in files and self.label(f) not in covered and f.name not in skipped]
+                if unopened:
+                    raise ValueError(f'{sid}: {len(unopened)} arquivo(s) de {pattern} nem inspecionados nem listados em '
+                                     '"Não inspecionado": ' + ', '.join(unopened[:8]))
+        recorded_read = {}
+        for pattern in rule.get('read', []):
+            path = Path(self.expand(pattern))
+            if not any(Path(r).name == path.name for r in read):
+                raise ValueError(f'{sid}: declare a leitura de {path.name} com --read (guia obrigatório desta etapa).')
+            if path.is_file():
+                recorded_read[self.label(path)] = digest_file(path)
+        for name in rule.get('checks', []):
+            if name == 'tratamento':
+                import regras
+                failed = [f'{n}: {e}' for n, ok, e in regras.treatment_checks(self.root, self.manifest, self.episode) if not ok]
+                if failed:
+                    raise ValueError('TREATMENT.md incompleto: ' + ' | '.join(failed))
+        return {'inspected': files, 'read': recorded_read, 'report_sha256': digest_file(report_path) if text else None}
 
 
-def new_episode(root, slug):
+DECISIONS_HEADER = ('# Decisões e restrições do episódio\n\n'
+                    'Registro append-only. Gravar aqui, na hora, toda decisão do usuário, restrição, exceção e '
+                    'avaliação pendente. Sobrevive à compactação do contexto: reler antes de continuar.\n\n')
+
+
+def decide(root, slug, text, kind='decisao'):
+    path = Path(root) / 'episodios' / slug / 'DECISOES.md'
+    if not path.parent.is_dir():
+        raise ValueError('Episódio inexistente: ' + slug)
+    if kind not in ('decisao', 'restricao', 'pedido', 'pendencia'):
+        raise ValueError('tipo deve ser decisao, restricao, pedido ou pendencia.')
+    if len(text.strip()) < 8:
+        raise ValueError('Descreva a decisão com clareza.')
+    if not path.exists():
+        path.write_text(DECISIONS_HEADER, encoding='utf-8')
+    count = path.read_text(encoding='utf-8').count('\n- D') + 1
+    with path.open('a', encoding='utf-8') as out:
+        out.write(f'- D{count:03d} [{kind}] {now()[:10]}: {text.strip()}\n')
+    print(f'Registrado D{count:03d} em {path.name}.')
+
+
+def context(root, slug=None):
+    """Resumo curto para retomar após compactação ou nova sessão: decisões, pendências e regras que não podem se perder."""
+    root = Path(root)
+    episodes = [p.parent for p in (root / 'episodios').glob('*/DECISOES.md')]
+    if slug:
+        target = root / 'episodios' / slug
+    elif episodes:
+        target = max(episodes, key=lambda d: max((d / 'DECISOES.md').stat().st_mtime,
+                                                 (d / 'production-state.json').stat().st_mtime
+                                                 if (d / 'production-state.json').exists() else 0))
+    else:
+        return 'Nenhum episódio com DECISOES.md. Regras: PRODUCAO.md.'
+    lines = [f'CONTEXTO DO EPISÓDIO {target.name} (reler decisões antes de agir; STYLE.md e regras valem inteiros):']
+    decisions = target / 'DECISOES.md'
+    if decisions.exists():
+        lines.append(decisions.read_text(encoding='utf-8').split('\n\n', 2)[-1].strip()[:6000])
+    try:
+        p = Pipeline(root, target.name)
+        pending = [f"{sid}={r['status']}" for sid, r in
+                   ((s, p.inspect(s)) for s in p.by_id) if r['status'] != 'passed']
+        lines.append('Etapas não concluídas: ' + (', '.join(pending[:12]) or 'nenhuma'))
+        waits = [s for s in p.by_id if p.inspect(s)['status'] == 'pending-human']
+        if waits:
+            lines.append('AGUARDA HUMANO (não aprovar): ' + ', '.join(waits))
+    except (ValueError, OSError, KeyError):
+        lines.append('Estado do episódio ilegível; rodar status.')
+    lines.append('Inegociáveis: Lemo somente leitura; FPS e invariantes do STYLE.md; tratamento antes do demo; protótipo de 10–15 s '
+                 'quando exigido pelo manifesto ou pelo usuário; nunca registrar inspeção ou audição que não ocorreu; storyboard pedido exige aprovação do usuário.')
+    return '\n'.join(lines)
+
+
+def new_episode(root, slug, perfil=None, nobel=None):
+    nobel_row = None
+    if nobel:
+        from catalogo import nobel_prepare
+        nobel_row = nobel_prepare(root, nobel)
+        if perfil not in (None, 'short-vertical'):
+            raise ValueError('A Física do Nobel usa o perfil short-vertical.')
+        perfil = 'short-vertical'
     if not SAFE_ID.fullmatch(slug):
         raise ValueError('Use slug com letras minúsculas, números e hífens.')
     target = root / 'episodios' / slug
@@ -315,13 +480,38 @@ def new_episode(root, slug):
         (target / name).mkdir()
     channel = read_json(root / 'config/canal.json')
     manifest = read_json(root / 'config/pipeline-template.json')
-    manifest.update(title='', style=None, previous_episodes=[], exceptions=[],
-                    params={k: channel[k] for k in ('width', 'height', 'fps', 'voice', 'rate', 'pitch',
-                            'preferred_duration', 'duration_range', 'scenes', 'outro_duration', 'lufs')
-                            if k in channel})
+    perfil = perfil or channel['perfil_padrao']
+    if perfil not in channel['perfis']:
+        raise ValueError('Perfil desconhecido: ' + perfil + '. Disponíveis: ' + ', '.join(channel['perfis']))
+    # fps fica nulo de propósito: o FPS é o do estilo e o preflight exige a citação.
+    params = {k: channel['perfis'][perfil][k] for k in ('width', 'height', 'preferred_duration', 'duration_range')}
+    params.update({k: channel[k] for k in ('voice', 'rate', 'pitch', 'outro_duration', 'lufs')})
+    params['voice_provider'] = channel.get('voice_provider', 'edge')
+    if 'elevenlabs' in channel:
+        params['elevenlabs'] = channel['elevenlabs']
+    params.update(fps=None, fps_evidence=None)
+    manifest.update(title='', style=None, perfil=perfil, previous_episodes=[], exceptions=[], params=params)
+    if nobel_row:
+        manifest.update(title=nobel_row['Título'], serie={'id': 'a-fisica-do-nobel', 'episodio': nobel})
+        # A identidade editorial do episódio participa da direção sem consumir o catálogo mutável.
+        for step in manifest['steps']:
+            if step['id'] == 'direction' and 'cache' in step:
+                step['cache'].setdefault('manifest', []).append('serie')
     atomic_json(target / 'episode.json', manifest)
     atomic_json(target / 'production-state.json', {'schema_version': 1, 'steps': {}, 'updated_at': now()})
     atomic_json(target / 'lines.json', [])
+    (target / 'DECISOES.md').write_text(DECISIONS_HEADER, encoding='utf-8')
+    if nobel_row:
+        decide(root, slug, 'Série A Física do Nobel; ID ' + nobel + '; Nobel ' + nobel_row['Ano'] +
+               '; premiados: ' + nobel_row['Premiados'] + '; contribuição: ' + nobel_row['Contribuição'] +
+               '; pauta: ' + nobel_row['Conteúdo'] + '; fontes iniciais: ' + nobel_row['Fontes'] +
+               '. Aplicar as diretrizes permanentes em NOBEL-FISICA.md; seleção automática de estilo ' +
+               'no catálogo do Lemo; fotos históricas autênticas com nomes e licenças verificadas. ' +
+               'Perfil short-vertical; sem número fixo de cenas/planos. Diretrizes da série registradas na criação '
+               '(fonte: NOBEL-FISICA.md; etapas de produção consomem este registro):\n\n' +
+               nobel_row['_diretrizes'], 'pedido')
+        from catalogo import nobel_sync
+        nobel_sync(root)
     print('Criado ' + str(target) + '. Preencha o brief, tratamento, falas e scripts autorais antes de executar.')
 
 
@@ -385,21 +575,74 @@ def main():
     sub = parser.add_subparsers(dest='action', required=True)
     sub.add_parser('doctor')
     sub.add_parser('list')
-    new = sub.add_parser('new'); new.add_argument('episode')
+    new = sub.add_parser('new'); new.add_argument('episode'); new.add_argument('--perfil')
+    new.add_argument('--nobel', help='ID editorial de NOBEL-FISICA.md; não duplica episódio vinculado')
+    nob = sub.add_parser('nobel', help='acompanhar A Física do Nobel sem iniciar produção')
+    nob.add_argument('operation', choices=('status', 'sync', 'check'), default='status', nargs='?')
+    nob.add_argument('--importar-historico', action='store_true', help='importar entregas históricas com hashes conferidos')
+    ctx = sub.add_parser('contexto'); ctx.add_argument('episode', nargs='?')
+    dec = sub.add_parser('decidir'); dec.add_argument('episode'); dec.add_argument('texto')
+    dec.add_argument('--tipo', default='decisao')
+    est = sub.add_parser('estudo-demo'); est.add_argument('episode')
+    fol = sub.add_parser('folha'); fol.add_argument('episode')
+    fol.add_argument('--video'); fol.add_argument('--tempos'); fol.add_argument('--a-cada', type=float)
+    fol.add_argument('--imagens'); fol.add_argument('--nome', default='folha')
+    fol.add_argument('--largura', type=int, default=270); fol.add_argument('--colunas', type=int)
     for name in ('status', 'run', 'approve', 'backup'):
         command = sub.add_parser(name); command.add_argument('episode')
+        if name in ('status', 'run'):
+            command.add_argument('--json', action='store_true', help='saída completa em JSON')
         if name in ('run', 'approve'):
             command.add_argument('stage')
         if name == 'run':
             command.add_argument('--dry-run', action='store_true')
         if name == 'approve':
             command.add_argument('--note', required=True)
+            command.add_argument('--inspected', default='', help='globs separados por ; dos arquivos realmente abertos')
+            command.add_argument('--read', default='', help='guias lidos, separados por ;')
+            command.add_argument('--human', action='store_true', help='SOMENTE o usuário: aprovação perceptual humana')
     args = parser.parse_args()
     root = args.root.resolve()
+    if args.action == 'nobel':
+        from catalogo import nobel_read, nobel_sync, nobel_summary
+        if args.importar_historico and args.operation != 'sync':
+            raise ValueError('--importar-historico exige nobel sync.')
+        if args.operation == 'sync':
+            result = nobel_sync(root, import_history=args.importar_historico)
+        else:
+            _, rows = nobel_read(root)
+            result = nobel_summary(rows)
+            if args.operation == 'check':
+                for row in rows:
+                    if row['Status'] in ('PRODUZIDO', 'PUBLICADO'):
+                        from catalogo import nobel_path, nobel_proof
+                        if row['Manifesto'] == '—' or not nobel_proof(root, row, nobel_path(root, row['Manifesto']).parent):
+                            raise ValueError('Evidência de conclusão inválida: ' + row['ID'])
+                result['check'] = 'ok'
+        print(json.dumps(result, ensure_ascii=False))
+        return 0
     if args.action == 'doctor':
         return doctor(root)
     if args.action == 'new':
-        new_episode(root, args.episode); return 0
+        new_episode(root, args.episode, args.perfil, args.nobel); return 0
+    if args.action == 'contexto':
+        print(context(root, args.episode)); return 0
+    if args.action == 'decidir':
+        decide(root, args.episode, args.texto, args.tipo); return 0
+    if args.action == 'folha':
+        from folha import make
+        split = lambda v: [x.strip() for x in (v or '').split(';') if x.strip()]
+        if not args.video and not args.imagens:
+            raise ValueError('folha: informe --video ou --imagens.')
+        make(Pipeline(root, args.episode), args.nome, video=args.video,
+             times=[float(t) for t in split(args.tempos)] or None, every=args.a_cada,
+             images=split(args.imagens) or None, width=args.largura, columns=args.colunas)
+        return 0
+    if args.action == 'estudo-demo':
+        from tecnico import estudo_demo
+        with lock(Pipeline(root, args.episode).episode):
+            estudo_demo(Pipeline(root, args.episode))
+        return 0
     if args.action == 'list':
         for path in sorted((root / 'episodios').glob('*/episode.json')):
             data = read_json(path)
@@ -410,7 +653,16 @@ def main():
     if args.action == 'status' or (args.action == 'run' and args.dry_run):
         ids = p.order([args.stage]) if args.action == 'run' else p.order(list(p.by_id))
         memo = {}
-        print(json.dumps([p.inspect(s, memo) for s in ids], ensure_ascii=False, indent=2))
+        results = [p.inspect(s, memo) for s in ids]
+        if args.json:
+            print(json.dumps(results, ensure_ascii=False, indent=2))
+            return 0
+        # Saída curta: uma linha com o que passou e uma por etapa não concluída (motivo resumido).
+        done = [r['id'] for r in results if r['status'] == 'passed']
+        print('passed: ' + (', '.join(done) or 'nenhuma'))
+        for r in results:
+            if r['status'] != 'passed':
+                print(f"{r['status']}: {r['id']} — {r['reason'][:140]}")
         return 0
     with lock(p.episode):
         # Reload after locking, in case another process updated the checkpoint.
@@ -418,9 +670,17 @@ def main():
         if args.action == 'run':
             p.run(args.stage)
         elif args.action == 'approve':
-            p.approve(args.stage, args.note); print('Revisão registrada: ' + args.stage)
+            split = lambda v: [x.strip() for x in v.split(';') if x.strip()]
+            status = p.approve(args.stage, args.note, split(args.inspected), split(args.read), args.human)
+            print('Revisão registrada: ' + args.stage + ('' if status == 'passed' else
+                  ' (inspeção do agente; PENDENTE de aprovação humana)'))
         elif args.action == 'backup':
             backup(p)
+    if args.action in ('run', 'approve') and (root / 'NOBEL-FISICA.md').is_file():
+        from catalogo import nobel_sync
+        result = nobel_sync(root)
+        print('Nobel: catálogo sincronizado; próximo pendente: ' +
+              (result['proximo']['ID'] if result['proximo'] else 'nenhum'))
     return 0
 
 

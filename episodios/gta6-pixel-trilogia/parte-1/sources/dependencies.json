@@ -1,9 +1,0 @@
-{
- "picture": "Canvas 2D + framebuffer indexado próprio (src/shared), paleta ENDESGA-32 (livre), tudo desenhado em código; logotipo oficial do canal",
- "audio": "numpy, scipy, soundfile, ese_outro_audio compartilhado; síntese chiptune própria, sem amostras",
- "voice": "edge-tts via voz.py compartilhado",
- "asr": "faster-whisper small via tecnico.py compartilhado",
- "render": "Node + playwright-core + Chrome via core/render compartilhado",
- "fonts": "fonte pixel própria desenhada em código (src/shared/font.js); Barlow Condensed (vinheta oficial, OFL)",
- "artwork": "toda a arte é original, gerada por código; nenhum ativo de jogos existentes"
-}
