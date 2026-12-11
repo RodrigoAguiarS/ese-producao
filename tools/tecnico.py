@@ -261,6 +261,9 @@ def validate(p):
     prof = regras.perfil(p.root, p.manifest, p.episode)
     # Verificadores oficiais da vinheta rodam sem alteração; o código 1 (falha de check) é reavaliado pelo perfil.
     tools = p.lib / 'core/branding/ese-outro/tools'
+    # Python também sai com 1 quando o verificador quebra: sem apagar, o relatório da validação anterior seria aceito.
+    integration = p.episode / 'validation/integration-checks.json'
+    integration.unlink(missing_ok=True)
     target = p.episode
     mirror = None
     if 1 / params['fps'] > 0.04:
@@ -300,6 +303,8 @@ def validate(p):
             shutil.rmtree(mirror.parent, ignore_errors=True)
     if official.returncode not in (0, 1):
         raise ValueError('validate_integration.py terminou com erro; ver validation/integration-official.log')
+    if not integration.is_file():
+        raise ValueError('validate_integration.py parou sem gravar o relatório; ver validation/integration-official.log')
     layout = subprocess.run([str(p.env['node']), str(tools / 'check_layout.mjs'), str(p.episode),
                              '--size', f'{params["width"]}x{params["height"]}'], env=p.environment(), cwd=p.episode,
                             capture_output=True, text=True, encoding='utf-8', errors='replace')
@@ -307,7 +312,7 @@ def validate(p):
     layout_applies = prof.get('shorts_zones', True)
     if layout.returncode and layout_applies:
         raise ValueError('check_layout.mjs reprovado; ver validation/layout-official.log')
-    raw = read_json(p.episode / 'validation/integration-checks.json')
+    raw = read_json(integration)
     info = ffprobe(p, p.episode / (p.episode.name + '.mp4'))
     video = next(s for s in info['streams'] if s['codec_type'] == 'video')
     num, den = map(float, video['r_frame_rate'].split('/'))

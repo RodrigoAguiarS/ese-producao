@@ -147,6 +147,28 @@ def reclassify_official(root, manifest, episode, raw_checks, video):
     return result
 
 
+def outro_checks(root, manifest, timeline):
+    """Vinheta na timeline, antes do render: sem `outro`, o verificador oficial a trata como desativada e não a confere."""
+    if manifest.get('pipeline_revision', 0) < 8 or not canal(root).get('official_outro'):
+        return []
+    number = lambda v: type(v) in (int, float) and math.isfinite(v)
+    outro = timeline.get('outro')
+    outro = outro if isinstance(outro, dict) else {}
+    t0, length = outro.get('t0'), outro.get('duration')
+    if outro.get('enabled') is not True or not number(t0) or not number(length) or length <= 0:
+        return [('vinheta declarada na timeline', False, 'timeline.json exige outro com enabled: true, duration, t0 e question.')]
+    out = [('vinheta declarada na timeline', True, f't0={t0}; duração {length} s'),
+           ('vinheta ocupa o fim do vídeo', abs(t0 + length - timeline['duration']) < .001,
+            f'{t0} + {length}; total {timeline["duration"]} s'),
+           ('pergunta final declarada em outro.question', bool(outro.get('question')), str(outro.get('question')))]
+    cues = timeline['cues']
+    voice = max(c['speech_end'] for c in cues)
+    out.append(('fala termina até 0,25 s depois do início da vinheta', voice <= t0 + .251, f'{voice} s; vinheta em {t0} s'))
+    text = max(c['t1'] for c in cues)
+    out.append(('última legenda sai até 0,5 s depois do início da vinheta', text <= t0 + .501, f'{text} s; vinheta em {t0} s'))
+    return out
+
+
 def seconds_range(text):
     """Lê intervalos m:ss, incluindo frações de segundo."""
     m = re.search(r'(\d{1,2}):(\d{2}(?:[.,]\d+)?)\s*[–—-]\s*(\d{1,2}):(\d{2}(?:[.,]\d+)?)', text)
