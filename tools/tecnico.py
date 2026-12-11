@@ -1,4 +1,4 @@
-"""Shared technical adapters; artistic decisions remain in the episode."""
+"""Adaptadores técnicos compartilhados; decisões artísticas pertencem ao episódio."""
 import argparse
 import importlib.metadata
 import json
@@ -211,8 +211,8 @@ def traceability(p):
             for pattern in step[key]:
                 try:
                     declared.update(p.files([pattern], output=(key == 'outputs')))
-                except (ValueError, OSError):
-                    pass  # ainda não gerado; a própria etapa acusa ausência
+                except (ValueError, OSError, KeyError):
+                    pass  # ainda não gerado ou sem estilo definido; a própria etapa acusa ausência
     skip = ('validation', 'logs', 'stills', 'prototype', 'strips', 'backups')
     ext = r'(?:png|jpe?g|json|ttf|otf|woff2?|mjs|cjs|js|py|wav|mp3|svg|glsl|frag|vert|md|txt|csv|hdr|obj|glb)'
     refs = {}
@@ -332,9 +332,23 @@ def validate(p):
     print('Checks técnicos aprovados (oficiais reavaliados pelo perfil + complementares). Revisões perceptuais seguem separadas.')
 
 
+def publicacao_check(p):
+    """Confere capa e campos de publicação gerados pela etapa autoral."""
+    from check_thumbnail import check_episode
+    from check_youtube import main as check_youtube
+    thumb = check_episode(p.episode, p.root, p.lib)
+    youtube = check_youtube(p.episode)
+    if thumb or youtube:
+        raise ValueError('Publicação reprovada; consultar thumbnail-checks.json e youtube-checks.json.')
+    print('Capa e campos de publicação conferidos; composição e fidelidade exigem revisão final.')
+
+
 def prototype_check(p):
-    """Medições do protótipo de 10–15 s. Não julga qualidade: gera os quadros que o agente precisa abrir."""
-    lo, hi = regras.canal(p.root)['prototipo_segundos']
+    """Compatibilidade de reconstrução: mede a etapa declarada em manifestos antigos."""
+    # Compatibilidade exclusiva com manifestos históricos; fora do fluxo atual.
+    if not any(s.get('id') == 'prototype-check' for s in p.manifest.get('steps', [])):
+        raise ValueError('Etapa retirada do fluxo atual; disponível apenas para reconstrução de episódios antigos.')
+    lo, hi = regras.canal(p.root).get('prototipo_segundos', [10, 15])
     params = p.manifest['params']
     mp4 = p.episode / 'prototype/prototype.mp4'
     info = ffprobe(p, mp4)
@@ -404,7 +418,8 @@ def estudo_demo(p):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action', choices=['preflight', 'audio-check', 'voice-check', 'subtitles', 'readcheck', 'master', 'final-asr', 'validate', 'prototype-check', 'estudo-demo', 'rastreio'])
+    legacy_actions = ['prototype-check'] if len(sys.argv) > 1 and sys.argv[1] == 'prototype-check' else []
+    parser.add_argument('action', choices=legacy_actions + ['preflight', 'audio-check', 'voice-check', 'subtitles', 'readcheck', 'master', 'final-asr', 'validate', 'publicacao-check', 'estudo-demo', 'rastreio'])
     parser.add_argument('--root', type=Path, required=True)
     parser.add_argument('--episode', required=True)
     args = parser.parse_args()
@@ -416,6 +431,8 @@ if __name__ == '__main__':
         elif args.action == 'audio-check':
             from audio_check import audio_check
             audio_check(p)
+        elif args.action == 'publicacao-check':
+            publicacao_check(p)
         elif args.action == 'prototype-check':
             prototype_check(p)
         elif args.action == 'estudo-demo':

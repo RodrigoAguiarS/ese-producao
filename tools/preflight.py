@@ -19,7 +19,8 @@ def preflight(p):
     # Reuse the safe diagnostic: no installs, model loading, browser or TTS calls.
     captured = io.StringIO()
     with contextlib.redirect_stdout(captured):
-        doctor(p.root)
+        provider = p.manifest.get('params', {}).get('voice_provider', 'edge')
+        doctor(p.root, provider)
     diagnostic = json.loads(captured.getvalue())
     for item in diagnostic['checks']:
         check(item['item'], item['ok'], item.get('version', item.get('detail', 'Presença verificada.')))
@@ -40,10 +41,11 @@ def preflight(p):
     except (OSError, ValueError) as exc:
         check('TREATMENT.md legível', False, str(exc))
     # Arquivos oficiais da vinheta e do TTS; os checks de formato dela são reavaliados por regras.reclassify_official.
-    for name in ('core/tts/tts_zh.py', 'core/branding/ese-outro/README.md',
-                 'core/branding/ese-outro/ese-outro.js',
-                 'core/branding/ese-outro/tools/validate_integration.py',
-                 'core/branding/ese-outro/tools/check_layout.mjs'):
+    voice_files = ('core/tts/tts_zh.py',) if provider == 'edge' else ()
+    for name in voice_files + ('core/branding/ese-outro/README.md',
+                               'core/branding/ese-outro/ese-outro.js',
+                               'core/branding/ese-outro/tools/validate_integration.py',
+                               'core/branding/ese-outro/tools/check_layout.mjs'):
         check(name, (p.lib / name).is_file(), 'Arquivo oficial necessário à produção.')
 
     report = {'ok': all(c['ok'] for c in checks), 'checks': checks,

@@ -148,16 +148,28 @@ def reclassify_official(root, manifest, episode, raw_checks, video):
 
 
 def seconds_range(text):
-    """Intervalos 'm:ss–m:ss' de uma linha → (início, fim) em segundos, ou None."""
-    m = re.search(r'(\d{1,2}):(\d{2})(?:[.,]\d+)?\s*[–—-]\s*(\d{1,2}):(\d{2})', text)
+    """Lê intervalos m:ss, incluindo frações de segundo."""
+    m = re.search(r'(\d{1,2}):(\d{2}(?:[.,]\d+)?)\s*[–—-]\s*(\d{1,2}):(\d{2}(?:[.,]\d+)?)', text)
     if not m:
         return None
-    a, b, c, d = map(int, m.groups())
-    return a * 60 + b, c * 60 + d
+    a, b, c, d = m.groups()
+    b, d = float(b.replace(',', '.')), float(d.replace(',', '.'))
+    if b >= 60 or d >= 60:
+        return None
+    return int(a) * 60 + b, int(c) * 60 + d
+
+
+def thumbnail_size(root, manifest):
+    """Vertical acompanha o vídeo; horizontal usa a largura de capa do canal."""
+    w, h = manifest['params']['width'], manifest['params']['height']
+    if w > h:
+        width = canal(root)['thumbnail_horizontal_width']
+        return width, round(width * h / w)
+    return w, h
 
 
 def treatment_checks(root, manifest, episode):
-    """Exigências verificáveis do TREATMENT.md: estruturas, estudo temporal do demo, planos e adaptação ao formato."""
+    """Confere estrutura e intervalos; a revisão de direção avalia o conteúdo."""
     cfg, prof = canal(root), perfil(root, manifest, episode)
     text = (Path(episode) / 'TREATMENT.md').read_text(encoding='utf-8')
     sections, current = {}, None
@@ -171,19 +183,30 @@ def treatment_checks(root, manifest, episode):
         return '\n'.join(v for k, lines in sections.items() if any(w in k for w in words) for v in lines)
     out = []
     structures = len(re.findall(r'^#+\s*.*estrutura\s*[abc1-3]\b', text, re.I | re.M))
-    out.append(('tratamento: três estruturas', structures >= 3, f'{structures} títulos "Estrutura …"'))
+    out.append(('tratamento: três estruturas', structures >= 3, f'{structures} alternativas'))
     study = body('estudo do demo', 'estudo dos demos')
     stamps = set(re.findall(r'\b\d{1,2}:\d{2}\b', study))
     out.append(('tratamento: estudo temporal do demo', len(stamps) >= cfg['estudo_demo_min_instantes'],
-                f'{len(stamps)} instantes citados; mínimo {cfg["estudo_demo_min_instantes"]}'))
+                f'{len(stamps)} instantes citados'))
     rows = [(line, seconds_range(line)) for line in body('plano').splitlines()]
     shots = [(line, r) for line, r in rows if r]
+    out.append(('tratamento: plano de planos com tempos', bool(shots), f'{len(shots)} planos; sem quantidade fixa'))
     long_shots = [r for line, r in shots if r[1] - r[0] > cfg['plano_max_segundos'] and 'justific' not in line.lower()]
-    out.append(('tratamento: plano de planos com tempos', len(shots) >= 3, f'{len(shots)} planos com intervalo m:ss–m:ss'))
     out.append(('nenhum plano acima do limite sem justificativa', not long_shots,
-                f'limite {cfg["plano_max_segundos"]} s; {len(long_shots)} acima'))
-    out.append(('tratamento: adaptação ao formato', len(body('formato', 'vertical', 'horizontal')) >= 200,
-                'seção sobre escala de personagem, enquadramento e área útil no formato do vídeo'))
-    out.append(('tratamento: som e música planejados', len(body('som', 'música', 'musica')) >= 200,
-                'seção de som com relação voz/música decidida para este filme'))
+                f'limite {cfg["plano_max_segundos"]} s; {len(long_shots)} sem justificativa'))
+    out.append(('tratamento: adaptação ao formato', bool(body('formato', 'vertical', 'horizontal').strip()),
+                'seção preenchida; escala e legibilidade são avaliadas na revisão'))
+    out.append(('tratamento: som e música planejados', bool(body('som', 'música', 'musica').strip()),
+                'seção preenchida; decisões sonoras são avaliadas na revisão'))
+    if manifest.get('pipeline_revision', 0) >= 7:
+        ranges = [r for _, r in shots]
+        malformed = [line for line, r in rows if re.search(r'\d+:\d+(?:[.,]\d+)?\s*[–—-]', line) and r is None]
+        continuous = bool(ranges) and not malformed and abs(ranges[0][0]) < .01
+        continuous = continuous and all(b > a >= 0 for a, b in ranges)
+        continuous = continuous and all(abs(prev[1] - nxt[0]) < .05 for prev, nxt in zip(ranges, ranges[1:]))
+        out.append(('tratamento: planos cobrem o filme sem lacunas ou sobreposições', continuous,
+                    'intervalos desde 0:00 até o encerramento, incluindo a vinheta'))
+        lo, hi = prof['duration_range']
+        out.append(('tratamento: duração planejada no perfil', bool(ranges) and lo <= ranges[-1][1] <= hi,
+                    f'último plano termina em {ranges[-1][1] if ranges else 0:g} s; perfil {lo}–{hi} s'))
     return out

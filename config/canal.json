@@ -6,7 +6,7 @@
     "short-vertical": {
       "width": 1080,
       "height": 1920,
-      "preferred_duration": 90,
+      "preferred_duration": 95,
       "duration_range": [
         90,
         180
@@ -42,7 +42,7 @@
     "voice_settings": {
       "stability": 0.5,
       "similarity_boost": 0.75,
-      "speed": 1.0
+      "speed": 1.15
     },
     "max_new_characters": 0
   },
@@ -54,9 +54,6 @@
   "outro_duration": 3,
   "plano_max_segundos": 15,
   "estudo_demo_min_instantes": 1,
-  "prototipo_segundos": [
-    10,
-    15
-  ],
-  "note": "Única fonte de formato, duração e perfil. A quantidade de cenas e de planos vem da direção do episódio (TREATMENT.md), não do canal."
+  "note": "Única fonte de formato, duração e perfil. A quantidade de cenas e de planos vem da direção do episódio (TREATMENT.md), não do canal.",
+  "thumbnail_horizontal_width": 1280
 }

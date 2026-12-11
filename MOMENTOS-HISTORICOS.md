@@ -1,0 +1,145 @@
+# Momentos Históricos — E SE...?
+
+Fonte de verdade editorial da série: pautas, IDs estáveis, vínculos com episódios e evidências de entrega/publicação. Regras técnicas e entregáveis pertencem a PRODUCAO.md. Esta lista e seu prompt são referências; a leitura do arquivo não inicia produção.
+
+## Diretrizes permanentes da série
+
+- Produzir em português brasileiro: narração, textos na tela, legendas, documentos técnicos e materiais de publicação. Preservar nomes próprios, citações e identificadores de código.
+- Perfil `short-vertical`: 1080 × 1920, 9:16, de 90 a 180 segundos incluindo vinheta; preferir cerca de 95 segundos quando o tema permitir. FPS vem do STYLE.md.
+- Estilo padrão da série: `hd-2d`, conforme a proposta editorial aprovada. O usuário pode solicitar outro estilo. Ler o STYLE.md inteiro; criar três estruturas antes de estudar o demo; definir quantidade e duração de planos pela direção.
+- Apresentar acontecimentos reais com contexto, datas, locais e pessoas. O título começa com “E se”; o gancho não transforma o registro histórico em hipótese. Se a pauta incluir extrapolação (por exemplo, repetir um evento hoje), identificá-la e separar fatos de cenário hipotético.
+- Pesquisar fontes primárias e instituições especializadas; registrar fontes, alcance de leitura, incertezas e direitos em FACTS.md e CREDITS. A coluna Fontes é ponto de partida, não pesquisa concluída.
+- Combinar animação com fotografias, documentos, filmagens e áudios históricos autênticos quando disponíveis e licenciados. Verificar origem, autoria, licença e atribuição por arquivo. Identificar reconstruções; nunca apresentar imagem gerada por IA como arquivo histórico autêntico.
+- Tratar vítimas e sobreviventes com respeito, sem imagens gráficas, diálogos inventados ou sensacionalismo. Diferenciar causa comprovada, interpretação e incerteza.
+- Seguir etapas, materiais de publicação e revisões de PRODUCAO.md. Arquivo pronto com revisão final pendente não conclui a entrega. Nenhuma sincronização aprova mídia.
+
+## Controle de produção
+
+| Status | Significado |
+|---|---|
+| A CONFIRMAR | Acervo ainda não conciliado; não iniciar antes de verificar possível episódio existente. |
+| PENDENTE | Pauta disponível, sem manifesto vinculado; conferir o acervo antes de criar. |
+| EM PRODUÇÃO | Manifesto vinculado, sem evidência válida de entrega concluída. |
+| PRODUZIDO | Master, validação e entrega comprovados por checkpoints, relatórios e hashes. |
+| PUBLICADO | Entrega comprovada e URL de publicação registrada explicitamente. |
+
+Os IDs MH-001… são permanentes, independentemente de categoria, título ou ordem de produção. Não reutilizar IDs. Preservar as colunas e evitar barras verticais dentro das células.
+
+```powershell
+.\ese.ps1 momentos status                         # consulta sem escrever
+.\ese.ps1 momentos check                          # confere estrutura e conclusões sem produzir
+.\ese.ps1 momentos sync                           # sincroniza vínculos e evidências
+.\ese.ps1 momentos sync --importar-historico       # importação deliberada de entregas antigas
+# Somente após um pedido de produção:
+.\ese.ps1 new nome-do-episodio --momentos MH-027
+```
+
+`new --momentos` recusa duplicatas e entradas a conciliar, aplica o perfil e o estilo padrão, registra o recorte e uma cópia das diretrizes em DECISOES.md. O manifesto recebe `serie: {"id":"momentos-historicos","episodio":"MH-027"}`. Alterações posteriores de pauta aplicáveis ao filme precisam ser registradas nele.
+
+Para vincular um episódio antigo, preencher apenas Manifesto nesta tabela e executar `momentos sync`; não modificar seus arquivos. Vínculos em manifestos novos também são reconhecidos. A importação histórica confere mídia, relatórios e hashes existentes, sem executar render, renovar aprovações ou afirmar inspeção audiovisual nova. `histórico:<sha256>` preserva essa evidência; `pipeline:<sha256>` exige checkpoints atuais. Se os arquivos entregues mudarem, a evidência deixa de valer.
+
+`run` e `approve` sincronizam automaticamente episódios vinculados à série por manifesto ou catálogo. Atualizar outra pauta não invalida renders: o catálogo mutável fica fora dos insumos visuais. A existência de MP4, thumbnail ou youtube.md não prova conclusão nem publicação. Fontes e URLs de publicação não são inventadas; `—` significa não registrado.
+
+## Decisões vigentes
+
+- Revisão autorizada pelo usuário: corrigir ambiguidades dos guias e validadores, encurtar instruções, manter português e preservar episódios antigos. Requisitos novos entram no template; não migrar manifestos antigos.
+
+- Refatoração autorizada pelo usuário em 2026-12-10: retirar a integração ativa da série anterior, adotar Momentos Históricos, retirar o protótipo do fluxo atual e manter Markdown técnico e vídeos em português. Episódios antigos preservados.
+- Conciliação inicial: vínculos por título coincidente; Venera, Chernobyl e Goiânia também conferidos nos FACTS.md existentes. Os títulos originais dos filmes permanecem preservados. Itens ainda não conferidos seguem A CONFIRMAR ou PENDENTE, sem inferir publicação.
+
+## Catálogo inicial aprovado
+
+| ID | Título | Acontecimento | Fontes | Status | Manifesto | Vídeo | Publicação | Evidência |
+|---|---|---|---|---|---|---|---|---|
+| MH-001 | E se você testemunhasse o primeiro passo da humanidade na Lua? | Apollo 11 (1969) | episodios/primeiro-passo-na-lua/FACTS.md | PRODUZIDO | episodios/primeiro-passo-na-lua/episode.json | episodios/primeiro-passo-na-lua/primeiro-passo-na-lua.mp4 | — | histórico:5687172a807dfa23557678df55adebbf619f6202f84784680a154d1441cfab4e |
+| MH-002 | E se você fosse o primeiro humano a viajar ao espaço? | Yuri Gagarin (1961) | — | A CONFIRMAR | — | — | — | — |
+| MH-003 | E se você ficasse preso no espaço a caminho da Lua? | Apollo 13 (1970) | — | A CONFIRMAR | — | — | — | — |
+| MH-004 | E se você testemunhasse o início da era espacial? | Sputnik 1 (1957) | — | A CONFIRMAR | — | — | — | — |
+| MH-005 | E se uma missão espacial terminasse em desastre após 73 segundos? | Challenger (1986) | episodios/challenger-73-segundos/FACTS.md | PRODUZIDO | episodios/challenger-73-segundos/episode.json | episodios/challenger-73-segundos/challenger-73-segundos.mp4 | — | histórico:c254bdab03a2d48a72aff6acef0b41b7effc25edb8ea9b3dc794fdd28f6c8bd4 |
+| MH-006 | E se você testemunhasse o primeiro pouso em Vênus? | Programa Venera | episodios/venera-16-missoes-venus/FACTS.md | PRODUZIDO | episodios/venera-16-missoes-venus/episode.json | episodios/venera-16-missoes-venus/venera-16-missoes-venus.mp4 | — | histórico:cdac69868c78d848b6d2ae9aa389bdb6b4b2ae6e8300b35936a7de6a43432a58 |
+| MH-007 | E se um telescópio espacial nascesse com um defeito? | Hubble e seu reparo | — | A CONFIRMAR | — | — | — | — |
+| MH-008 | E se você estivesse a bordo do Titanic? | Titanic (1912) | episodios/a-bordo-do-titanic/FACTS.md | PRODUZIDO | episodios/a-bordo-do-titanic/episode.json | episodios/a-bordo-do-titanic/a-bordo-do-titanic.mp4 | — | histórico:eac77970f6aa38f85e472d4b69e7ca49d4ae325246d88586e66a07476f8796c2 |
+| MH-009 | E se você testemunhasse o fim da era dos dirigíveis? | Hindenburg (1937) | — | A CONFIRMAR | — | — | — | — |
+| MH-010 | E se uma montanha explodisse diante dos seus olhos? | Monte Santa Helena (1980) | — | A CONFIRMAR | — | — | — | — |
+| MH-011 | E se você estivesse em Pompeia no dia da erupção? | Vesúvio (79 d.C.) | — | A CONFIRMAR | — | — | — | — |
+| MH-012 | E se o oceano recuasse repentinamente? | Tsunami do Índico (2004) | — | A CONFIRMAR | — | — | — | — |
+| MH-013 | E se um tsunami atingisse uma usina nuclear? | Fukushima (2011) | — | A CONFIRMAR | — | — | — | — |
+| MH-014 | E se você testemunhasse o início da era nuclear? | Hiroshima (1945) | episodios/hiroshima-inicio-era-nuclear/FACTS.md | EM PRODUÇÃO | episodios/hiroshima-inicio-era-nuclear/episode.json | — | — | validação/entrega pendente |
+| MH-015 | E se você testemunhasse o nascimento da aviação? | Irmãos Wright (1903) | — | A CONFIRMAR | — | — | — | — |
+| MH-016 | E se você estivesse em Paris quando Santos Dumont fez história? | 14-Bis (1906) | episodios/santos-dumont-14-bis/FACTS.md | PRODUZIDO | episodios/santos-dumont-14-bis/episode.json | episodios/santos-dumont-14-bis/santos-dumont-14-bis.mp4 | — | histórico:6ddaa3885ed2b8bb75439e0eaa91a7a4c0893deaec13e85c3ecca7b219f9cf2e |
+| MH-017 | E se a eletricidade pudesse ser transmitida sem fios? | Tesla e Wardenclyffe | episodios/tesla-energia-sem-fios/FACTS.md | PRODUZIDO | episodios/tesla-energia-sem-fios/episode.json | episodios/tesla-energia-sem-fios/tesla-energia-sem-fios.mp4 | — | histórico:669fa9a5a41cdc654c233eb69e2485796459e70dde805fcf4f3391fda3b1566b |
+| MH-018 | E se um computador ocupasse uma sala inteira? | ENIAC (1946) | — | A CONFIRMAR | — | — | — | — |
+| MH-019 | E se você acessasse o primeiro site da história? | Nascimento da Web | — | A CONFIRMAR | — | — | — | — |
+| MH-020 | E se uma explosão misteriosa devastasse uma floresta inteira? | Tunguska (1908) | — | A CONFIRMAR | — | — | — | — |
+| MH-021 | E se recebêssemos um sinal inexplicável do espaço? | Sinal Wow! (1977) | — | A CONFIRMAR | — | — | — | — |
+| MH-022 | E se a maior tempestade solar registrada acontecesse hoje? | Evento Carrington (1859) | — | A CONFIRMAR | — | — | — | — |
+| MH-023 | E se um fungo mudasse para sempre a medicina? | Penicilina | — | A CONFIRMAR | — | — | — | — |
+| MH-024 | E se a decisão de um homem ajudasse a evitar uma guerra nuclear? | Vasili Arkhipov (1962) | — | A CONFIRMAR | — | — | — | — |
+| MH-025 | E se um reator nuclear explodisse durante um teste? | Chernobyl (1986) | episodios/reator-fora-de-controle-chernobyl/FACTS.md | PRODUZIDO | episodios/reator-fora-de-controle-chernobyl/episode.json | episodios/reator-fora-de-controle-chernobyl/reator-fora-de-controle-chernobyl.mp4 | — | histórico:7b455e467cd60744b9716db8604d1638b717feab6d60d5b159c7dc039f40c814 |
+| MH-026 | E se uma substância que brilhasse no escuro contaminasse uma cidade? | Césio-137 em Goiânia (1987) | episodios/brilho-azul-cesio-137/FACTS.md | PRODUZIDO | episodios/brilho-azul-cesio-137/episode.json | episodios/brilho-azul-cesio-137/brilho-azul-cesio-137.mp4 | — | histórico:5356a469a52c56547ebf23f672684fcecb5f7ddbd8a2cb6cbf3baf97c5ad50f9 |
+
+## Novos episódios — espaço
+
+| ID | Título | Acontecimento | Fontes | Status | Manifesto | Vídeo | Publicação | Evidência |
+|---|---|---|---|---|---|---|---|---|
+| MH-027 | E se você fosse o primeiro humano a caminhar no espaço? | Alexei Leonov (1965) | — | PENDENTE | — | — | — | — |
+| MH-028 | E se uma nave se desintegrasse durante a volta à Terra? | Columbia (2003) | — | PENDENTE | — | — | — | — |
+| MH-029 | E se um robô pousasse em um cometa? | Rosetta e Philae (2014) | — | PENDENTE | — | — | — | — |
+| MH-030 | E se uma sonda fotografasse Plutão de perto pela primeira vez? | New Horizons (2015) | — | PENDENTE | — | — | — | — |
+| MH-031 | E se conseguíssemos fotografar um buraco negro? | Event Horizon Telescope (2019) | — | PENDENTE | — | — | — | — |
+| MH-032 | E se uma nave conseguisse mudar a órbita de um asteroide? | DART (2022) | — | PENDENTE | — | — | — | — |
+| MH-033 | E se uma estação espacial caísse na Terra? | Skylab (1979) | — | PENDENTE | — | — | — | — |
+| MH-034 | E se você pilotasse o primeiro veículo na Lua? | Apollo 15 (1971) | — | PENDENTE | — | — | — | — |
+
+## Novos episódios — desastres e sobrevivência
+
+| ID | Título | Acontecimento | Fontes | Status | Manifesto | Vídeo | Publicação | Evidência |
+|---|---|---|---|---|---|---|---|---|
+| MH-035 | E se uma cidade inteira fosse sufocada por uma nuvem tóxica? | Bhopal (1984) | — | PENDENTE | — | — | — | — |
+| MH-036 | E se um lago liberasse uma nuvem mortal de gás? | Lago Nyos (1986) | — | PENDENTE | — | — | — | — |
+| MH-037 | E se uma cidade fosse inundada por uma onda de melaço? | Boston (1919) | — | PENDENTE | — | — | — | — |
+| MH-038 | E se dois aviões colidissem em uma pista coberta de neblina? | Tenerife (1977) | — | PENDENTE | — | — | — | — |
+| MH-039 | E se um avião precisasse pousar em um rio? | Voo US Airways 1549 (2009) | episodios/aviao-pousar-rio-hudson/FACTS.md | PRODUZIDO | episodios/aviao-pousar-rio-hudson/episode.json | episodios/aviao-pousar-rio-hudson/aviao-pousar-rio-hudson.mp4 | — | histórico:a77b042dfd27d73c40c6e49774e0b7f3b7354d0a12e96068fd3c30cb99d378e4 |
+| MH-040 | E se sobreviventes ficassem isolados nos Andes? | Voo 571 (1972) | — | PENDENTE | — | — | — | — |
+| MH-041 | E se uma barragem de rejeitos destruísse uma comunidade? | Brumadinho (2019) | episodios/barragem-rejeitos-brumadinho/FACTS.md | PRODUZIDO | episodios/barragem-rejeitos-brumadinho/episode.json | episodios/barragem-rejeitos-brumadinho/barragem-rejeitos-brumadinho.mp4 | — | histórico:5e9c255449c3b13c6343de0fc8f1da072300176741409151f857377ed3166daa |
+| MH-042 | E se um incêndio destruísse um dos maiores acervos do Brasil? | Museu Nacional (2018) | — | PENDENTE | — | — | — | — |
+| MH-043 | E se uma erupção alterasse o clima do planeta? | Tambora (1815) | — | PENDENTE | — | — | — | — |
+| MH-044 | E se 33 mineiros ficassem presos debaixo da Terra? | Resgate de Atacama (2010) | episodios/mineiros-presos-san-jose/FACTS.md | PRODUZIDO | episodios/mineiros-presos-san-jose/episode.json | episodios/mineiros-presos-san-jose/mineiros-presos-san-jose.mp4 | — | histórico:f0929e40ca238de2ac464a629b416f671956ac270a79c531001d81687aad5f6a |
+| MH-061 | E se o voo de volta para casa nunca chegasse? | Acidente aéreo dos Mamonas Assassinas (1996) | — | PENDENTE | — | — | — | — |
+
+## Novos episódios — ciência e tecnologia
+
+| ID | Título | Acontecimento | Fontes | Status | Manifesto | Vídeo | Publicação | Evidência |
+|---|---|---|---|---|---|---|---|---|
+| MH-045 | E se você testemunhasse o nascimento do transistor? | Bell Labs (1947) | — | PENDENTE | — | — | — | — |
+| MH-046 | E se uma máquina decifrasse mensagens secretas de guerra? | Bletchley Park e a Enigma | — | PENDENTE | — | — | — | — |
+| MH-047 | E se você testemunhasse a primeira ligação por celular portátil? | Martin Cooper (1973) | — | PENDENTE | — | — | — | — |
+| MH-048 | E se fosse possível ler o código da vida? | Projeto Genoma Humano | — | PENDENTE | — | — | — | — |
+| MH-049 | E se um coração humano pudesse ser transplantado? | Primeiro transplante cardíaco humano (1967) | — | PENDENTE | — | — | — | — |
+| MH-050 | E se uma vacina ajudasse a eliminar uma doença do planeta? | Erradicação da varíola (1980) | — | PENDENTE | — | — | — | — |
+| MH-051 | E se você testemunhasse a primeira reação nuclear em cadeia controlada? | Chicago Pile-1 (1942) | — | PENDENTE | — | — | — | — |
+| MH-052 | E se um computador derrotasse um campeão mundial de xadrez? | Deep Blue e Kasparov (1997) | — | PENDENTE | — | — | — | — |
+
+## Novos episódios — história e arqueologia
+
+| ID | Título | Acontecimento | Fontes | Status | Manifesto | Vídeo | Publicação | Evidência |
+|---|---|---|---|---|---|---|---|---|
+| MH-053 | E se você encontrasse uma tumba intacta após milhares de anos? | Tutancâmon (1922) | — | PENDENTE | — | — | — | — |
+| MH-054 | E se uma pedra revelasse uma língua esquecida? | Pedra de Roseta | — | PENDENTE | — | — | — | — |
+| MH-055 | E se um muro dividisse sua cidade durante décadas? | Muro de Berlim (1961–1989) | — | PENDENTE | — | — | — | — |
+| MH-056 | E se um navio ficasse preso no gelo da Antártida? | Expedição Endurance (1914–1916) | — | PENDENTE | — | — | — | — |
+| MH-057 | E se você testemunhasse a primeira chegada ao Polo Sul? | Expedição Amundsen (1911) | — | PENDENTE | — | — | — | — |
+| MH-058 | E se você encontrasse um exército inteiro enterrado? | Exército de Terracota (1974) | — | PENDENTE | — | — | — | — |
+| MH-059 | E se você presenciasse a inauguração de uma cidade construída do zero? | Brasília (1960) | — | PENDENTE | — | — | — | — |
+| MH-060 | E se você testemunhasse a abertura de uma passagem entre dois oceanos? | Canal do Panamá (1914) | — | PENDENTE | — | — | — | — |
+
+
+## Prompt reutilizável
+
+Usar somente quando o usuário pedir produção:
+
+```text
+Produza um episódio de Momentos Históricos. ID: [MH-XXX ou escolha o primeiro PENDENTE após conferir o acervo].
+Siga AGENTS.md, PRODUCAO.md e as diretrizes desta série. Vídeo e documentação em português brasileiro.
+Retome um episódio já vinculado; não crie duplicata. Após a entrega validada, sincronize o catálogo.
+```

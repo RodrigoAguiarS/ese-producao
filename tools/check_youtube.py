@@ -35,6 +35,15 @@ def main(ep):
         check('tags ≤ 500 caracteres no total', len(','.join(tag_list)) <= 500, f'{len(tag_list)} tags, {len(",".join(tag_list))} caracteres')
         hashtags = re.findall(r'#\w+', desc)
         check('hashtags entre 1 e 15', 1 <= len(hashtags) <= 15, hashtags)
+        if M.get('pipeline_revision', 0) >= 7:
+            check('Ao publicar e campos TikTok presentes', all(b.get(k, '').strip() for k in
+                  ('ao publicar', 'tiktok — legenda', 'tiktok — ao publicar')), sorted(b))
+            check('hashtags YouTube entre 3 e 6 com #ESE', 3 <= len(hashtags) <= 6 and '#ESE' in hashtags, hashtags)
+            # Shorts vão até 180 s; um vertical mais longo é publicado como vídeo comum.
+            if M['params']['height'] > M['params']['width'] and M['params'].get('duration_range', [0])[0] <= 180:
+                check('#Shorts presente no YouTube vertical de até 3 minutos', '#Shorts' in hashtags, hashtags)
+            tk = re.findall(r'#\w+', b.get('tiktok — legenda', ''))
+            check('hashtags TikTok entre 3 e 6 com #ESE', 3 <= len(tk) <= 6 and '#ESE' in tk, tk)
         refs = ''.join((P / n).read_text(encoding='utf-8') for n in ('FACTS.md', 'CREDITS') if (P / n).exists())
         urls = re.findall(r'https?://\S+', desc)
         doi = lambda u: (re.search(r'10\.\d{4,}/\S+', u) or [None])[0]

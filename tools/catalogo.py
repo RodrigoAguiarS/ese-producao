@@ -51,82 +51,75 @@ def check(root, lib):
     return True, f'{len(have)} estilos'
 
 
-NOBEL_COLUMNS = ('Nº', 'ID', 'Ano', 'Premiados', 'Contribuição', 'Título', 'Conteúdo',
-                 'Fontes', 'Status', 'Manifesto', 'Vídeo', 'Publicação', 'Evidência')
-NOBEL_STATUSES = {'PENDENTE', 'EM PRODUÇÃO', 'PRODUZIDO', 'PUBLICADO'}
+MOMENTOS_COLUMNS = ('ID', 'Título', 'Acontecimento', 'Fontes', 'Status', 'Manifesto',
+                    'Vídeo', 'Publicação', 'Evidência')
+MOMENTOS_STATUSES = {'A CONFIRMAR', 'PENDENTE', 'EM PRODUÇÃO', 'PRODUZIDO', 'PUBLICADO'}
 
-
-def nobel_table(text):
-    match = re.search(r'^## Catálogo cronológico\n(.*?)(?=^## |\Z)', text, re.M | re.S)
-    if not match:
-        raise ValueError('Seção Catálogo cronológico ausente.')
-    return match
-
-
-def nobel_read(root):
+def momentos_read(root):
     """O Markdown é a base editorial; não há uma segunda base de episódios."""
-    text = (Path(root) / 'NOBEL-FISICA.md').read_text(encoding='utf-8')
+    text = (Path(root) / 'MOMENTOS-HISTORICOS.md').read_text(encoding='utf-8')
     rows = []
-    for line in nobel_table(text).group(1).splitlines():
-        if not re.match(r'^\| \d+ \|', line):
+    for line in text.splitlines():
+        if not line.startswith('| MH-'):
             continue
         values = [v.strip() for v in line.strip().strip('|').split('|')]
-        if len(values) != len(NOBEL_COLUMNS):
-            raise ValueError('Colunas inválidas no catálogo Nobel: ' + line[:100])
-        rows.append(dict(zip(NOBEL_COLUMNS, values)))
+        if len(values) != len(MOMENTOS_COLUMNS):
+            raise ValueError('Colunas inválidas no catálogo Momentos Históricos: ' + line[:100])
+        rows.append(dict(zip(MOMENTOS_COLUMNS, values)))
     if not rows:
-        raise ValueError('Catálogo Nobel vazio.')
+        raise ValueError('Catálogo Momentos Históricos vazio.')
     ids, manifests = set(), set()
-    for number, row in enumerate(rows, 1):
-        if row['ID'] in ids or int(row['Nº']) != number:
+    for row in rows:
+        if not re.fullmatch(r'MH-\d{3}', row['ID']) or row['ID'] in ids:
             raise ValueError('ID duplicado ou numeração inválida: ' + row['ID'])
         ids.add(row['ID'])
-        if row['Status'] not in NOBEL_STATUSES or not row['Título'].startswith('E se...?'):
+        if row['Status'] not in MOMENTOS_STATUSES or not row['Título'].startswith('E se'):
             raise ValueError('Status ou título inválido: ' + row['ID'])
-        if not row['Fontes'].startswith('[Nobel]('):
-            raise ValueError('Fonte primária ausente: ' + row['ID'])
         if row['Manifesto'] != '—':
             if row['Manifesto'] in manifests:
                 raise ValueError('Mesmo manifesto em dois episódios: ' + row['Manifesto'])
             manifests.add(row['Manifesto'])
-            nobel_path(root, row['Manifesto'])
+            momentos_path(root, row['Manifesto'])
         if row['Vídeo'] != '—':
-            nobel_path(root, row['Vídeo'])
+            momentos_path(root, row['Vídeo'])
         if row['Publicação'] != '—' and not re.fullmatch(r'https?://\S+', row['Publicação']):
             raise ValueError('URL de publicação inválida: ' + row['ID'])
         if row['Status'] == 'PUBLICADO' and row['Publicação'] == '—':
             raise ValueError('PUBLICADO exige URL explícita: ' + row['ID'])
-    if [int(r['Ano']) for r in rows] != sorted(int(r['Ano']) for r in rows):
-        raise ValueError('Catálogo Nobel fora da ordem cronológica.')
+        if row['Status'] in ('EM PRODUÇÃO', 'PRODUZIDO', 'PUBLICADO') and row['Manifesto'] == '—':
+            raise ValueError('Status sem manifesto: ' + row['ID'])
     return text, rows
 
 
-def nobel_path(root, value):
+def momentos_path(root, value):
     path = (Path(root) / value).resolve()
     if not inside(path, Path(root) / 'episodios'):
-        raise ValueError('Caminho Nobel fora de episodios/: ' + value)
+        raise ValueError('Caminho Momentos Históricos fora de episodios/: ' + value)
     return path
 
 
-def nobel_prepare(root, key):
+def momentos_prepare(root, key):
     """Valida antes de criar pasta ou manifesto; nunca inicia uma produção."""
-    text, rows = nobel_read(root)
+    text, rows = momentos_read(root)
     row = next((r for r in rows if r['ID'] == key), None)
     if not row:
-        raise ValueError('ID Nobel desconhecido: ' + key)
+        raise ValueError('ID Momentos Históricos desconhecido: ' + key)
     if row['Status'] != 'PENDENTE' or row['Manifesto'] != '—':
-        raise ValueError('Episódio Nobel já vinculado; retome-o em vez de duplicar: ' + key)
+        raise ValueError('Entrada já vinculada ou a conciliar; retome/confira o histórico: ' + key)
     for path in (Path(root) / 'episodios').glob('*/episode.json'):
-        series = read_json(path).get('serie', {})
-        if isinstance(series, dict) and series.get('id') == 'a-fisica-do-nobel' and series.get('episodio') == key:
-            raise ValueError('Episódio Nobel já vinculado em manifesto; sincronize e retome: ' + key)
+        manifest = read_json(path)
+        if manifest.get('title', '').strip().casefold() == row['Título'].strip().casefold():
+            raise ValueError('Título já existe no acervo; vincule o manifesto antes de produzir: ' + key)
+        series = manifest.get('serie', {})
+        if isinstance(series, dict) and series.get('id') == 'momentos-historicos' and series.get('episodio') == key:
+            raise ValueError('Episódio Momentos Históricos já vinculado em manifesto; sincronize e retome: ' + key)
     directions = re.search(r'^## Diretrizes permanentes da série\n(.*?)(?=^## |\Z)', text, re.M | re.S)
     if not directions:
         raise ValueError('Diretrizes permanentes da série ausentes no catálogo.')
     return {**row, '_diretrizes': directions.group(1).strip()}
 
 
-def nobel_proof(root, row, episode, historical=False):
+def momentos_proof(root, row, episode, historical=False):
     """Lê checkpoints e hashes, sem registrar aprovações ou executar validadores."""
     state_file = episode / 'production-state.json'
     if not state_file.is_file():
@@ -161,36 +154,49 @@ def nobel_proof(root, row, episode, historical=False):
     return video, 'pipeline:' + sha
 
 
-def nobel_sync(root, import_history=False):
+def momentos_links(root, rows):
+    """Concilia vínculos em memória e verifica arquivos; não escreve catálogo ou acervo."""
+    root = Path(root)
+    by_id = {r['ID']: r for r in rows}
+    for manifest in sorted((root / 'episodios').glob('*/episode.json')):
+        series = read_json(manifest).get('serie', {})
+        if not isinstance(series, dict) or series.get('id') != 'momentos-historicos':
+            continue
+        key = series.get('episodio')
+        if key not in by_id:
+            raise ValueError('Manifesto com ID Momentos Históricos desconhecido: ' + str(key))
+        row = by_id[key]
+        relative = manifest.relative_to(root).as_posix()
+        if row['Manifesto'] not in ('—', relative):
+            raise ValueError('Dois manifestos para o mesmo episódio Momentos Históricos: ' + key)
+        row['Manifesto'] = relative
+    linked = [r['Manifesto'] for r in rows if r['Manifesto'] != '—']
+    if len(linked) != len(set(linked)):
+        raise ValueError('Mesmo manifesto em dois episódios do catálogo.')
+    for row in rows:
+        if row['Manifesto'] != '—' and not momentos_path(root, row['Manifesto']).is_file():
+            raise ValueError('Manifesto Momentos Históricos ausente: ' + row['Manifesto'])
+    return by_id
+
+
+def momentos_sync(root, import_history=False):
     """Atualiza apenas vínculo/status/evidência; preserva texto e decisões editoriais."""
     from pipeline import lock
     root = Path(root)
-    if not (root / 'NOBEL-FISICA.md').exists():
-        return None
+    if not (root / 'MOMENTOS-HISTORICOS.md').exists():
+        raise ValueError('MOMENTOS-HISTORICOS.md ausente.')
     with lock(root):
-        original, rows = nobel_read(root)
-        by_id = {r['ID']: r for r in rows}
-        for manifest in sorted((root / 'episodios').glob('*/episode.json')):
-            series = read_json(manifest).get('serie', {})
-            if not isinstance(series, dict) or series.get('id') != 'a-fisica-do-nobel':
-                continue
-            key = series.get('episodio')
-            if key not in by_id:
-                raise ValueError('Manifesto com ID Nobel desconhecido: ' + str(key))
-            row = by_id[key]
-            relative = manifest.relative_to(root).as_posix()
-            if row['Manifesto'] not in ('—', relative):
-                raise ValueError('Dois manifestos para o mesmo episódio Nobel: ' + key)
-            row['Manifesto'] = relative
+        original, rows = momentos_read(root)
+        by_id = momentos_links(root, rows)
         for row in rows:
             if row['Manifesto'] == '—':
-                if row['Status'] != 'PENDENTE':
+                if row['Status'] not in ('PENDENTE', 'A CONFIRMAR'):
                     raise ValueError('Status sem manifesto: ' + row['ID'])
                 continue
-            manifest = nobel_path(root, row['Manifesto'])
+            manifest = momentos_path(root, row['Manifesto'])
             if not manifest.is_file():
-                raise ValueError('Manifesto Nobel ausente: ' + str(manifest))
-            proof = nobel_proof(root, row, manifest.parent, historical=import_history)
+                raise ValueError('Manifesto Momentos Históricos ausente: ' + str(manifest))
+            proof = momentos_proof(root, row, manifest.parent, historical=import_history)
             if proof:
                 video, evidence = proof
                 row.update({'Status': 'PUBLICADO' if row['Publicação'] != '—' else 'PRODUZIDO',
@@ -198,29 +204,30 @@ def nobel_sync(root, import_history=False):
             else:
                 row.update({'Status': 'EM PRODUÇÃO', 'Evidência': 'validação/entrega pendente'})
                 # O caminho de mídia prévia permanece documentado, sem declarar conclusão.
-        table = '\n'.join('| ' + ' | '.join(r[c] for c in NOBEL_COLUMNS) + ' |' for r in rows)
-        section = nobel_table(original)
-        body = re.sub(r'(?m)^\| \d+ \|.*(?:\n\| \d+ \|.*)*', lambda _: table, section.group(1))
-        updated = original[:section.start(1)] + body + original[section.end(1):]
+        # Atualizar cada linha pelo ID preserva categorias, ordem, cabeçalhos e notas.
+        def replace_row(match):
+            row = by_id[match.group(1)]
+            return '| ' + ' | '.join(row[c] for c in MOMENTOS_COLUMNS) + ' |'
+        updated = re.sub(r'^\| (MH-\d{3}) \|[^\n]*', replace_row, original, flags=re.M)
         if updated != original:
             import os
             import tempfile
-            fd, name = tempfile.mkstemp(prefix='NOBEL-FISICA.', suffix='.tmp', dir=root)
+            fd, name = tempfile.mkstemp(prefix='MOMENTOS-HISTORICOS.', suffix='.tmp', dir=root)
             try:
                 with os.fdopen(fd, 'w', encoding='utf-8', newline='\n') as out:
                     out.write(updated)
                     out.flush(); os.fsync(out.fileno())
-                os.replace(name, root / 'NOBEL-FISICA.md')
+                os.replace(name, root / 'MOMENTOS-HISTORICOS.md')
             finally:
                 if os.path.exists(name):
                     os.unlink(name)
-        return nobel_summary(rows)
+        return momentos_summary(rows)
 
 
-def nobel_summary(rows):
-    return {'serie': 'A Física do Nobel', 'episodios': len(rows),
-            'status': {s: sum(r['Status'] == s for r in rows) for s in sorted(NOBEL_STATUSES)},
-            'proximo': next(({k: r[k] for k in ('Nº', 'ID', 'Ano', 'Título')}
+def momentos_summary(rows):
+    return {'serie': 'Momentos Históricos', 'episodios': len(rows),
+            'status': {s: sum(r['Status'] == s for r in rows) for s in sorted(MOMENTOS_STATUSES)},
+            'proximo': next(({k: r[k] for k in ('ID', 'Título', 'Acontecimento')}
                              for r in rows if r['Status'] == 'PENDENTE'), None),
             'em_producao': [r['ID'] for r in rows if r['Status'] == 'EM PRODUÇÃO']}
 
