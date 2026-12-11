@@ -196,6 +196,16 @@ class PipelineTests(unittest.TestCase):
         self.run_step('voice')
         self.assertEqual(self.pipeline().inspect('audio-review')['status'], 'stale')
 
+    def test_pendencia_e_avaliacao_nao_reabrem_a_direcao(self):
+        self.decided_chain({'deps': []})
+        with contextlib.redirect_stdout(io.StringIO()):
+            decide(self.root, 'teste', 'Usuário elogiou a trilha sonora.', 'avaliacao')
+            decide(self.root, 'teste', 'Aguardando o usuário ver a capa.', 'pendencia')
+        p = self.pipeline()
+        self.assertEqual({s: p.inspect(s)['status'] for s in p.by_id},
+                         {'direction': 'passed', 'voice': 'passed', 'audio-review': 'passed'})
+        self.assertIn('P002 [pendencia]', (self.episode / 'PENDENCIAS.md').read_text(encoding='utf-8'))
+
     def test_decision_after_direction_drops_review_that_inherits_dep_identity(self):
         # comportamento dos manifestos antigos: a identidade da direção atravessa a cadeia
         self.assertEqual(self.decided_chain({}).inspect('audio-review')['status'], 'stale')
@@ -751,6 +761,10 @@ class TechnicalTests(unittest.TestCase):
         self.assertEqual(by_id['audio']['deps'], ['events'])
         self.assertIn('visual-review', by_id['render']['deps'])
         self.assertNotIn('audio-review', by_id['render']['deps'])
+        # O som é medido antes do render, sem entrar na identidade do vídeo mudo.
+        self.assertIn('audio-check', by_id['render']['deps'])
+        self.assertEqual(by_id['render']['cache']['deps'], [])
+        self.assertNotIn('TREATMENT.md', by_id['audio-review']['inputs'])
         self.assertIn('audio-review', by_id['master']['deps'])
         self.assertTrue(by_id['audio-review']['review']['human'])
         # revisões: identidade = arquivos revisados; dependências só bloqueiam (decidir não derruba a audição humana)
@@ -821,6 +835,29 @@ class TechnicalTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'clipping'):
                 audio_check(self.p)
         self.assertFalse(read_json(self.path / 'validation/audio-checks.json')['ok'])
+
+    def test_audio_check_exige_vinheta_na_timeline_so_em_episodio_novo(self):
+        from audio_check import audio_check
+        from unittest.mock import patch
+        result = self.make_audio_fixture()
+        base = read_json(self.path / 'timeline.json')
+        base['cues'][0].update(speech_end=87.2, t1=87.4)
+        outro = {'enabled': True, 'duration': 3, 't0': 87, 'question': 'E você?'}
+        casos = ((7, None, {}, None), (8, outro, {}, None), (8, None, {}, 'vinheta declarada'),
+                 (8, dict(outro, enabled=False), {}, 'vinheta declarada'), (8, dict(outro, t0=80), {}, 'fim do vídeo'),
+                 (8, dict(outro, question=''), {}, 'pergunta final'),
+                 (8, outro, {'speech_end': 87.3}, 'fala termina'), (8, outro, {'t1': 87.6}, 'última legenda'))
+        for revision, value, cue, error in casos:
+            with self.subTest(revision=revision, error=error, outro=value), patch('tecnico.call', return_value=result), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                self.p.manifest['pipeline_revision'] = revision
+                data = dict(base, cues=[dict(base['cues'][0], **cue)], **({'outro': value} if value else {}))
+                atomic_json(self.path / 'timeline.json', data)
+                if error:
+                    with self.assertRaisesRegex(ValueError, error):
+                        audio_check(self.p)
+                else:
+                    audio_check(self.p)
 
     def test_audio_check_rejects_missing_speech_end(self):
         from audio_check import audio_check
@@ -985,9 +1022,24 @@ class MomentosCatalogTests(unittest.TestCase):
         self.cli('momentos', 'sync')
         self.assertEqual(self.rows()[0]['Status'], 'EM PRODUÇÃO')
 
-    def test_stale_input_is_not_current_completion_historical_import_keeps_prior_delivery(self):
+    def test_mudanca_de_ferramenta_nao_desfaz_entrega_registrada(self):
         ep = self.make_delivered_fixture()
         self.cli('approve', 'teste', 'deliver', '--note', 'Synthetic review for tests only')
+        self.assertTrue(self.rows()[0]['Evidência'].startswith('pipeline:'))
+        with (ep / 'fixture.py').open('a') as out:
+            out.write('# ferramenta alterada depois da entrega\n')
+        self.assertEqual(self.cli('momentos', 'check'), 0)
+        self.cli('momentos', 'sync')
+        self.assertEqual(self.rows()[0]['Status'], 'PRODUZIDO')
+        (ep / 'validation/final-review.md').write_text('changed review')
+        self.cli('momentos', 'sync')
+        self.assertEqual(self.rows()[0]['Status'], 'EM PRODUÇÃO')
+
+    def test_stale_input_is_not_first_completion_historical_import_keeps_prior_delivery(self):
+        ep = self.make_delivered_fixture()
+        # Aprovação sem sincronizar: o primeiro registro da entrega exige checkpoints atuais.
+        from pipeline import Pipeline
+        Pipeline(self.root, 'teste').approve('deliver', 'Synthetic review for tests only')
         (ep / 'input.txt').write_text('changed after delivery')
         self.cli('momentos', 'sync')
         self.assertEqual(self.rows()[0]['Status'], 'EM PRODUÇÃO')

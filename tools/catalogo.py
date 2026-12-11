@@ -146,12 +146,16 @@ def momentos_proof(root, row, episode, historical=False):
     archive = 'histórico:' + sha
     if historical or row['Evidência'] == archive:
         return video, archive
+    # Entrega já comprovada com esta mídia: mudanças posteriores em ferramentas ou guias não a desfazem.
+    current = 'pipeline:' + sha
+    if row['Evidência'] == current:
+        return video, current
     from pipeline import Pipeline
     p = Pipeline(root, episode)
     memo = {}
     if any(s not in p.by_id or p.inspect(s, memo)['status'] != 'passed' for s in ('validate', 'deliver')):
         return None
-    return video, 'pipeline:' + sha
+    return video, current
 
 
 def momentos_links(root, rows):

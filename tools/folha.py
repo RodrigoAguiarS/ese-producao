@@ -79,6 +79,7 @@ def make(p, name, video=None, times=None, every=None, images=None, width=270, co
         files = sorted({Path(f) for pattern in images for f in glob.glob(str(p.episode / pattern), recursive=True)
                         if Path(f).is_file()})
         sources = [f.relative_to(p.episode).as_posix() for f in files]
+        hashes = {s: digest_file(f) for s, f in zip(sources, files)}
         labels = None
         tmp = None
     else:
@@ -92,6 +93,7 @@ def make(p, name, video=None, times=None, every=None, images=None, width=270, co
         files = frames_from_video(p.env['ffmpeg'], source, times, tmp.name)
         labels = [f'{t // 60:.0f}:{t % 60:05.2f}' for t in times[:len(files)]]
         sources = [''] * len(files)
+        hashes = {}
     if not files:
         raise ValueError('Nenhum quadro encontrado para a folha.')
     index = p.episode / 'validation/folhas/indice.json'
@@ -107,7 +109,8 @@ def make(p, name, video=None, times=None, every=None, images=None, width=270, co
             out = p.episode / 'validation/folhas' / (name + ('' if len(chunks) == 1 else f'-{n}') + '.jpg')
             sheet([files[i] for i in chunk], out, width, columns, [labels[i] for i in chunk] if labels else None)
             data[out.name] = {'sha256': digest_file(out), 'quadros': len(chunk), 'largura': width,
-                              'fontes': [sources[i] for i in chunk if sources[i]]}
+                              'fontes': [sources[i] for i in chunk if sources[i]],
+                              'fontes_sha256': {sources[i]: hashes[sources[i]] for i in chunk if sources[i]}}
             outs.append(out)
     finally:
         if tmp:

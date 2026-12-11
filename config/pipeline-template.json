@@ -305,7 +305,8 @@
         "audio/mix.wav",
         "{root}/tools/audio_check.py",
         "{root}/tools/tecnico.py",
-        "{root}/tools/regras.py"
+        "{root}/tools/regras.py",
+        "{root}/config/canal.json"
       ],
       "outputs": [
         "validation/audio-checks.json"
@@ -333,7 +334,8 @@
         "manifest": [
           "perfil",
           "exceptions",
-          "style"
+          "style",
+          "pipeline_revision"
         ]
       }
     },
@@ -350,7 +352,6 @@
         "audio/efeitos.wav",
         "audio/ambiencia.wav",
         "audio/mix.wav",
-        "TREATMENT.md",
         "validation/audio-review.md"
       ],
       "outputs": [
@@ -521,6 +522,7 @@
     {
       "id": "render",
       "deps": [
+        "audio-check",
         "visual-review"
       ],
       "inputs": [
@@ -861,5 +863,5 @@
       }
     }
   ],
-  "pipeline_revision": 7
+  "pipeline_revision": 8
 }

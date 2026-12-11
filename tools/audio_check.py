@@ -39,6 +39,8 @@ def audio_check(p):
         windows.append((a, b))
     if not windows:
         raise ValueError('Timeline sem intervalos de fala (t0/speech_end).')
+    for name, ok, evidence in regras.outro_checks(p.root, p.manifest, timeline):
+        check(name, ok, evidence)
     merged = []
     for a, b in sorted(windows):
         if merged and a <= merged[-1][1]:

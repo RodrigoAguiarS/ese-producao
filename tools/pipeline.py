@@ -372,7 +372,10 @@ class Pipeline:
         return found
 
     def sheet_sources(self, files):
-        """Imagens cobertas por folhas inspecionadas (validation/folhas), desde que a folha não tenha mudado."""
+        """Imagens cobertas por folhas inspecionadas, desde que nem a folha nem a imagem tenham mudado.
+
+        Índices antigos, sem hash por imagem, não comprovam cobertura: refazer a folha.
+        """
         index = self.episode / 'validation/folhas/indice.json'
         if not index.is_file():
             return set()
@@ -380,7 +383,8 @@ class Pipeline:
         for name, info in read_json(index).items():
             label = 'validation/folhas/' + name
             if files.get(label) and files[label] == info.get('sha256'):
-                covered.update(info.get('fontes', []))
+                covered.update(rel for rel, sha in info.get('fontes_sha256', {}).items()
+                               if (self.episode / rel).is_file() and digest_file(self.episode / rel) == sha)
         return covered
 
     def review_evidence(self, sid, rule, inspected, read):
@@ -432,34 +436,43 @@ class Pipeline:
 
 
 DECISIONS_HEADER = ('# Decisões e restrições do episódio\n\n'
-                    'Registro append-only. Gravar aqui, na hora, toda decisão do usuário, restrição, exceção e '
-                    'avaliação pendente. Sobrevive à compactação do contexto: reler antes de continuar.\n\n')
+                    'Registro append-only. Gravar aqui, na hora, toda decisão do usuário, restrição e exceção. '
+                    'Sobrevive à compactação do contexto: reler antes de continuar.\n\n')
+NOTES_HEADER = ('# Pendências e avaliações do episódio\n\n'
+                'Registro append-only. Não é insumo de nenhuma etapa: não invalida aprovações. '
+                'O que muda o filme vai para DECISOES.md.\n\n')
 
 
 def decide(root, slug, text, kind='decisao'):
-    path = Path(root) / 'episodios' / slug / 'DECISOES.md'
-    if not path.parent.is_dir():
+    """Decisões são insumo da direção e a reabrem; pendências e avaliações só acompanham o episódio."""
+    folder = Path(root) / 'episodios' / slug
+    if not folder.is_dir():
         raise ValueError('Episódio inexistente: ' + slug)
-    if kind not in ('decisao', 'restricao', 'pedido', 'pendencia'):
-        raise ValueError('tipo deve ser decisao, restricao, pedido ou pendencia.')
+    if kind in ('decisao', 'restricao', 'pedido'):
+        path, header, prefix = folder / 'DECISOES.md', DECISIONS_HEADER, 'D'
+    elif kind in ('pendencia', 'avaliacao'):
+        path, header, prefix = folder / 'PENDENCIAS.md', NOTES_HEADER, 'P'
+    else:
+        raise ValueError('tipo deve ser decisao, restricao, pedido, pendencia ou avaliacao.')
     if len(text.strip()) < 8:
         raise ValueError('Descreva a decisão com clareza.')
     if not path.exists():
-        path.write_text(DECISIONS_HEADER, encoding='utf-8')
-    count = path.read_text(encoding='utf-8').count('\n- D') + 1
+        path.write_text(header, encoding='utf-8')
+    used = re.findall(rf'^- {prefix}(\d{{3,}}) \[', path.read_text(encoding='utf-8'), re.M)
+    key = f'{prefix}{max(map(int, used), default=0) + 1:03d}'
     with path.open('a', encoding='utf-8') as out:
-        out.write(f'- D{count:03d} [{kind}] {now()[:10]}: {text.strip()}\n')
-    print(f'Registrado D{count:03d} em {path.name}.')
+        out.write(f'- {key} [{kind}] {now()[:10]}: {text.strip()}\n')
+    print(f'Registrado {key} em {path.name}.')
 
 
-def fit_decisions(text, limit=6000):
+def fit_decisions(text, limit=6000, name='DECISOES.md'):
     """Encurta cada decisão quando o conjunto é longo; nenhuma some, inclusive as mais recentes."""
     if len(text) <= limit:
         return text
-    entries = re.split(r'\n(?=- D\d{3} )', text)
+    entries = re.split(r'\n(?=- [DP]\d{3,} )', text)
     size = max(150, limit // len(entries))
     short = [e if len(e) <= size else e[:size].rstrip() + ' […]' for e in entries]
-    return '\n'.join(short) + '\n(Decisões com […] foram encurtadas: ler o texto completo em DECISOES.md.)'
+    return '\n'.join(short) + f'\n(Registros com […] foram encurtados: ler o texto completo em {name}.)'
 
 
 def context(root, slug=None):
@@ -469,21 +482,27 @@ def context(root, slug=None):
     if slug:
         target = root / 'episodios' / slug
     elif episodes:
-        target = max(episodes, key=lambda d: max((d / 'DECISOES.md').stat().st_mtime,
-                                                 (d / 'production-state.json').stat().st_mtime
-                                                 if (d / 'production-state.json').exists() else 0))
+        target = max(episodes, key=lambda d: max((d / n).stat().st_mtime if (d / n).exists() else 0 for n in
+                                                 ('DECISOES.md', 'PENDENCIAS.md', 'production-state.json')))
     else:
         return 'Nenhum episódio com DECISOES.md. Regras: PRODUCAO.md.'
     lines = [f'CONTEXTO DO EPISÓDIO {target.name} (reler decisões antes de agir; STYLE.md e regras valem inteiros):']
     decisions = target / 'DECISOES.md'
     if decisions.exists():
         lines.append(fit_decisions(decisions.read_text(encoding='utf-8').split('\n\n', 2)[-1].strip()))
+    notes = target / 'PENDENCIAS.md'
+    if notes.exists():
+        lines.append('Pendências e avaliações:')
+        lines.append(fit_decisions(notes.read_text(encoding='utf-8').split('\n\n', 2)[-1].strip(), 3000, notes.name))
     try:
         p = Pipeline(root, target.name)
-        pending = [f"{sid}={r['status']}" for sid, r in
-                   ((s, p.inspect(s)) for s in p.by_id) if r['status'] != 'passed']
+        # Um só memo: cada etapa é conferida uma vez. Sem ele, o hook ultrapassa seu tempo limite.
+        memo = {}
+        for sid in p.by_id:
+            p.inspect(sid, memo)
+        pending = [f"{sid}={memo[sid]['status']}" for sid in p.by_id if memo[sid]['status'] != 'passed']
         lines.append('Etapas não concluídas: ' + (', '.join(pending[:12]) or 'nenhuma'))
-        waits = [s for s in p.by_id if p.inspect(s)['status'] == 'pending-human']
+        waits = [s for s in p.by_id if memo[s]['status'] == 'pending-human']
         if waits:
             lines.append('AGUARDA HUMANO (não aprovar): ' + ', '.join(waits))
     except (ValueError, OSError, KeyError):

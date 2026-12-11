@@ -36,7 +36,7 @@ Os IDs MH-001… são permanentes, independentemente de categoria, título ou or
 
 `new --momentos` recusa duplicatas e entradas a conciliar, aplica o perfil e o estilo padrão, registra o recorte e uma cópia das diretrizes em DECISOES.md. O manifesto recebe `serie: {"id":"momentos-historicos","episodio":"MH-027"}`. Alterações posteriores de pauta aplicáveis ao filme precisam ser registradas nele.
 
-Para vincular um episódio antigo, preencher apenas Manifesto nesta tabela e executar `momentos sync`; não modificar seus arquivos. Vínculos em manifestos novos também são reconhecidos. A importação histórica confere mídia, relatórios e hashes existentes, sem executar render, renovar aprovações ou afirmar inspeção audiovisual nova. `histórico:<sha256>` preserva essa evidência; `pipeline:<sha256>` exige checkpoints atuais. Se os arquivos entregues mudarem, a evidência deixa de valer.
+Para vincular um episódio antigo, preencher apenas Manifesto nesta tabela e executar `momentos sync`; não modificar seus arquivos. Vínculos em manifestos novos também são reconhecidos. A importação histórica confere mídia, relatórios e hashes existentes, sem executar render, renovar aprovações ou afirmar inspeção audiovisual nova. `histórico:<sha256>` preserva essa evidência; `pipeline:<sha256>` exige checkpoints atuais somente no registro; depois vale pelos hashes da mídia e dos relatórios, mesmo que ferramentas ou guias mudem. Se os arquivos entregues mudarem, a evidência deixa de valer.
 
 `run` e `approve` sincronizam automaticamente episódios vinculados à série por manifesto ou catálogo. Atualizar outra pauta não invalida renders: o catálogo mutável fica fora dos insumos visuais. A existência de MP4, thumbnail ou youtube.md não prova conclusão nem publicação. Fontes e URLs de publicação não são inventadas; `—` significa não registrado.
 
@@ -105,7 +105,7 @@ Para vincular um episódio antigo, preencher apenas Manifesto nesta tabela e exe
 | MH-042 | E se um incêndio destruísse um dos maiores acervos do Brasil? | Museu Nacional (2018) | — | PENDENTE | — | — | — | — |
 | MH-043 | E se uma erupção alterasse o clima do planeta? | Tambora (1815) | — | PENDENTE | — | — | — | — |
 | MH-044 | E se 33 mineiros ficassem presos debaixo da Terra? | Resgate de Atacama (2010) | episodios/mineiros-presos-san-jose/FACTS.md | PRODUZIDO | episodios/mineiros-presos-san-jose/episode.json | episodios/mineiros-presos-san-jose/mineiros-presos-san-jose.mp4 | — | histórico:f0929e40ca238de2ac464a629b416f671956ac270a79c531001d81687aad5f6a |
-| MH-061 | E se o voo de volta para casa nunca chegasse? | Acidente aéreo dos Mamonas Assassinas (1996) | — | PENDENTE | — | — | — | — |
+| MH-061 | E se o voo de volta para casa nunca chegasse? | Acidente aéreo dos Mamonas Assassinas (1996) | — | PRODUZIDO | episodios/mamonas-ultimo-voo/episode.json | episodios/mamonas-ultimo-voo/mamonas-ultimo-voo.mp4 | — | pipeline:8183194061321dfd2ca94f4d86cfd262e55528952dcc406313a22188c63a63c3 |
 
 ## Novos episódios — ciência e tecnologia
 

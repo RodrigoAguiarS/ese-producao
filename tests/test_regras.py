@@ -255,6 +255,7 @@ class PublicationTests(Fixture):
         Image.new('RGBA',(16,16),(255,0,0,255)).save(self.logo)
         self.manifest.update(title='E se um teste fosse histórico?',pipeline_revision=7)
         atomic_json(self.episode/'episode.json',self.manifest)
+        atomic_json(self.episode/'timeline.json', {'duration': 95})
         (self.episode/'FACTS.md').write_text('Fonte https://example.org/fonte',encoding='utf-8')
         self.youtube()
 
@@ -321,6 +322,42 @@ class PublicationTests(Fixture):
         self.assertIn('thumbnail.jpg',steps['deliver']['inputs'])
         self.assertIn('validation/proof-index.json',steps['proof']['outputs'])
         self.assertIn('completion',steps['deliver']['review'])
+
+    def test_shorts_usa_duracao_da_timeline_e_formato(self):
+        from check_youtube import main
+        path = self.episode / 'youtube.md'
+        path.write_text(path.read_text(encoding='utf-8').replace('#Shorts', '#Ciencia'), encoding='utf-8')
+        casos = ((90, 1080, 1920, [240, 300], 1),
+                 (180, 1080, 1920, [90, 240], 1),
+                 (180.01, 1080, 1920, [90, 240], 0),
+                 (240, 1080, 1920, [90, 240], 0),
+                 (95, 1920, 1080, [90, 360], 0))
+        for duracao, largura, altura, intervalo, esperado in casos:
+            with self.subTest(duracao=duracao, largura=largura):
+                self.manifest['params'].update(width=largura, height=altura, duration_range=intervalo)
+                atomic_json(self.episode / 'episode.json', self.manifest)
+                atomic_json(self.episode / 'timeline.json', {'duration': duracao})
+                with contextlib.redirect_stdout(io.StringIO()):
+                    self.assertEqual(main(self.episode), esperado)
+
+    def test_timeline_invalida_reprova_sem_afetar_contrato_antigo(self):
+        from check_youtube import main
+        timeline = self.episode / 'timeline.json'
+        for conteudo in (None, '{', '[]', '{}', '{"duration":true}',
+                         '{"duration":0}', '{"duration":-1}', '{"duration":"95"}',
+                         '{"duration":NaN}', '{"duration":Infinity}'):
+            with self.subTest(conteudo=conteudo):
+                if conteudo is None:
+                    timeline.unlink()
+                else:
+                    timeline.write_text(conteudo, encoding='utf-8')
+                with contextlib.redirect_stdout(io.StringIO()):
+                    self.assertEqual(main(self.episode), 1)
+        timeline.unlink()
+        self.manifest['pipeline_revision'] = 6
+        atomic_json(self.episode / 'episode.json', self.manifest)
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(main(self.episode), 0)
 
 
 class ReviewTests(Fixture):
@@ -413,11 +450,70 @@ class TemplateAndContextTests(Fixture):
         with self.assertRaises(ValueError):
             decide(self.root, 'ep', 'curto', 'xx')
 
+    def test_contexto_mostra_pendencias_e_confere_cada_etapa_uma_vez(self):
+        from unittest.mock import patch
+        with contextlib.redirect_stdout(io.StringIO()):
+            decide(self.root, 'ep', 'Aguardando audição do usuário.', 'pendencia')
+        calls, original = [], Pipeline.inspect
+        def counted(p, sid, memo=None):
+            if sid not in (memo if memo is not None else {}):
+                calls.append(sid)
+            return original(p, sid, memo)
+        with patch.object(Pipeline, 'inspect', counted):
+            text = context(self.root, 'ep')
+        self.assertIn('P001 [pendencia]', text)
+        self.assertEqual(len(calls), len(set(calls)))
+
     def test_context_picks_most_recent_episode_without_argument(self):
         with contextlib.redirect_stdout(io.StringIO()):
             new_episode(self.root, 'outro')
             decide(self.root, 'outro', 'Restrição do outro episódio.', 'restricao')
         self.assertIn('outro', context(self.root).splitlines()[0])
+
+
+class OfficialValidatorTests(Fixture):
+    """O verificador oficial quebrado sai com o mesmo código de um check reprovado."""
+    def validate(self, writes_report):
+        import tecnico
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        ep = self.episode
+        self.manifest.update(pipeline_revision=2)
+        self.manifest['params'].update(fps=30)
+        (self.lib / 'styles/teste/STYLE.md').write_text('Output 30 fps.', encoding='utf-8')
+        self.manifest['params']['fps_evidence'] = {'file': 'STYLE.md', 'quote': 'Output 30 fps.'}
+        atomic_json(ep / 'episode.json', self.manifest)
+        env = read_json(self.root / 'config/ambiente.local.json')
+        atomic_json(self.root / 'config/ambiente.local.json', dict(env, node='node'))
+        for name in ('audio/narracao.wav', 'audio/mix-final-aac.wav', 'ep.mp4'):
+            (ep / name).write_bytes(name.encode())
+        from cache import digest_file
+        atomic_json(ep / 'validation/full-transcriptions.json', {
+            'voice': {'audio_sha256': digest_file(ep / 'audio/narracao.wav')},
+            'mix': {'audio_sha256': digest_file(ep / 'audio/mix-final-aac.wav')}})
+        atomic_json(ep / 'timeline.json', {'duration': 95, 'scenes': [{'t0': 0, 't1': 95}], 'cues': []})
+        report = {'episode': 'ep', 'checks': [{'check': 'fixture', 'ok': True}]}
+        atomic_json(ep / 'validation/integration-checks.json', report)  # de uma validação anterior
+        atomic_json(ep / 'validation/extra-checks.json', {'mp4_sha256': digest_file(ep / 'ep.mp4'),
+                                                          'checks': [{'name': 'x', 'ok': True}]})
+        def fake_run(args, **kwargs):
+            if 'validate_integration' in str(args) and writes_report:
+                atomic_json(ep / 'validation/integration-checks.json', report)
+            return SimpleNamespace(returncode=0 if writes_report else 1, stdout='', stderr='')
+        media = {'streams': [{'codec_type': 'video', 'width': 1080, 'height': 1920, 'codec_name': 'h264',
+                              'r_frame_rate': '30/1'}], 'format': {'duration': '95'}}
+        with patch('tecnico.subprocess.run', fake_run), patch('tecnico.call'), \
+                patch('tecnico.ffprobe', return_value=media), contextlib.redirect_stdout(io.StringIO()):
+            tecnico.validate(Pipeline(self.root, 'ep'))
+
+    def test_quebra_nao_reaproveita_relatorio_anterior(self):
+        with self.assertRaisesRegex(ValueError, 'sem gravar o relatório'):
+            self.validate(False)
+        self.assertFalse((self.episode / 'validation/technical-checks.json').exists())
+
+    def test_relatorio_da_propria_execucao_e_aceito(self):
+        self.validate(True)
+        self.assertTrue(read_json(self.episode / 'validation/technical-checks.json')['ok'])
 
 
 class TraceabilityTests(Fixture):
@@ -478,6 +574,22 @@ class ConsumptionTests(Fixture):
         self.assertEqual(Pipeline(self.root, 'ep').approve('proof', 'nota concreta de revisão'), 'passed')
         index = read_json(self.episode / 'validation/folhas/indice.json')['tiras.jpg']
         self.assertEqual(index['fontes'], ['strips/a.jpg', 'strips/b.jpg', 'strips/c.jpg'])
+
+    def test_folha_antiga_nao_cobre_tira_regenerada(self):
+        from PIL import Image
+        from folha import make
+        with contextlib.redirect_stdout(io.StringIO()):
+            make(Pipeline(self.root, 'ep'), 'tiras', images=['strips/*.jpg'], width=54)
+        self.report('validation/folhas/tiras.jpg')
+        Image.new('RGB', (108, 192), (250, 0, 0)).save(self.episode / 'strips/b.jpg')
+        with self.assertRaisesRegex(ValueError, 'nem inspecionados.*strips/b.jpg'):
+            Pipeline(self.root, 'ep').approve('proof', 'nota concreta de revisão')
+        index = self.episode / 'validation/folhas/indice.json'
+        data = read_json(index)
+        del data['tiras.jpg']['fontes_sha256']  # índice antigo, sem hashes
+        atomic_json(index, data)
+        with self.assertRaisesRegex(ValueError, '3 arquivo'):
+            Pipeline(self.root, 'ep').approve('proof', 'nota concreta de revisão')
 
     def test_changed_sheet_no_longer_covers(self):
         from folha import make

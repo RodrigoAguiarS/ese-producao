@@ -69,7 +69,7 @@ Cada episódio reúne seus materiais, decisões e estado de produção.
 
 O fluxo acompanha dependências e hashes para identificar resultados válidos, alterações e etapas que precisam ser refeitas. O cache permite reaproveitar trabalho quando seus insumos permanecem compatíveis.
 
-Decisões são registradas em `DECISOES.md`. Os comandos de contexto e status permitem retomar o episódio após interrupções ou compactação da conversa.
+Decisões são registradas em `DECISOES.md`; pendências e avaliações, em `PENDENCIAS.md`. Os comandos de contexto e status permitem retomar o episódio após interrupções ou compactação da conversa.
 
 ## Revisão com evidências
 

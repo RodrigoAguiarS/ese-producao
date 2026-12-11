@@ -3,7 +3,7 @@
 Uso: python tools/check_youtube.py <pasta-do-episódio>
 Limites do YouTube: título ≤ 100 caracteres, descrição ≤ 5000, tags ≤ 500 no total, sem "<" nem ">".
 """
-import json, re, sys
+import json, math, re, sys
 from pathlib import Path
 
 
@@ -39,8 +39,16 @@ def main(ep):
             check('Ao publicar e campos TikTok presentes', all(b.get(k, '').strip() for k in
                   ('ao publicar', 'tiktok — legenda', 'tiktok — ao publicar')), sorted(b))
             check('hashtags YouTube entre 3 e 6 com #ESE', 3 <= len(hashtags) <= 6 and '#ESE' in hashtags, hashtags)
-            # Shorts vão até 180 s; um vertical mais longo é publicado como vídeo comum.
-            if M['params']['height'] > M['params']['width'] and M['params'].get('duration_range', [0])[0] <= 180:
+            # Usar a duração da timeline, incluindo vinheta, não o intervalo permitido pelo perfil.
+            timeline = P / 'timeline.json'
+            duration = None
+            try:
+                duration = json.loads(timeline.read_text(encoding='utf-8')).get('duration')
+            except (OSError, ValueError, AttributeError):
+                pass
+            valid_duration = type(duration) in (int, float) and math.isfinite(duration) and duration > 0
+            check('duração válida em timeline.json para classificar publicação', valid_duration, duration)
+            if valid_duration and M['params']['height'] > M['params']['width'] and duration <= 180:
                 check('#Shorts presente no YouTube vertical de até 3 minutos', '#Shorts' in hashtags, hashtags)
             tk = re.findall(r'#\w+', b.get('tiktok — legenda', ''))
             check('hashtags TikTok entre 3 e 6 com #ESE', 3 <= len(tk) <= 6 and '#ESE' in tk, tk)
