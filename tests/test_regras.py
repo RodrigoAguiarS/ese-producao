@@ -601,7 +601,7 @@ class ConsumptionTests(Fixture):
 
     def test_status_is_short_by_default(self):
         import subprocess
-        result = subprocess.run([sys.executable, '-B', str(ORIGINAL / 'tools/pipeline.py'), '--root', str(self.root),
+        result = subprocess.run([sys.executable, '-X', 'utf8', '-B', str(ORIGINAL / 'tools/pipeline.py'), '--root', str(self.root),
                                  'status', 'ep'], capture_output=True, text=True, encoding='utf-8')
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue(result.stdout.startswith('passed: '))
