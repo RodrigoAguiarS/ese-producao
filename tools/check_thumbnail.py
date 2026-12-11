@@ -1,7 +1,54 @@
-"""Shared checks of static thumbnail geometry, title and preserved legacy files."""
+"""Verifica capas atuais e preserva o contrato das capas antigas."""
 import json,hashlib,sys
 from pathlib import Path
 from PIL import Image
+def check_episode(episode, root, lib):
+    """Confere imagem e geometria declarada; a revisão visual confirma o conteúdo."""
+    import io, math
+    from cache import read_json, atomic_json, digest_file
+    from regras import thumbnail_size
+    P = Path(episode)
+    M = read_json(P / 'episode.json')
+    L = read_json(P / 'validation/thumbnail-layout.json')
+    checks = []
+
+    def check(name, ok, evidence):
+        checks.append(dict(name=name, ok=bool(ok), evidence=evidence))
+    expected = thumbnail_size(root, M)
+    with Image.open(P / 'thumbnail.jpg') as im:
+        check('JPEG na resolução de capa', im.format == 'JPEG' and im.size == expected, {'obtido': list(im.size), 'esperado': list(expected)})
+        ref = io.BytesIO()
+        Image.new('RGB', (8, 8)).save(ref, format='JPEG', quality=90)
+        ref.seek(0)
+        with Image.open(ref) as sample:
+            tables = getattr(im, 'quantization', {})
+            quality = bool(tables) and all((k in sample.quantization and len(v) == 64 and all((0 < a <= b for a, b in zip(v, sample.quantization[k]))) for k, v in tables.items()))
+        check('quantização JPEG compatível com qualidade mínima 90', quality, 'Comparação com tabelas JPEG de qualidade 90.')
+    w, h = expected
+    expected_text = M['title'] if M['title'].lower().startswith('e se') else 'E SE ' + M['title']
+    check('título integral', L.get('display_text', '').upper() == expected_text.upper(), expected_text)
+    logo = L.get('logo', {})
+    values = [logo.get(k) for k in ('x', 'y', 'width', 'height')]
+    numeric = all((type(v) in (int, float) and math.isfinite(v) for v in values))
+    if numeric:
+        x, y, lw, lh = values
+        margin = w * 0.05
+        check('logo quadrado com largura de 15%', lw == lh == round(w * 0.15), values)
+        check('logo com margem interna de 5%', x >= margin and y >= margin and (x + lw <= w - margin) and (y + lh <= h - margin), values)
+        if h > w:
+            safe_top = max((h - w) / 2, 250 * h / 1920)
+            safe_bottom = min((h + w) / 2, 1440 * h / 1920)
+            check('logo inteiro nos recortes centrais e na zona segura', y >= safe_top and y + lh <= safe_bottom, {'logo': values, 'intervalo': [safe_top, safe_bottom]})
+    else:
+        check('geometria do logo válida', False, 'logo exige x, y, width e height numéricos e finitos.')
+    official = Path(lib) / 'assets/branding/logo-ese.png'
+    check('hash declarado corresponde ao logo oficial', official.is_file() and logo.get('sha256') == digest_file(official), str(official))
+    report = {'checks': checks, 'thumbnail_sha256': digest_file(P / 'thumbnail.jpg'), 'limits': ['Geometria declarada não prova presença do logo, legibilidade ou composição; exigem inspeção visual.']}
+    atomic_json(P / 'validation/thumbnail-checks.json', report)
+    print(json.dumps({'checks': len(checks), 'failed': [c['name'] for c in checks if not c['ok']]}, ensure_ascii=False))
+    return 0 if all((c['ok'] for c in checks)) else 1
+
+
 def main(P):
  P=Path(P);V=P/'validation/thumbnail';M=json.loads((P/'episode.json').read_text(encoding='utf-8'));EP=Path(M['source_episode']);L=json.loads((V/'layout.json').read_text());probe=json.loads((V/'video-probe.json').read_text());vs=next(s for s in probe['streams'] if s['codec_type']=='video');im=Image.open(P/'thumbnail.jpg');checks=[]
  def check(name,ok,evidence):checks.append(dict(name=name,ok=bool(ok),evidence=evidence))

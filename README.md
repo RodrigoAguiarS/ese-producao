@@ -31,7 +31,7 @@ O **Lemo Opuscar** fornece estilos, demonstrações e fundamentos de direção e
 
 O **ese-producao** acrescenta a camada de produção do canal: configuração, episódios, comandos, estados, cache, decisões, verificações e entregáveis.
 
-Cada episódio segue o `STYLE.md` escolhido. O estilo orienta materiais, cores, tipografia, movimento, câmera e FPS de saída.
+Cada episódio segue o `STYLE.md` escolhido. O estilo orienta materiais, cores, tipografia, movimento, câmera e FPS de saída. Formato, duração e loudness seguem a configuração do canal.
 
 A infraestrutura pode ser reutilizada; a composição e a direção de cada filme são desenvolvidas para seu tema. A biblioteca Lemo permanece preservada, sem alterações durante a produção dos episódios.
 
@@ -41,7 +41,7 @@ Antes de produzir, o agente desenvolve três estruturas narrativas e justifica a
 
 Depois, estuda o demo do estilo e planeja os planos do filme: enquadramento, câmera, duração e transformação visual.
 
-A quantidade de cenas e planos nasce da narrativa. Protótipos podem ser usados quando existe risco técnico que justifique um teste.
+A quantidade de cenas e planos nasce da narrativa. Gestos, apoios e transições são conferidos nas provas e no vídeo final.
 
 ## Formatos
 
@@ -51,7 +51,7 @@ A quantidade de cenas e planos nasce da narrativa. Protótipos podem ser usados 
 | Documentário vertical | 1080 × 1920 | 4–5 minutos |
 | Horizontal | 1920 × 1080 | 90–360 segundos |
 
-O perfil curto prefere aproximadamente 90 segundos quando a narrativa permite. As durações incluem a vinheta.
+O perfil curto prefere aproximadamente 95 segundos quando a narrativa permite. As durações incluem a vinheta.
 
 Os parâmetros vigentes ficam em `config/canal.json`. O FPS é definido pelo estilo.
 
@@ -79,7 +79,7 @@ A entrega passa por três frentes:
 - **Visual e artística:** composição, atuação, câmera, ritmo, legibilidade e transições em movimento.
 - **Sonora:** medições e audição humana da mix.
 
-Cada revisão registra o que foi inspecionado e o que permanece pendente. Gerar um arquivo não equivale a aprová-lo.
+Cada revisão registra o que foi inspecionado e o que permanece pendente. Gerar um arquivo não equivale a aprová-lo. Nos episódios novos, deliver só conclui quando a revisão final declara CONCLUÍDA; PENDENTE mantém o arquivo disponível para revisão.
 
 A audição humana é necessária antes do master.
 
@@ -89,7 +89,7 @@ Cada episódio deve reunir:
 
 - Vídeo final em MP4 e legendas.
 - `poster.jpg` e `thumbnail.jpg`.
-- `youtube.md`, com os campos de publicação exigidos pelo projeto.
+- `youtube.md`, com os campos do YouTube e TikTok. A etapa publicacao gera capa e textos; publicacao-check os confere.
 - Áudios e materiais utilizados.
 - Fontes científicas e históricas, créditos e licenças.
 - Documentação de reconstrução e relatórios de revisão.
@@ -104,7 +104,7 @@ ese-producao/
 ├── CLAUDE.md           # Entrada para Claude Code
 ├── PRODUCAO.md         # Fluxo e regras de produção
 ├── PROMPT-VIDEO.md     # Modelo de pedido de vídeo
-├── NOBEL-FISICA.md     # Catálogo da série A Física do Nobel
+├── MOMENTOS-HISTORICOS.md # Catálogo editorial e acompanhamento da série
 ├── ese.ps1             # Interface de comandos
 ├── config/             # Perfis, ambiente, catálogo e pipeline
 ├── episodios/          # Projetos e entregas dos episódios
@@ -156,14 +156,14 @@ Use o modelo de `PROMPT-VIDEO.md` para informar tema, estilo, formato e observa�
 .\ese.ps1 backup nome-do-episodio
 
 # Consultar o acompanhamento da série
-.\ese.ps1 nobel status
+.\ese.ps1 momentos status
 ```
 
-Os comandos e contratos completos estão em `PRODUCAO.md`.
+Os comandos e contratos completos estão em `PRODUCAO.md`. A documentação técnica e os vídeos são em português brasileiro; os episódios antigos são preservados.
 
-## A Física do Nobel
+## Momentos Históricos
 
-A série possui um catálogo editorial para organizar pautas, laureados, contribuições e andamento dos episódios.
+A série possui um catálogo editorial para organizar acontecimentos, pautas, vínculos com o acervo e andamento dos episódios.
 
 O acompanhamento distingue episódios pendentes, em produção, produzidos e publicados. Uma publicação exige o registro explícito de sua URL; a existência de um MP4 não comprova publicação.
 

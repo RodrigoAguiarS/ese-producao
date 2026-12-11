@@ -4,7 +4,7 @@ Substitui scripts PIL improvisados por episódio. Uma folha de 12 quadros a 270 
 mais ou menos o mesmo que UM quadro 1080×1920 aberto inteiro. Abrir o quadro inteiro só quando um detalhe exigir.
 
     .\\ese.ps1 folha <slug> --video video-silent.mp4 --a-cada 2
-    .\\ese.ps1 folha <slug> --video prototype/prototype.mp4 --tempos "3;3.2;3.4" --nome gesto
+    .\\ese.ps1 folha <slug> --video video-silent.mp4 --tempos "3;3.2;3.4" --nome gesto
     .\\ese.ps1 folha <slug> --imagens "strips/*.jpg" --nome tiras
 """
 import glob

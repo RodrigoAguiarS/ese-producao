@@ -281,8 +281,45 @@ class TemplateCacheTests(unittest.TestCase):
         PipelineTests.setUp(self)
         template = read_json(Path(__file__).resolve().parents[1] / 'config/pipeline-template.json')
         self.steps = copy.deepcopy(template['steps'])
-        # Exercise the explicitly activated optional prototype as well.
-        self.steps[2:2] = copy.deepcopy(template['optional_steps']['prototype'])
+        # Compatibilidade de manifestos históricos: não reinserir estas etapas no template atual.
+        self.steps[2:2] = [{'id': 'prototype',
+          'deps': ['preflight'],
+          'inputs': ['index.html',
+                     'src',
+                     'tools/prototype.py',
+                     'lines.json',
+                     '{lib}/core/render/*.mjs',
+                     '{root}/tools/regras.py'],
+          'outputs': ['prototype/prototype.mp4'],
+          'command': ['{python}', '-B', 'tools/prototype.py'],
+          'timeout_seconds': 3600,
+          'cache': {'params': ['width', 'height', 'fps', 'voice', 'rate', 'pitch', 'lufs'],
+                    'env': ['python', 'node', 'browser', 'ffmpeg'],
+                    'manifest': ['style', 'perfil']}},
+         {'id': 'prototype-check',
+          'deps': ['prototype'],
+          'inputs': ['prototype/prototype.mp4', '{root}/tools/tecnico.py', '{root}/tools/regras.py'],
+          'outputs': ['validation/prototype-checks.json', 'prototype/frames/*.png', 'prototype/folha.jpg'],
+          'command': ['{python}',
+                      '-B',
+                      '{root}/tools/tecnico.py',
+                      'prototype-check',
+                      '--root',
+                      '{root}',
+                      '--episode',
+                      '{episode}'],
+          'cache': {'params': ['width', 'height', 'fps'], 'env': ['python', 'ffmpeg'], 'manifest': []}},
+         {'id': 'prototype-review',
+          'kind': 'review',
+          'deps': ['prototype-check'],
+          'inputs': ['validation/prototype-checks.json',
+                     'TREATMENT.md',
+                     'validation/estudo-demo.json',
+                     'validation/prototype-review.md',
+                     'prototype/folha.jpg'],
+          'outputs': ['validation/prototype-review.md'],
+          'review': {'inspected_min': 1, 'coverage': ['prototype/folha.jpg']},
+          'cache': {'params': [], 'env': [], 'manifest': ['style']}}]
         next(s for s in self.steps if s['id'] == 'voice')['deps'].append('prototype-review')
         self.write_manifest()
         data = read_json(self.episode / 'episode.json')
@@ -721,8 +758,8 @@ class TechnicalTests(unittest.TestCase):
             self.assertEqual(by_id[sid]['cache']['deps'], [], sid)
         self.assertIn('validation/proof-index.json', by_id['visual-review']['inputs'])
         self.assertNotIn('prototype-review', by_id['voice']['deps'])
-        self.assertEqual([s['id'] for s in template['optional_steps']['prototype']],
-                         ['prototype', 'prototype-check', 'prototype-review'])
+        self.assertNotIn('optional_steps', template)
+        self.assertFalse(any(s['id'].startswith('prototype') for s in template['steps']))
         self.assertIn('preflight', by_id['voice']['deps'])
         self.assertIn('{root}/tools/audio_check.py', by_id['audio-check']['inputs'])
         self.assertEqual(by_id['deliver']['kind'], 'review')
@@ -734,7 +771,7 @@ class TechnicalTests(unittest.TestCase):
         self.p.lib = self.path / 'library'
         self.p.manifest = {'style': 'test', 'params': {'fps': None, 'width': 1080, 'height': 1920,
                                                        'preferred_duration': 90, 'lufs': -16}}
-        def fake_doctor(root):
+        def fake_doctor(root, provider=None):
             print(json.dumps({'checks': [{'item': 'fixture diagnostic', 'ok': True}]}))
             return 0
         with patch('preflight.doctor', side_effect=fake_doctor):
@@ -834,10 +871,10 @@ class TechnicalTests(unittest.TestCase):
         self.assertTrue((root / 'episodios/novo/episode.json').is_file())
 
 
-class NobelCatalogTests(unittest.TestCase):
+class MomentosCatalogTests(unittest.TestCase):
     def setUp(self):
-        from catalogo import NOBEL_COLUMNS
-        self.tmp = tempfile.TemporaryDirectory(prefix='ese-nobel-tests-')
+        from catalogo import MOMENTOS_COLUMNS
+        self.tmp = tempfile.TemporaryDirectory(prefix='ese-momentos-tests-')
         self.root = Path(self.tmp.name)
         for name in ('config', 'episodios', 'tools', 'library'):
             (self.root / name).mkdir()
@@ -846,11 +883,9 @@ class NobelCatalogTests(unittest.TestCase):
         original = Path(__file__).resolve().parents[1]
         for name in ('canal.json', 'pipeline-template.json'):
             shutil.copyfile(original / 'config' / name, self.root / 'config' / name)
-        self.columns = NOBEL_COLUMNS
-        self.row = dict(zip(NOBEL_COLUMNS, ('1', '1901', '1901', 'Wilhelm Conrad Röntgen',
-            'Raios X', 'E se...? Víssemos através do corpo?', 'Pauta editorial preservada.',
-            '[Nobel](https://www.nobelprize.org/prizes/physics/1901/summary/)',
-            'PENDENTE', '—', '—', '—', '—')))
+        self.columns = MOMENTOS_COLUMNS
+        self.row = dict(zip(MOMENTOS_COLUMNS, ('MH-001', 'E se um marco mudasse a história?',
+            'Evento histórico de teste', 'https://example.org/fonte', 'PENDENTE', '—', '—', '—', '—')))
         self.write_catalog()
 
     def tearDown(self):
@@ -859,14 +894,14 @@ class NobelCatalogTests(unittest.TestCase):
     def write_catalog(self):
         header = '| ' + ' | '.join(self.columns) + ' |\n'
         row = '| ' + ' | '.join(self.row[c] for c in self.columns) + ' |\n'
-        (self.root / 'NOBEL-FISICA.md').write_text(
+        (self.root / 'MOMENTOS-HISTORICOS.md').write_text(
             '# Série\n\n## Diretrizes permanentes da série\n\n- Fotografias reais identificadas.\n\n'
-            '## Catálogo cronológico\n\n' + header + row +
-            '\n## Anos sem premiação\n\n| 1916 | Sem prêmio | fonte |\n', encoding='utf-8')
+            '## Catálogo inicial aprovado\n\n' + header + row +
+            '\n## Outra categoria\n\nNota editorial preservada.\n', encoding='utf-8')
 
     def rows(self):
-        from catalogo import nobel_read
-        return nobel_read(self.root)[1]
+        from catalogo import momentos_read
+        return momentos_read(self.root)[1]
 
     def cli(self, *args):
         from unittest.mock import patch
@@ -898,37 +933,37 @@ class NobelCatalogTests(unittest.TestCase):
              'inputs': ['teste.mp4', 'validation/extra-checks.json'],
              'outputs': ['validation/final-review.md'], 'cache': scope}]
         atomic_json(ep / 'episode.json', {'schema_version': 1, 'title': self.row['Título'],
-            'params': {}, 'serie': {'id': 'a-fisica-do-nobel', 'episodio': '1901'}, 'steps': steps})
+            'params': {}, 'serie': {'id': 'momentos-historicos', 'episodio': 'MH-001'}, 'steps': steps})
         self.cli('run', 'teste', 'validate')
         return ep
 
-    def test_status_is_read_only_and_year_without_prize_is_not_episode(self):
-        from catalogo import nobel_summary
-        path = self.root / 'NOBEL-FISICA.md'
+    def test_status_is_read_only_and_categories_are_not_episodes(self):
+        from catalogo import momentos_summary
+        path = self.root / 'MOMENTOS-HISTORICOS.md'
         before = path.read_bytes()
-        self.assertEqual(self.cli('nobel', 'status'), 0)
+        self.assertEqual(self.cli('momentos', 'status'), 0)
         self.assertEqual(path.read_bytes(), before)
-        self.assertEqual(nobel_summary(self.rows())['proximo']['ID'], '1901')
+        self.assertEqual(momentos_summary(self.rows())['proximo']['ID'], 'MH-001')
         self.assertEqual(len(self.rows()), 1)
 
     def test_new_links_once_and_records_brief_without_running(self):
-        self.cli('new', 'rontgen', '--nobel', '1901')
-        ep = self.root / 'episodios/rontgen'
+        self.cli('new', 'marco', '--momentos', 'MH-001')
+        ep = self.root / 'episodios/marco'
         manifest = read_json(ep / 'episode.json')
-        self.assertEqual(manifest['serie']['episodio'], '1901')
+        self.assertEqual(manifest['serie']['episodio'], 'MH-001')
         self.assertEqual(manifest['perfil'], 'short-vertical')
         self.assertEqual(manifest['params']['duration_range'], [90, 180])
         self.assertFalse(read_json(ep / 'production-state.json')['steps'])
-        self.assertIn('Wilhelm Conrad Röntgen', (ep / 'DECISOES.md').read_text(encoding='utf-8'))
+        self.assertIn('Evento histórico de teste', (ep / 'DECISOES.md').read_text(encoding='utf-8'))
         self.assertIn('Fotografias reais identificadas.', (ep / 'DECISOES.md').read_text(encoding='utf-8'))
         self.assertEqual(self.rows()[0]['Status'], 'EM PRODUÇÃO')
-        with self.assertRaisesRegex(ValueError, 'já vinculado'):
-            self.cli('new', 'duplicado', '--nobel', '1901')
+        with self.assertRaisesRegex(ValueError, 'já vinculada'):
+            self.cli('new', 'duplicado', '--momentos', 'MH-001')
         self.assertFalse((self.root / 'episodios/duplicado').exists())
 
     def test_wrong_profile_rejected_before_creating_folder(self):
         with self.assertRaisesRegex(ValueError, 'short-vertical'):
-            self.cli('new', 'errado', '--nobel', '1901', '--perfil', 'horizontal')
+            self.cli('new', 'errado', '--momentos', 'MH-001', '--perfil', 'horizontal')
         self.assertFalse((self.root / 'episodios/errado').exists())
 
     def test_validate_alone_is_not_produced_deliver_updates_automatically(self):
@@ -938,31 +973,31 @@ class NobelCatalogTests(unittest.TestCase):
         row = self.rows()[0]
         self.assertEqual(row['Status'], 'PRODUZIDO')
         self.assertEqual(row['Vídeo'], 'episodios/teste/teste.mp4')
-        self.assertEqual(self.cli('nobel', 'check'), 0)
-        before = (self.root / 'NOBEL-FISICA.md').read_bytes()
-        self.cli('nobel', 'sync')
-        self.assertEqual((self.root / 'NOBEL-FISICA.md').read_bytes(), before)
-        self.assertIn('Pauta editorial preservada.', before.decode('utf-8'))
-        self.assertIn('| 1916 | Sem prêmio | fonte |', before.decode('utf-8'))
+        self.assertEqual(self.cli('momentos', 'check'), 0)
+        before = (self.root / 'MOMENTOS-HISTORICOS.md').read_bytes()
+        self.cli('momentos', 'sync')
+        self.assertEqual((self.root / 'MOMENTOS-HISTORICOS.md').read_bytes(), before)
+        self.assertIn('Evento histórico de teste', before.decode('utf-8'))
+        self.assertIn('Nota editorial preservada.', before.decode('utf-8'))
         (ep / 'teste.mp4').write_bytes(b'tampered')
         with self.assertRaisesRegex(ValueError, 'Evidência de conclusão inválida'):
-            self.cli('nobel', 'check')
-        self.cli('nobel', 'sync')
+            self.cli('momentos', 'check')
+        self.cli('momentos', 'sync')
         self.assertEqual(self.rows()[0]['Status'], 'EM PRODUÇÃO')
 
     def test_stale_input_is_not_current_completion_historical_import_keeps_prior_delivery(self):
         ep = self.make_delivered_fixture()
         self.cli('approve', 'teste', 'deliver', '--note', 'Synthetic review for tests only')
         (ep / 'input.txt').write_text('changed after delivery')
-        self.cli('nobel', 'sync')
+        self.cli('momentos', 'sync')
         self.assertEqual(self.rows()[0]['Status'], 'EM PRODUÇÃO')
-        self.cli('nobel', 'sync', '--importar-historico')
+        self.cli('momentos', 'sync', '--importar-historico')
         self.assertEqual(self.rows()[0]['Status'], 'PRODUZIDO')
         self.assertTrue(self.rows()[0]['Evidência'].startswith('histórico:'))
-        self.cli('nobel', 'sync')
+        self.cli('momentos', 'sync')
         self.assertEqual(self.rows()[0]['Status'], 'PRODUZIDO')
         (ep / 'validation/final-review.md').write_text('changed review')
-        self.cli('nobel', 'sync')
+        self.cli('momentos', 'sync')
         self.assertEqual(self.rows()[0]['Status'], 'EM PRODUÇÃO')
 
     def test_publication_requires_explicit_valid_url_and_completed_delivery(self):
@@ -972,21 +1007,83 @@ class NobelCatalogTests(unittest.TestCase):
         self.row['Publicação'] = 'not-a-url'
         self.write_catalog()
         with self.assertRaisesRegex(ValueError, 'URL de publicação inválida'):
-            self.cli('nobel', 'sync')
+            self.cli('momentos', 'sync')
         self.row['Publicação'] = 'https://www.youtube.com/watch?v=fixture'
         self.write_catalog()
-        self.cli('nobel', 'sync')
+        self.cli('momentos', 'sync')
         self.assertEqual(self.rows()[0]['Status'], 'PUBLICADO')
 
     def test_duplicate_manifest_for_same_entry_fails_without_changing_catalog(self):
         self.make_delivered_fixture()
         other = self.root / 'episodios/duplicado'
         other.mkdir()
-        atomic_json(other / 'episode.json', {'serie': {'id': 'a-fisica-do-nobel', 'episodio': '1901'}})
-        before = (self.root / 'NOBEL-FISICA.md').read_bytes()
+        atomic_json(other / 'episode.json', {'serie': {'id': 'momentos-historicos', 'episodio': 'MH-001'}})
+        before = (self.root / 'MOMENTOS-HISTORICOS.md').read_bytes()
         with self.assertRaisesRegex(ValueError, 'Dois manifestos'):
-            self.cli('nobel', 'sync')
-        self.assertEqual((self.root / 'NOBEL-FISICA.md').read_bytes(), before)
+            self.cli('momentos', 'sync')
+        self.assertEqual((self.root / 'MOMENTOS-HISTORICOS.md').read_bytes(), before)
+
+    def test_check_rejects_missing_manifest_and_unknown_series_id(self):
+        self.row['Manifesto'] = 'episodios/ausente/episode.json'
+        self.write_catalog()
+        with self.assertRaisesRegex(ValueError, 'Manifesto.*ausente'):
+            self.cli('momentos', 'check')
+        self.row['Manifesto'] = '—'
+        self.write_catalog()
+        ep = self.root / 'episodios/entrada'
+        ep.mkdir()
+        atomic_json(ep / 'episode.json', {'serie': {'id': 'momentos-historicos', 'episodio': 'MH-999'}})
+        with self.assertRaisesRegex(ValueError, 'ID.*desconhecido'):
+            self.cli('momentos', 'check')
+
+    def test_a_confirmar_blocks_new_without_writing_episode(self):
+        self.row['Status'] = 'A CONFIRMAR'
+        self.write_catalog()
+        with self.assertRaisesRegex(ValueError, 'a conciliar'):
+            self.cli('new', 'novo', '--momentos', 'MH-001')
+        self.assertFalse((self.root / 'episodios/novo').exists())
+
+    def test_existing_title_blocks_duplicate_without_series_metadata(self):
+        ep = self.root / 'episodios/antigo'
+        ep.mkdir()
+        atomic_json(ep / 'episode.json', {'title': self.row['Título']})
+        with self.assertRaisesRegex(ValueError, 'Título já existe'):
+            self.cli('new', 'novo', '--momentos', 'MH-001')
+        self.assertFalse((self.root / 'episodios/novo').exists())
+
+    def test_catalog_links_old_episode_without_editing_its_manifest(self):
+        ep = self.make_delivered_fixture()
+        self.cli('approve', 'teste', 'deliver', '--note', 'Synthetic review for tests only')
+        manifest = read_json(ep / 'episode.json')
+        manifest.pop('serie')
+        atomic_json(ep / 'episode.json', manifest)
+        before = (ep / 'episode.json').read_bytes()
+        self.cli('momentos', 'sync', '--importar-historico')
+        self.assertEqual((ep / 'episode.json').read_bytes(), before)
+        self.assertEqual(self.rows()[0]['Status'], 'PRODUZIDO')
+        # A sincronização automática também reconhece o vínculo na tabela.
+        (ep / 'validation/final-review.md').write_text('changed review')
+        self.cli('run', 'teste', 'master')
+        self.assertEqual(self.rows()[0]['Status'], 'EM PRODUÇÃO')
+
+    def test_malformed_id_and_external_path_are_rejected(self):
+        for key, value in (('ID', 'MH-X'), ('Manifesto', '../outside.json')):
+            original = self.row[key]
+            self.row[key] = value
+            self.write_catalog()
+            with self.assertRaises(ValueError):
+                self.cli('momentos', 'check')
+            self.row[key] = original
+
+    def test_unlinked_episode_does_not_sync_or_depend_on_catalog(self):
+        ep = self.make_delivered_fixture()
+        manifest = read_json(ep / 'episode.json')
+        manifest.pop('serie')
+        atomic_json(ep / 'episode.json', manifest)
+        catalog = self.root / 'MOMENTOS-HISTORICOS.md'
+        catalog.write_text('not a valid catalog', encoding='utf-8')
+        self.cli('run', 'teste', 'master')
+        self.assertEqual(catalog.read_text(encoding='utf-8'), 'not a valid catalog')
 
 
 if __name__ == '__main__':

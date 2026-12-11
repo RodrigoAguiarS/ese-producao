@@ -26,7 +26,7 @@ x
 ## Plano de planos
 | 0:00–0:08 | plano aberto |
 | 0:08–0:20 | close da mão |
-| 0:20–0:45 | plano longo (justificado: monólogo) |
+| 0:20–1:30 | plano longo (justificado: monólogo) |
 ## Formato vertical
 """ + 'A escala do gesto cresce no vertical e o enquadramento usa toda a altura útil. ' * 4 + """
 ## Som e música
@@ -180,6 +180,147 @@ class TreatmentTests(Fixture):
         (self.episode / 'TREATMENT.md').write_text(TREATMENT.replace('0:05 câmera lenta; 0:12 corte; 0:20 gesto; 0:31 luz; 0:44 silêncio; 0:58 clímax; 1:05 final.', 'Sem instantes observados.'), encoding='utf-8')
         self.assertFalse(self.names(regras.treatment_checks(self.root, self.manifest, self.episode))
                          ['tratamento: estudo temporal do demo'])
+
+
+    def test_um_ou_dois_planos_cobrem_o_filme_sem_cota(self):
+        for plan in ('| 0:00–1:30 | aberto (justificado: ação contínua) |',
+                     '| 0:00–0:45 | aberto (justificado: ação contínua) |\n| 0:45–1:30 | detalhe (justificado: demonstração) |'):
+            start, end = TREATMENT.index('## Plano de planos'), TREATMENT.index('## Formato vertical')
+            text = TREATMENT[:start] + '## Plano de planos\n' + plan + '\n' + TREATMENT[end:]
+            (self.episode / 'TREATMENT.md').write_text(text, encoding='utf-8')
+            self.assertTrue(all(ok for _, ok, _ in regras.treatment_checks(self.root, self.manifest, self.episode)))
+
+    def test_secoes_concisas_passam_e_vazias_falham(self):
+        text = TREATMENT[:TREATMENT.index('## Formato vertical')] + '## Formato vertical\nGesto central, texto legível a 270 px.\n## Som e música\nVoz domina; música baixa durante a fala.\n'
+        (self.episode / 'TREATMENT.md').write_text(text, encoding='utf-8')
+        self.assertTrue(all(ok for _, ok, _ in regras.treatment_checks(self.root, self.manifest, self.episode)))
+        (self.episode / 'TREATMENT.md').write_text(text.replace('Voz domina; música baixa durante a fala.', ''), encoding='utf-8')
+        self.assertFalse(self.names(regras.treatment_checks(self.root, self.manifest, self.episode))['tratamento: som e música planejados'])
+
+    def test_lacuna_sobreposicao_e_duracao_fora_do_perfil_falham(self):
+        key = 'tratamento: planos cobrem o filme sem lacunas ou sobreposições'
+        for start in ('0:09', '0:07'):
+            (self.episode / 'TREATMENT.md').write_text(TREATMENT.replace('0:08–0:20', start+'–0:20'), encoding='utf-8')
+            self.assertFalse(self.names(regras.treatment_checks(self.root, self.manifest, self.episode))[key])
+        (self.episode / 'TREATMENT.md').write_text(TREATMENT.replace('1:30', '3:01'), encoding='utf-8')
+        self.assertFalse(self.names(regras.treatment_checks(self.root, self.manifest, self.episode))['tratamento: duração planejada no perfil'])
+
+    def test_intervalos_fracionarios(self):
+        self.assertEqual(regras.seconds_range('0:00,25–1:30.5'), (.25, 90.5))
+        self.assertIsNone(regras.seconds_range('0:60–1:30'))
+
+    def test_manifesto_antigo_nao_recebe_cobertura_nova(self):
+        self.manifest['pipeline_revision'] = 6
+        (self.episode / 'TREATMENT.md').write_text(TREATMENT.replace('1:30', '0:45'), encoding='utf-8')
+        result = self.names(regras.treatment_checks(self.root, self.manifest, self.episode))
+        self.assertNotIn('tratamento: duração planejada no perfil', result)
+
+
+class FinalCompletionTests(Fixture):
+    """Estados sobre bytes sintéticos; não há inspeção ou aprovação de produção."""
+    def setUp(self):
+        super().setUp()
+        (self.episode / 'video.mp4').write_bytes(b'video-sintetico')
+        self.manifest['steps'] = [{'id':'deliver', 'kind':'review', 'inputs':['video.mp4','rep.md'],
+            'outputs':['rep.md'], 'review':{'inspected_min':1,'completion':'Estado da revisão final'}}]
+        atomic_json(self.episode / 'episode.json',self.manifest)
+
+    def report(self, state):
+        (self.episode / 'rep.md').write_text('# Revisão sintética\n## Evidências inspecionadas\nvideo.mp4\n## Não inspecionado\nNenhuma mídia real neste teste.\n## Estado da revisão final\n'+state+'\n',encoding='utf-8')
+
+    def test_pendente_nao_conclui_entrega(self):
+        self.report('PENDENTE')
+        p=Pipeline(self.root,'ep')
+        self.assertEqual(p.approve('deliver','Teste sintético de pendência',inspected=['video.mp4']),'review-pending')
+        self.assertEqual(p.inspect('deliver')['status'],'pending-review')
+        with self.assertRaisesRegex(ValueError,'revisão final'):
+            p.run('deliver')
+
+    def test_estado_explicito_exigido_e_concluido_aceito(self):
+        self.report('Talvez pronto')
+        p=Pipeline(self.root,'ep')
+        with self.assertRaisesRegex(ValueError,'CONCLUÍDA ou PENDENTE'):
+            p.approve('deliver','Teste sintético de estado',inspected=['video.mp4'])
+        self.report('CONCLUÍDA')
+        self.assertEqual(p.approve('deliver','Teste sintético de conclusão',inspected=['video.mp4']),'passed')
+        self.assertEqual(p.inspect('deliver')['status'],'passed')
+
+
+class PublicationTests(Fixture):
+    def setUp(self):
+        super().setUp()
+        from PIL import Image
+        self.logo=self.lib/'assets/branding/logo-ese.png'
+        self.logo.parent.mkdir(parents=True)
+        Image.new('RGBA',(16,16),(255,0,0,255)).save(self.logo)
+        self.manifest.update(title='E se um teste fosse histórico?',pipeline_revision=7)
+        atomic_json(self.episode/'episode.json',self.manifest)
+        (self.episode/'FACTS.md').write_text('Fonte https://example.org/fonte',encoding='utf-8')
+        self.youtube()
+
+    def youtube(self,tiktok=True):
+        fields={'Título':self.manifest['title'],'Descrição':'Fonte https://example.org/fonte #ESE #Shorts #Historia','Tags':'história,teste','Ao publicar':'Público geral.'}
+        if tiktok:
+            fields.update({'TikTok — Legenda':'Teste #ESE #Historia #Ciencia','TikTok — Ao publicar':'Enviar o MP4 e revisar legendas.'})
+        (self.episode/'youtube.md').write_text('\n\n'.join('## '+k+'\n\n```text\n'+v+'\n```' for k,v in fields.items()),encoding='utf-8')
+
+    def thumbnail(self,size=(1080,1920),quality=95):
+        from PIL import Image
+        from cache import digest_file
+        Image.new('RGB',size,'#223344').save(self.episode/'thumbnail.jpg',quality=quality)
+        w,h=regras.thumbnail_size(self.root,self.manifest)
+        lw=round(w*.15)
+        x,y=(788,1229) if h>w else (w-lw-w*.05,h*.15)
+        atomic_json(self.episode/'validation/thumbnail-layout.json',{'display_text':self.manifest['title'],
+            'logo':{'x':x,'y':y,'width':lw,'height':lw,'sha256':digest_file(self.logo)}})
+
+    def check_thumb(self):
+        from check_thumbnail import check_episode
+        with contextlib.redirect_stdout(io.StringIO()):
+            return check_episode(self.episode,self.root,self.lib)
+
+    def test_capa_vertical_e_horizontal_sem_exigir_resolucao_do_video(self):
+        self.thumbnail()
+        self.assertEqual(self.check_thumb(),0)
+        self.manifest['params'].update(width=1920,height=1080)
+        atomic_json(self.episode/'episode.json',self.manifest)
+        self.assertEqual(regras.thumbnail_size(self.root,self.manifest),(1280,720))
+        self.thumbnail((1280,720))
+        self.assertEqual(self.check_thumb(),0)
+        self.thumbnail((1920,1080))
+        self.assertEqual(self.check_thumb(),1)
+
+    def test_qualidade_baixa_e_hash_do_logo_incorreto_reprovam(self):
+        self.thumbnail(quality=70)
+        self.assertEqual(self.check_thumb(),1)
+        self.thumbnail()
+        path=self.episode/'validation/thumbnail-layout.json'
+        layout=read_json(path); layout['logo']['sha256']='incorreto'; atomic_json(path,layout)
+        self.assertEqual(self.check_thumb(),1)
+
+    def test_tiktok_obrigatorio_so_no_template_novo(self):
+        from check_youtube import main
+        self.youtube(tiktok=False)
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(main(self.episode),1)
+        self.manifest['pipeline_revision']=6
+        atomic_json(self.episode/'episode.json',self.manifest)
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(main(self.episode),0)
+        self.manifest['pipeline_revision']=7
+        atomic_json(self.episode/'episode.json',self.manifest)
+        self.youtube()
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(main(self.episode),0)
+
+    def test_template_declara_geracao_conferencia_e_entrega(self):
+        steps={s['id']:s for s in read_json(ORIGINAL/'config/pipeline-template.json')['steps']}
+        self.assertIn('thumbnail.jpg',steps['publicacao']['outputs'])
+        self.assertIn('youtube.md',steps['publicacao']['outputs'])
+        self.assertIn('publicacao-check',steps['validate']['deps'])
+        self.assertIn('thumbnail.jpg',steps['deliver']['inputs'])
+        self.assertIn('validation/proof-index.json',steps['proof']['outputs'])
+        self.assertIn('completion',steps['deliver']['review'])
 
 
 class ReviewTests(Fixture):
@@ -354,10 +495,16 @@ class ConsumptionTests(Fixture):
         self.assertTrue(result.stdout.startswith('passed: '))
         self.assertNotIn('{', result.stdout)
 
-    def test_optional_prototype_review_covers_the_sheet(self):
+    def test_prototipo_recusa_manifesto_sem_etapa_historica(self):
+        from types import SimpleNamespace
+        from tecnico import prototype_check
+        with self.assertRaisesRegex(ValueError, 'Etapa retirada'):
+            prototype_check(SimpleNamespace(manifest={'steps': []}))
+
+    def test_template_atual_sem_prototipo(self):
         template = read_json(ORIGINAL / 'config/pipeline-template.json')
-        review = {s['id']: s for s in template['optional_steps']['prototype']}['prototype-review']
-        self.assertEqual(review['review']['coverage'], ['prototype/folha.jpg'])
+        self.assertNotIn('optional_steps', template)
+        self.assertFalse(any(s['id'].startswith('prototype') for s in template['steps']))
 
 
 if __name__ == '__main__':
