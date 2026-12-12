@@ -53,7 +53,7 @@ Para vincular um episódio antigo, preencher apenas Manifesto nesta tabela e exe
 |---|---|---|---|---|---|---|---|---|
 | MH-001 | E se você testemunhasse o primeiro passo da humanidade na Lua? | Apollo 11 (1969) | episodios/primeiro-passo-na-lua/FACTS.md | PRODUZIDO | episodios/primeiro-passo-na-lua/episode.json | episodios/primeiro-passo-na-lua/primeiro-passo-na-lua.mp4 | — | histórico:5687172a807dfa23557678df55adebbf619f6202f84784680a154d1441cfab4e |
 | MH-002 | E se você fosse o primeiro humano a viajar ao espaço? | Yuri Gagarin (1961) | — | A CONFIRMAR | — | — | — | — |
-| MH-003 | E se você ficasse preso no espaço a caminho da Lua? | Apollo 13 (1970) | — | A CONFIRMAR | — | — | — | — |
+| MH-003 | E se você ficasse preso no espaço a caminho da Lua? | Apollo 13 (1970) | — | PRODUZIDO | episodios/apollo-13-preso-no-espaco/episode.json | episodios/apollo-13-preso-no-espaco/apollo-13-preso-no-espaco.mp4 | — | pipeline:8f21c9e01c31bcea1af275dc0b0484fa415961e8e47f91ec899cab6ecb9445a4 |
 | MH-004 | E se você testemunhasse o início da era espacial? | Sputnik 1 (1957) | — | A CONFIRMAR | — | — | — | — |
 | MH-005 | E se uma missão espacial terminasse em desastre após 73 segundos? | Challenger (1986) | episodios/challenger-73-segundos/FACTS.md | PRODUZIDO | episodios/challenger-73-segundos/episode.json | episodios/challenger-73-segundos/challenger-73-segundos.mp4 | — | histórico:c254bdab03a2d48a72aff6acef0b41b7effc25edb8ea9b3dc794fdd28f6c8bd4 |
 | MH-006 | E se você testemunhasse o primeiro pouso em Vênus? | Programa Venera | episodios/venera-16-missoes-venus/FACTS.md | PRODUZIDO | episodios/venera-16-missoes-venus/episode.json | episodios/venera-16-missoes-venus/venera-16-missoes-venus.mp4 | — | histórico:cdac69868c78d848b6d2ae9aa389bdb6b4b2ae6e8300b35936a7de6a43432a58 |
@@ -100,11 +100,11 @@ Para vincular um episódio antigo, preencher apenas Manifesto nesta tabela e exe
 | MH-037 | E se uma cidade fosse inundada por uma onda de melaço? | Boston (1919) | — | PENDENTE | — | — | — | — |
 | MH-038 | E se dois aviões colidissem em uma pista coberta de neblina? | Tenerife (1977) | — | PENDENTE | — | — | — | — |
 | MH-039 | E se um avião precisasse pousar em um rio? | Voo US Airways 1549 (2009) | episodios/aviao-pousar-rio-hudson/FACTS.md | PRODUZIDO | episodios/aviao-pousar-rio-hudson/episode.json | episodios/aviao-pousar-rio-hudson/aviao-pousar-rio-hudson.mp4 | — | histórico:a77b042dfd27d73c40c6e49774e0b7f3b7354d0a12e96068fd3c30cb99d378e4 |
-| MH-040 | E se sobreviventes ficassem isolados nos Andes? | Voo 571 (1972) | — | PENDENTE | — | — | — | — |
+| MH-040 | E se sobreviventes ficassem isolados nos Andes? | Voo 571 (1972) | — | PRODUZIDO | episodios/sobreviventes-dos-andes/episode.json | episodios/sobreviventes-dos-andes/sobreviventes-dos-andes.mp4 | — | pipeline:07d3d35652cfc024039445899cfce1af94b16d988a0b40ce9c6ce351f36499f4 |
 | MH-041 | E se uma barragem de rejeitos destruísse uma comunidade? | Brumadinho (2019) | episodios/barragem-rejeitos-brumadinho/FACTS.md | PRODUZIDO | episodios/barragem-rejeitos-brumadinho/episode.json | episodios/barragem-rejeitos-brumadinho/barragem-rejeitos-brumadinho.mp4 | — | histórico:5e9c255449c3b13c6343de0fc8f1da072300176741409151f857377ed3166daa |
 | MH-042 | E se um incêndio destruísse um dos maiores acervos do Brasil? | Museu Nacional (2018) | — | PENDENTE | — | — | — | — |
 | MH-043 | E se uma erupção alterasse o clima do planeta? | Tambora (1815) | — | PENDENTE | — | — | — | — |
-| MH-044 | E se 33 mineiros ficassem presos debaixo da Terra? | Resgate de Atacama (2010) | episodios/mineiros-presos-san-jose/FACTS.md | PRODUZIDO | episodios/mineiros-presos-san-jose/episode.json | episodios/mineiros-presos-san-jose/mineiros-presos-san-jose.mp4 | — | histórico:f0929e40ca238de2ac464a629b416f671956ac270a79c531001d81687aad5f6a |
+| MH-044 | E se 33 mineiros ficassem presos debaixo da Terra? | Resgate de Atacama (2010) | episodios/mineiros-presos-san-jose/FACTS.md | EM PRODUÇÃO | episodios/mineiros-presos-san-jose/episode.json | episodios/mineiros-presos-san-jose/mineiros-presos-san-jose.mp4 | — | validação/entrega pendente |
 | MH-061 | E se o voo de volta para casa nunca chegasse? | Acidente aéreo dos Mamonas Assassinas (1996) | — | PRODUZIDO | episodios/mamonas-ultimo-voo/episode.json | episodios/mamonas-ultimo-voo/mamonas-ultimo-voo.mp4 | — | pipeline:8183194061321dfd2ca94f4d86cfd262e55528952dcc406313a22188c63a63c3 |
 
 ## Novos episódios — ciência e tecnologia
