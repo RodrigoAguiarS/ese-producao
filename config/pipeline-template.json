@@ -115,6 +115,7 @@
       "inputs": [
         "lines.json",
         "{lib}/core/tts/tts_zh.py",
+        "{root}/tools/voz_lote.py",
         "{root}/tools/voz.py",
         "{root}/tools/cache.py"
       ],
@@ -126,7 +127,7 @@
       "command": [
         "{python}",
         "-B",
-        "{root}/tools/voz.py",
+        "{root}/tools/voz_lote.py",
         "--root",
         "{root}",
         "--episode",

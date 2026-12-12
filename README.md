@@ -69,7 +69,7 @@ flowchart LR
 | Persistência/cache | [tools/cache.py](tools/cache.py): JSON atômico e hashes; comparação de insumos, saídas e escopos por etapa |
 | Regras | [tools/regras.py](tools/regras.py): perfis, exceções, FPS, tratamento e reclassificação contextual dos checks oficiais |
 | Ferramentas técnicas | [tools/tecnico.py](tools/tecnico.py), [tools/preflight.py](tools/preflight.py), [tools/audio_check.py](tools/audio_check.py) |
-| Voz | [tools/voz.py](tools/voz.py): ElevenLabs via HTTP ou Edge via Lemo; [tools/voz_externa.py](tools/voz_externa.py): importação |
+| Voz | [tools/voz_lote.py](tools/voz_lote.py): etapa voice dos episódios novos, com o teto fora da identidade; [tools/voz.py](tools/voz.py): ElevenLabs via HTTP ou Edge via Lemo; [tools/voz_externa.py](tools/voz_externa.py): importação |
 | Catálogos/contexto | [tools/catalogo.py](tools/catalogo.py), [tools/contexto.py](tools/contexto.py) e registros Markdown |
 | Inspeção | [tools/folha.py](tools/folha.py): folhas reduzidas e índice com hashes |
 | Publicação local | Adaptador autoral `make_publicacao.py`, [tools/check_thumbnail.py](tools/check_thumbnail.py) e [tools/check_youtube.py](tools/check_youtube.py) |
@@ -460,8 +460,8 @@ Slug ilustrativo. Execute blocos somente após cumprir pré-condições; coment�
 .\ese.ps1 approve exemplo-documentario direction --note "Fontes, tratamento e planos conferidos; direção pronta para execução." --read "DIRECTOR.md;TECHNIQUE.md;STYLE.md;DEMO.md"
 .\ese.ps1 run exemplo-documentario preflight
 $pythonEse = (Get-Content -Raw .\config\ambiente.local.json | ConvertFrom-Json).python
-& $pythonEse -B .\tools\voz.py --root . --episode .\episodios\exemplo-documentario --plan
-# Obter autorização do lote e só então configurar teto no manifesto.
+& $pythonEse -B .\tools\voz_lote.py --root . --episode .\episodios\exemplo-documentario --plan
+# Obter autorização do lote e só então configurar params.voice_max_new_characters no manifesto.
 # Se pedido, apresentar storyboard e aguardar aprovação antes de voz/animação/render.
 .\ese.ps1 run exemplo-documentario audio-check
 .\ese.ps1 run exemplo-documentario proof
@@ -645,6 +645,7 @@ $pythonEse = (Get-Content -Raw .\config\ambiente.local.json | ConvertFrom-Json).
 | `catalogo.py [--check]` | Sem flag regenera config/catalogo-estilos.json; `--check` é somente leitura e compara slugs, nomes, categorias, demos, recomendações e totais com o que o Lemo gera hoje (falha com código 1 e lista diferenças). |
 | `contexto.py [slug]` | Sem slug mesma seleção automática do comando contexto; imprime sem escrita, também usado por hooks |
 | `voz.py --root ROOT --episode EP [--plan]` | Root/caminho do episódio obrigatórios. Flag falsa por padrão; ElevenLabs planeja sem rede/escrita; sem flag gera/reutiliza tomadas e relatórios. Edge rejeita planejamento ElevenLabs |
+| `voz_lote.py --root ROOT --episode EP [--plan]` | Mesmo contrato de voz.py, usado pela etapa voice do template. Lê o teto de `params.voice_max_new_characters` (ausente = 0), que não participa da identidade da etapa; recusa teto diferente de zero em `params.elevenlabs` |
 | `voz_externa.py --root ROOT --episode EP [--ingest PASTA]` | Root/episódio obrigatórios, ingest ausente. Exige episódio sob episodios/. Ingest copia originais sem sobrescrever conteúdo diferente; sem ele valida/converte tomadas com voice_source.kind external |
 
 ```powershell
@@ -740,7 +741,7 @@ Runner para no primeiro erro, salva failed/log completo e mostra últimas 12 lin
 | Episódio bloqueado | Processo concorrente mantém lock; aguardar/diagnosticar processo iniciado. Não apagar lock ou matar outras produções |
 | Etapa desconhecida/ciclo | ID/deps inválidos; conferir manifesto. Template não atualiza episódios antigos |
 | FPS/catálogo reprovado | Citação ausente, FPS de sprite confundido ou índice divergente; ler estilo e conferir catálogo antes de regenerar |
-| Teto ElevenLabs bloqueia | Zero permite só cache; planejar, obter autorização e ajustar teto do lote |
+| Teto ElevenLabs bloqueia | Zero permite só cache; planejar, obter autorização e ajustar `params.voice_max_new_characters` (episódios antigos: `params.elevenlabs.max_new_characters`) |
 | pending.json / timeout HTTP | Consumo remoto não confirmado; conferir histórico/cobrança antes de liberar nova requisição |
 | MP3 existe e conversão falha | Diagnosticar FFmpeg; preservar MP3/cache para converter sem nova cobrança |
 | ASR diverge em número/nome | Conferir fonte/transcrição, say/asr/critical_terms; não modificar ciência para satisfazer ASR |
