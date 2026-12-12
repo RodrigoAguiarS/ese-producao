@@ -1,4 +1,7 @@
 """Shared delivery of an expressly requested legacy thumbnail and its records."""
+# FERRAMENTA HISTÓRICA/ESPECIALIZADA (tools/historico.py): não é um comando genérico; execução direta exige ESE_HISTORICO=1.
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import historico as _historico; _historico.exigir('publish_thumbnail.py', via_runner=True)
 import json,shutil,hashlib,sys,datetime
 from pathlib import Path
 P=Path(sys.argv[1]);M=json.loads((P/'episode.json').read_text(encoding='utf-8'));EP=Path(M['source_episode']);V=P/'validation/thumbnail';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()

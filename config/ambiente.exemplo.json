@@ -1,0 +1,8 @@
+{
+    "schema_version": 1,
+    "lemo_root": "C:/CAMINHO/PARA/lemo-opuscar",
+    "python": "C:/CAMINHO/PARA/ambiente-ese/Scripts/python.exe",
+    "node": "C:/CAMINHO/PARA/nodejs/node.exe",
+    "ffmpeg": "C:/CAMINHO/PARA/ffmpeg/bin/ffmpeg.exe",
+    "browser": ""
+}

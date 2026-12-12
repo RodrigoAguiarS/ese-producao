@@ -18,6 +18,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
+import ambiente
 from cache import atomic_json, digest, digest_file, inside, read_json
 
 
@@ -207,7 +208,7 @@ def generate(root, episode, plan_only=False):
     root = Path(root).resolve(); episode = Path(episode).resolve()
     if not inside(episode, root / 'episodios'):
         raise ValueError('Episódio fora da pasta de produção.')
-    env = read_json(root / 'config/ambiente.local.json')
+    env, _ = ambiente.load(root)  # mesma resolução do runner (tools/ambiente.py)
     lib = Path(env['lemo_root']).resolve()
     if inside(episode, lib):
         raise ValueError('Não gerar dentro do Lemo.')

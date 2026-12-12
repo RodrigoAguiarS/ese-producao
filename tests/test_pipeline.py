@@ -501,6 +501,31 @@ class VoiceTests(unittest.TestCase):
             self.assertTrue({'voice_provider', 'elevenlabs'}.issubset(step['cache']['params']))
             self.assertIn('validation/voice-usage.json', step['outputs'])
 
+    def test_spending_limit_stays_out_of_voice_identity_in_new_episodes(self):
+        original = Path(__file__).resolve().parents[1]
+        with tempfile.TemporaryDirectory(prefix='ese-voice-limit-') as tmp:
+            root = Path(tmp); (root / 'config').mkdir(); (root / 'library').mkdir()
+            for name in ('config/canal.json', 'config/pipeline-template.json', 'tools/voz.py', 'tools/voz_lote.py', 'tools/cache.py'):
+                (root / name).parent.mkdir(exist_ok=True); shutil.copyfile(original / name, root / name)
+            atomic_json(root / 'config/ambiente.local.json', {
+                'lemo_root': str(root / 'library'), 'python': sys.executable, 'node': sys.executable, 'ffmpeg': sys.executable})
+            with contextlib.redirect_stdout(io.StringIO()):
+                new_episode(root, 'teto')
+            path = root / 'episodios/teto/episode.json'
+            atomic_json(path.parent / 'lines.json', [{'id': 'a', 'text': 'Fala.'}])
+
+            def fingerprint(change=lambda params: None):
+                manifest = read_json(path); change(manifest['params']); atomic_json(path, manifest)
+                p = Pipeline(root, 'teto')
+                return p.fingerprint(p.by_id['voice'])
+            before = fingerprint()
+            self.assertEqual(fingerprint(lambda q: q.update(voice_max_new_characters=2835)), before)
+            self.assertEqual(fingerprint(lambda q: q.update(voice_max_new_characters=0)), before)
+            self.assertNotEqual(fingerprint(lambda q: q['elevenlabs']['voice_settings'].update(speed=1.0)), before)
+            step = Pipeline(root, 'teto').by_id['voice']
+            self.assertIn('{root}/tools/voz_lote.py', step['command'])
+            self.assertTrue({'{root}/tools/voz_lote.py', '{root}/tools/voz.py', '{root}/tools/cache.py'} <= set(step['inputs']))
+
     def test_per_take_cache_and_pitch_invalidation_without_network(self):
         from voz import generate
         with tempfile.TemporaryDirectory(prefix='ese-voice-tests-') as tmp:
@@ -595,6 +620,46 @@ class ElevenLabsTests(unittest.TestCase):
             self.params['elevenlabs']['max_new_characters'] = limit; self.save()
             with self.assertRaisesRegex(ValueError, 'teto autorizado'):
                 self.run_voice()
+        self.net.assert_not_called(); self.key.assert_not_called()
+
+    def run_batch(self, plan=False):
+        from voz_lote import generate
+        with contextlib.redirect_stdout(io.StringIO()) as output:
+            generate(self.root, self.episode, plan_only=plan)
+        return output.getvalue()
+
+    def test_batch_limit_uses_its_own_key_and_blocks_before_any_paid_request(self):
+        import voz
+        real = voz.generate_elevenlabs
+        self.params['elevenlabs']['max_new_characters'] = 0
+        total = sum(len(line['text']) for line in self.lines)
+        for limit in (None, 0, total - 1):
+            self.params.pop('voice_max_new_characters', None)
+            if limit is not None:
+                self.params['voice_max_new_characters'] = limit
+            self.save()
+            with self.assertRaisesRegex(ValueError, r'teto autorizado .*definir params\.voice_max_new_characters'):
+                self.run_batch()
+        self.net.assert_not_called(); self.key.assert_not_called()
+        self.params['voice_max_new_characters'] = total; self.save()
+        plan = json.loads(self.run_batch(plan=True))
+        self.assertEqual((plan['new_characters'], plan['max_new_characters']), (total, total))
+        self.net.assert_not_called()
+        self.run_batch()
+        self.assertEqual(self.net.call_count, 2)
+        self.params['voice_max_new_characters'] = 0; self.save(); self.run_batch()   # só cache
+        self.assertEqual(self.net.call_count, 2)
+        self.assertIs(voz.generate_elevenlabs, real)
+
+    def test_batch_rejects_limit_in_the_identity_key_or_invalid(self):
+        self.save()      # 1000 em params.elevenlabs, como nos episódios antigos
+        with self.assertRaisesRegex(ValueError, 'params.voice_max_new_characters'):
+            self.run_batch()
+        self.params['elevenlabs']['max_new_characters'] = 0
+        for limit in (-1, True, '10', 1.5):
+            self.params['voice_max_new_characters'] = limit; self.save()
+            with self.assertRaisesRegex(ValueError, 'inteiro não negativo'):
+                self.run_batch()
         self.net.assert_not_called(); self.key.assert_not_called()
 
     def test_cache_reuses_speech_and_regenerates_only_changed_line(self):

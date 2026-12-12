@@ -204,47 +204,25 @@ def final_asr(p):
 
 
 def traceability(p):
-    """Arquivos que os scripts do episódio citam, existem e não estão declarados em nenhuma etapa (inputs ou outputs)."""
-    declared = set()
-    for step in p.steps:
-        for key in ('inputs', 'outputs'):
-            for pattern in step[key]:
-                try:
-                    declared.update(p.files([pattern], output=(key == 'outputs')))
-                except (ValueError, OSError, KeyError):
-                    pass  # ainda não gerado ou sem estilo definido; a própria etapa acusa ausência
-    skip = ('validation', 'logs', 'stills', 'prototype', 'strips', 'backups')
-    ext = r'(?:png|jpe?g|json|ttf|otf|woff2?|mjs|cjs|js|py|wav|mp3|svg|glsl|frag|vert|md|txt|csv|hdr|obj|glb)'
-    refs = {}
-    sources = [f for pattern in ('tools/*', 'src/**/*', 'index.html', '*.mjs', '*.js', '*.py')
-               for f in p.episode.glob(pattern) if f.is_file()]
-    for source in sources:
-        try:
-            text = source.read_text(encoding='utf-8')
-        except (OSError, UnicodeDecodeError):
-            continue
-        for ref in re.findall(r"""["'`]([^"'`
-$]{3,200}\.""" + ext + r""")["'`]""", text):
-            clean = ref.lstrip('./') if ref.startswith('./') else ref
-            for base in (p.episode, p.root, p.episode / 'src', p.episode / 'tools'):
-                candidate = (base / clean).resolve()
-                if candidate.is_file():
-                    refs.setdefault(str(candidate), source.name)
-                    break
-    undeclared = []
-    for path, who in sorted(refs.items()):
-        file = Path(path)
-        if path in declared or not (inside(file, p.episode) or inside(file, p.root)):
-            continue
-        if inside(file, p.episode) and file.relative_to(p.episode).parts[0] in skip:
-            continue
-        if file.name in ('production-state.json', '.production.lock'):
-            continue
-        undeclared.append(f'{who} → {file.relative_to(p.root).as_posix()}')
-    atomic_json(p.episode / 'validation/rastreabilidade.json', {'ok': not undeclared, 'sem_declaracao': undeclared})
-    if undeclared:
-        raise ValueError('Arquivos consumidos e não declarados em inputs: ' + '; '.join(undeclared[:10]))
-    print('Rastreabilidade: todos os arquivos citados pelos scripts estão declarados nas etapas.')
+    """Arquivos que os scripts do episódio citam ou importam, existem e não estão declarados em nenhuma etapa.
+
+    Erros (comprovados) bloqueiam; avisos (heurísticos) são gravados e mostrados sem bloquear. Ver tools/rastreio.py.
+    """
+    from rastreio import analyze
+    result = analyze(p)
+    atomic_json(p.episode / 'validation/rastreabilidade.json',
+                {'ok': not result['erros'], 'sem_declaracao': result['erros'], 'avisos': result['avisos'],
+                 'limites': result['limites'] + ['Análise estática parcial: caminhos totalmente calculados, pacotes e '
+                                                 'parâmetros lidos por módulos importados não são cobertos; a declaração '
+                                                 'em episode.json continua sendo a fonte de verdade.']})
+    for warning in result['avisos'][:10]:
+        print('AVISO (heurístico): ' + warning)
+    if len(result['avisos']) > 10:
+        print(f'AVISO (heurístico): +{len(result["avisos"]) - 10} em validation/rastreabilidade.json')
+    if result['erros']:
+        raise ValueError('Arquivos consumidos e não declarados em inputs: ' + '; '.join(result['erros'][:10]))
+    print('Rastreabilidade: nenhum arquivo citado ou importado pelos scripts está sem declaração'
+          + (f' ({len(result["avisos"])} aviso(s) heurístico(s)).' if result['avisos'] else '.'))
 
 
 def validate(p):

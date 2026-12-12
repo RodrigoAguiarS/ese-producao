@@ -2,7 +2,7 @@
   "schema_version": 1,
   "fonte": "styles/README.md do Lemo + pastas styles/*/STYLE.md",
   "total": 99,
-  "com_recomendacao_editorial": 66,
+  "com_recomendacao_editorial": 99,
   "estilos": [
     {
       "slug": "archive-lighttable",
@@ -30,7 +30,7 @@
       "nome": "Assembly-Line Diagram",
       "categoria": "Line Diagrams",
       "demo": "The Disassembly Line",
-      "recomendacao_editorial": false
+      "recomendacao_editorial": true
     },
     {
       "slug": "backrooms",
@@ -44,7 +44,7 @@
       "nome": "Bauhaus Shapes",
       "categoria": "Graphic & Type",
       "demo": "COMPOUND",
-      "recomendacao_editorial": false
+      "recomendacao_editorial": true
     },
     {
       "slug": "blueprint",
@@ -107,14 +107,14 @@
       "nome": "Colored-Pencil Science Illustration",
       "categoria": "Painting & Illustration",
       "demo": "The Other Half",
-      "recomendacao_editorial": false
+      "recomendacao_editorial": true
     },
     {
       "slug": "comic-history",
       "nome": "Comic History Cartoon ✦",
       "categoria": "Cartoons",
       "demo": "One Piece of Paper",
-      "recomendacao_editorial": false
+      "recomendacao_editorial": true
     },
     {
       "slug": "countdown",
@@ -135,14 +135,14 @@
       "nome": "Crayon World 3D",
       "categoria": "3D & Miniature",
       "demo": "The Butterfly",
-      "recomendacao_editorial": false
+      "recomendacao_editorial": true
     },
     {
       "slug": "dark-documentary",
       "nome": "Radar Sweep Documentary",
       "categoria": "Instruments & Evidence",
       "demo": "Catching the Moon",
-      "recomendacao_editorial": false
+      "recomendacao_editorial": true
     },
     {
       "slug": "dark-keynote",
@@ -177,7 +177,7 @@
       "nome": "Double Exposure",
       "categoria": "Film & Tape",
       "demo": "Mountains and Seas",
-      "recomendacao_editorial": false
+      "recomendacao_editorial": true
     },
     {
       "slug": "engraving",
@@ -191,21 +191,21 @@
       "nome": "Firefly Pointillism",
       "categoria": "Light & Lines",
       "demo": "Shine Back",
-      "recomendacao_editorial": false
+      "recomendacao_editorial": true
     },
     {
       "slug": "flat-space-explainer",
       "nome": "Scale Zoom Explainer",
       "categoria": "Graphic & Type",
       "demo": "The Long Way Down",
-      "recomendacao_editorial": false
+      "recomendacao_editorial": true
     },
     {
       "slug": "flow-field",
       "nome": "Flow-field Wind Lines",
       "categoria": "Light & Lines",
       "demo": "Typhoon Yagi over Qiongzhou",
-      "recomendacao_editorial": false
+      "recomendacao_editorial": true
     },
     {
       "slug": "game-show",
@@ -219,7 +219,7 @@
       "nome": "Gilded Illumination",
       "categoria": "Traditional Crafts",
       "demo": "Borrowed Light",
-      "recomendacao_editorial": false
+      "recomendacao_editorial": true
     },
     {
       "slug": "glass-product",
@@ -240,7 +240,7 @@
       "nome": "Line-Art Cutaway",
       "categoria": "Line Diagrams",
       "demo": "Where Is Your Phone's Antenna?",
-      "recomendacao_editorial": false
+      "recomendacao_editorial": true
     },
     {
       "slug": "hd-2d",
@@ -275,14 +275,14 @@
       "nome": "Instruction Manual Art",
       "categoria": "Line Diagrams",
       "demo": "Step Ten",
-      "recomendacao_editorial": false
+      "recomendacao_editorial": true
     },
     {
       "slug": "ipad-sketch",
       "nome": "Tablet Sketch Explainer",
       "categoria": "Sketch & Board",
       "demo": "From Cherry to Cup",
-      "recomendacao_editorial": false
+      "recomendacao_editorial": true
     },
     {
       "slug": "iso-infographic",
@@ -331,21 +331,21 @@
       "nome": "Manga Panels ✦",
       "categoria": "Cartoons",
       "demo": "KOMA ONE: Thirty Frames a Second",
-      "recomendacao_editorial": false
+      "recomendacao_editorial": true
     },
     {
       "slug": "map-explainer",
       "nome": "3D Map Explainer",
       "categoria": "Data & Maps",
       "demo": "Strait of Hormuz",
-      "recomendacao_editorial": false
+      "recomendacao_editorial": true
     },
     {
       "slug": "marker-paper",
       "nome": "Marker on Paper",
       "categoria": "Sketch & Board",
       "demo": "How Far Can You See?",
-      "recomendacao_editorial": false
+      "recomendacao_editorial": true
     },
     {
       "slug": "memphis-diorama",
@@ -380,7 +380,7 @@
       "nome": "Neon Tubes",
       "categoria": "Light & Lines",
       "demo": "Midnight Snack",
-      "recomendacao_editorial": false
+      "recomendacao_editorial": true
     },
     {
       "slug": "news-package",
@@ -401,7 +401,7 @@
       "nome": "1-bit Dither",
       "categoria": "Screens & Interfaces",
       "demo": "The Moon's Fax",
-      "recomendacao_editorial": false
+      "recomendacao_editorial": true
     },
     {
       "slug": "one-line",
@@ -415,7 +415,7 @@
       "nome": "Oscilloscope Math",
       "categoria": "Light & Lines",
       "demo": "The Gibbs Phenomenon",
-      "recomendacao_editorial": false
+      "recomendacao_editorial": true
     },
     {
       "slug": "paper-lantern",
@@ -443,7 +443,7 @@
       "nome": "Pen Plotter",
       "categoria": "Line Diagrams",
       "demo": "8848.86",
-      "recomendacao_editorial": false
+      "recomendacao_editorial": true
     },
     {
       "slug": "pictogram-motion",
@@ -457,7 +457,7 @@
       "nome": "Blob Simulation",
       "categoria": "Data & Maps",
       "demo": "Is Faster Better?",
-      "recomendacao_editorial": false
+      "recomendacao_editorial": true
     },
     {
       "slug": "pixel-rpg",
@@ -471,14 +471,14 @@
       "nome": "Pop Art",
       "categoria": "Print & Printmaking",
       "demo": "The Same Banana",
-      "recomendacao_editorial": false
+      "recomendacao_editorial": true
     },
     {
       "slug": "precise-mechanism",
       "nome": "Color-Coded Mechanism",
       "categoria": "Line Diagrams",
       "demo": "Three Systems Keep the Time",
-      "recomendacao_editorial": false
+      "recomendacao_editorial": true
     },
     {
       "slug": "printed-long-take",
@@ -520,14 +520,14 @@
       "nome": "Scratch Film",
       "categoria": "Film & Tape",
       "demo": "The Night Climb",
-      "recomendacao_editorial": false
+      "recomendacao_editorial": true
     },
     {
       "slug": "security-xray",
       "nome": "Security X-ray",
       "categoria": "Instruments & Evidence",
       "demo": "Night Shift at Lane 3",
-      "recomendacao_editorial": false
+      "recomendacao_editorial": true
     },
     {
       "slug": "shadow-puppet",
@@ -548,7 +548,7 @@
       "nome": "Silhouette Rhythm",
       "categoria": "Graphic & Type",
       "demo": "Half a Beat",
-      "recomendacao_editorial": false
+      "recomendacao_editorial": true
     },
     {
       "slug": "silkscreen-poster",
@@ -562,14 +562,14 @@
       "nome": "Sketchnote",
       "categoria": "Sketch & Board",
       "demo": "How Bees Make Honey",
-      "recomendacao_editorial": false
+      "recomendacao_editorial": true
     },
     {
       "slug": "spreadsheet",
       "nome": "Spreadsheet Film",
       "categoria": "Screens & Interfaces",
       "demo": "The Hidden Column",
-      "recomendacao_editorial": false
+      "recomendacao_editorial": true
     },
     {
       "slug": "spy-titles",
@@ -590,7 +590,7 @@
       "nome": "Stick-figure Explainer",
       "categoria": "Sketch & Board",
       "demo": "Six Hands Away",
-      "recomendacao_editorial": false
+      "recomendacao_editorial": true
     },
     {
       "slug": "swiss-motion",
@@ -618,14 +618,14 @@
       "nome": "Text Flash Cuts ✦",
       "categoria": "Graphic & Type",
       "demo": "Behind You",
-      "recomendacao_editorial": false
+      "recomendacao_editorial": true
     },
     {
       "slug": "thermal-camera",
       "nome": "Thermal Camera",
       "categoria": "Instruments & Evidence",
       "demo": "A Building on a Winter Night",
-      "recomendacao_editorial": false
+      "recomendacao_editorial": true
     },
     {
       "slug": "tilt-shift",
@@ -660,7 +660,7 @@
       "nome": "Vintage Engraving Collage",
       "categoria": "Print & Printmaking",
       "demo": "The Inverted Jenny",
-      "recomendacao_editorial": false
+      "recomendacao_editorial": true
     },
     {
       "slug": "visual-investigation",

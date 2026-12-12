@@ -26,6 +26,7 @@ from pathlib import Path
 import numpy as np
 import soundfile as sf
 
+import ambiente
 from cache import atomic_json, digest_file, inside, read_json
 
 EXTS = ('.mp3', '.wav', '.flac', '.m4a', '.ogg')
@@ -110,7 +111,7 @@ def ingest(root, episode, source_dir, cfg):
 
 
 def generate(root, episode):
-    env = read_json(root / 'config/ambiente.local.json')
+    env, _ = ambiente.load(root)
     if inside(episode, Path(env['lemo_root']).resolve()):
         raise ValueError('Não gerar dentro do Lemo.')
     manifest = read_json(episode / 'episode.json')

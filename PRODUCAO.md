@@ -183,7 +183,7 @@ Em `youtube.md`, incluir capítulos apenas no horizontal quando a estrutura perm
 .\ese.ps1 approve nome-do-episodio <etapa> --note "..." --read "DIRECTOR.md;TECHNIQUE.md"   # evidências lidas do relatório
 .\ese.ps1 approve nome-do-episodio audio-review --human --note "..."   # SOMENTE o usuário, depois de ouvir
 .\ese.ps1 backup nome-do-episodio
-python tools/voz.py --root . --episode episodios/<slug> --plan  # ElevenLabs: consulta local, sem gerar nem gastar
+python tools/voz_lote.py --root . --episode episodios/<slug> --plan  # ElevenLabs: consulta local, sem gerar nem gastar
 python tools/catalogo.py [--check]                  # regenera/confere o catálogo de estilos
 ```
 
@@ -219,8 +219,8 @@ Entregáveis adicionais (CREDITS, REBUILD.md, provas de movimento) continuam obr
 ### Narração
 
 - Provedor, voz e parâmetros padrão vêm de canal.json. `params.voice_provider` aceita `edge` ou `elevenlabs`; episódios sem esse campo preservam Edge. Não trocar voz ou modelo automaticamente.
-- ElevenLabs: usar `params.elevenlabs.model_id`, `voice_settings` e `max_new_characters`. Velocidade em `voice_settings.speed`; cada fala pode sobrescrever `voice`, `say` e `elevenlabs_voice_settings`. `rate/pitch` pertencem ao Edge.
-- ElevenLabs: antes de gerar, executar `voz.py --plan`, informar os caracteres novos e obter autorização do lote. Só então ajustar o teto; zero permite apenas cache. O teto limita caracteres por execução, não créditos ou cota mensal. Edge não usa `--plan` nem esse teto. Não gerar amostras extras sem pedido.
+- ElevenLabs: usar `params.elevenlabs.model_id` e `voice_settings`. Velocidade em `voice_settings.speed`; cada fala pode sobrescrever `voice`, `say` e `elevenlabs_voice_settings`. `rate/pitch` pertencem ao Edge.
+- ElevenLabs: antes de gerar, executar `voz_lote.py --plan`, informar os caracteres novos e obter autorização do lote. Só então ajustar o teto em `params.voice_max_new_characters` (ausente ou zero permite apenas cache) e voltá-lo a zero depois do lote: ele não participa da identidade da voz e mudá-lo não refaz etapas. Episódios cuja etapa voice ainda chama `voz.py` mantêm o teto em `params.elevenlabs.max_new_characters`. O teto limita caracteres por execução, não créditos ou cota mensal. Edge não usa `--plan` nem esse teto. Não gerar amostras extras sem pedido.
 - A chave vem de ELEVENLABS_API_KEY no ambiente do processo ou usuário do Windows; nunca gravar em episódios, prompts, logs ou cache.
 - Reutilizar tomadas idênticas. Preservar MP3s do cache se a conversão local falhar. Em erro ou timeout, parar e diagnosticar; se houver `.pending.json`, conferir histórico/consumo antes de liberar outra cobrança.
 - Saídas: `audio/voice/<id>.wav` (PCM 16 bit, mono, 24 kHz), `dur.json` e `validation/voice-usage.json`. Seguem voice-check, timeline e revisão sonora humana. Creditar provedor e materiais em CREDITS/REBUILD.

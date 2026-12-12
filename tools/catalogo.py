@@ -1,7 +1,7 @@
 """Catálogo local dos estilos disponíveis, gerado do índice oficial do Lemo (somente leitura).
 
     python tools/catalogo.py            # regenera config/catalogo-estilos.json
-    python tools/catalogo.py --check    # falha se o catálogo divergir das pastas styles/*/STYLE.md
+    python tools/catalogo.py --check    # somente leitura: falha se algum campo divergir do que o Lemo gera hoje
 
 O catálogo editorial do Lemo (output/CATALOGO-ESTILOS-E-SE.md) cobre só parte dos estilos; aqui cada estilo aparece com a
 categoria oficial, o demo e a marca `recomendacao_editorial` (se o catálogo do Lemo já tem atalhos por assunto para ele).
@@ -12,6 +12,8 @@ import re
 import sys
 from pathlib import Path
 
+import ambiente
+import episodios
 from cache import atomic_json, read_json, digest_file, inside
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -39,16 +41,49 @@ def build(root, lib):
             'estilos': sorted(styles, key=lambda s: s['slug'])}
 
 
+STYLE_FIELDS = ('nome', 'categoria', 'demo', 'recomendacao_editorial')
+TOP_FIELDS = ('schema_version', 'fonte', 'total', 'com_recomendacao_editorial')
+
+
+def compare(stored, built):
+    """Diferenças entre o catálogo gravado e o derivado do Lemo: conjunto de estilos e cada campo, em ordem estável."""
+    diffs = []
+    for key in TOP_FIELDS:
+        if stored.get(key) != built.get(key):
+            diffs.append(f'{key}: gravado {stored.get(key)!r}, esperado {built.get(key)!r}')
+    have = {s.get('slug'): s for s in stored.get('estilos', []) if isinstance(s, dict)}
+    want = {s['slug']: s for s in built['estilos']}
+    if sorted(want.keys() - have.keys()):
+        diffs.append(f'faltam estilos: {sorted(want.keys() - have.keys())}')
+    if sorted(have.keys() - want.keys(), key=str):
+        diffs.append(f'sobram estilos: {sorted(have.keys() - want.keys(), key=str)}')
+    for slug in sorted(want.keys() & have.keys()):
+        for field in STYLE_FIELDS:
+            if have[slug].get(field) != want[slug][field]:
+                diffs.append(f'{slug}.{field}: gravado {have[slug].get(field)!r}, esperado {want[slug][field]!r}')
+    if not diffs and stored != built:
+        diffs.append('ordem dos estilos ou campos adicionais diferem do formato gerado')
+    return diffs
+
+
 def check(root, lib):
-    """(ok, evidência): o catálogo local lista exatamente os estilos existentes."""
+    """(ok, evidência): o catálogo local é idêntico ao que `build` gera hoje a partir do Lemo. Não escreve nada."""
     path = Path(root) / 'config/catalogo-estilos.json'
     if not path.is_file():
         return False, 'config/catalogo-estilos.json ausente; rodar python tools/catalogo.py'
-    have = {s['slug'] for s in read_json(path)['estilos']}
-    want = {p.parent.name for p in (Path(lib) / 'styles').glob('*/STYLE.md') if not p.parent.name.startswith('_')}
-    if have != want:
-        return False, f'catálogo desatualizado: faltam {sorted(want - have)[:5]}, sobram {sorted(have - want)[:5]}'
-    return True, f'{len(have)} estilos'
+    try:
+        stored = read_json(path)
+    except ValueError:
+        return False, 'config/catalogo-estilos.json ilegível; rodar python tools/catalogo.py'
+    try:
+        built = build(root, Path(lib))
+    except OSError as exc:
+        return False, f'não foi possível ler o índice de estilos do Lemo ({exc.__class__.__name__}: {exc.filename or exc})'
+    diffs = compare(stored if isinstance(stored, dict) else {}, built)
+    if diffs:
+        shown = '; '.join(diffs[:5]) + (f' (+{len(diffs) - 5})' if len(diffs) > 5 else '')
+        return False, f'catálogo desatualizado ({len(diffs)} diferença(s)): {shown}. Rodar python tools/catalogo.py'
+    return True, f'{len(built["estilos"])} estilos, campos conferidos'
 
 
 MOMENTOS_COLUMNS = ('ID', 'Título', 'Acontecimento', 'Fontes', 'Status', 'Manifesto',
@@ -106,8 +141,8 @@ def momentos_prepare(root, key):
         raise ValueError('ID Momentos Históricos desconhecido: ' + key)
     if row['Status'] != 'PENDENTE' or row['Manifesto'] != '—':
         raise ValueError('Entrada já vinculada ou a conciliar; retome/confira o histórico: ' + key)
-    for path in (Path(root) / 'episodios').glob('*/episode.json'):
-        manifest = read_json(path)
+    for folder in episodios.discover(root):
+        manifest = read_json(folder / 'episode.json')
         if manifest.get('title', '').strip().casefold() == row['Título'].strip().casefold():
             raise ValueError('Título já existe no acervo; vincule o manifesto antes de produzir: ' + key)
         series = manifest.get('serie', {})
@@ -162,7 +197,7 @@ def momentos_links(root, rows):
     """Concilia vínculos em memória e verifica arquivos; não escreve catálogo ou acervo."""
     root = Path(root)
     by_id = {r['ID']: r for r in rows}
-    for manifest in sorted((root / 'episodios').glob('*/episode.json')):
+    for manifest in (folder / 'episode.json' for folder in episodios.discover(root)):
         series = read_json(manifest).get('serie', {})
         if not isinstance(series, dict) or series.get('id') != 'momentos-historicos':
             continue
@@ -237,7 +272,11 @@ def momentos_summary(rows):
 
 
 if __name__ == '__main__':
-    lib = Path(read_json(ROOT / 'config/ambiente.local.json')['lemo_root'])
+    try:
+        lib = Path(ambiente.load(ROOT)[0]['lemo_root'])
+    except ValueError as exc:
+        print('ERRO: ' + str(exc), file=sys.stderr)
+        sys.exit(1)
     if '--check' in sys.argv:
         ok, evidence = check(ROOT, lib)
         print(('OK ' if ok else 'FALHA ') + evidence)

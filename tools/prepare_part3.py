@@ -1,4 +1,7 @@
 """Author Part3 manifest/additive generic adapters. Not a rebuild entry point."""
+# FERRAMENTA HISTÓRICA/ESPECIALIZADA (tools/historico.py): não é um comando genérico; execução direta exige ESE_HISTORICO=1.
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import historico as _historico; _historico.exigir('prepare_part3.py', via_runner=False)
 from pathlib import Path
 import json,hashlib,copy
 R=Path(__file__).resolve().parents[1];S=R/'episodios/mmorpg-pixel-trilogia';E=S/'parte-3';P=S/'parte-2';P1=S/'parte-1'
