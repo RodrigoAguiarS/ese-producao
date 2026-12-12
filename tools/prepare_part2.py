@@ -1,4 +1,7 @@
 """One-time manifest authoring; no rendering, no library writes."""
+# FERRAMENTA HISTÓRICA/ESPECIALIZADA (tools/historico.py): não é um comando genérico; execução direta exige ESE_HISTORICO=1.
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import historico as _historico; _historico.exigir('prepare_part2.py', via_runner=False)
 from pathlib import Path
 import json,hashlib
 R=Path(__file__).resolve().parents[1];S=R/'episodios/mmorpg-pixel-trilogia';E=S/'parte-2';P=S/'parte-1'

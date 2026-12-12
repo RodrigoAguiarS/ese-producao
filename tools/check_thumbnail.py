@@ -1,4 +1,18 @@
-"""Verifica capas atuais e preserva o contrato das capas antigas."""
+"""Verificação de capas (thumbnail.jpg): contrato atual e contrato legado, com interfaces separadas.
+
+ATUAL (episódios novos; é o que a etapa publicacao-check usa):
+    from check_thumbnail import check_episode        # check_episode(episódio, raiz, lemo) -> 0 aprovado | 1 reprovado
+    python tools/check_thumbnail.py atual <pasta-do-episódio> [--root RAIZ]
+    Lê validation/thumbnail-layout.json e grava validation/thumbnail-checks.json.
+
+LEGADO (capas antigas de trabalho com source_episode; preservado para os consumidores históricos):
+    from check_thumbnail import main                 # alias de check_legacy; usado por validate_extra.py de episódios antigos
+    python tools/check_thumbnail.py legado <pasta-de-trabalho>
+    python tools/check_thumbnail.py <pasta-de-trabalho>   # forma antiga, sem subcomando: equivale a `legado`, com aviso
+    Lê validation/thumbnail/ e grava validation/thumbnail/checks.json.
+
+Códigos de saída das duas formas: 0 todos os checks passaram; 1 algum check reprovou; 2 uso incorreto.
+"""
 import json,hashlib,sys
 from pathlib import Path
 from PIL import Image
@@ -49,7 +63,8 @@ def check_episode(episode, root, lib):
     return 0 if all((c['ok'] for c in checks)) else 1
 
 
-def main(P):
+def check_legacy(P):
+ """Contrato legado (capas antigas); inalterado, exceto pelo nome."""
  P=Path(P);V=P/'validation/thumbnail';M=json.loads((P/'episode.json').read_text(encoding='utf-8'));EP=Path(M['source_episode']);L=json.loads((V/'layout.json').read_text());probe=json.loads((V/'video-probe.json').read_text());vs=next(s for s in probe['streams'] if s['codec_type']=='video');im=Image.open(P/'thumbnail.jpg');checks=[]
  def check(name,ok,evidence):checks.append(dict(name=name,ok=bool(ok),evidence=evidence))
  check('resolução e proporção',im.size==(vs['width'],vs['height'])==(M['params']['width'],M['params']['height']),str(im.size)+'; FFprobe do master existente')
@@ -66,4 +81,35 @@ def main(P):
  changed=[f for f,h in before.items() if Path(f).as_posix() not in allowed and (not (EP/f).exists() or sha(EP/f)!=h)]
  check('originais protegidos intactos',not changed,{'files':len(before),'changed':changed,'baseline':'legacy-before.json'})
  report={'scope':'thumbnail only; no audiovisual review','checks':checks,'thumbnail_sha256':sha(P/'thumbnail.jpg')};(V/'checks.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8');print(json.dumps({'checks':len(checks),'failed':[c['name'] for c in checks if not c['ok']]},ensure_ascii=False));return 0 if all(c['ok'] for c in checks) else 1
-if __name__=='__main__':raise SystemExit(main(sys.argv[1]))
+
+main = check_legacy  # nome histórico, importado por validate_extra.py de episódios antigos
+
+
+def cli(argv):
+    """Interface de linha de comando; devolve o código de saída."""
+    import argparse
+    from pathlib import Path as _P
+    usage = 'uso: check_thumbnail.py atual EPISODIO [--root RAIZ] | check_thumbnail.py legado TRABALHO'
+    if not argv or argv[0] in ('-h', '--help'):
+        print(__doc__ + '\n' + usage)
+        return 0 if argv else 2
+    if argv[0] == 'atual':
+        parser = argparse.ArgumentParser(prog='check_thumbnail.py atual')
+        parser.add_argument('episodio'); parser.add_argument('--root', type=_P, default=_P(__file__).resolve().parents[1])
+        args = parser.parse_args(argv[1:])
+        import ambiente, episodios
+        root = args.root.resolve()
+        _, resolved = ambiente.load(root)
+        return check_episode(episodios.resolve(root, args.episodio), root, resolved['lemo_root'])
+    if argv[0] == 'legado':
+        if len(argv) != 2:
+            print(usage, file=sys.stderr); return 2
+        return check_legacy(argv[1])
+    if len(argv) == 1 and not argv[0].startswith('-'):
+        print('AVISO: forma antiga sem subcomando; executando o contrato LEGADO. Para episódios novos use `atual`.', file=sys.stderr)
+        return check_legacy(argv[0])
+    print(usage, file=sys.stderr)
+    return 2
+
+
+if __name__=='__main__':raise SystemExit(cli(sys.argv[1:]))

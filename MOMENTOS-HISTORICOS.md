@@ -83,7 +83,7 @@ Para vincular um episódio antigo, preencher apenas Manifesto nesta tabela e exe
 | ID | Título | Acontecimento | Fontes | Status | Manifesto | Vídeo | Publicação | Evidência |
 |---|---|---|---|---|---|---|---|---|
 | MH-027 | E se você fosse o primeiro humano a caminhar no espaço? | Alexei Leonov (1965) | — | PENDENTE | — | — | — | — |
-| MH-028 | E se uma nave se desintegrasse durante a volta à Terra? | Columbia (2003) | — | PENDENTE | — | — | — | — |
+| MH-028 | E se uma nave se desintegrasse durante a volta à Terra? | Columbia (2003) | — | PRODUZIDO | episodios/nave-desintegrasse-columbia/episode.json | episodios/nave-desintegrasse-columbia/nave-desintegrasse-columbia.mp4 | — | pipeline:d01dae6a07bee4a0a05d3d3adf0fa0dd00c41592278d123a43dc84c80359cff8 |
 | MH-029 | E se um robô pousasse em um cometa? | Rosetta e Philae (2014) | — | PENDENTE | — | — | — | — |
 | MH-030 | E se uma sonda fotografasse Plutão de perto pela primeira vez? | New Horizons (2015) | — | PENDENTE | — | — | — | — |
 | MH-031 | E se conseguíssemos fotografar um buraco negro? | Event Horizon Telescope (2019) | — | PENDENTE | — | — | — | — |
@@ -124,7 +124,7 @@ Para vincular um episódio antigo, preencher apenas Manifesto nesta tabela e exe
 
 | ID | Título | Acontecimento | Fontes | Status | Manifesto | Vídeo | Publicação | Evidência |
 |---|---|---|---|---|---|---|---|---|
-| MH-053 | E se você encontrasse uma tumba intacta após milhares de anos? | Tutancâmon (1922) | — | PENDENTE | — | — | — | — |
+| MH-053 | E se você encontrasse uma tumba intacta após milhares de anos? | Tutancâmon (1922) | — | PRODUZIDO | episodios/tumba-intacta-tutancamon/episode.json | episodios/tumba-intacta-tutancamon/tumba-intacta-tutancamon.mp4 | — | pipeline:081fb8e35bb861d5dfac10c3e7152ad036c95405f5f783aa650478bf919eb159 |
 | MH-054 | E se uma pedra revelasse uma língua esquecida? | Pedra de Roseta | — | PENDENTE | — | — | — | — |
 | MH-055 | E se um muro dividisse sua cidade durante décadas? | Muro de Berlim (1961–1989) | — | PENDENTE | — | — | — | — |
 | MH-056 | E se um navio ficasse preso no gelo da Antártida? | Expedição Endurance (1914–1916) | — | PENDENTE | — | — | — | — |

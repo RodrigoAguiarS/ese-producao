@@ -1,4 +1,7 @@
 """Run unchanged official validators, classify only authorized profile mismatches."""
+# FERRAMENTA HISTÓRICA/ESPECIALIZADA (tools/historico.py): não é um comando genérico; execução direta exige ESE_HISTORICO=1.
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import historico as _historico; _historico.exigir('native_validate.py', via_runner=True)
 from pathlib import Path
 import json
 import os

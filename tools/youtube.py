@@ -9,6 +9,8 @@ com `voz --sync`, na cópia do perfil de voz que as skills leem. Não publica, n
     python tools/youtube.py titulo "E se ...?" | --slug <slug>      # lint de título (adaptado ao português)
     python tools/youtube.py gancho <slug>                           # primeiros 15 s do roteiro, sem nota
     python tools/youtube.py retencao <slug> export-studio.csv [--visualizacoes N] [--data AAAA-MM-DD]
+                            [--eixo auto|porcentagem|segundos|fracao] [--sobrescrever]
+    O <slug> é o identificador do episódio (caminho relativo a episodios/; agrupamentos como trilogia/parte-1 valem).
     python tools/youtube.py auditoria                               # que dados reais existem para o yt-audit
 """
 import argparse
@@ -27,6 +29,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import episodios  # noqa: E402
 from catalogo import momentos_read  # noqa: E402
 
 SKILLS = ('yt-viral', 'yt-script', 'yt-package', 'yt-seo', 'yt-retention', 'yt-audit',
@@ -35,7 +38,12 @@ TOOLS = {'yt-viral': 'swipe.py', 'yt-script': 'hookscore.py', 'yt-package': 'tit
          'yt-retention': 'retention.py', 'yt-chapters': 'chapters.py', 'yt-edit': 'deadair.py'}
 VOICE_SOURCE = ROOT / 'config' / 'voice.md'
 VOICE_COPY = Path.home() / '.claude' / 'youtube' / 'voice.md'
-WORDS_PER_SECOND = 2.3  # limite inferior medido nos roteiros entregues (2,0 a 2,6); só estima o corte de 15 s
+# Estimativa por caracteres, a mesma do `make_timeline.py --estimativa` dos episódios (len(say ou text) / 17,2 s). Só estima o
+# corte de 15 s antes da voz; o tempo real vem de timeline.json. Os roteiros entregues ficam entre 2,0 e 2,6 palavras/s.
+CHARS_PER_SECOND = 17.2
+ORIGENS = {'real': 'tempos reais da voz (timeline.json)',
+           'timeline-estimada': 'timeline.json marcada estimate: estimativa por caracteres, antes da voz',
+           'lines-estimada': f'lines.json sem timeline: estimativa por caracteres ({CHARS_PER_SECOND:g} caracteres por segundo), antes da voz'}
 STOP = {'de', 'da', 'do', 'das', 'dos', 'e', 'o', 'a', 'os', 'as', 'seu', 'sua', 'programa', 'acidente', 'aereo',
         'evento', 'expedicao', 'primeiro', 'primeira', 'nascimento', 'projeto', 'historia', 'um', 'uma', 'no', 'na', 'em', 'the', 'of', 'and'}
 
@@ -67,7 +75,10 @@ def run_tool(skill, args, cwd=None, json_out=False):
 
 
 def episode_dir(slug):
-    path = ROOT / 'episodios' / slug
+    try:
+        path = episodios.resolve(ROOT, slug)
+    except ValueError as exc:
+        raise SystemExit(str(exc))
     if not (path / 'episode.json').is_file():
         raise SystemExit(f'Episódio inexistente: {slug}')
     return path
@@ -101,7 +112,9 @@ def cmd_check(_):
                       for i in range(14))
         (tmp / 'a.srt').write_text(srt, encoding='utf-8')
         (tmp / 'ret.csv').write_text('pos,ret\n' + ''.join(f'{i},{100 - i * 0.6 - (14 if i == 5 else 0)}\n' for i in range(0, 101, 5)), encoding='utf-8')
-        (tmp / 'hooks.txt').write_text('E se um avião pousasse no rio Hudson em 2009?\n', encoding='utf-8')
+        # Texto sintético neutro: o hookscore.py só é executado como teste técnico. Ganchos do canal (português) nunca são
+        # pontuados (YOUTUBE.md); o resultado é descartado e só o código de saída e o JSON válido contam.
+        (tmp / 'hooks.txt').write_text('Technical fixture sentence used only to confirm that the tool runs.\n', encoding='utf-8')
         coleta = [{'channel': c, 'title': f'Vídeo {n}', 'views': 1000 * (n + 1) * (5 if (c, n) == ('A', 3) else 1), 'url': f'u{c}{n}'}
                   for c in 'AB' for n in range(5)]
         (tmp / 'coleta.json').write_text(json.dumps(coleta), encoding='utf-8')
@@ -113,7 +126,9 @@ def cmd_check(_):
             try:
                 out = run_tool(skill, args, cwd=tmp)
                 json.loads(out) if '--json' in args else None
-                ok(f'{skill}/{TOOLS[skill]} executa e devolve resultado')
+                ok(f'{skill}/{TOOLS[skill]} executa e devolve resultado'
+                   + (' (teste técnico com texto sintético; a nota é descartada e não avalia ganchos do canal)'
+                      if skill == 'yt-script' else ''))
             except Exception as exc:  # noqa: BLE001 - relatório de diagnóstico
                 bad(f'{skill}/{TOOLS[skill]}: {exc}')
     if (skills_dir() / 'yt-script' / 'hooks.json').is_file():
@@ -177,12 +192,13 @@ def normalize_collection(path):
 
 def existing_episodes():
     found = []
-    for manifest in sorted((ROOT / 'episodios').glob('*/episode.json')):
+    for folder in episodios.discover(ROOT):
+        manifest = folder / 'episode.json'
         try:
             data = read_json(manifest)
         except ValueError:
             continue
-        found.append({'slug': manifest.parent.name, 'title': data.get('title', ''),
+        found.append({'slug': episodios.episode_id(ROOT, folder), 'title': data.get('title', ''),
                       'mh': (data.get('serie') or {}).get('episodio')})
     return found
 
@@ -268,28 +284,32 @@ def cmd_titulo(args):
 
 
 def hook_window(ep_dir, seconds=15):
+    """(falas iniciadas antes de `seconds`, origem); origem é uma chave de ORIGENS: real, timeline-estimada, lines-estimada."""
     timeline = ep_dir / 'timeline.json'
     if timeline.is_file():
         data = read_json(timeline)
         cues = data.get('cues') or []
-        # make_timeline.py --estimativa grava "estimate": true (contagem de caracteres, antes da voz); sem a chave, timeline antiga de voz real
-        kind = 'estimativa por caracteres, antes da voz' if data.get('estimate') else 'tempos reais'
-        return [(c['id'], c['t0'], c['text']) for c in cues if c['t0'] < seconds], f'timeline.json ({kind})'
+        # make_timeline.py --estimativa grava "estimate": true (caracteres, antes da voz); sem a chave, voz real
+        origin = 'timeline-estimada' if data.get('estimate') else 'real'
+        return [(c['id'], c['t0'], c['text']) for c in cues if c['t0'] < seconds], origin
     lines = read_json(ep_dir / 'lines.json')
     out, elapsed = [], 0.0
     for i, line in enumerate(lines):
         if elapsed >= seconds:
             break
         out.append((line.get('id', i), round(elapsed, 1), line['text']))
-        elapsed += len(line['text'].split()) / WORDS_PER_SECOND
-    return out, f'lines.json (estimativa de {WORDS_PER_SECOND} palavras por segundo)'
+        elapsed += len(line.get('say', line['text'])) / CHARS_PER_SECOND
+    return out, 'lines-estimada'
 
 
 def cmd_gancho(args):
     ep = episode_dir(args.slug)
     title = read_json(ep / 'episode.json')['title']
-    window, source = hook_window(ep)
-    print(f'Primeiros 15 s de {args.slug} — fonte: {source}\n')
+    window, origin = hook_window(ep)
+    print(f'Primeiros 15 s de {args.slug} — origem dos tempos: {ORIGENS[origin]}')
+    if origin != 'real':
+        print('  AVISO: tempos estimados; só a voz real (timeline.json sem estimate) mostra o corte verdadeiro de 15 s.')
+    print()
     for cid, t0, text in window:
         print(f'  {t0:6.1f}s  {text}')
     joined = ' '.join(t for _, _, t in window)
@@ -322,27 +342,94 @@ def parse_number(cell):
         return None
 
 
-def read_studio_csv(path):
-    """Detecta delimitador, decimal e colunas do export do Studio; devolve (posição, retenção, avisos)."""
-    text = Path(path).read_text(encoding='utf-8-sig', errors='replace')
-    sample = text[:4096]
-    delimiter = max(';\t,', key=lambda d: sample.count(d)) if any(d in sample for d in ';\t,') else ','
-    if delimiter == ',' and re.search(r'\d,\d', sample) and ';' in sample:
-        delimiter = ';'
-    rows = list(csv.reader(io.StringIO(text), delimiter=delimiter))
+def read_text_any(path):
+    """Texto do export em UTF-8 (com ou sem BOM), UTF-16 (BOM) ou, na falta, Windows-1252."""
+    raw = Path(path).read_bytes()
+    if raw.startswith((b'\xff\xfe', b'\xfe\xff')):
+        return raw.decode('utf-16')
+    try:
+        return raw.decode('utf-8-sig')
+    except UnicodeDecodeError:
+        return raw.decode('cp1252', errors='replace')
+
+
+def detect_delimiter(text):
+    """Delimitador que produz mais linhas com duas primeiras células numéricas; empate: ';', tabulação, ','.
+
+    Contar caracteres erra com vírgula decimal ("0,5;98,2" ou "0,5<TAB>98,2"); testar a leitura não.
+    """
+    best, score = ';', -1
+    for delimiter in (';', '\t', ','):
+        hits = sum(1 for r in csv.reader(io.StringIO(text), delimiter=delimiter)
+                   if len(r) >= 2 and parse_number(r[0]) is not None and parse_number(r[1]) is not None)
+        if hits > score:
+            best, score = delimiter, hits
+    return best
+
+
+def read_studio_csv(path, with_meta=False):
+    """Detecta codificação, delimitador, decimal e colunas do export do Studio; devolve (pontos, avisos[, meta])."""
+    text = read_text_any(path)
+    rows = list(csv.reader(io.StringIO(text), delimiter=detect_delimiter(text)))
     header = next((r for r in rows if r and parse_number(r[0]) is None and len(r) >= 2), [])
     names = [fold(h) for h in header]
     pos_col = next((i for i, n in enumerate(names) if re.search(r'posi|tempo|time|position|segundo', n)), 0)
     ret_col = next((i for i, n in enumerate(names) if re.search(r'reten|audien|watching|retention', n) and 'relativ' not in n), 1)
-    notes = [f'colunas usadas: "{header[pos_col]}" e "{header[ret_col]}"'] if header else ['sem cabeçalho: usadas as duas primeiras colunas numéricas']
-    points = []
+    if pos_col == ret_col:
+        ret_col = 1 if pos_col != 1 else 0
+    notes = [f'colunas usadas: "{header[pos_col]}" e "{header[ret_col]}"'] if len(header) > max(pos_col, ret_col) else \
+        ['sem cabeçalho: usadas as duas primeiras colunas numéricas']
+    points, time_cells = [], False
     for r in rows:
         if len(r) <= max(pos_col, ret_col):
             continue
         x, y = parse_number(r[pos_col]), parse_number(r[ret_col])
         if x is not None and y is not None and math.isfinite(x) and math.isfinite(y):
             points.append((x, y))
-    return points, notes
+            time_cells = time_cells or ':' in r[pos_col]
+    meta = {'pos_header': header[pos_col] if len(header) > pos_col else '', 'time_cells': time_cells}
+    return (points, notes, meta) if with_meta else (points, notes)
+
+
+AXES = {'porcentagem': 'porcentagem do vídeo (0–100)', 'fracao': 'fração do vídeo (0–1)', 'segundos': 'segundos'}
+
+
+def choose_axis(points, duration, requested='auto', pos_header='', time_cells=False):
+    """(eixo, motivo) do export: porcentagem, fracao ou segundos. Ambiguidade real exige --eixo (ValueError).
+
+    Ordem de evidência: pedido explícito > células m:ss > cabeçalho (%, segundos) > faixa dos valores (acima de 100 só pode
+    ser segundos; até 1 só pode ser fração) > coincidência do último ponto com a duração local ou com 100. Em vídeo de
+    cerca de 100 s o último ponto de um eixo em segundos e o de um eixo em porcentagem coincidem: nada decide, pede --eixo.
+    """
+    top = max(x for x, _ in points)
+    if requested != 'auto':
+        if requested == 'porcentagem' and top > 100.5:
+            raise ValueError(f'--eixo porcentagem, mas há posições até {top:g} (acima de 100): o eixo parece estar em segundos.')
+        if requested == 'fracao' and top > 1.0 + 1e-9:
+            raise ValueError(f'--eixo fracao, mas há posições até {top:g} (acima de 1).')
+        return requested, 'escolhido com --eixo'
+    if time_cells:
+        return 'segundos', 'posições no formato m:ss'
+    header = fold(pos_header)
+    if '%' in pos_header or re.search(r'percent|porcent|pct', header):
+        if top > 100.5:
+            raise ValueError(f'O cabeçalho "{pos_header}" indica porcentagem, mas há posições até {top:g}; informe --eixo.')
+        return ('fracao' if top <= 1.0 + 1e-9 else 'porcentagem'), f'cabeçalho "{pos_header}"'
+    if re.search(r'segundo|second|\(s\)|\bsec\b', header):
+        return 'segundos', f'cabeçalho "{pos_header}"'
+    if top > 100.5:
+        return 'segundos', f'posições até {top:g}, acima de 100'
+    if top <= 1.0 + 1e-9:
+        return 'fracao', 'posições entre 0 e 1'
+    near_duration, near_hundred = abs(top - duration) <= 2, 97 <= top <= 100.5
+    if near_duration and near_hundred:
+        raise ValueError(f'Eixo ambíguo: o último ponto ({top:g}) serve como segundos (vídeo de {duration:.0f} s) e como '
+                         'porcentagem. Informe --eixo segundos ou --eixo porcentagem.')
+    if near_duration:
+        return 'segundos', f'último ponto {top:g} coincide com a duração de {duration:.1f} s'
+    if near_hundred:
+        return 'porcentagem', f'último ponto {top:g} perto de 100'
+    raise ValueError(f'Não foi possível identificar o eixo (último ponto {top:g}; vídeo de {duration:.1f} s). Informe --eixo.')
 
 
 def interpolate(points, pct):
@@ -354,43 +441,94 @@ def interpolate(points, pct):
     return points[-1][1]
 
 
+def parse_report_date(text, today=None):
+    """Data AAAA-MM-DD real e não futura; levanta ValueError com a mensagem a mostrar."""
+    today = today or date.today()
+    if not isinstance(text, str) or not re.fullmatch(r'\d{4}-\d{2}-\d{2}', text):
+        raise ValueError(f'Data inválida: "{text}". Use o formato AAAA-MM-DD (por exemplo 2026-12-11).')
+    try:
+        when = date(int(text[:4]), int(text[5:7]), int(text[8:]))
+    except ValueError:
+        raise ValueError(f'Data inexistente no calendário: {text}.') from None
+    if when > today:
+        raise ValueError(f'Data futura: {text}. O relatório registra quando o export foi baixado do Studio.')
+    return when.isoformat()
+
+
 def cmd_retencao(args):
+    """Relatório de retenção. Códigos: 0 gravado; 1 dados insuficientes/inválidos ou relatório já existente; 2 uso."""
     ep = episode_dir(args.slug)
+    ident = episodios.episode_id(ROOT, ep)
+    if not Path(args.csv).is_file():
+        print(f'ERRO: export não encontrado: {args.csv}', file=sys.stderr)
+        return 1
+    try:
+        # Data padrão: data local do computador no momento da execução; --data a fixa. Sempre impressa no relatório.
+        when = parse_report_date(args.data) if args.data else date.today().isoformat()
+        views = getattr(args, 'visualizacoes', None)
+        if views is not None and views < 0:
+            raise ValueError('--visualizacoes não pode ser negativo.')
+    except ValueError as exc:
+        print('ERRO: ' + str(exc), file=sys.stderr)
+        return 2
     timeline = read_json(ep / 'timeline.json')
     duration = float(timeline['duration'])
+    out_dir = ROOT / 'desempenho' / Path(ident)
+    targets = [out_dir / f'retencao-{when}{ext}' for ext in ('.csv', '.md', '.json')]
+    existing = [t.name for t in targets if t.exists()]
+    if existing and not getattr(args, 'sobrescrever', False):
+        print(f'ERRO: já existe relatório de {when} em desempenho/{ident}/ ({", ".join(existing)}). Nada foi alterado. '
+              'Use --data para outra data de export ou --sobrescrever para substituir.', file=sys.stderr)
+        return 1
     srt = next(iter(sorted(ep.glob('*.srt'))), None)
-    points, notes = read_studio_csv(args.csv)
+    points, notes, meta = read_studio_csv(args.csv, with_meta=True)
     limits = list(notes)
     if len(points) < 8:
         print(f'Dados insuficientes: {len(points)} pontos legíveis (mínimo 8). Nada foi inferido.')
         return 1
+    if any(y < 0 or y > 200 for _, y in points):
+        print('Dados inválidos: há retenção negativa ou acima de 200 %. Conferir se a coluna escolhida é a de retenção. Nada foi inferido.')
+        return 1
+    if any(x < 0 for x, _ in points):
+        print('Dados inválidos: há posições negativas. Nada foi inferido.')
+        return 1
     points.sort()
-    seconds_axis = max(x for x, _ in points) > 100.5
-    if seconds_axis:
+    try:
+        axis, why = choose_axis(points, duration, getattr(args, 'eixo', 'auto'), meta['pos_header'], meta['time_cells'])
+    except ValueError as exc:
+        print('ERRO: ' + str(exc), file=sys.stderr)
+        return 1
+    limits.append(f'eixo do export: {AXES[axis]} ({why})')
+    if axis == 'segundos':
         end = max(x for x, _ in points)
         if abs(end - duration) > 2:
             limits.append(f'o eixo do export vai até {end:.1f} s e o vídeo local tem {duration:.1f} s: conferir se é a mesma versão publicada')
         points = [(x / duration * 100, y) for x, y in points]
-    elif max(x for x, _ in points) <= 1.0 + 1e-9:
+    elif axis == 'fracao':
         points = [(x * 100, y) for x, y in points]
-    if args.visualizacoes is None:
+    span = points[-1][0] - points[0][0]
+    if span < 50:
+        print(f'Dados insuficientes: o export cobre só {span:.0f} % do vídeo (mínimo 50 %). Nada foi inferido.')
+        return 1
+    if span < 90:
+        limits.append(f'o export cobre {span:.0f} % do vídeo: o final ou o início podem estar cortados')
+    if views is None:
         limits.append('número de visualizações não informado: a amostra do gráfico não pôde ser avaliada')
-    elif args.visualizacoes < 100:
-        limits.append(f'só {args.visualizacoes} visualizações: amostra pequena, o gráfico oscila muito (limiar conservador, não estatístico)')
+    elif views < 100:
+        limits.append(f'só {views} visualizações: amostra pequena, o gráfico oscila muito (limiar conservador, não estatístico)')
     if points[0][1] < 90:
         limits.append(f'a curva começa em {points[0][1]:.1f} %, não em 100 %: conferir a coluna escolhida')
     if max(y for _, y in points) > 100.5:
         limits.append('a curva passa de 100 %: em Shorts isso indica repetição (loop); a leitura de queda é menos direta')
     limits.append('os limiares de retention.py (por exemplo 25 % de perda nos 30 s iniciais) são heurísticas para vídeos longos; '
                   'em um Short de até 180 s, 30 s são 17 % a 33 % do filme. Usar para comparar vídeos do canal, não como meta')
-    when = args.data or date.today().isoformat()
-    out_dir = ROOT / 'desempenho' / args.slug
-    out_dir.mkdir(parents=True, exist_ok=True)
-    norm = out_dir / f'retencao-{when}.csv'
-    with norm.open('w', encoding='utf-8', newline='') as fh:
-        fh.write('posicao_pct,retencao_pct\n' + ''.join(f'{x:.4f},{y:.4f}\n' for x, y in points))
-    tool_args = [norm, '--duration', f'{duration:.3f}', '--json'] + (['--transcript', srt] if srt else [])
-    result = run_tool('yt-retention', tool_args, json_out=True)
+    limits.append(f'data do relatório: {when} ' + ('(informada com --data)' if args.data else '(data local do computador; use --data para fixar)'))
+    normalized = 'posicao_pct,retencao_pct\n' + ''.join(f'{x:.4f},{y:.4f}\n' for x, y in points)
+    with tempfile.TemporaryDirectory(prefix='ese-yt-') as tmp:  # nada chega a desempenho/ antes de a ferramenta terminar
+        norm = Path(tmp) / 'retencao.csv'
+        norm.write_text(normalized, encoding='utf-8', newline='')
+        tool_args = [norm, '--duration', f'{duration:.3f}', '--json'] + (['--transcript', srt] if srt else [])
+        result = run_tool('yt-retention', tool_args, json_out=True)
     if not srt:
         limits.append('SRT do episódio não encontrado: sem a fala em cada queda')
     cues = timeline.get('cues') or []
@@ -402,7 +540,7 @@ def cmd_retencao(args):
         per_cue.append({'cue': cue['id'], 't0': cue['t0'], 'cena': cue.get('scene') or scene_of(cue['t0']), 'perda_pp': round(a - b, 2), 'texto': cue['text']})
     worst = sorted(per_cue, key=lambda c: -c['perda_pp'])[:5]
     outro = (timeline.get('outro') or {}).get('t0')
-    lines = [f'# Retenção — {args.slug} — {when}', '',
+    lines = [f'# Retenção — {ident} — {when}', '',
              f'Fonte: `{Path(args.csv).name}` (export do YouTube Studio) × `timeline.json` ({duration:.1f} s) × `{srt.name if srt else "sem SRT"}`.', '',
              '## Resultado', '',
              f'- Perda nos primeiros 30 s: {result["hook_leak"]:.1f} pontos percentuais (retention.py: perda no gancho).',
@@ -418,12 +556,13 @@ def cmd_retencao(args):
     lines += ['', '## Limitações', ''] + [f'- {m}' for m in limits]
     lines += ['', '## Leitura', '',
               'Escolher uma única mudança para o próximo roteiro. Se o gancho e o meio estão estáveis, o problema provável é a embalagem (título e thumbnail).']
-    report = out_dir / f'retencao-{when}.md'
-    report.write_text('\n'.join(lines) + '\n', encoding='utf-8')
-    (out_dir / f'retencao-{when}.json').write_text(json.dumps({'resultado': result, 'por_fala': per_cue, 'limitacoes': limits},
-                                                           ensure_ascii=False, indent=1), encoding='utf-8')
-    print('\n'.join(lines))
-    print(f'\nRelatório gravado em {report.relative_to(ROOT)}. Nada foi publicado nem alterado no episódio.')
+    out_dir.mkdir(parents=True, exist_ok=True)
+    payload = {'.csv': normalized, '.md': '\n'.join(lines) + '\n',
+               '.json': json.dumps({'resultado': result, 'por_fala': per_cue, 'limitacoes': limits}, ensure_ascii=False, indent=1)}
+    for target in targets:
+        target.write_text(payload[target.suffix], encoding='utf-8', newline='')
+    print(payload['.md'])
+    print(f'\nRelatório gravado em {targets[1].relative_to(ROOT).as_posix()}. Nada foi publicado nem alterado no episódio.')
     return 0
 
 
@@ -445,6 +584,23 @@ def cmd_auditoria(_):
     return 0
 
 
+def nonnegative_int(text):
+    try:
+        value = int(text)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f'"{text}" não é um número inteiro.') from None
+    if value < 0:
+        raise argparse.ArgumentTypeError('não pode ser negativo.')
+    return value
+
+
+def date_argument(text):
+    try:
+        return parse_report_date(text)
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError(str(exc)) from None
+
+
 def main(argv=None):
     sys.stdout.reconfigure(encoding='utf-8')
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -455,8 +611,13 @@ def main(argv=None):
     p.add_argument('--status', default='PENDENTE,A CONFIRMAR'); p.set_defaults(fn=cmd_fila)
     p = sub.add_parser('titulo'); p.add_argument('title', nargs='?'); p.add_argument('--slug'); p.set_defaults(fn=cmd_titulo)
     p = sub.add_parser('gancho'); p.add_argument('slug'); p.set_defaults(fn=cmd_gancho)
-    p = sub.add_parser('retencao'); p.add_argument('slug'); p.add_argument('csv'); p.add_argument('--visualizacoes', type=int)
-    p.add_argument('--data'); p.set_defaults(fn=cmd_retencao)
+    p = sub.add_parser('retencao'); p.add_argument('slug'); p.add_argument('csv')
+    p.add_argument('--visualizacoes', type=nonnegative_int)
+    p.add_argument('--data', type=date_argument, help='AAAA-MM-DD, não futura; padrão: data local do computador')
+    p.add_argument('--eixo', choices=('auto', 'porcentagem', 'segundos', 'fracao'), default='auto',
+                   help='unidade da posição no export; auto pede --eixo quando houver ambiguidade')
+    p.add_argument('--sobrescrever', action='store_true', help='substitui o relatório da mesma data (sem isso, recusa)')
+    p.set_defaults(fn=cmd_retencao)
     sub.add_parser('auditoria').set_defaults(fn=cmd_auditoria)
     args = parser.parse_args(argv)
     if args.cmd == 'titulo' and not (args.title or args.slug):

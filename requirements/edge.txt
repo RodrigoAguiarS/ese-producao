@@ -1,0 +1,3 @@
+# Somente para episódios com params.voice_provider = "edge" (tools/voz.py chama core/tts/tts_zh.py do Lemo).
+# ElevenLabs não precisa deste pacote. Instalação explícita:  python -m pip install -r requirements/edge.txt
+edge-tts

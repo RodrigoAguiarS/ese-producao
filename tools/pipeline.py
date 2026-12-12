@@ -14,6 +14,8 @@ import uuid
 import zipfile
 from pathlib import Path
 
+import ambiente
+import episodios
 from cache import atomic_json, digest, digest_file, inside, read_json
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -41,6 +43,14 @@ def execute(command, cwd, env, stream, timeout):
                 os.killpg(child.pid, signal.SIGKILL)
             child.wait(timeout=10)
         raise
+
+
+class StepFailed(ValueError):
+    """Erro de execução de `run`; carrega o resultado parcial para a saída estruturada (--json)."""
+
+    def __init__(self, message, results=(), step=None, log=None):
+        super().__init__(message)
+        self.results, self.step, self.log = list(results), step, log
 
 
 @contextlib.contextmanager
@@ -73,12 +83,10 @@ def lock(episode):
 class Pipeline:
     def __init__(self, root, episode):
         self.root = Path(root).resolve()
-        self.env = read_json(self.root / 'config/ambiente.local.json')
+        # Resolução única (tools/ambiente.py): o JSON original, só com as chaves ausentes preenchidas.
+        self.env, self.resolved_env = ambiente.load(self.root)
         self.lib = Path(self.env['lemo_root']).resolve()
-        raw = Path(episode)
-        self.episode = (raw if raw.is_absolute() else self.root / 'episodios' / raw).resolve()
-        if not inside(self.episode, self.root / 'episodios') or self.episode == self.root / 'episodios':
-            raise ValueError('O episódio deve estar dentro de ese-producao/episodios/.')
+        self.episode = episodios.resolve(self.root, episode)
         if inside(self.episode, self.lib):
             raise ValueError('Produção dentro do Lemo não é permitida por esta camada.')
         self.manifest = read_json(self.episode / 'episode.json')
@@ -117,12 +125,16 @@ class Pipeline:
         if self.state.get('schema_version') != 1 or not isinstance(self.state.get('steps'), dict):
             raise ValueError('Checkpoint inválido; preservar e investigar, sem reiniciar silenciosamente.')
 
+    @property
+    def episode_id(self):
+        return episodios.episode_id(self.root, self.episode)
+
     def expand(self, value):
         values = {k: v for k, v in self.manifest.items() if isinstance(v, (str, int, float))}
         values.update(self.manifest.get('params', {}))
         values.update({k: str(v) for k, v in self.env.items() if isinstance(v, (str, int, float))})
         values.update(root=str(self.root), episode=str(self.episode), lib=str(self.lib),
-                      slug=self.episode.name)
+                      slug=self.episode.name)  # {slug} é o nome da pasta; o identificador completo é episode_id
         return str(value).format_map(values)
 
     def order(self, targets):
@@ -240,31 +252,39 @@ class Pipeline:
     def environment(self):
         env = os.environ.copy()
         env.update(PYTHONUTF8='1', PYTHONIOENCODING='utf-8', PYTHONDONTWRITEBYTECODE='1',
-                   LEMO_OPUSCAR_HOME=str(self.lib))
+                   LEMO_OPUSCAR_HOME=str(self.lib), ESE_PIPELINE='1')  # ESE_PIPELINE libera as ferramentas históricas declaradas
         ff = self.env.get('ffmpeg')
-        if ff:
+        if ff and Path(ff).parent != Path('.'):  # nome simples já é resolvido pelo PATH
             env['PATH'] = str(Path(ff).parent) + os.pathsep + env.get('PATH', '')
         if self.env.get('browser'):
             env['PLAYWRIGHT_CHROME'] = self.env['browser']
         return env
 
-    def run(self, target):
+    def run(self, target, progress=print):
+        """Executa `target` e suas dependências; devolve [{id, status, elapsed_seconds?, log?}].
+
+        `progress` recebe as linhas CACHE/RUN/PASS (None as suprime, para a saída estruturada). Etapas bloqueadas,
+        pendentes de revisão ou com erro levantam StepFailed (subclasse de ValueError) com o resultado parcial.
+        """
+        say = progress or (lambda *_a, **_k: None)
+        results = []
         for sid in self.order([target]):
             step = self.by_id[sid]
             current = self.inspect(sid)
             if current['status'] == 'passed':
                 self.record({'step': sid, 'event': 'cache_hit'})
-                print('CACHE ' + sid, flush=True)
+                say('CACHE ' + sid, flush=True)
+                results.append({'id': sid, 'status': 'cached'})
                 continue
             if current['status'] == 'pending-human':
-                raise ValueError(sid + ': aguardando aprovação humana. O agente não pode ouvir nem decidir isto; peça ao usuário '
-                                 'e aguarde `approve --human`.')
+                raise StepFailed(sid + ': aguardando aprovação humana. O agente não pode ouvir nem decidir isto; peça ao usuário '
+                                 'e aguarde `approve --human`.', results, sid)
             if current['status'] in ('missing', 'blocked'):
-                raise ValueError(sid + ': ' + current['reason'])
+                raise StepFailed(sid + ': ' + current['reason'], results, sid)
             if current['status'] == 'pending-review':
-                raise ValueError(sid + ': arquivo pronto; concluir a revisão final antes de aprovar a entrega.')
+                raise StepFailed(sid + ': arquivo pronto; concluir a revisão final antes de aprovar a entrega.', results, sid)
             if step.get('kind') == 'review':
-                raise ValueError('Revisão necessária: ' + sid + '. Inspecione as evidências e use approve com uma nota.')
+                raise StepFailed('Revisão necessária: ' + sid + '. Inspecione as evidências e use approve com uma nota.', results, sid)
             key = self.fingerprint(step)
             command = [self.expand(x) for x in step['command']]
             if not command or not isinstance(step['command'], list):
@@ -274,7 +294,7 @@ class Pipeline:
             log_dir = self.episode / 'logs'; log_dir.mkdir(exist_ok=True)
             log = log_dir / (sid + '-' + uuid.uuid4().hex[:10] + '.log')
             started = time.monotonic()
-            print('RUN ' + sid + ' (log: ' + str(log) + ')', flush=True)
+            say('RUN ' + sid + ' (log: ' + str(log) + ')', flush=True)
             try:
                 with log.open('w', encoding='utf-8') as stream:
                     stream.write(json.dumps(command, ensure_ascii=False) + '\n'); stream.flush()
@@ -291,10 +311,13 @@ class Pipeline:
                 record.update(log=str(log), elapsed_seconds=round(time.monotonic() - started, 3), finished_at=now())
                 self.save(); self.record({'step': sid, 'event': 'failed', **record})
                 tail = '\n'.join(log.read_text(encoding='utf-8', errors='replace').splitlines()[-12:])[-2400:]
-                raise ValueError(f'{sid}: {record["error"]}\nLog: {log}\n{tail}') from exc
+                results.append({'id': sid, 'status': 'failed', 'elapsed_seconds': record['elapsed_seconds'], 'log': str(log)})
+                raise StepFailed(f'{sid}: {record["error"]}\nLog: {log}\n{tail}', results, sid, str(log)) from exc
             record.update(log=str(log), elapsed_seconds=round(time.monotonic() - started, 3), finished_at=now())
             self.save(); self.record({'step': sid, 'event': 'completed', 'elapsed_seconds': record['elapsed_seconds']})
-            print('PASS ' + sid + f' ({record["elapsed_seconds"]} s)', flush=True)
+            say('PASS ' + sid + f' ({record["elapsed_seconds"]} s)', flush=True)
+            results.append({'id': sid, 'status': 'passed', 'elapsed_seconds': record['elapsed_seconds'], 'log': str(log)})
+        return results
 
     def resolve_glob(self, pattern):
         raw = Path(self.expand(pattern))
@@ -445,9 +468,9 @@ NOTES_HEADER = ('# Pendências e avaliações do episódio\n\n'
 
 def decide(root, slug, text, kind='decisao'):
     """Decisões são insumo da direção e a reabrem; pendências e avaliações só acompanham o episódio."""
-    folder = Path(root) / 'episodios' / slug
-    if not folder.is_dir():
-        raise ValueError('Episódio inexistente: ' + slug)
+    folder = episodios.resolve(root, slug)
+    if not (folder / 'episode.json').is_file():
+        raise ValueError('Episódio inexistente: ' + str(slug))
     if kind in ('decisao', 'restricao', 'pedido'):
         path, header, prefix = folder / 'DECISOES.md', DECISIONS_HEADER, 'D'
     elif kind in ('pendencia', 'avaliacao'):
@@ -478,15 +501,16 @@ def fit_decisions(text, limit=6000, name='DECISOES.md'):
 def context(root, slug=None):
     """Resumo curto para retomar após compactação ou nova sessão: decisões, pendências e regras que não podem se perder."""
     root = Path(root)
-    episodes = [p.parent for p in (root / 'episodios').glob('*/DECISOES.md')]
+    episodes = [d for d in episodios.discover(root) if (d / 'DECISOES.md').is_file()]
     if slug:
-        target = root / 'episodios' / slug
+        target = episodios.resolve(root, slug)
     elif episodes:
         target = max(episodes, key=lambda d: max((d / n).stat().st_mtime if (d / n).exists() else 0 for n in
                                                  ('DECISOES.md', 'PENDENCIAS.md', 'production-state.json')))
     else:
         return 'Nenhum episódio com DECISOES.md. Regras: PRODUCAO.md.'
-    lines = [f'CONTEXTO DO EPISÓDIO {target.name} (reler decisões antes de agir; STYLE.md e regras valem inteiros):']
+    ident = episodios.episode_id(root, target)
+    lines = [f'CONTEXTO DO EPISÓDIO {ident} (reler decisões antes de agir; STYLE.md e regras valem inteiros):']
     decisions = target / 'DECISOES.md'
     if decisions.exists():
         lines.append(fit_decisions(decisions.read_text(encoding='utf-8').split('\n\n', 2)[-1].strip()))
@@ -495,7 +519,7 @@ def context(root, slug=None):
         lines.append('Pendências e avaliações:')
         lines.append(fit_decisions(notes.read_text(encoding='utf-8').split('\n\n', 2)[-1].strip(), 3000, notes.name))
     try:
-        p = Pipeline(root, target.name)
+        p = Pipeline(root, ident)
         # Um só memo: cada etapa é conferida uma vez. Sem ele, o hook ultrapassa seu tempo limite.
         memo = {}
         for sid in p.by_id:
@@ -512,6 +536,9 @@ def context(root, slug=None):
 
 
 def new_episode(root, slug, perfil=None, momentos=None):
+    """Cria episodios/<slug>/ no primeiro nível (a pasta episodios/ é criada se faltar). Nunca sobrescreve."""
+    root = Path(root)
+    episodios.check_slug(slug)
     momentos_row = None
     if momentos:
         from catalogo import momentos_prepare
@@ -519,17 +546,18 @@ def new_episode(root, slug, perfil=None, momentos=None):
         if perfil not in (None, 'short-vertical'):
             raise ValueError('Momentos Históricos usa o perfil short-vertical.')
         perfil = 'short-vertical'
-    if not SAFE_ID.fullmatch(slug):
-        raise ValueError('Use slug com letras minúsculas, números e hífens.')
-    target = root / 'episodios' / slug
-    if target.exists():
+    target = episodios.base(root) / slug
+    if target.exists() or target.is_symlink():
         raise ValueError('Pasta já existe; nenhum arquivo sobrescrito.')
+    if episodios.base(root).exists() and not episodios.base(root).is_dir():
+        raise ValueError('episodios existe, mas não é uma pasta.')
     # Conferir tudo antes de criar pastas: um erro não pode deixar o episódio pela metade.
     channel = read_json(root / 'config/canal.json')
     manifest = read_json(root / 'config/pipeline-template.json')
     perfil = perfil or channel['perfil_padrao']
     if perfil not in channel['perfis']:
         raise ValueError('Perfil desconhecido: ' + perfil + '. Disponíveis: ' + ', '.join(channel['perfis']))
+    episodios.base(root).mkdir(exist_ok=True)  # checkout novo: só aqui, depois de toda a validação
     target.mkdir()
     for name in ('src', 'tools', 'audio', 'validation', 'stills', 'logs'):
         (target / name).mkdir()
@@ -566,13 +594,38 @@ def new_episode(root, slug, perfil=None, momentos=None):
     print('Criado ' + str(target) + '. Preencha o brief, tratamento, falas e scripts autorais antes de executar.')
 
 
+MIN_PYTHON = (3, 9)
+# Módulos que o doctor procura; requirements/base.txt e requirements/edge.txt declaram os pacotes correspondentes.
+REQUIRED_MODULES = ('numpy', 'scipy', 'soundfile', 'PIL', 'faster_whisper')
+EDGE_MODULES = ('edge_tts',)
+
+
+def version_tuple(text):
+    """(maior, menor) de "Python 3.11.9" ou "v24.13.0"; None se não reconhecer."""
+    match = re.search(r'(\d+)\.(\d+)', text or '')
+    return (int(match.group(1)), int(match.group(2))) if match else None
+
+
 def doctor(root, provider=None):
-    config = read_json(root / 'config/ambiente.local.json')
+    """Diagnóstico somente leitura do ambiente resolvido por tools/ambiente.py; não instala nem baixa nada."""
+    root = Path(root)
     if provider is None:
         channel = root / 'config/canal.json'
         provider = read_json(channel).get('voice_provider', 'edge') if channel.is_file() else 'edge'
-    lib = Path(config['lemo_root'])
     checks = []
+    try:
+        config, resolved = ambiente.load(root)
+    except ValueError as exc:
+        print(json.dumps({'checks': [{'item': 'ambiente (config/ambiente.local.json ou LEMO_OPUSCAR_HOME)', 'ok': False,
+                                      'detail': str(exc)}],
+                          'note': 'Não instala nem testa render, rede TTS ou carregamento dos modelos.'},
+                         ensure_ascii=False, indent=2))
+        return 1
+    lib = Path(config['lemo_root'])
+    for warning in resolved['avisos']:
+        checks.append({'item': 'LEMO_OPUSCAR_HOME × lemo_root', 'ok': True, 'detail': 'aviso: ' + warning})
+    checks.append({'item': 'lemo_root (pasta)', 'ok': lib.is_dir(), 'origem': resolved['fonte']['lemo_root'],
+                   'detail': 'Pasta encontrada.' if lib.is_dir() else 'Pasta inexistente: ' + str(lib)})
     for name in ('AGENTS.md', 'DIRECTOR.md', 'TECHNIQUE.md', 'core/render/video.mjs',
                  'output/CATALOGO-ESTILOS-E-SE.md', 'output/QUALITY-GUIDELINES-E-SE.md'):
         checks.append({'item': name, 'ok': (lib / name).is_file()})
@@ -580,19 +633,34 @@ def doctor(root, provider=None):
         command = config.get(name, '')
         try:
             flag = '-version' if name == 'ffmpeg' else '--version'
-            result = subprocess.run([command, flag], capture_output=True, text=True,
+            result = subprocess.run([ambiente.locate(command) or command, flag], capture_output=True, text=True,
                                     encoding='utf-8', errors='replace', timeout=10)
-            checks.append({'item': name, 'ok': result.returncode == 0,
+            checks.append({'item': name, 'ok': result.returncode == 0, 'origem': resolved['fonte'][name],
                            'version': (result.stdout + result.stderr).splitlines()[0]})
         except (OSError, subprocess.SubprocessError, IndexError) as exc:
             checks.append({'item': name, 'ok': False, 'detail': str(exc)})
-    ff = Path(config.get('ffmpeg', ''))
+    # Versões mínimas sustentadas pelo código/pacotes: Python 3.9 (is_relative_to e união de dicionários, verificados por análise
+    # estática; os testes só rodaram em versões mais novas) e o `engines.node` do package.json do Lemo, quando declarado.
+    by_item = {c['item']: c for c in checks}
+    if by_item.get('python', {}).get('ok'):
+        found = version_tuple(by_item['python']['version'])
+        checks.append({'item': f'python >= {MIN_PYTHON[0]}.{MIN_PYTHON[1]}', 'ok': found is None or found >= MIN_PYTHON,
+                       'detail': by_item['python']['version']})
+    try:
+        required = re.search(r'>=\s*(\d+)', str(read_json(lib / 'package.json').get('engines', {}).get('node', '')))
+    except (OSError, ValueError, AttributeError):
+        required = None
+    if required and by_item.get('node', {}).get('ok'):
+        found = version_tuple(by_item['node']['version'])
+        checks.append({'item': f'node >= {required.group(1)} (engines do Lemo)',
+                       'ok': found is None or found[0] >= int(required.group(1)), 'detail': by_item['node']['version']})
+    ff = Path(ambiente.locate(config.get('ffmpeg', '')) or config.get('ffmpeg', ''))
     checks.append({'item': 'ffprobe (ao lado do ffmpeg)',
                    'ok': ff.with_name('ffprobe.exe' if os.name == 'nt' else 'ffprobe').is_file()})
-    wanted = ['numpy', 'scipy', 'soundfile', 'PIL', 'faster_whisper'] + (['edge_tts'] if provider == 'edge' else [])
+    wanted = list(REQUIRED_MODULES) + (list(EDGE_MODULES) if provider == 'edge' else [])
     script = f'import importlib.util,json; print(json.dumps({{n:importlib.util.find_spec(n) is not None for n in {wanted!r}}}))'
     try:
-        result = subprocess.run([config['python'], '-B', '-c', script], capture_output=True,
+        result = subprocess.run([ambiente.locate(config['python']) or config['python'], '-B', '-c', script], capture_output=True,
                                 text=True, timeout=10)
         modules = json.loads(result.stdout)
         checks.extend({'item': name, 'ok': ok} for name, ok in modules.items())
@@ -603,7 +671,7 @@ def doctor(root, provider=None):
                         (Path(os.environ.get('LOCALAPPDATA', str(Path.home()))) / 'ms-playwright'))
     browsers = list(browser_root.glob('chromium_headless_shell-*/chrome-win*/headless_shell.exe'))
     browsers += list(browser_root.glob('chromium-*/chrome-win*/chrome.exe'))
-    explicit = config.get('browser')
+    explicit = config.get('browser')  # opcional: sem caminho, procura o Chromium do Playwright
     checks.append({'item': 'browser (presença; sem execução)',
                    'ok': Path(explicit).is_file() if explicit else bool(browsers)})
     checks.append({'item': 'playwright-core', 'ok': (lib / 'node_modules/playwright-core/package.json').exists()})
@@ -612,7 +680,7 @@ def doctor(root, provider=None):
 
 
 def backup(p):
-    dest = p.root / 'backups' / (p.episode.name + '-' + dt.datetime.now().strftime('%Y%m%d-%H%M%S') + '-' + uuid.uuid4().hex[:6] + '.zip')
+    dest = p.root / 'backups' / (p.episode_id.replace('/', '__') + '-' + dt.datetime.now().strftime('%Y%m%d-%H%M%S') + '-' + uuid.uuid4().hex[:6] + '.zip')
     dest.parent.mkdir(exist_ok=True)
     count = 0
     with zipfile.ZipFile(dest, 'x', compression=zipfile.ZIP_DEFLATED) as archive:
@@ -647,7 +715,8 @@ def main():
     for name in ('status', 'run', 'approve', 'backup'):
         command = sub.add_parser(name); command.add_argument('episode')
         if name in ('status', 'run'):
-            command.add_argument('--json', action='store_true', help='saída completa em JSON')
+            command.add_argument('--json', action='store_true',
+                                 help='saída em JSON: status e run --dry-run imprimem a lista de etapas; run imprime um objeto de resultado')
         if name in ('run', 'approve'):
             command.add_argument('stage')
         if name == 'run':
@@ -707,11 +776,19 @@ def main():
             traceability(Pipeline(root, args.episode))
         return 0
     if args.action == 'list':
-        for path in sorted((root / 'episodios').glob('*/episode.json')):
-            data = read_json(path)
-            print(json.dumps({'episode': path.parent.name, 'title': data.get('title'),
+        # Identificador = caminho relativo a episodios/ (primeiro nível: o slug); agrupamentos aninhados entram.
+        for folder in episodios.discover(root):
+            ident = episodios.episode_id(root, folder)
+            try:
+                data = read_json(folder / 'episode.json')
+            except (OSError, ValueError) as exc:
+                print(json.dumps({'episode': ident, 'erro': 'episode.json ilegível: ' + exc.__class__.__name__}, ensure_ascii=False))
+                continue
+            print(json.dumps({'episode': ident, 'title': data.get('title'),
                               'style': data.get('style'), 'editorial_order': data.get('editorial_order')}, ensure_ascii=False))
         return 0
+    if args.action == 'run' and args.json and not args.dry_run:
+        return run_json(root, args)  # inclui as falhas anteriores à execução, no mesmo formato
     p = Pipeline(root, args.episode)
     if args.action == 'status' or (args.action == 'run' and args.dry_run):
         ids = p.order([args.stage]) if args.action == 'run' else p.order(list(p.by_id))
@@ -740,20 +817,61 @@ def main():
             print('Revisão registrada: ' + args.stage + detail[status])
         elif args.action == 'backup':
             backup(p)
+    if args.action in ('run', 'approve'):
+        result = momentos_after(root, p)
+        if result:
+            print('Momentos Históricos: catálogo sincronizado; próximo pendente: ' +
+                  (result['proximo']['ID'] if result['proximo'] else 'nenhum'))
+    return 0
+
+
+def momentos_after(root, p):
+    """Sincroniza MOMENTOS-HISTORICOS.md se o episódio estiver vinculado; devolve o resumo ou None."""
     series = p.manifest.get('serie', {})
     catalog = root / 'MOMENTOS-HISTORICOS.md'
     linked = isinstance(series, dict) and series.get('id') == 'momentos-historicos'
-    if args.action in ('run', 'approve') and catalog.is_file():
+    if catalog.is_file():
         # Episódios antigos podem ser vinculados só pela tabela, sem reescrever o manifesto.
         relative = (p.episode / 'episode.json').relative_to(root).as_posix()
         linked = linked or any(relative in [c.strip() for c in line.split('|')]
                                for line in catalog.read_text(encoding='utf-8').splitlines() if line.startswith('| MH-'))
-    if args.action in ('run', 'approve') and linked:
-        from catalogo import momentos_sync
-        result = momentos_sync(root)
-        print('Momentos Históricos: catálogo sincronizado; próximo pendente: ' +
-              (result['proximo']['ID'] if result['proximo'] else 'nenhum'))
-    return 0
+    if not linked:
+        return None
+    from catalogo import momentos_sync
+    return momentos_sync(root)
+
+
+def run_json(root, args):
+    """`run --json` (execução real): um único objeto JSON na saída padrão; código de saída 0 só se tudo passou.
+
+    Campos: episode, stage, ok, steps [{id, status: passed|cached|failed, elapsed_seconds?, log?}], failed_step,
+    log, error, momentos. As linhas de progresso não são impressas; o texto do erro também vai para a saída de erro.
+    Falhas anteriores à execução (episódio inexistente, manifesto inválido, bloqueio) usam o mesmo formato.
+    """
+    out = {'episode': str(args.episode), 'stage': args.stage, 'ok': False, 'steps': [],
+           'failed_step': None, 'log': None, 'error': None}
+    try:
+        p = Pipeline(root, args.episode)
+        out['episode'] = p.episode_id
+        with lock(p.episode):
+            p = Pipeline(root, args.episode)
+            try:
+                out['steps'] = p.run(args.stage, progress=None)
+            except StepFailed as exc:
+                out.update(steps=exc.results, failed_step=exc.step, log=exc.log)
+                raise
+        out['ok'] = True
+        result = momentos_after(root, p)
+        if result:
+            out['momentos'] = {'sincronizado': True, 'proximo': result['proximo']['ID'] if result['proximo'] else None}
+    except (ValueError, OSError, KeyError, json.JSONDecodeError) as exc:
+        out['error'] = str(exc)
+        if out['steps'] and not out['failed_step']:  # a etapa passou; falhou depois (catálogo)
+            out['error'] = 'Etapas concluídas, mas a sincronização do catálogo falhou: ' + str(exc)
+        print('ERRO: ' + out['error'], file=sys.stderr)
+    out['ok'] = out['ok'] and out['error'] is None
+    print(json.dumps(out, ensure_ascii=False, indent=2))
+    return 0 if out['ok'] else 1
 
 
 if __name__ == '__main__':

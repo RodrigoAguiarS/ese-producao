@@ -1,0 +1,16 @@
+# Dependências Python do produtor, por necessidade real (o motor tools/pipeline.py usa só a biblioteca padrão).
+# Instalação explícita e em ambiente próprio (nunca no Lemo):  python -m pip install -r requirements/base.txt
+# Sem versões fixadas além do necessário: nenhuma versão mínima de numpy, scipy, soundfile ou faster-whisper foi verificada;
+# o ambiente de desenvolvimento não é um lock de portabilidade. `ese.ps1 doctor` mostra o que está presente.
+
+# tools/audio_check.py (medições da mix) e tools/chip_audio.py (importação de chips sonoros; scipy.signal)
+numpy
+scipy
+soundfile
+
+# tools/folha.py e tools/check_thumbnail.py. >=9.1: tools/thumbnail_stage.py (histórico) usa Image.Resampling.
+Pillow>=9.1
+
+# ASR por tomada e final (tools/tecnico.py: voice-check e final-asr; word_timestamps, beam_size e initial_prompt).
+# Traz ctranslate2, cuja versão o cache de ASR registra. Na primeira produção o modelo Whisper pode ser baixado.
+faster-whisper
