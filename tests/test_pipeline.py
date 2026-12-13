@@ -391,6 +391,43 @@ class TemplateCacheTests(unittest.TestCase):
         with patch('pipeline.execute', side_effect=AssertionError('Unexpected processing')):
             self.run_step('validate')
 
+    def test_documentos_da_direcao_bloqueiam_mas_nao_refazem_voz_som_e_provas(self):
+        # Grafo do template atual, sem as etapas históricas inseridas em setUp.
+        p = self.pipeline()
+        p.manifest['steps'] = [s for s in p.manifest['steps'] if not s['id'].startswith('prototype')]
+        next(s for s in p.manifest['steps'] if s['id'] == 'voice')['deps'].remove('prototype-review')
+        atomic_json(self.episode / 'episode.json', p.manifest)
+        automatic = ('voice', 'voice-check', 'timeline', 'events', 'audio', 'audio-check', 'subtitles', 'readcheck', 'proof')
+        kept = automatic + ('audio-review', 'render', 'master', 'final-asr')
+        for name in ('FACTS.md', 'TREATMENT.md', 'DECISOES.md'):
+            with self.subTest(document=name):
+                self.seed_all()
+                path = self.episode / name
+                path.write_text(path.read_text(encoding='utf-8') + ' alterado', encoding='utf-8')
+                p = self.pipeline()
+                self.assertEqual(p.inspect('direction')['status'], 'stale')
+                for sid in kept + ('deliver',):
+                    self.assertEqual(p.inspect(sid)['status'], 'blocked', sid)
+                with self.assertRaisesRegex(ValueError, 'Revisão necessária: direction'):
+                    self.run_step('voice')
+                self.renew_fixture('direction')
+                self.assertEqual(self.pipeline().inspect('preflight')['status'], 'stale')
+                self.renew_fixture('preflight')
+                p = self.pipeline()
+                for sid in automatic + ('audio-review',):
+                    self.assertEqual(p.inspect(sid)['status'], 'passed', sid)
+                if name == 'TREATMENT.md':  # a revisão visual compara as provas com o tratamento
+                    self.assertEqual(p.inspect('visual-review')['status'], 'stale')
+                    self.assertEqual(p.inspect('render')['status'], 'blocked')
+                    self.renew_fixture('visual-review')
+                    p = self.pipeline()
+                for sid in kept:
+                    self.assertEqual(p.inspect(sid)['status'], 'passed', sid)
+                self.assertNotEqual(p.inspect('deliver')['status'], 'passed')
+        self.seed_all()
+        (self.episode / 'lines.json').write_text('fala alterada', encoding='utf-8')
+        self.assertEqual(self.pipeline().inspect('voice')['status'], 'stale')
+
     def test_render_effective_inputs_still_invalidate(self):
         p = self.pipeline()
         key = p.fingerprint(p.by_id['render'])
@@ -835,6 +872,9 @@ class TechnicalTests(unittest.TestCase):
         # revisões: identidade = arquivos revisados; dependências só bloqueiam (decidir não derruba a audição humana)
         for sid in ('audio-review', 'visual-review'):
             self.assertEqual(by_id[sid]['cache']['deps'], [], sid)
+        # voz: lines.json e parâmetros já definem o áudio; a direção só bloqueia
+        self.assertIn('direction', by_id['voice']['deps'])
+        self.assertEqual(by_id['voice']['cache']['deps'], [])
         self.assertIn('validation/proof-index.json', by_id['visual-review']['inputs'])
         self.assertNotIn('prototype-review', by_id['voice']['deps'])
         self.assertNotIn('optional_steps', template)

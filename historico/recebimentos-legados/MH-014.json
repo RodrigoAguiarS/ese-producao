@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "kind": "recebimento-legado-confirmado-pelo-usuario",
+  "catalog_id": "MH-014",
+  "manifest": "episodios/hiroshima-inicio-era-nuclear/episode.json",
+  "video": "episodios/hiroshima-inicio-era-nuclear/hiroshima-inicio-era-nuclear.mp4",
+  "video_sha256": "523295ecd021b842997d95dc0f9f9382212a4395832a00f64c06c30c1adeb8ed",
+  "video_size": 374698532,
+  "authorization": {
+    "explicit_user_confirmation": true,
+    "note": "Usuário confirmou explicitamente em 13/12/2026: pode marcar os dois videos como recebidos locais eles são legados e colocar a url deles. Aplicável a Hiroshima (MH-014) e aos 33 mineiros (MH-044). Recebimento administrativo; sem nova inspeção, audição ou aprovação da pipeline.",
+    "recorded_at": "2026-12-13T07:11:08.087629+00:00"
+  },
+  "publication": {
+    "video_id": "4QRn0SfGyWc",
+    "url": "https://www.youtube.com/watch?v=4QRn0SfGyWc",
+    "channel_id": "UCNQORZUINK51FQhXmCa8ZaA",
+    "privacy": "public",
+    "upload_status": "processed",
+    "checked_at": "2026-12-13T07:11:08.087629+00:00"
+  },
+  "pipeline_approvals_created": false,
+  "media_playback_performed": false,
+  "audio_audition_performed": false
+}

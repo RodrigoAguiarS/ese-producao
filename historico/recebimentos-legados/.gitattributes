@@ -1,0 +1,2 @@
+# Recibos têm SHA-256 registrado no catálogo; preservar os bytes no checkout.
+*.json -text whitespace=cr-at-eol

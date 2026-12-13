@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "kind": "recebimento-legado-confirmado-pelo-usuario",
+  "catalog_id": "MH-044",
+  "manifest": "episodios/mineiros-presos-san-jose/episode.json",
+  "video": "episodios/mineiros-presos-san-jose/mineiros-presos-san-jose.mp4",
+  "video_sha256": "7d816e32a846ec3769e2eb3507c0e08595b1ca81017eaa5bca6e2c02f2eae900",
+  "video_size": 395304756,
+  "authorization": {
+    "explicit_user_confirmation": true,
+    "note": "Usuário confirmou explicitamente em 13/12/2026: pode marcar os dois videos como recebidos locais eles são legados e colocar a url deles. Aplicável a Hiroshima (MH-014) e aos 33 mineiros (MH-044). Recebimento administrativo; sem nova inspeção, audição ou aprovação da pipeline.",
+    "recorded_at": "2026-12-13T07:11:11.429466+00:00"
+  },
+  "publication": {
+    "video_id": "YTVPN8E7M5I",
+    "url": "https://www.youtube.com/watch?v=YTVPN8E7M5I",
+    "channel_id": "UCNQORZUINK51FQhXmCa8ZaA",
+    "privacy": "public",
+    "upload_status": "processed",
+    "checked_at": "2026-12-13T07:11:11.429466+00:00"
+  },
+  "pipeline_approvals_created": false,
+  "media_playback_performed": false,
+  "audio_audition_performed": false
+}
