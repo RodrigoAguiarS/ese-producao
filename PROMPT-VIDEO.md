@@ -1,14 +1,13 @@
 # Pedir ou retomar um vídeo
 
-Os contratos e as revisões estão em PRODUCAO.md. Não é necessário copiar os guias no pedido.
-
-Este prompt é exclusivo da produção local. Envio ao YouTube fica em [PROMPT-ENVIO.md](PROMPT-ENVIO.md); consulta e respostas a comentários ficam em [PROMPT-COMENTARIOS.md](PROMPT-COMENTARIOS.md). Essas tarefas podem ser executadas em outra conversa, por outro modelo.
+Leia AGENTS.md e PRODUCAO.md; não copie os guias no pedido. Este prompt cobre produção local. Envio: [PROMPT-ENVIO.md](PROMPT-ENVIO.md); comentários: [PROMPT-COMENTARIOS.md](PROMPT-COMENTARIOS.md). Podem ser operados em outra conversa/modelo.
 
 ## Novo vídeo
 
 ```text
 Produza um vídeo completo do canal E SE...? seguindo AGENTS.md e PRODUCAO.md.
 ESCOPO: criar, revisar e entregar os arquivos locais. Não executar upload, publicação, agendamento ou operações de comentários.
+BACKUP: não criar backups do episódio por rotina; somente se eu pedir explicitamente.
 TEMA OU ID: [tema ou MH-XXX de MOMENTOS-HISTORICOS.md]
 ESTILO: [padrão da série / automático fora da série / nome do estilo]
 FORMATO: vertical curto
@@ -16,13 +15,14 @@ ROTEIRO: crie a partir do tema
 OBSERVAÇÕES: nenhuma
 ```
 
-Só o tema é obrigatório. Fora da série, estilo automático apresenta opções para escolha; Momentos Históricos usa seu padrão editorial. Roteiro próprio, materiais, formato diferente e storyboard podem ser informados nas observações. Voz e vídeo seguem a configuração do canal; novos gastos com ElevenLabs exigem autorização do lote previsto.
+Só o tema é obrigatório. Estilo automático fora da série apresenta opções; na série, vale seu padrão. Informe roteiro próprio, materiais, formato ou storyboard em OBSERVAÇÕES. Voz/vídeo seguem o canal; gastos ElevenLabs exigem autorização do lote (PRODUCAO.md).
 
 ## Retomada ou correção
 
 ```text
 Retome [slug] seguindo AGENTS.md e PRODUCAO.md.
 ESCOPO: produção local, sem enviar ao YouTube ou operar comentários.
+BACKUP: não criar backups do episódio por rotina; somente se eu pedir explicitamente.
 ALTERAÇÃO SOLICITADA: [descreva ou informe nenhuma]
 ```
 
@@ -30,9 +30,9 @@ O agente consulta contexto, status, tratamento e decisões antes de agir. Aprove
 
 ## Encerramento da produção
 
-Gerar todos os entregáveis locais de PRODUCAO.md, incluindo MP4, legenda SRT, thumbnail.jpg e youtube.md com os metadados SEO. A etapa `publicacao` prepara esses materiais no disco; não envia à plataforma.
+Entregar os materiais de PRODUCAO.md. `publicacao` só prepara arquivos locais.
 
-Na resposta final, informar o slug, a pasta do episódio, os caminhos desses quatro arquivos e o estado real das revisões/entrega. Listar pendências quando houver; não aprovar audição pelo usuário nem declarar entrega aprovada com revisão pendente. Encerrar a tarefa aí. O operador reutiliza esse resumo com PROMPT-ENVIO.md em outra conversa, sem precisar reproduzir a conversa de criação.
+Na resposta final: slug, pasta, caminhos do MP4, SRT, thumbnail.jpg e youtube.md, estado real das revisões/entrega e pendências. Não aprovar audição pelo usuário nem entrega com revisão pendente. Encerrar aí; o resumo permite usar PROMPT-ENVIO.md em outra conversa.
 
 ## Aprovação sonora pelo usuário
 

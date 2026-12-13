@@ -1,10 +1,10 @@
 # Enviar ou agendar vídeos prontos no YouTube
 
-Use em uma conversa separada da criação, inclusive com um modelo de menor custo. A criação e as correções do filme pertencem a [PROMPT-VIDEO.md](PROMPT-VIDEO.md); comentários pertencem a [PROMPT-COMENTARIOS.md](PROMPT-COMENTARIOS.md). Este prompt opera arquivos já produzidos e usa somente a integração oficial existente.
+Opera arquivos prontos pela integração oficial, inclusive em outra conversa/modelo. Criação/correções: [PROMPT-VIDEO.md](PROMPT-VIDEO.md); comentários: [PROMPT-COMENTARIOS.md](PROMPT-COMENTARIOS.md).
 
 ## Pedido de envio
 
-Copie o bloco e preencha os campos. As decisões editoriais são por vídeo; os exemplos não são padrões impostos.
+Preencha por vídeo; exemplos não impõem decisões editoriais.
 
 ```text
 Trabalhe somente no envio ao YouTube de um vídeo pronto do projeto G:\ese-producao.
@@ -29,36 +29,20 @@ Se o pedido incluir vários vídeos, preencher as decisões de cada episódio e 
 
 ## Categorias pelo nome
 
-- Animais
-- Automóveis
-- Ciência e tecnologia
-- Comédia
-- Educação
-- Entretenimento
-- Esportes
-- Filme e animação
-- Instruções e estilo
-- Jogos
-- Música
-- Notícias e política
-- Pessoas e blogs
-- Sem fins lucrativos e ativismo
-- Viagens e eventos
-
-O adaptador aceita o nome com `--category "Ciência e tecnologia"` e converte para o ID. A disponibilidade é validada pela API para o Brasil; informar eventual bloqueio sem trocar a escolha do usuário. Idioma pt-BR é o padrão atualmente suportado pelo adaptador.
+Escolha na tabela [README.md — Validação, metadados e aprovação](README.md#validação-metadados-e-aprovação). `--category "Ciência e tecnologia"` converte o nome para ID; a API valida disponibilidade no Brasil. Informar bloqueios sem substituir a escolha. Idioma suportado: pt-BR.
 
 ## Procedimento do operador ou agente
 
-1. Executar `contexto <slug>` e `status <slug>`. Ler TREATMENT.md, DECISOES.md e PENDENCIAS.md, se houver, conforme a regra de retomada; consultar apenas as partes adicionais necessárias. Não reabrir demos nem reavaliar direção, mídia ou fontes por rotina. Nenhuma etapa de produção deve ser executada nesta tarefa.
-2. Conferir os arquivos e o registro local com `youtube status <slug>`. Para enviar de fato, conferir também conta/canal e estado remoto com `youtube status <slug> --remote`. Nunca exibir credenciais, tokens ou URLs secretas de sessão.
-3. Traduzir as decisões fornecidas em opções CLI: `--category`, `--paid-promotion yes|no`, `--synthetic-media yes|no` e `--made-for-kids yes|no`. Preferir opções CLI para não editar insumos/manifestos de episódios prontos, respeitando os registros e as decisões existentes. Se houver mudança de conteúdo, devolver a correção ao fluxo de produção. Não inferir decisões ausentes do texto livre de youtube.md.
-4. Rodar `youtube upload <slug> ... --dry-run`, ou `youtube schedule <slug> ... --at "AAAA-MM-DDTHH:MM:SS-03:00" --dry-run`. Apresentar título, categoria, privacidade, declarações, data/fuso quando aplicável, MP4, SRT e capa. O dry-run é local; ele não confirma aceitação remota. Não declarar que o vídeo foi enviado com base nesse plano.
-5. Se o vídeo já tem ID, usar a retomada e os comandos existentes, sem duplicar o upload. `youtube assets <slug>` adiciona/retoma apenas SRT e capa; `--update-existing` aplica privacidade/agendamento/promoção paga ao ID conhecido. Não alterar metadados SEO ou assumir que `--update-existing` autoriza mudar o filme.
-6. No modo público ou agendado, apresentar canal, episódio, título, categoria, privacidade, declarações, arquivos/hashes e data/fuso quando aplicável; perguntar na conversa se pode executar e aguardar autorização explícita do usuário para esse plano. Depois, executar o comando com `--approval-note "Descrição da autorização realmente recebida"`. A nota fica registrada com o hash do plano; não substitui a autorização real nem permite alterar o plano aprovado. Se mudar canal, conteúdo, declarações, privacidade ou data, apresentar o novo plano para nova autorização. O usuário pode autorizar um conjunto identificado de planos revisados. Não é necessário digitar no terminal; sem a opção, a CLI mantém `PUBLICAR <slug>` como alternativa manual. No modo privado explicitamente solicitado, pode executar o envio após a validação, sem converter esse pedido em publicação pública.
-7. Conferir o resultado. Se a thumbnail aguarda processamento, registrar a pendência, consultar o estado e retomar com `youtube assets <slug>` quando o processamento terminar. Em erro, diagnosticar antes de repetir; preservar journal, IDs e hashes. Sem materiais confirmados, não declarar envio completo.
-8. Informar ID, URL, estado confirmado, materiais enviados/pendentes e agendamento quando houver. Privado ou agendado não significa já publicado publicamente. Não marcar o catálogo como publicado por inferência.
+1. Retomar conforme AGENTS.md; consultar só os trechos adicionais necessários. Não reabrir demos/reavaliar direção, mídia ou fontes por rotina, nem executar produção.
+2. Conferir arquivos/registro com `youtube status <slug>`; antes do envio real, conta/canal e remoto com `youtube status <slug> --remote`. Não exibir credenciais, tokens ou URLs secretas de sessão.
+3. Aplicar as decisões via CLI (`--category`, `--paid-promotion yes|no`, `--synthetic-media yes|no`, `--made-for-kids yes|no`), preferindo-a a editar manifestos/insumos aprovados. Respeitar registros existentes; não inferir decisões de youtube.md. Mudança de conteúdo volta à produção.
+4. Rodar `youtube upload <slug> ... --dry-run` ou `youtube schedule <slug> ... --at "AAAA-MM-DDTHH:MM:SS-03:00" --dry-run`. Apresentar título, categoria, privacidade, declarações, data/fuso, MP4, SRT e capa. Plano local não confirma aceitação/envio remoto.
+5. ID existente: retomar sem duplicar upload. `youtube assets <slug>` retoma só SRT/capa; `--update-existing` altera privacidade/agendamento/promoção paga do mesmo ID, sem mudar SEO ou filme.
+6. Público/agendado: seguir integralmente [README.md — autorização de publicação](README.md#validação-metadados-e-aprovação): apresentar canal, episódio, metadados, arquivos/hashes e data/fuso; perguntar na conversa e aguardar autorização explícita do plano. Registrar autorização real com `--approval-note`; mudança de canal, conteúdo, declarações, privacidade ou data exige nova revisão/autorização. Pode autorizar conjunto identificado de planos revisados. Alternativa manual: `PUBLICAR <slug>`; agente não a digita. Privado explicitamente solicitado pode ser enviado após validação.
+7. Conferir resultado. Capa pendente de processamento: registrar, consultar estado e retomar `youtube assets <slug>` após processar. Diagnosticar erros antes de repetir; preservar journal, IDs e hashes. Sem materiais confirmados, envio não está completo.
+8. Informar ID, URL, estado confirmado, materiais enviados/pendentes e agendamento. Privado/agendado não comprova publicação pública; não promover catálogo por inferência.
 
-Não aprovar etapas com `--human`, instalar dependências ou alterar o Lemo. Se a entrega deixou de ser válida, informar o bloqueio para o responsável pela produção; não refazer o filme durante a tarefa de envio. As aprovações técnicas, sonoras e finais continuam obrigatórias. A referência completa de parâmetros e erros é o [README.md](README.md#youtube-api).
+Não usar `--human`, instalar dependências, alterar Lemo ou renovar aprovações. Entrega inválida bloqueia envio: informar ao responsável pela produção, sem refazer o filme. Aprovações técnicas, sonoras e finais permanecem obrigatórias. Parâmetros/erros: [README.md](README.md#youtube-api).
 
 ## Inventário e organização de Momentos Históricos
 
