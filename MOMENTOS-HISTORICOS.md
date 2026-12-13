@@ -21,7 +21,7 @@ Fonte de verdade editorial da série: pautas, IDs estáveis, vínculos com epis�
 | PENDENTE | Pauta disponível, sem manifesto vinculado; conferir o acervo antes de criar. |
 | EM PRODUÇÃO | Manifesto vinculado, sem evidência válida de entrega concluída. |
 | PRODUZIDO | Master, validação e entrega comprovados por checkpoints, relatórios e hashes. |
-| PUBLICADO | Entrega comprovada e URL de publicação registrada explicitamente. |
+| PUBLICADO | URL pública registrada com entrega comprovada ou recebimento legado explicitamente confirmado pelo usuário. |
 
 Os IDs MH-001… são permanentes, independentemente de categoria, título ou ordem de produção. Não reutilizar IDs. Preservar as colunas e evitar barras verticais dentro das células.
 
@@ -30,6 +30,9 @@ Os IDs MH-001… são permanentes, independentemente de categoria, título ou or
 .\ese.ps1 momentos check                          # confere estrutura e conclusões sem produzir
 .\ese.ps1 momentos sync                           # sincroniza vínculos e evidências
 .\ese.ps1 momentos sync --importar-historico       # importação deliberada de entregas antigas
+.\ese.ps1 youtube videos list --all               # inventário oficial do canal; não altera o catálogo
+.\ese.ps1 youtube videos sync-momentos --dry-run   # plano de URLs e correspondências, sem gravar
+.\ese.ps1 youtube videos sync-momentos --apply     # registra somente publicação pública e entrega comprovadas
 # Somente após um pedido de produção:
 .\ese.ps1 new nome-do-episodio --momentos MH-027
 ```
@@ -39,6 +42,10 @@ Os IDs MH-001… são permanentes, independentemente de categoria, título ou or
 Para vincular um episódio antigo, preencher apenas Manifesto nesta tabela e executar `momentos sync`; não modificar seus arquivos. Vínculos em manifestos novos também são reconhecidos. A importação histórica confere mídia, relatórios e hashes existentes, sem executar render, renovar aprovações ou afirmar inspeção audiovisual nova. `histórico:<sha256>` preserva essa evidência; `pipeline:<sha256>` exige checkpoints atuais somente no registro; depois vale pelos hashes da mídia e dos relatórios, mesmo que ferramentas ou guias mudem. Se os arquivos entregues mudarem, a evidência deixa de valer.
 
 `run` e `approve` sincronizam automaticamente episódios vinculados à série por manifesto ou catálogo. Atualizar outra pauta não invalida renders: o catálogo mutável fica fora dos insumos visuais. A existência de MP4, thumbnail ou youtube.md não prova conclusão nem publicação. Fontes e URLs de publicação não são inventadas; `—` significa não registrado.
+
+Conciliação com o YouTube: `youtube videos sync-momentos` usa a API oficial para apresentar IDs/URLs já registrados ou títulos exatamente iguais e únicos. Com `--apply`, somente linhas já produzidas, vinculadas e com evidências locais válidas recebem `PUBLICADO` e a URL confirmada de um vídeo público e processado do canal autenticado. Privados, não listados, agendados, títulos ambíguos ou provas pendentes ficam sem promoção de status. `--link MH-XXX=ID_OU_URL` resolve uma associação explícita sem sobrescrever conflitos; conferir primeiro o dry-run. Não altera manifestos, aprovações ou mídia e não publica vídeos. O README.md documenta a auditoria e as limitações do filtro estimado de Shorts.
+
+Recebimento de legado: sob confirmação explícita do usuário, `youtube videos receive-legacy` registra um recibo em `historico/recebimentos-legados/<ID>.json`, com hash/tamanho do MP4 existente, autorização e URL pública conferida pela API. A evidência `recebido-legado:<sha256-do-recibo>` identifica um recebimento administrativo, sem criar aprovações, audição, reprodução contínua ou revisão técnica nova. `momentos check/sync` verificam o recibo e o MP4 sem reescrever os registros antigos da pipeline. Esse recebimento não é automático nem se aplica a novos vídeos por rotina.
 
 ## Decisões vigentes
 
@@ -51,32 +58,32 @@ Para vincular um episódio antigo, preencher apenas Manifesto nesta tabela e exe
 
 | ID | Título | Acontecimento | Fontes | Status | Manifesto | Vídeo | Publicação | Evidência |
 |---|---|---|---|---|---|---|---|---|
-| MH-001 | E se você testemunhasse o primeiro passo da humanidade na Lua? | Apollo 11 (1969) | episodios/primeiro-passo-na-lua/FACTS.md | PRODUZIDO | episodios/primeiro-passo-na-lua/episode.json | episodios/primeiro-passo-na-lua/primeiro-passo-na-lua.mp4 | — | histórico:5687172a807dfa23557678df55adebbf619f6202f84784680a154d1441cfab4e |
+| MH-001 | E se você testemunhasse o primeiro passo da humanidade na Lua? | Apollo 11 (1969) | episodios/primeiro-passo-na-lua/FACTS.md | PUBLICADO | episodios/primeiro-passo-na-lua/episode.json | episodios/primeiro-passo-na-lua/primeiro-passo-na-lua.mp4 | https://www.youtube.com/watch?v=wBK1YPq2z-8 | histórico:5687172a807dfa23557678df55adebbf619f6202f84784680a154d1441cfab4e |
 | MH-002 | E se você fosse o primeiro humano a viajar ao espaço? | Yuri Gagarin (1961) | — | A CONFIRMAR | — | — | — | — |
 | MH-003 | E se você ficasse preso no espaço a caminho da Lua? | Apollo 13 (1970) | — | PRODUZIDO | episodios/apollo-13-preso-no-espaco/episode.json | episodios/apollo-13-preso-no-espaco/apollo-13-preso-no-espaco.mp4 | — | pipeline:8f21c9e01c31bcea1af275dc0b0484fa415961e8e47f91ec899cab6ecb9445a4 |
 | MH-004 | E se você testemunhasse o início da era espacial? | Sputnik 1 (1957) | — | A CONFIRMAR | — | — | — | — |
-| MH-005 | E se uma missão espacial terminasse em desastre após 73 segundos? | Challenger (1986) | episodios/challenger-73-segundos/FACTS.md | PRODUZIDO | episodios/challenger-73-segundos/episode.json | episodios/challenger-73-segundos/challenger-73-segundos.mp4 | — | histórico:c254bdab03a2d48a72aff6acef0b41b7effc25edb8ea9b3dc794fdd28f6c8bd4 |
-| MH-006 | E se você testemunhasse o primeiro pouso em Vênus? | Programa Venera | episodios/venera-16-missoes-venus/FACTS.md | PRODUZIDO | episodios/venera-16-missoes-venus/episode.json | episodios/venera-16-missoes-venus/venera-16-missoes-venus.mp4 | — | histórico:cdac69868c78d848b6d2ae9aa389bdb6b4b2ae6e8300b35936a7de6a43432a58 |
+| MH-005 | E se uma missão espacial terminasse em desastre após 73 segundos? | Challenger (1986) | episodios/challenger-73-segundos/FACTS.md | PUBLICADO | episodios/challenger-73-segundos/episode.json | episodios/challenger-73-segundos/challenger-73-segundos.mp4 | https://www.youtube.com/watch?v=x7ifsWImS6E | histórico:c254bdab03a2d48a72aff6acef0b41b7effc25edb8ea9b3dc794fdd28f6c8bd4 |
+| MH-006 | E se você testemunhasse o primeiro pouso em Vênus? | Programa Venera | episodios/venera-16-missoes-venus/FACTS.md | PUBLICADO | episodios/venera-16-missoes-venus/episode.json | episodios/venera-16-missoes-venus/venera-16-missoes-venus.mp4 | https://www.youtube.com/watch?v=b2iUnlKzrAU | histórico:cdac69868c78d848b6d2ae9aa389bdb6b4b2ae6e8300b35936a7de6a43432a58 |
 | MH-007 | E se um telescópio espacial nascesse com um defeito? | Hubble e seu reparo | — | A CONFIRMAR | — | — | — | — |
-| MH-008 | E se você estivesse a bordo do Titanic? | Titanic (1912) | episodios/a-bordo-do-titanic/FACTS.md | PRODUZIDO | episodios/a-bordo-do-titanic/episode.json | episodios/a-bordo-do-titanic/a-bordo-do-titanic.mp4 | — | histórico:eac77970f6aa38f85e472d4b69e7ca49d4ae325246d88586e66a07476f8796c2 |
+| MH-008 | E se você estivesse a bordo do Titanic? | Titanic (1912) | episodios/a-bordo-do-titanic/FACTS.md | PUBLICADO | episodios/a-bordo-do-titanic/episode.json | episodios/a-bordo-do-titanic/a-bordo-do-titanic.mp4 | https://www.youtube.com/watch?v=mQ1B6CW0BGE | histórico:eac77970f6aa38f85e472d4b69e7ca49d4ae325246d88586e66a07476f8796c2 |
 | MH-009 | E se você testemunhasse o fim da era dos dirigíveis? | Hindenburg (1937) | — | A CONFIRMAR | — | — | — | — |
 | MH-010 | E se uma montanha explodisse diante dos seus olhos? | Monte Santa Helena (1980) | — | A CONFIRMAR | — | — | — | — |
 | MH-011 | E se você estivesse em Pompeia no dia da erupção? | Vesúvio (79 d.C.) | — | A CONFIRMAR | — | — | — | — |
 | MH-012 | E se o oceano recuasse repentinamente? | Tsunami do Índico (2004) | — | A CONFIRMAR | — | — | — | — |
 | MH-013 | E se um tsunami atingisse uma usina nuclear? | Fukushima (2011) | — | A CONFIRMAR | — | — | — | — |
-| MH-014 | E se você testemunhasse o início da era nuclear? | Hiroshima (1945) | episodios/hiroshima-inicio-era-nuclear/FACTS.md | EM PRODUÇÃO | episodios/hiroshima-inicio-era-nuclear/episode.json | — | — | validação/entrega pendente |
+| MH-014 | E se você testemunhasse o início da era nuclear? | Hiroshima (1945) | episodios/hiroshima-inicio-era-nuclear/FACTS.md | PUBLICADO | episodios/hiroshima-inicio-era-nuclear/episode.json | episodios/hiroshima-inicio-era-nuclear/hiroshima-inicio-era-nuclear.mp4 | https://www.youtube.com/watch?v=4QRn0SfGyWc | recebido-legado:b51c58886bbdd5d4065934dd0bbd93c5a14352c232394fe0086e0e83accd964d |
 | MH-015 | E se você testemunhasse o nascimento da aviação? | Irmãos Wright (1903) | — | A CONFIRMAR | — | — | — | — |
-| MH-016 | E se você estivesse em Paris quando Santos Dumont fez história? | 14-Bis (1906) | episodios/santos-dumont-14-bis/FACTS.md | PRODUZIDO | episodios/santos-dumont-14-bis/episode.json | episodios/santos-dumont-14-bis/santos-dumont-14-bis.mp4 | — | histórico:6ddaa3885ed2b8bb75439e0eaa91a7a4c0893deaec13e85c3ecca7b219f9cf2e |
-| MH-017 | E se a eletricidade pudesse ser transmitida sem fios? | Tesla e Wardenclyffe | episodios/tesla-energia-sem-fios/FACTS.md | PRODUZIDO | episodios/tesla-energia-sem-fios/episode.json | episodios/tesla-energia-sem-fios/tesla-energia-sem-fios.mp4 | — | histórico:669fa9a5a41cdc654c233eb69e2485796459e70dde805fcf4f3391fda3b1566b |
+| MH-016 | E se você estivesse em Paris quando Santos Dumont fez história? | 14-Bis (1906) | episodios/santos-dumont-14-bis/FACTS.md | PUBLICADO | episodios/santos-dumont-14-bis/episode.json | episodios/santos-dumont-14-bis/santos-dumont-14-bis.mp4 | https://www.youtube.com/watch?v=nk_tMwhQXHI | histórico:6ddaa3885ed2b8bb75439e0eaa91a7a4c0893deaec13e85c3ecca7b219f9cf2e |
+| MH-017 | E se a eletricidade pudesse ser transmitida sem fios? | Tesla e Wardenclyffe | episodios/tesla-energia-sem-fios/FACTS.md | PUBLICADO | episodios/tesla-energia-sem-fios/episode.json | episodios/tesla-energia-sem-fios/tesla-energia-sem-fios.mp4 | https://www.youtube.com/watch?v=jKMOlDVH34g | histórico:669fa9a5a41cdc654c233eb69e2485796459e70dde805fcf4f3391fda3b1566b |
 | MH-018 | E se um computador ocupasse uma sala inteira? | ENIAC (1946) | — | A CONFIRMAR | — | — | — | — |
 | MH-019 | E se você acessasse o primeiro site da história? | Nascimento da Web | — | A CONFIRMAR | — | — | — | — |
 | MH-020 | E se uma explosão misteriosa devastasse uma floresta inteira? | Tunguska (1908) | — | A CONFIRMAR | — | — | — | — |
 | MH-021 | E se recebêssemos um sinal inexplicável do espaço? | Sinal Wow! (1977) | — | A CONFIRMAR | — | — | — | — |
 | MH-022 | E se a maior tempestade solar registrada acontecesse hoje? | Evento Carrington (1859) | — | A CONFIRMAR | — | — | — | — |
-| MH-023 | E se um fungo mudasse para sempre a medicina? | Penicilina | — | A CONFIRMAR | — | — | — | — |
+| MH-023 | E se um fungo mudasse para sempre a medicina? | Penicilina | — | PRODUZIDO | episodios/fungo-mudasse-medicina-penicilina/episode.json | episodios/fungo-mudasse-medicina-penicilina/fungo-mudasse-medicina-penicilina.mp4 | — | pipeline:d3ffe146271ea3b1bab184ff1d1bc4904930f14fff2591e684ab1a80fa8e2395 |
 | MH-024 | E se a decisão de um homem ajudasse a evitar uma guerra nuclear? | Vasili Arkhipov (1962) | — | A CONFIRMAR | — | — | — | — |
-| MH-025 | E se um reator nuclear explodisse durante um teste? | Chernobyl (1986) | episodios/reator-fora-de-controle-chernobyl/FACTS.md | PRODUZIDO | episodios/reator-fora-de-controle-chernobyl/episode.json | episodios/reator-fora-de-controle-chernobyl/reator-fora-de-controle-chernobyl.mp4 | — | histórico:7b455e467cd60744b9716db8604d1638b717feab6d60d5b159c7dc039f40c814 |
-| MH-026 | E se uma substância que brilhasse no escuro contaminasse uma cidade? | Césio-137 em Goiânia (1987) | episodios/brilho-azul-cesio-137/FACTS.md | PRODUZIDO | episodios/brilho-azul-cesio-137/episode.json | episodios/brilho-azul-cesio-137/brilho-azul-cesio-137.mp4 | — | histórico:5356a469a52c56547ebf23f672684fcecb5f7ddbd8a2cb6cbf3baf97c5ad50f9 |
+| MH-025 | E se um reator nuclear explodisse durante um teste? | Chernobyl (1986) | episodios/reator-fora-de-controle-chernobyl/FACTS.md | PUBLICADO | episodios/reator-fora-de-controle-chernobyl/episode.json | episodios/reator-fora-de-controle-chernobyl/reator-fora-de-controle-chernobyl.mp4 | https://www.youtube.com/watch?v=ZiwJnehJ1tA | histórico:7b455e467cd60744b9716db8604d1638b717feab6d60d5b159c7dc039f40c814 |
+| MH-026 | E se uma substância que brilhasse no escuro contaminasse uma cidade? | Césio-137 em Goiânia (1987) | episodios/brilho-azul-cesio-137/FACTS.md | PUBLICADO | episodios/brilho-azul-cesio-137/episode.json | episodios/brilho-azul-cesio-137/brilho-azul-cesio-137.mp4 | https://www.youtube.com/watch?v=mKEPWS9HPVo | histórico:5356a469a52c56547ebf23f672684fcecb5f7ddbd8a2cb6cbf3baf97c5ad50f9 |
 
 ## Novos episódios — espaço
 
@@ -99,13 +106,13 @@ Para vincular um episódio antigo, preencher apenas Manifesto nesta tabela e exe
 | MH-036 | E se um lago liberasse uma nuvem mortal de gás? | Lago Nyos (1986) | — | PENDENTE | — | — | — | — |
 | MH-037 | E se uma cidade fosse inundada por uma onda de melaço? | Boston (1919) | — | PENDENTE | — | — | — | — |
 | MH-038 | E se dois aviões colidissem em uma pista coberta de neblina? | Tenerife (1977) | — | PENDENTE | — | — | — | — |
-| MH-039 | E se um avião precisasse pousar em um rio? | Voo US Airways 1549 (2009) | episodios/aviao-pousar-rio-hudson/FACTS.md | PRODUZIDO | episodios/aviao-pousar-rio-hudson/episode.json | episodios/aviao-pousar-rio-hudson/aviao-pousar-rio-hudson.mp4 | — | histórico:a77b042dfd27d73c40c6e49774e0b7f3b7354d0a12e96068fd3c30cb99d378e4 |
-| MH-040 | E se sobreviventes ficassem isolados nos Andes? | Voo 571 (1972) | — | PRODUZIDO | episodios/sobreviventes-dos-andes/episode.json | episodios/sobreviventes-dos-andes/sobreviventes-dos-andes.mp4 | — | pipeline:07d3d35652cfc024039445899cfce1af94b16d988a0b40ce9c6ce351f36499f4 |
-| MH-041 | E se uma barragem de rejeitos destruísse uma comunidade? | Brumadinho (2019) | episodios/barragem-rejeitos-brumadinho/FACTS.md | PRODUZIDO | episodios/barragem-rejeitos-brumadinho/episode.json | episodios/barragem-rejeitos-brumadinho/barragem-rejeitos-brumadinho.mp4 | — | histórico:5e9c255449c3b13c6343de0fc8f1da072300176741409151f857377ed3166daa |
+| MH-039 | E se um avião precisasse pousar em um rio? | Voo US Airways 1549 (2009) | episodios/aviao-pousar-rio-hudson/FACTS.md | PUBLICADO | episodios/aviao-pousar-rio-hudson/episode.json | episodios/aviao-pousar-rio-hudson/aviao-pousar-rio-hudson.mp4 | https://www.youtube.com/watch?v=yqD-dmxXIBY | histórico:a77b042dfd27d73c40c6e49774e0b7f3b7354d0a12e96068fd3c30cb99d378e4 |
+| MH-040 | E se sobreviventes ficassem isolados nos Andes? | Voo 571 (1972) | — | PUBLICADO | episodios/sobreviventes-dos-andes/episode.json | episodios/sobreviventes-dos-andes/sobreviventes-dos-andes.mp4 | https://www.youtube.com/watch?v=2EV8jydbSos | pipeline:07d3d35652cfc024039445899cfce1af94b16d988a0b40ce9c6ce351f36499f4 |
+| MH-041 | E se uma barragem de rejeitos destruísse uma comunidade? | Brumadinho (2019) | episodios/barragem-rejeitos-brumadinho/FACTS.md | PUBLICADO | episodios/barragem-rejeitos-brumadinho/episode.json | episodios/barragem-rejeitos-brumadinho/barragem-rejeitos-brumadinho.mp4 | https://www.youtube.com/watch?v=faQ_JnWXQoA | histórico:5e9c255449c3b13c6343de0fc8f1da072300176741409151f857377ed3166daa |
 | MH-042 | E se um incêndio destruísse um dos maiores acervos do Brasil? | Museu Nacional (2018) | — | PENDENTE | — | — | — | — |
 | MH-043 | E se uma erupção alterasse o clima do planeta? | Tambora (1815) | — | PENDENTE | — | — | — | — |
-| MH-044 | E se 33 mineiros ficassem presos debaixo da Terra? | Resgate de Atacama (2010) | episodios/mineiros-presos-san-jose/FACTS.md | EM PRODUÇÃO | episodios/mineiros-presos-san-jose/episode.json | episodios/mineiros-presos-san-jose/mineiros-presos-san-jose.mp4 | — | validação/entrega pendente |
-| MH-061 | E se o voo de volta para casa nunca chegasse? | Acidente aéreo dos Mamonas Assassinas (1996) | — | PRODUZIDO | episodios/mamonas-ultimo-voo/episode.json | episodios/mamonas-ultimo-voo/mamonas-ultimo-voo.mp4 | — | pipeline:8183194061321dfd2ca94f4d86cfd262e55528952dcc406313a22188c63a63c3 |
+| MH-044 | E se 33 mineiros ficassem presos debaixo da Terra? | Resgate de Atacama (2010) | episodios/mineiros-presos-san-jose/FACTS.md | PUBLICADO | episodios/mineiros-presos-san-jose/episode.json | episodios/mineiros-presos-san-jose/mineiros-presos-san-jose.mp4 | https://www.youtube.com/watch?v=YTVPN8E7M5I | recebido-legado:f00049a7ec290887d843a4bb3c5cfb32390e16cf0b33ff8958183965d114e0ca |
+| MH-061 | E se o voo de volta para casa nunca chegasse? | Acidente aéreo dos Mamonas Assassinas (1996) | — | PUBLICADO | episodios/mamonas-ultimo-voo/episode.json | episodios/mamonas-ultimo-voo/mamonas-ultimo-voo.mp4 | https://www.youtube.com/watch?v=5tpZ__jel20 | pipeline:8183194061321dfd2ca94f4d86cfd262e55528952dcc406313a22188c63a63c3 |
 
 ## Novos episódios — ciência e tecnologia
 
@@ -116,7 +123,7 @@ Para vincular um episódio antigo, preencher apenas Manifesto nesta tabela e exe
 | MH-047 | E se você testemunhasse a primeira ligação por celular portátil? | Martin Cooper (1973) | — | PENDENTE | — | — | — | — |
 | MH-048 | E se fosse possível ler o código da vida? | Projeto Genoma Humano | — | PENDENTE | — | — | — | — |
 | MH-049 | E se um coração humano pudesse ser transplantado? | Primeiro transplante cardíaco humano (1967) | — | PENDENTE | — | — | — | — |
-| MH-050 | E se uma vacina ajudasse a eliminar uma doença do planeta? | Erradicação da varíola (1980) | — | PENDENTE | — | — | — | — |
+| MH-050 | E se uma vacina ajudasse a eliminar uma doença do planeta? | Erradicação da varíola (1980) | — | PRODUZIDO | episodios/vacina-erradicacao-variola/episode.json | episodios/vacina-erradicacao-variola/vacina-erradicacao-variola.mp4 | — | pipeline:8119e332905ed9ca2c0a58e69e64ffa496da92d45c753b5f34a22f79e974f81a |
 | MH-051 | E se você testemunhasse a primeira reação nuclear em cadeia controlada? | Chicago Pile-1 (1942) | — | PENDENTE | — | — | — | — |
 | MH-052 | E se um computador derrotasse um campeão mundial de xadrez? | Deep Blue e Kasparov (1997) | — | PENDENTE | — | — | — | — |
 

@@ -33,7 +33,7 @@ Perfil de voz das skills: `config/voice.md` (cópia em `~/.claude/youtube/voice.
 
 MOMENTOS-HISTORICOS.md continua sendo a única fonte de temas, IDs e status. `fila` apenas lê: confere duplicatas contra os manifestos de `episodios/` (vínculo `serie.episodio` e nome do acontecimento) e anexa evidência de audiência quando há coleta. Não adiciona, remove nem reordena pautas.
 
-O status se atualiza pelo mecanismo existente (`run`, `approve` e `momentos sync`), depois da entrega validada. `PUBLICADO` exige a URL informada pelo usuário; nenhuma ferramenta daqui a descobre.
+O status se atualiza pelo mecanismo existente (`run`, `approve` e `momentos sync`), depois da entrega validada. `PUBLICADO` exige URL explícita, sem inferir publicação da existência de arquivos. A integração oficial separada (`ese.ps1 youtube videos sync-momentos`) pode consultar os uploads e registrar URLs confirmadas pela API com `--apply`, conforme MOMENTOS-HISTORICOS.md: vídeo público/processado do canal, associação sem ambiguidades e evidências locais de entrega válidas. As skills editoriais e `yt.ps1` continuam sem publicar nem alterar o catálogo por conta própria.
 
 ## Dados reais
 

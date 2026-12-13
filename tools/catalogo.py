@@ -154,8 +154,42 @@ def momentos_prepare(root, key):
     return {**row, '_diretrizes': directions.group(1).strip()}
 
 
+def momentos_legacy_receipt(root, row, episode):
+    """Recebimento administrativo explícito de legado; não aprova a pipeline."""
+    evidence = row.get('Evidência', '')
+    if not evidence.startswith('recebido-legado:'):
+        return None
+    folder = Path(root) / 'historico/recebimentos-legados'
+    receipt_file = folder / (row['ID'] + '.json')
+    if not inside(receipt_file, folder) or not receipt_file.is_file() or digest_file(receipt_file) != evidence.split(':', 1)[1]:
+        return None
+    receipt = read_json(receipt_file)
+    if (receipt.get('kind') != 'recebimento-legado-confirmado-pelo-usuario'
+            or receipt.get('catalog_id') != row['ID'] or receipt.get('manifest') != row['Manifesto']
+            or receipt.get('video') != row['Vídeo']
+            or receipt.get('authorization', {}).get('explicit_user_confirmation') is not True
+            or not receipt['authorization'].get('note')
+            or receipt.get('pipeline_approvals_created') is not False):
+        return None
+    publication = receipt.get('publication', {})
+    ident = publication.get('video_id', '')
+    url = 'https://www.youtube.com/watch?v=' + ident
+    if (not re.fullmatch(r'[A-Za-z0-9_-]{11}', ident)
+            or publication.get('url') != url or row['Publicação'] != url
+            or publication.get('privacy') != 'public' or publication.get('upload_status') != 'processed'
+            or not publication.get('channel_id') or not publication.get('checked_at')):
+        return None
+    video = momentos_path(root, row['Vídeo'])
+    if (not inside(video, episode) or video.suffix.lower() != '.mp4' or not video.is_file()
+            or video.stat().st_size != receipt.get('video_size') or digest_file(video) != receipt.get('video_sha256')):
+        return None
+    return video, evidence
+
+
 def momentos_proof(root, row, episode, historical=False):
-    """Lê checkpoints e hashes, sem registrar aprovações ou executar validadores."""
+    """Confere evidência local; recebimento legado não cria aprovações da pipeline."""
+    if row.get('Evidência', '').startswith('recebido-legado:'):
+        return momentos_legacy_receipt(root, row, episode)
     state_file = episode / 'production-state.json'
     if not state_file.is_file():
         return None

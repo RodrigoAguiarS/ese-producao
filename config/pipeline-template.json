@@ -147,9 +147,7 @@
           "ffmpeg"
         ],
         "manifest": [],
-        "deps": [
-          "direction"
-        ]
+        "deps": []
       }
     },
     {

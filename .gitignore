@@ -1,4 +1,12 @@
 config/ambiente.local.json
+# OAuth Desktop, tokens e URLs de sessão (também os temporários atômicos).
+client_secrets*.json*
+**/client_secret*.json*
+.env*
+.youtube/
+.venv-youtube/
+**/youtube-token*
+**/youtube-session*
 cache/
 backups/
 # Episódios são conteúdo local; versionar apenas a infraestrutura do produtor.
