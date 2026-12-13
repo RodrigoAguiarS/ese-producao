@@ -1,11 +1,10 @@
 # Produção do canal E SE...?
 
-**PRODUCAO.md define o fluxo e a autoridade de cada regra.** Leia antes de iniciar; consulte novamente os trechos alterados ou necessários. Siga as fontes, leituras e etapas indicadas no manual. Execute apenas o trabalho solicitado.
+**Leia PRODUCAO.md antes de agir:** define fluxo, leituras obrigatórias e autoridade das regras. Execute só o pedido; depois consulte os trechos necessários/alterados.
 
-- **Preservação:** Lemo (`lemo_root` em config/ambiente.local.json) é somente leitura; não alterar arquivos nem instalar dependências lá. Novos episódios ficam em `episodios/<slug>/`. Preservar arquivos, manifestos e aprovações dos antigos.
-- **Retomada:** após interrupção ou compactação, executar `.\ese.ps1 contexto <slug>` e `status <slug>`; ler TREATMENT.md, DECISOES.md e, se houver, PENDENCIAS.md.
-- **Decisões:** registrar imediatamente pedidos, restrições, decisões e avaliações pendentes do episódio com `decidir`.
-- **Execução:** usar ese.ps1 para as operações disponíveis e reutilizar ferramentas existentes. Criar adaptadores autorais apenas quando necessário; reutilizar infraestrutura, sem copiar composições. Declarar em episode.json todos os arquivos e ferramentas consumidos por etapa.
-- **Revisão:** listar o que foi e o que não foi inspecionado. Nunca declarar inspeção ou audição que não ocorreu. A audição é do usuário: manter audio-review pendente até sua aprovação; o agente nunca usa `--human`. Se solicitado, preparar e apresentar o storyboard; aguardar aprovação antes de produzir voz, animação ou render. Revisão pendente não é entrega aprovada.
-- **Momentos Históricos:** consultar MOMENTOS-HISTORICOS.md e conferir o acervo antes de produzir; retomar episódios vinculados, evitar duplicatas e não inferir publicação.
-- **Saídas:** mostrar resumos e erros relevantes; diagnosticar antes de repetir. Inspecionar por folhas reduzidas, ampliando detalhes quando necessário, sem reabrir imagens inalteradas.
+- **Preservação:** Lemo (`lemo_root` em config/ambiente.local.json) é somente leitura: não editar nem instalar dependências. Novos episódios: `episodios/<slug>/`; preservar arquivos, manifestos e aprovações antigos.
+- **Retomada/compactação:** executar `.\ese.ps1 contexto <slug>` e `status <slug>`; ler TREATMENT.md, DECISOES.md e PENDENCIAS.md, se existir. Registrar imediatamente pedidos, restrições, decisões e avaliações pendentes com `decidir`.
+- **Execução:** usar ese.ps1 e ferramentas existentes; adaptadores autorais só quando necessários. Reutilizar infraestrutura, sem copiar composições. Declarar arquivos/ferramentas consumidos por etapa em episode.json.
+- **Revisão:** declarar inspecionado/não inspecionado; nunca inventar inspeção/audição. Só o usuário aprova audio-review; agente nunca usa `--human`. Storyboard solicitado: apresentar e aguardar aprovação antes de voz, animação ou render. Revisão pendente não é entrega aprovada.
+- **Momentos Históricos:** consultar MOMENTOS-HISTORICOS.md e acervo; retomar vínculos, evitar duplicatas e não inferir publicação.
+- **Saídas:** resumir resultados/erros; diagnosticar antes de repetir. Usar folhas reduzidas, ampliar quando necessário e não reabrir imagens inalteradas.

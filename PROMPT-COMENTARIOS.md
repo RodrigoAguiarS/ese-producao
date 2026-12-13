@@ -1,6 +1,6 @@
 # Consultar comentários e revisar respostas
 
-Use em uma conversa separada, inclusive com um modelo de menor custo. Os comandos usam a API oficial e o canal já autenticado; não é preciso criar ou enviar vídeos. Criação de vídeo: [PROMPT-VIDEO.md](PROMPT-VIDEO.md). Envio de vídeo: [PROMPT-ENVIO.md](PROMPT-ENVIO.md).
+Use em outra conversa/modelo com a API oficial e o canal autenticado. Não requer criar/enviar vídeos. Criação: [PROMPT-VIDEO.md](PROMPT-VIDEO.md). Envio de vídeo: [PROMPT-ENVIO.md](PROMPT-ENVIO.md).
 
 ## Apenas listar os não respondidos de todo o canal
 
@@ -26,7 +26,7 @@ Apresente, por vídeo: autor, comentário original, resposta proposta, link e dr
 Não publique respostas. Aguarde minha revisão e autorização individual de cada texto.
 ```
 
-O agente escreve a proposta; o comando `draft` apenas a salva localmente. A CLI não chama outro modelo nem gera respostas automaticamente. Para texto com aspas ou várias linhas, usar `--text-file` e um arquivo local ignorado pelo Git (por exemplo, sob `.youtube/`), sem expor dados ou credenciais. Não modificar o episódio para preparar comentários.
+O agente escreve; `draft` só salva localmente, sem chamar modelos/gerar respostas. Para aspas/várias linhas, usar `--text-file` em arquivo ignorado pelo Git (ex.: `.youtube/`), sem expor dados/credenciais. Não modificar o episódio.
 
 ## Publicar um rascunho revisado
 
@@ -37,7 +37,7 @@ Para publicar, registre a autorização explícita do usuário com youtube comme
 Não altere o texto aprovado nem envie outros rascunhos.
 ```
 
-A autorização explícita do usuário na conversa permite que o agente publique os rascunhos revisados usando `--approval-note`, sem exigir digitação em terminal. A nota deve descrever a autorização realmente recebida e fica registrada com o hash do texto e do alvo. O usuário pode autorizar um conjunto identificado de rascunhos revisados. Sem essa opção, a CLI mantém a confirmação interativa `RESPONDER <draft_id>` como alternativa. Se o texto mudar, criar outro rascunho para nova revisão. Autorização para listar ou preparar não autoriza publicação; não publicar textos ou alvos fora do conjunto autorizado.
+Seguir [README.md — autorização de respostas](README.md#comentários-e-respostas-com-revisão): `--approval-note` registra autorização real da conversa e hash de texto/alvo, sem terminal interativo. Conjunto identificado de rascunhos revisados pode ser autorizado; alternativa manual: `RESPONDER <draft_id>`. Texto alterado exige outro rascunho e nova revisão. Listar/preparar não autoriza publicar; limitar-se aos textos/alvos autorizados.
 
 ## Limites da tarefa
 

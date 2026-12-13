@@ -1,17 +1,17 @@
 # Momentos Históricos — E SE...?
 
-Fonte de verdade editorial da série: pautas, IDs estáveis, vínculos com episódios e evidências de entrega/publicação. Regras técnicas e entregáveis pertencem a PRODUCAO.md. Esta lista e seu prompt são referências; a leitura do arquivo não inicia produção.
+Fonte editorial da série: pautas, IDs, vínculos e provas de entrega/publicação. Técnica/entregáveis: PRODUCAO.md. Ler este catálogo/prompt não inicia produção.
 
 ## Diretrizes permanentes da série
 
-- Produzir em português brasileiro: narração, textos na tela, legendas, documentos técnicos e materiais de publicação. Preservar nomes próprios, citações e identificadores de código.
+- Português brasileiro em narração, tela, legendas, documentos e publicação; preservar nomes próprios, citações e identificadores de código.
 - Perfil `short-vertical`: 1080 × 1920, 9:16, de 90 a 180 segundos incluindo vinheta; preferir cerca de 95 segundos quando o tema permitir. FPS vem do STYLE.md.
-- Estilo padrão da série: `hd-2d`, conforme a proposta editorial aprovada. O usuário pode solicitar outro estilo. Ler o STYLE.md inteiro; criar três estruturas antes de estudar o demo; definir quantidade e duração de planos pela direção.
+- Padrão aprovado: `hd-2d`; usuário pode pedir outro estilo. Seguir PRODUCAO.md: STYLE.md inteiro, três estruturas antes do demo, quantidade/duração de planos pela direção.
 - Apresentar acontecimentos reais com contexto, datas, locais e pessoas. O título começa com “E se”; o gancho não transforma o registro histórico em hipótese. Se a pauta incluir extrapolação (por exemplo, repetir um evento hoje), identificá-la e separar fatos de cenário hipotético.
 - Pesquisar fontes primárias e instituições especializadas; registrar fontes, alcance de leitura, incertezas e direitos em FACTS.md e CREDITS. A coluna Fontes é ponto de partida, não pesquisa concluída.
 - Combinar animação com fotografias, documentos, filmagens e áudios históricos autênticos quando disponíveis e licenciados. Verificar origem, autoria, licença e atribuição por arquivo. Identificar reconstruções; nunca apresentar imagem gerada por IA como arquivo histórico autêntico.
 - Tratar vítimas e sobreviventes com respeito, sem imagens gráficas, diálogos inventados ou sensacionalismo. Diferenciar causa comprovada, interpretação e incerteza.
-- Seguir etapas, materiais de publicação e revisões de PRODUCAO.md. Arquivo pronto com revisão final pendente não conclui a entrega. Nenhuma sincronização aprova mídia.
+- Etapas, materiais e revisões: PRODUCAO.md. Revisão final pendente impede entrega; sincronização não aprova mídia.
 
 ## Controle de produção
 
@@ -23,7 +23,7 @@ Fonte de verdade editorial da série: pautas, IDs estáveis, vínculos com epis�
 | PRODUZIDO | Master, validação e entrega comprovados por checkpoints, relatórios e hashes. |
 | PUBLICADO | URL pública registrada com entrega comprovada ou recebimento legado explicitamente confirmado pelo usuário. |
 
-Os IDs MH-001… são permanentes, independentemente de categoria, título ou ordem de produção. Não reutilizar IDs. Preservar as colunas e evitar barras verticais dentro das células.
+IDs MH-001… são permanentes, independentemente de categoria/título/ordem: não reutilizar. Preservar colunas; evitar `|` nas células.
 
 ```powershell
 .\ese.ps1 momentos status                         # consulta sem escrever
@@ -41,9 +41,9 @@ Os IDs MH-001… são permanentes, independentemente de categoria, título ou or
 
 Para vincular um episódio antigo, preencher apenas Manifesto nesta tabela e executar `momentos sync`; não modificar seus arquivos. Vínculos em manifestos novos também são reconhecidos. A importação histórica confere mídia, relatórios e hashes existentes, sem executar render, renovar aprovações ou afirmar inspeção audiovisual nova. `histórico:<sha256>` preserva essa evidência; `pipeline:<sha256>` exige checkpoints atuais somente no registro; depois vale pelos hashes da mídia e dos relatórios, mesmo que ferramentas ou guias mudem. Se os arquivos entregues mudarem, a evidência deixa de valer.
 
-`run` e `approve` sincronizam automaticamente episódios vinculados à série por manifesto ou catálogo. Atualizar outra pauta não invalida renders: o catálogo mutável fica fora dos insumos visuais. A existência de MP4, thumbnail ou youtube.md não prova conclusão nem publicação. Fontes e URLs de publicação não são inventadas; `—` significa não registrado.
+`run`/`approve` sincronizam automaticamente vínculos por manifesto/catálogo. Catálogo mutável fica fora dos insumos visuais; outra pauta não invalida renders. MP4/thumbnail/youtube.md não comprovam conclusão/publicação. Não inventar fontes/URLs; `—` = não registrado.
 
-Conciliação com o YouTube: `youtube videos sync-momentos` usa a API oficial para apresentar IDs/URLs já registrados ou títulos exatamente iguais e únicos. Com `--apply`, somente linhas já produzidas, vinculadas e com evidências locais válidas recebem `PUBLICADO` e a URL confirmada de um vídeo público e processado do canal autenticado. Privados, não listados, agendados, títulos ambíguos ou provas pendentes ficam sem promoção de status. `--link MH-XXX=ID_OU_URL` resolve uma associação explícita sem sobrescrever conflitos; conferir primeiro o dry-run. Não altera manifestos, aprovações ou mídia e não publica vídeos. O README.md documenta a auditoria e as limitações do filtro estimado de Shorts.
+Conciliação: `youtube videos sync-momentos` associa IDs/URLs explícitos ou títulos exatos e únicos. `--apply` só registra `PUBLICADO` e URL confirmada em linhas produzidas/vinculadas com provas locais válidas e vídeo público/processado do canal autenticado. Privados, não listados, agendados, ambiguidades ou provas pendentes bloqueiam promoção. `--link MH-XXX=ID_OU_URL` indica associação sem sobrescrever conflitos; conferir dry-run antes. Não modifica episódios/aprovações/mídia nem publica vídeos. Auditoria e limites de Shorts: [README.md](README.md#inventário-de-vídeos-e-momentos-históricos).
 
 Recebimento de legado: sob confirmação explícita do usuário, `youtube videos receive-legacy` registra um recibo em `historico/recebimentos-legados/<ID>.json`, com hash/tamanho do MP4 existente, autorização e URL pública conferida pela API. A evidência `recebido-legado:<sha256-do-recibo>` identifica um recebimento administrativo, sem criar aprovações, audição, reprodução contínua ou revisão técnica nova. `momentos check/sync` verificam o recibo e o MP4 sem reescrever os registros antigos da pipeline. Esse recebimento não é automático nem se aplica a novos vídeos por rotina.
 
