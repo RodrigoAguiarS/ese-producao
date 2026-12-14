@@ -30,7 +30,7 @@ Regras:
 - Não inventar fontes nem URLs. MP4, thumbnail e youtube.md não comprovam conclusão nem publicação.
 - Novo episódio: `new --momentos` recusa duplicatas e entradas a conciliar, registra o recorte em DECISOES.md e grava `serie` no manifesto. Alteração de pauta que afete o filme deve ser registrada no manifesto.
 - Episódio antigo: preencher só a coluna Manifesto e executar `momentos sync`; não modificar os arquivos dele. `momentos sync --importar-historico` confere mídia, relatórios e hashes, sem render nem nova aprovação. Arquivo alterado invalida a evidência.
-- `youtube videos sync-momentos --apply` registra só PUBLICADO com URL pública e prova local; ambiguidades e vídeos não públicos bloqueiam. `--link MH-XXX=ID_OU_URL` associa sem sobrescrever conflitos. Conferir `--dry-run` antes.
+- `youtube videos sync-momentos --apply` registra só PUBLICADO com URL e prova local; vídeo público ou agendado (privado com publicação futura) conta como enviado. Ambiguidades, privados sem agendamento, não listados e indisponíveis bloqueiam. `--link MH-XXX=ID_OU_URL` associa sem sobrescrever conflitos. Conferir `--dry-run` antes.
 - Recebimento legado (`youtube videos receive-legacy`): só com confirmação explícita do usuário. Detalhes: README.md.
 
 ```powershell
