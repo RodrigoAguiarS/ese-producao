@@ -1,60 +1,54 @@
 # Momentos Históricos — E SE...?
 
-Fonte editorial da série: pautas, IDs, vínculos e provas de entrega/publicação. Técnica/entregáveis: PRODUCAO.md. Ler este catálogo/prompt não inicia produção.
+Fonte editorial da série: pautas, IDs, vínculos e provas. Técnica e entregas: PRODUCAO.md. Ler este catálogo não inicia produção.
 
 ## Diretrizes permanentes da série
 
-- Português brasileiro em narração, tela, legendas, documentos e publicação; preservar nomes próprios, citações e identificadores de código.
-- Perfil `short-vertical`: 1080 × 1920, 9:16, de 90 a 180 segundos incluindo vinheta; preferir cerca de 95 segundos quando o tema permitir. FPS vem do STYLE.md.
-- Padrão aprovado: `hd-2d`; usuário pode pedir outro estilo. Seguir PRODUCAO.md: STYLE.md inteiro, três estruturas antes do demo, quantidade/duração de planos pela direção.
-- Apresentar acontecimentos reais com contexto, datas, locais e pessoas. O título começa com “E se”; o gancho não transforma o registro histórico em hipótese. Se a pauta incluir extrapolação (por exemplo, repetir um evento hoje), identificá-la e separar fatos de cenário hipotético.
-- Pesquisar fontes primárias e instituições especializadas; registrar fontes, alcance de leitura, incertezas e direitos em FACTS.md e CREDITS. A coluna Fontes é ponto de partida, não pesquisa concluída.
-- Combinar animação com fotografias, documentos, filmagens e áudios históricos autênticos quando disponíveis e licenciados. Verificar origem, autoria, licença e atribuição por arquivo. Identificar reconstruções; nunca apresentar imagem gerada por IA como arquivo histórico autêntico.
-- Tratar vítimas e sobreviventes com respeito, sem imagens gráficas, diálogos inventados ou sensacionalismo. Diferenciar causa comprovada, interpretação e incerteza.
-- Etapas, materiais e revisões: PRODUCAO.md. Revisão final pendente impede entrega; sincronização não aprova mídia.
+- Português brasileiro em narração, tela, legendas, documentos e publicação; preservar nomes próprios, citações e identificadores.
+- Perfil `short-vertical`: 1080 × 1920, 90 a 180 s com vinheta (preferir cerca de 95 s). FPS vem do STYLE.md.
+- Estilo padrão `hd-2d`; o usuário pode pedir outro. Seguir PRODUCAO.md: STYLE.md inteiro e três estruturas antes do demo.
+- Fatos reais, com contexto, datas, locais e pessoas. Título começa com "E se". Extrapolação (ex.: repetir hoje um evento) é identificada e separada dos fatos.
+- Fontes primárias e instituições especializadas; registrar em FACTS.md e CREDITS. A coluna Fontes é ponto de partida, não pesquisa concluída.
+- Mídia histórica autêntica (fotos, documentos, áudios) só quando licenciada, com origem, autoria e atribuição verificadas por arquivo. Reconstruções identificadas; imagem gerada por IA nunca é apresentada como arquivo histórico.
+- Vítimas e sobreviventes com respeito: sem imagens gráficas, diálogos inventados ou sensacionalismo. Separar causa comprovada, interpretação e incerteza.
+- Revisão final pendente impede entrega; sincronização não aprova mídia.
 
 ## Controle de produção
 
 | Status | Significado |
 |---|---|
-| A CONFIRMAR | Acervo ainda não conciliado; não iniciar antes de verificar possível episódio existente. |
-| PENDENTE | Pauta disponível, sem manifesto vinculado; conferir o acervo antes de criar. |
-| EM PRODUÇÃO | Manifesto vinculado, sem evidência válida de entrega concluída. |
+| A CONFIRMAR | Acervo não conciliado; verificar se já existe episódio antes de iniciar. |
+| PENDENTE | Pauta sem manifesto; conferir o acervo antes de criar. |
+| EM PRODUÇÃO | Manifesto vinculado, sem entrega comprovada. |
 | PRODUZIDO | Master, validação e entrega comprovados por checkpoints, relatórios e hashes. |
-| PUBLICADO | URL pública registrada com entrega comprovada ou recebimento legado explicitamente confirmado pelo usuário. |
+| PUBLICADO | URL pública com entrega comprovada, ou recebimento legado confirmado pelo usuário. |
 
-IDs MH-001… são permanentes, independentemente de categoria/título/ordem: não reutilizar. Preservar colunas; evitar `|` nas células.
+Regras:
+
+- IDs MH-001… são permanentes: não reutilizar. Preservar colunas; não usar `|` nas células; `—` = não registrado.
+- Sem manifesto, o status é PENDENTE ou A CONFIRMAR. Status de produção vêm da sincronização por evidência: não editar à mão.
+- Não inventar fontes nem URLs. MP4, thumbnail e youtube.md não comprovam conclusão nem publicação.
+- Novo episódio: `new --momentos` recusa duplicatas e entradas a conciliar, registra o recorte em DECISOES.md e grava `serie` no manifesto. Alteração de pauta que afete o filme deve ser registrada no manifesto.
+- Episódio antigo: preencher só a coluna Manifesto e executar `momentos sync`; não modificar os arquivos dele. `momentos sync --importar-historico` confere mídia, relatórios e hashes, sem render nem nova aprovação. Arquivo alterado invalida a evidência.
+- `youtube videos sync-momentos --apply` registra só PUBLICADO com URL pública e prova local; ambiguidades e vídeos não públicos bloqueiam. `--link MH-XXX=ID_OU_URL` associa sem sobrescrever conflitos. Conferir `--dry-run` antes.
+- Recebimento legado (`youtube videos receive-legacy`): só com confirmação explícita do usuário. Detalhes: README.md.
 
 ```powershell
-.\ese.ps1 momentos status                         # consulta sem escrever
-.\ese.ps1 momentos check                          # confere estrutura e conclusões sem produzir
-.\ese.ps1 momentos sync                           # sincroniza vínculos e evidências
-.\ese.ps1 momentos sync --importar-historico       # importação deliberada de entregas antigas
-.\ese.ps1 youtube videos list --all               # inventário oficial do canal; não altera o catálogo
-.\ese.ps1 youtube videos sync-momentos --dry-run   # plano de URLs e correspondências, sem gravar
-.\ese.ps1 youtube videos sync-momentos --apply     # registra somente publicação pública e entrega comprovadas
-# Somente após um pedido de produção:
-.\ese.ps1 new nome-do-episodio --momentos MH-027
+.\ese.ps1 momentos status                          # consulta
+.\ese.ps1 momentos check                           # confere estrutura e conclusões
+.\ese.ps1 momentos sync                            # sincroniza vínculos e evidências
+.\ese.ps1 youtube videos sync-momentos --dry-run   # plano, sem gravar
+.\ese.ps1 youtube videos sync-momentos --apply     # grava só publicação e entrega comprovadas
+.\ese.ps1 new nome-do-episodio --momentos MH-027   # somente sob pedido de produção
 ```
-
-`new --momentos` recusa duplicatas e entradas a conciliar, aplica o perfil e o estilo padrão, registra o recorte e uma cópia das diretrizes em DECISOES.md. O manifesto recebe `serie: {"id":"momentos-historicos","episodio":"MH-027"}`. Alterações posteriores de pauta aplicáveis ao filme precisam ser registradas nele.
-
-Para vincular um episódio antigo, preencher apenas Manifesto nesta tabela e executar `momentos sync`; não modificar seus arquivos. Vínculos em manifestos novos também são reconhecidos. A importação histórica confere mídia, relatórios e hashes existentes, sem executar render, renovar aprovações ou afirmar inspeção audiovisual nova. `histórico:<sha256>` preserva essa evidência; `pipeline:<sha256>` exige checkpoints atuais somente no registro; depois vale pelos hashes da mídia e dos relatórios, mesmo que ferramentas ou guias mudem. Se os arquivos entregues mudarem, a evidência deixa de valer.
-
-`run`/`approve` sincronizam automaticamente vínculos por manifesto/catálogo. Catálogo mutável fica fora dos insumos visuais; outra pauta não invalida renders. MP4/thumbnail/youtube.md não comprovam conclusão/publicação. Não inventar fontes/URLs; `—` = não registrado.
-
-Conciliação: `youtube videos sync-momentos` associa IDs/URLs explícitos ou títulos exatos e únicos. `--apply` só registra `PUBLICADO` e URL confirmada em linhas produzidas/vinculadas com provas locais válidas e vídeo público/processado do canal autenticado. Privados, não listados, agendados, ambiguidades ou provas pendentes bloqueiam promoção. `--link MH-XXX=ID_OU_URL` indica associação sem sobrescrever conflitos; conferir dry-run antes. Não modifica episódios/aprovações/mídia nem publica vídeos. Auditoria e limites de Shorts: [README.md](README.md#inventário-de-vídeos-e-momentos-históricos).
-
-Recebimento de legado: sob confirmação explícita do usuário, `youtube videos receive-legacy` registra um recibo em `historico/recebimentos-legados/<ID>.json`, com hash/tamanho do MP4 existente, autorização e URL pública conferida pela API. A evidência `recebido-legado:<sha256-do-recibo>` identifica um recebimento administrativo, sem criar aprovações, audição, reprodução contínua ou revisão técnica nova. `momentos check/sync` verificam o recibo e o MP4 sem reescrever os registros antigos da pipeline. Esse recebimento não é automático nem se aplica a novos vídeos por rotina.
 
 ## Decisões vigentes
 
-- Revisão autorizada pelo usuário: corrigir ambiguidades dos guias e validadores, encurtar instruções, manter português e preservar episódios antigos. Requisitos novos entram no template; não migrar manifestos antigos.
+- 2026-12-10: série adotada; integração anterior retirada do fluxo ativo; protótipo fora do fluxo; episódios antigos preservados. Markdown técnico e vídeos em português.
+- Conciliação inicial: vínculos por título coincidente; Venera, Chernobyl e Goiânia também conferidos em FACTS.md. Títulos originais preservados. Itens não conferidos seguem A CONFIRMAR ou PENDENTE, sem inferir publicação.
+- 2026-12-14: lista única por ID, com episódios antigos e novos. Pautas novas sem manifesto passam a A CONFIRMAR. Itens com manifesto mantêm status e provas.
 
-- Refatoração autorizada pelo usuário em 2026-12-10: retirar a integração ativa da série anterior, adotar Momentos Históricos, retirar o protótipo do fluxo atual e manter Markdown técnico e vídeos em português. Episódios antigos preservados.
-- Conciliação inicial: vínculos por título coincidente; Venera, Chernobyl e Goiânia também conferidos nos FACTS.md existentes. Os títulos originais dos filmes permanecem preservados. Itens ainda não conferidos seguem A CONFIRMAR ou PENDENTE, sem inferir publicação.
-
-## Catálogo inicial aprovado
+## Catálogo
 
 | ID | Título | Acontecimento | Fontes | Status | Manifesto | Vídeo | Publicação | Evidência |
 |---|---|---|---|---|---|---|---|---|
@@ -84,69 +78,48 @@ Recebimento de legado: sob confirmação explícita do usuário, `youtube videos
 | MH-024 | E se a decisão de um homem ajudasse a evitar uma guerra nuclear? | Vasili Arkhipov (1962) | — | A CONFIRMAR | — | — | — | — |
 | MH-025 | E se um reator nuclear explodisse durante um teste? | Chernobyl (1986) | episodios/reator-fora-de-controle-chernobyl/FACTS.md | PUBLICADO | episodios/reator-fora-de-controle-chernobyl/episode.json | episodios/reator-fora-de-controle-chernobyl/reator-fora-de-controle-chernobyl.mp4 | https://www.youtube.com/watch?v=ZiwJnehJ1tA | histórico:7b455e467cd60744b9716db8604d1638b717feab6d60d5b159c7dc039f40c814 |
 | MH-026 | E se uma substância que brilhasse no escuro contaminasse uma cidade? | Césio-137 em Goiânia (1987) | episodios/brilho-azul-cesio-137/FACTS.md | PUBLICADO | episodios/brilho-azul-cesio-137/episode.json | episodios/brilho-azul-cesio-137/brilho-azul-cesio-137.mp4 | https://www.youtube.com/watch?v=mKEPWS9HPVo | histórico:5356a469a52c56547ebf23f672684fcecb5f7ddbd8a2cb6cbf3baf97c5ad50f9 |
-
-## Novos episódios — espaço
-
-| ID | Título | Acontecimento | Fontes | Status | Manifesto | Vídeo | Publicação | Evidência |
-|---|---|---|---|---|---|---|---|---|
-| MH-027 | E se você fosse o primeiro humano a caminhar no espaço? | Alexei Leonov (1965) | — | PENDENTE | — | — | — | — |
+| MH-027 | E se você fosse o primeiro humano a caminhar no espaço? | Alexei Leonov (1965) | — | A CONFIRMAR | — | — | — | — |
 | MH-028 | E se uma nave se desintegrasse durante a volta à Terra? | Columbia (2003) | — | PRODUZIDO | episodios/nave-desintegrasse-columbia/episode.json | episodios/nave-desintegrasse-columbia/nave-desintegrasse-columbia.mp4 | — | pipeline:d01dae6a07bee4a0a05d3d3adf0fa0dd00c41592278d123a43dc84c80359cff8 |
-| MH-029 | E se um robô pousasse em um cometa? | Rosetta e Philae (2014) | — | PENDENTE | — | — | — | — |
-| MH-030 | E se uma sonda fotografasse Plutão de perto pela primeira vez? | New Horizons (2015) | — | PENDENTE | — | — | — | — |
-| MH-031 | E se conseguíssemos fotografar um buraco negro? | Event Horizon Telescope (2019) | — | PENDENTE | — | — | — | — |
-| MH-032 | E se uma nave conseguisse mudar a órbita de um asteroide? | DART (2022) | — | PENDENTE | — | — | — | — |
-| MH-033 | E se uma estação espacial caísse na Terra? | Skylab (1979) | — | PENDENTE | — | — | — | — |
-| MH-034 | E se você pilotasse o primeiro veículo na Lua? | Apollo 15 (1971) | — | PENDENTE | — | — | — | — |
-
-## Novos episódios — desastres e sobrevivência
-
-| ID | Título | Acontecimento | Fontes | Status | Manifesto | Vídeo | Publicação | Evidência |
-|---|---|---|---|---|---|---|---|---|
-| MH-035 | E se uma cidade inteira fosse sufocada por uma nuvem tóxica? | Bhopal (1984) | — | PENDENTE | — | — | — | — |
-| MH-036 | E se um lago liberasse uma nuvem mortal de gás? | Lago Nyos (1986) | — | PENDENTE | — | — | — | — |
-| MH-037 | E se uma cidade fosse inundada por uma onda de melaço? | Boston (1919) | — | PENDENTE | — | — | — | — |
-| MH-038 | E se dois aviões colidissem em uma pista coberta de neblina? | Tenerife (1977) | — | PENDENTE | — | — | — | — |
+| MH-029 | E se um robô pousasse em um cometa? | Rosetta e Philae (2014) | — | A CONFIRMAR | — | — | — | — |
+| MH-030 | E se uma sonda fotografasse Plutão de perto pela primeira vez? | New Horizons (2015) | — | A CONFIRMAR | — | — | — | — |
+| MH-031 | E se conseguíssemos fotografar um buraco negro? | Event Horizon Telescope (2019) | — | A CONFIRMAR | — | — | — | — |
+| MH-032 | E se uma nave conseguisse mudar a órbita de um asteroide? | DART (2022) | — | A CONFIRMAR | — | — | — | — |
+| MH-033 | E se uma estação espacial caísse na Terra? | Skylab (1979) | — | A CONFIRMAR | — | — | — | — |
+| MH-034 | E se você pilotasse o primeiro veículo na Lua? | Apollo 15 (1971) | — | A CONFIRMAR | — | — | — | — |
+| MH-035 | E se uma cidade inteira fosse sufocada por uma nuvem tóxica? | Bhopal (1984) | — | A CONFIRMAR | — | — | — | — |
+| MH-036 | E se um lago liberasse uma nuvem mortal de gás? | Lago Nyos (1986) | — | A CONFIRMAR | — | — | — | — |
+| MH-037 | E se uma cidade fosse inundada por uma onda de melaço? | Boston (1919) | — | A CONFIRMAR | — | — | — | — |
+| MH-038 | E se dois aviões colidissem em uma pista coberta de neblina? | Tenerife (1977) | — | A CONFIRMAR | — | — | — | — |
 | MH-039 | E se um avião precisasse pousar em um rio? | Voo US Airways 1549 (2009) | episodios/aviao-pousar-rio-hudson/FACTS.md | PUBLICADO | episodios/aviao-pousar-rio-hudson/episode.json | episodios/aviao-pousar-rio-hudson/aviao-pousar-rio-hudson.mp4 | https://www.youtube.com/watch?v=yqD-dmxXIBY | histórico:a77b042dfd27d73c40c6e49774e0b7f3b7354d0a12e96068fd3c30cb99d378e4 |
 | MH-040 | E se sobreviventes ficassem isolados nos Andes? | Voo 571 (1972) | — | PUBLICADO | episodios/sobreviventes-dos-andes/episode.json | episodios/sobreviventes-dos-andes/sobreviventes-dos-andes.mp4 | https://www.youtube.com/watch?v=2EV8jydbSos | pipeline:07d3d35652cfc024039445899cfce1af94b16d988a0b40ce9c6ce351f36499f4 |
 | MH-041 | E se uma barragem de rejeitos destruísse uma comunidade? | Brumadinho (2019) | episodios/barragem-rejeitos-brumadinho/FACTS.md | PUBLICADO | episodios/barragem-rejeitos-brumadinho/episode.json | episodios/barragem-rejeitos-brumadinho/barragem-rejeitos-brumadinho.mp4 | https://www.youtube.com/watch?v=faQ_JnWXQoA | histórico:5e9c255449c3b13c6343de0fc8f1da072300176741409151f857377ed3166daa |
-| MH-042 | E se um incêndio destruísse um dos maiores acervos do Brasil? | Museu Nacional (2018) | — | PENDENTE | — | — | — | — |
-| MH-043 | E se uma erupção alterasse o clima do planeta? | Tambora (1815) | — | PENDENTE | — | — | — | — |
+| MH-042 | E se um incêndio destruísse um dos maiores acervos do Brasil? | Museu Nacional (2018) | — | A CONFIRMAR | — | — | — | — |
+| MH-043 | E se uma erupção alterasse o clima do planeta? | Tambora (1815) | — | A CONFIRMAR | — | — | — | — |
 | MH-044 | E se 33 mineiros ficassem presos debaixo da Terra? | Resgate de Atacama (2010) | episodios/mineiros-presos-san-jose/FACTS.md | PUBLICADO | episodios/mineiros-presos-san-jose/episode.json | episodios/mineiros-presos-san-jose/mineiros-presos-san-jose.mp4 | https://www.youtube.com/watch?v=YTVPN8E7M5I | recebido-legado:f00049a7ec290887d843a4bb3c5cfb32390e16cf0b33ff8958183965d114e0ca |
-| MH-061 | E se o voo de volta para casa nunca chegasse? | Acidente aéreo dos Mamonas Assassinas (1996) | — | PUBLICADO | episodios/mamonas-ultimo-voo/episode.json | episodios/mamonas-ultimo-voo/mamonas-ultimo-voo.mp4 | https://www.youtube.com/watch?v=5tpZ__jel20 | pipeline:8183194061321dfd2ca94f4d86cfd262e55528952dcc406313a22188c63a63c3 |
-
-## Novos episódios — ciência e tecnologia
-
-| ID | Título | Acontecimento | Fontes | Status | Manifesto | Vídeo | Publicação | Evidência |
-|---|---|---|---|---|---|---|---|---|
-| MH-045 | E se você testemunhasse o nascimento do transistor? | Bell Labs (1947) | — | PENDENTE | — | — | — | — |
-| MH-046 | E se uma máquina decifrasse mensagens secretas de guerra? | Bletchley Park e a Enigma | — | PENDENTE | — | — | — | — |
-| MH-047 | E se você testemunhasse a primeira ligação por celular portátil? | Martin Cooper (1973) | — | PENDENTE | — | — | — | — |
-| MH-048 | E se fosse possível ler o código da vida? | Projeto Genoma Humano | — | PENDENTE | — | — | — | — |
-| MH-049 | E se um coração humano pudesse ser transplantado? | Primeiro transplante cardíaco humano (1967) | — | PENDENTE | — | — | — | — |
+| MH-045 | E se você testemunhasse o nascimento do transistor? | Bell Labs (1947) | — | A CONFIRMAR | — | — | — | — |
+| MH-046 | E se uma máquina decifrasse mensagens secretas de guerra? | Bletchley Park e a Enigma | — | A CONFIRMAR | — | — | — | — |
+| MH-047 | E se você testemunhasse a primeira ligação por celular portátil? | Martin Cooper (1973) | — | A CONFIRMAR | — | — | — | — |
+| MH-048 | E se fosse possível ler o código da vida? | Projeto Genoma Humano | — | A CONFIRMAR | — | — | — | — |
+| MH-049 | E se um coração humano pudesse ser transplantado? | Primeiro transplante cardíaco humano (1967) | — | A CONFIRMAR | — | — | — | — |
 | MH-050 | E se uma vacina ajudasse a eliminar uma doença do planeta? | Erradicação da varíola (1980) | — | PRODUZIDO | episodios/vacina-erradicacao-variola/episode.json | episodios/vacina-erradicacao-variola/vacina-erradicacao-variola.mp4 | — | pipeline:8119e332905ed9ca2c0a58e69e64ffa496da92d45c753b5f34a22f79e974f81a |
-| MH-051 | E se você testemunhasse a primeira reação nuclear em cadeia controlada? | Chicago Pile-1 (1942) | — | PENDENTE | — | — | — | — |
-| MH-052 | E se um computador derrotasse um campeão mundial de xadrez? | Deep Blue e Kasparov (1997) | — | PENDENTE | — | — | — | — |
-
-## Novos episódios — história e arqueologia
-
-| ID | Título | Acontecimento | Fontes | Status | Manifesto | Vídeo | Publicação | Evidência |
-|---|---|---|---|---|---|---|---|---|
+| MH-051 | E se você testemunhasse a primeira reação nuclear em cadeia controlada? | Chicago Pile-1 (1942) | — | A CONFIRMAR | — | — | — | — |
+| MH-052 | E se um computador derrotasse um campeão mundial de xadrez? | Deep Blue e Kasparov (1997) | — | A CONFIRMAR | — | — | — | — |
 | MH-053 | E se você encontrasse uma tumba intacta após milhares de anos? | Tutancâmon (1922) | — | PRODUZIDO | episodios/tumba-intacta-tutancamon/episode.json | episodios/tumba-intacta-tutancamon/tumba-intacta-tutancamon.mp4 | — | pipeline:081fb8e35bb861d5dfac10c3e7152ad036c95405f5f783aa650478bf919eb159 |
-| MH-054 | E se uma pedra revelasse uma língua esquecida? | Pedra de Roseta | — | PENDENTE | — | — | — | — |
-| MH-055 | E se um muro dividisse sua cidade durante décadas? | Muro de Berlim (1961–1989) | — | PENDENTE | — | — | — | — |
-| MH-056 | E se um navio ficasse preso no gelo da Antártida? | Expedição Endurance (1914–1916) | — | PENDENTE | — | — | — | — |
-| MH-057 | E se você testemunhasse a primeira chegada ao Polo Sul? | Expedição Amundsen (1911) | — | PENDENTE | — | — | — | — |
+| MH-054 | E se uma pedra revelasse uma língua esquecida? | Pedra de Roseta | — | A CONFIRMAR | — | — | — | — |
+| MH-055 | E se um muro dividisse sua cidade durante décadas? | Muro de Berlim (1961–1989) | — | A CONFIRMAR | — | — | — | — |
+| MH-056 | E se um navio ficasse preso no gelo da Antártida? | Expedição Endurance (1914–1916) | — | A CONFIRMAR | — | — | — | — |
+| MH-057 | E se você testemunhasse a primeira chegada ao Polo Sul? | Expedição Amundsen (1911) | — | A CONFIRMAR | — | — | — | — |
 | MH-058 | E se você encontrasse um exército inteiro enterrado? | Exército de Terracota (1974) | — | PRODUZIDO | episodios/exercito-enterrado-terracota/episode.json | episodios/exercito-enterrado-terracota/exercito-enterrado-terracota.mp4 | — | pipeline:c458274973e7c5e474b12336cdf7cc635bfad72028bc1713941b2b1c2f5a5c76 |
-| MH-059 | E se você presenciasse a inauguração de uma cidade construída do zero? | Brasília (1960) | — | PENDENTE | — | — | — | — |
-| MH-060 | E se você testemunhasse a abertura de uma passagem entre dois oceanos? | Canal do Panamá (1914) | — | PENDENTE | — | — | — | — |
-
+| MH-059 | E se você presenciasse a inauguração de uma cidade construída do zero? | Brasília (1960) | — | A CONFIRMAR | — | — | — | — |
+| MH-060 | E se você testemunhasse a abertura de uma passagem entre dois oceanos? | Canal do Panamá (1914) | — | A CONFIRMAR | — | — | — | — |
+| MH-061 | E se o voo de volta para casa nunca chegasse? | Acidente aéreo dos Mamonas Assassinas (1996) | — | PUBLICADO | episodios/mamonas-ultimo-voo/episode.json | episodios/mamonas-ultimo-voo/mamonas-ultimo-voo.mp4 | https://www.youtube.com/watch?v=5tpZ__jel20 | pipeline:8183194061321dfd2ca94f4d86cfd262e55528952dcc406313a22188c63a63c3 |
 
 ## Prompt reutilizável
 
 Usar somente quando o usuário pedir produção:
 
 ```text
-Produza um episódio de Momentos Históricos. ID: [MH-XXX ou escolha o primeiro PENDENTE após conferir o acervo].
+Produza um episódio de Momentos Históricos. ID: [MH-XXX]. Se for A CONFIRMAR, conferir o acervo antes de criar.
 Siga AGENTS.md, PRODUCAO.md e as diretrizes desta série. Vídeo e documentação em português brasileiro.
 Retome um episódio já vinculado; não crie duplicata. Após a entrega validada, sincronize o catálogo.
 ```
