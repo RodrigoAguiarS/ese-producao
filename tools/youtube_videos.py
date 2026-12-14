@@ -160,21 +160,26 @@ def explicit_links(root, values):
     return links
 
 
-def public_and_ready(video):
-    if (video.get('availability') != 'available' or video.get('privacy') != 'public'
+def sent_and_ready(video):
+    """Enviado ao canal: público já publicado ou privado com publicação agendada futura, processado."""
+    if (video.get('availability') != 'available'
             or video.get('upload_status') != 'processed'
             or video.get('processing_status') not in (None, 'succeeded')
             or video.get('broadcast_status') in ('live', 'upcoming')):
         return False
     scheduled = video.get('publish_at')
-    if scheduled:
-        try:
-            when = dt.datetime.fromisoformat(scheduled.replace('Z', '+00:00'))
-            if when.tzinfo is None or when > dt.datetime.now(dt.timezone.utc):
-                return False
-        except ValueError:
-            return False
-    return True
+    if not scheduled:
+        return video.get('privacy') == 'public'
+    try:
+        when = dt.datetime.fromisoformat(scheduled.replace('Z', '+00:00'))
+    except ValueError:
+        return False
+    if when.tzinfo is None:
+        return False
+    future = when > dt.datetime.now(dt.timezone.utc)
+    if video.get('privacy') == 'private':
+        return future
+    return video.get('privacy') == 'public' and not future
 
 
 def catalog_plan(root, listing, links=None):
@@ -222,8 +227,8 @@ def catalog_plan(root, listing, links=None):
                 entry.update(state='blocked', reason='Associação conflita com ID/URL já registrado; preservar histórico.')
             elif entry['state'] != 'blocked':
                 video = remote.get(chosen)
-                if not video or not public_and_ready(video):
-                    entry.update(state='blocked', reason='Vídeo não confirmado público/processado; privado, não listado, agendado ou indisponível não será marcado PUBLICADO.',
+                if not video or not sent_and_ready(video):
+                    entry.update(state='blocked', reason='Vídeo não confirmado como público ou agendado/processado; privado sem agendamento, não listado ou indisponível não será marcado PUBLICADO.',
                                  remote_privacy=video.get('privacy') if video else None)
                 elif row['Status'] not in ('PRODUZIDO', 'PUBLICADO') or row['Manifesto'] == '—':
                     entry.update(state='blocked', reason='Entrega/vínculo local ainda não comprovado no catálogo; conferir momentos status/sync.')
@@ -238,7 +243,7 @@ def catalog_plan(root, listing, links=None):
                     else:
                         url = row['Publicação'] if existing_id else video['url']
                         entry.update(state='unchanged' if row['Status'] == 'PUBLICADO' and row['Publicação'] == url else 'ready',
-                                     reason='Canal e publicação pública confirmados pela API; entrega local comprovada.',
+                                     reason='Canal confirmado pela API (público ou agendado); entrega local comprovada.',
                                      url=url, remote_title=video['title'], local_evidence=proof[1])
         entries.append(entry)
     chosen_by_id = {}
@@ -270,7 +275,7 @@ def revalidate_public(client, plan):
                        'upload_status': status.get('uploadStatus'), 'publish_at': status.get('publishAt'),
                        'broadcast_status': snippet.get('liveBroadcastContent'),
                        'processing_status': video.get('processingDetails', {}).get('processingStatus')}
-            if (snippet.get('channelId') != plan['channel']['id'] or not public_and_ready(current)
+            if (snippet.get('channelId') != plan['channel']['id'] or not sent_and_ready(current)
                     or (entry['source'] == 'exact_unique_title' and title_key(snippet.get('title')) != title_key(entry['remote_title']))):
                 raise UserError('Estado remoto mudou antes da gravação; refaça a conciliação: ' + entry['id'])
     plan['verified_for_apply_at'] = now()
@@ -340,7 +345,7 @@ def receive_legacy(root, args, client, vault):
                  'upload_status': status.get('uploadStatus'), 'publish_at': status.get('publishAt'),
                  'broadcast_status': remote.get('snippet', {}).get('liveBroadcastContent'),
                  'processing_status': remote.get('processingDetails', {}).get('processingStatus')}
-    if remote.get('id') != ident or remote.get('snippet', {}).get('channelId') != channel['id'] or not public_and_ready(candidate):
+    if remote.get('id') != ident or remote.get('snippet', {}).get('channelId') != channel['id'] or not sent_and_ready(candidate):
         raise UserError('Recebimento exige vídeo público/processado do canal autenticado.')
     url = 'https://www.youtube.com/watch?v=' + ident
     path = root / 'MOMENTOS-HISTORICOS.md'

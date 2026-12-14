@@ -202,6 +202,11 @@ class MomentosSyncTests(unittest.TestCase):
                 self.assertEqual(plan['entries'][0]['state'], 'blocked')
                 self.assertEqual(videos.apply_catalog(self.root, plan, self.vault)['applied'], [])
 
+    def test_scheduled_private_upload_counts_as_sent(self):
+        self.listing['videos'] = [{**self.remote(), 'privacy': 'private', 'publish_at': '2099-01-01T00:00:00Z'}]
+        plan = self.plan()
+        self.assertEqual(plan['entries'][0]['state'], 'ready')
+
     def test_ambiguous_title_is_not_chosen_without_explicit_link(self):
         self.listing['videos'].append(self.remote('12345678901'))
         self.assertEqual(self.plan()['entries'][0]['state'], 'ambiguous')
