@@ -21,7 +21,7 @@ Fonte editorial da série: pautas, IDs, vínculos e provas. Técnica e entregas:
 | PENDENTE | Pauta sem manifesto; conferir o acervo antes de criar. |
 | EM PRODUÇÃO | Manifesto vinculado, sem entrega comprovada. |
 | PRODUZIDO | Master, validação e entrega comprovados por checkpoints, relatórios e hashes. |
-| PUBLICADO | URL pública com entrega comprovada, ou recebimento legado confirmado pelo usuário. |
+| PUBLICADO | URL do vídeo enviado ao YouTube (público ou agendado) com entrega comprovada, ou recebimento legado confirmado pelo usuário. |
 
 Regras:
 
@@ -46,6 +46,7 @@ Regras:
 
 - 2026-12-10: série adotada; integração anterior retirada do fluxo ativo; protótipo fora do fluxo; episódios antigos preservados. Markdown técnico e vídeos em português.
 - Conciliação inicial: vínculos por título coincidente; Venera, Chernobyl e Goiânia também conferidos em FACTS.md. Títulos originais preservados. Itens não conferidos seguem A CONFIRMAR ou PENDENTE, sem inferir publicação.
+- 2026-12-14: controle de envios: vídeo enviado ao YouTube, mesmo agendado, conta como PUBLICADO (MH-023, 028, 050, 053, 058, URLs na coluna Publicação).
 - 2026-12-14: lista única por ID, com episódios antigos e novos. Pautas novas sem manifesto passam a A CONFIRMAR. Itens com manifesto mantêm status e provas.
 
 ## Catálogo
@@ -74,12 +75,12 @@ Regras:
 | MH-020 | E se uma explosão misteriosa devastasse uma floresta inteira? | Tunguska (1908) | — | A CONFIRMAR | — | — | — | — |
 | MH-021 | E se recebêssemos um sinal inexplicável do espaço? | Sinal Wow! (1977) | — | A CONFIRMAR | — | — | — | — |
 | MH-022 | E se a maior tempestade solar registrada acontecesse hoje? | Evento Carrington (1859) | — | A CONFIRMAR | — | — | — | — |
-| MH-023 | E se um fungo mudasse para sempre a medicina? | Penicilina | — | PRODUZIDO | episodios/fungo-mudasse-medicina-penicilina/episode.json | episodios/fungo-mudasse-medicina-penicilina/fungo-mudasse-medicina-penicilina.mp4 | — | pipeline:d3ffe146271ea3b1bab184ff1d1bc4904930f14fff2591e684ab1a80fa8e2395 |
+| MH-023 | E se um fungo mudasse para sempre a medicina? | Penicilina | — | PUBLICADO | episodios/fungo-mudasse-medicina-penicilina/episode.json | episodios/fungo-mudasse-medicina-penicilina/fungo-mudasse-medicina-penicilina.mp4 | https://www.youtube.com/watch?v=XZBqzQP6xJY | pipeline:d3ffe146271ea3b1bab184ff1d1bc4904930f14fff2591e684ab1a80fa8e2395 |
 | MH-024 | E se a decisão de um homem ajudasse a evitar uma guerra nuclear? | Vasili Arkhipov (1962) | — | A CONFIRMAR | — | — | — | — |
 | MH-025 | E se um reator nuclear explodisse durante um teste? | Chernobyl (1986) | episodios/reator-fora-de-controle-chernobyl/FACTS.md | PUBLICADO | episodios/reator-fora-de-controle-chernobyl/episode.json | episodios/reator-fora-de-controle-chernobyl/reator-fora-de-controle-chernobyl.mp4 | https://www.youtube.com/watch?v=ZiwJnehJ1tA | histórico:7b455e467cd60744b9716db8604d1638b717feab6d60d5b159c7dc039f40c814 |
 | MH-026 | E se uma substância que brilhasse no escuro contaminasse uma cidade? | Césio-137 em Goiânia (1987) | episodios/brilho-azul-cesio-137/FACTS.md | PUBLICADO | episodios/brilho-azul-cesio-137/episode.json | episodios/brilho-azul-cesio-137/brilho-azul-cesio-137.mp4 | https://www.youtube.com/watch?v=mKEPWS9HPVo | histórico:5356a469a52c56547ebf23f672684fcecb5f7ddbd8a2cb6cbf3baf97c5ad50f9 |
 | MH-027 | E se você fosse o primeiro humano a caminhar no espaço? | Alexei Leonov (1965) | — | A CONFIRMAR | — | — | — | — |
-| MH-028 | E se uma nave se desintegrasse durante a volta à Terra? | Columbia (2003) | — | PRODUZIDO | episodios/nave-desintegrasse-columbia/episode.json | episodios/nave-desintegrasse-columbia/nave-desintegrasse-columbia.mp4 | — | pipeline:d01dae6a07bee4a0a05d3d3adf0fa0dd00c41592278d123a43dc84c80359cff8 |
+| MH-028 | E se uma nave se desintegrasse durante a volta à Terra? | Columbia (2003) | — | PUBLICADO | episodios/nave-desintegrasse-columbia/episode.json | episodios/nave-desintegrasse-columbia/nave-desintegrasse-columbia.mp4 | https://www.youtube.com/watch?v=qQGdD0GX_Xo | pipeline:d01dae6a07bee4a0a05d3d3adf0fa0dd00c41592278d123a43dc84c80359cff8 |
 | MH-029 | E se um robô pousasse em um cometa? | Rosetta e Philae (2014) | — | A CONFIRMAR | — | — | — | — |
 | MH-030 | E se uma sonda fotografasse Plutão de perto pela primeira vez? | New Horizons (2015) | — | A CONFIRMAR | — | — | — | — |
 | MH-031 | E se conseguíssemos fotografar um buraco negro? | Event Horizon Telescope (2019) | — | A CONFIRMAR | — | — | — | — |
@@ -101,15 +102,15 @@ Regras:
 | MH-047 | E se você testemunhasse a primeira ligação por celular portátil? | Martin Cooper (1973) | — | A CONFIRMAR | — | — | — | — |
 | MH-048 | E se fosse possível ler o código da vida? | Projeto Genoma Humano | — | A CONFIRMAR | — | — | — | — |
 | MH-049 | E se um coração humano pudesse ser transplantado? | Primeiro transplante cardíaco humano (1967) | — | A CONFIRMAR | — | — | — | — |
-| MH-050 | E se uma vacina ajudasse a eliminar uma doença do planeta? | Erradicação da varíola (1980) | — | PRODUZIDO | episodios/vacina-erradicacao-variola/episode.json | episodios/vacina-erradicacao-variola/vacina-erradicacao-variola.mp4 | — | pipeline:8119e332905ed9ca2c0a58e69e64ffa496da92d45c753b5f34a22f79e974f81a |
+| MH-050 | E se uma vacina ajudasse a eliminar uma doença do planeta? | Erradicação da varíola (1980) | — | PUBLICADO | episodios/vacina-erradicacao-variola/episode.json | episodios/vacina-erradicacao-variola/vacina-erradicacao-variola.mp4 | https://www.youtube.com/watch?v=m-GU3RvGBEI | pipeline:8119e332905ed9ca2c0a58e69e64ffa496da92d45c753b5f34a22f79e974f81a |
 | MH-051 | E se você testemunhasse a primeira reação nuclear em cadeia controlada? | Chicago Pile-1 (1942) | — | A CONFIRMAR | — | — | — | — |
 | MH-052 | E se um computador derrotasse um campeão mundial de xadrez? | Deep Blue e Kasparov (1997) | — | A CONFIRMAR | — | — | — | — |
-| MH-053 | E se você encontrasse uma tumba intacta após milhares de anos? | Tutancâmon (1922) | — | PRODUZIDO | episodios/tumba-intacta-tutancamon/episode.json | episodios/tumba-intacta-tutancamon/tumba-intacta-tutancamon.mp4 | — | pipeline:081fb8e35bb861d5dfac10c3e7152ad036c95405f5f783aa650478bf919eb159 |
+| MH-053 | E se você encontrasse uma tumba intacta após milhares de anos? | Tutancâmon (1922) | — | PUBLICADO | episodios/tumba-intacta-tutancamon/episode.json | episodios/tumba-intacta-tutancamon/tumba-intacta-tutancamon.mp4 | https://www.youtube.com/watch?v=tPvDWeOG0cg | pipeline:081fb8e35bb861d5dfac10c3e7152ad036c95405f5f783aa650478bf919eb159 |
 | MH-054 | E se uma pedra revelasse uma língua esquecida? | Pedra de Roseta | — | A CONFIRMAR | — | — | — | — |
 | MH-055 | E se um muro dividisse sua cidade durante décadas? | Muro de Berlim (1961–1989) | — | A CONFIRMAR | — | — | — | — |
 | MH-056 | E se um navio ficasse preso no gelo da Antártida? | Expedição Endurance (1914–1916) | — | A CONFIRMAR | — | — | — | — |
 | MH-057 | E se você testemunhasse a primeira chegada ao Polo Sul? | Expedição Amundsen (1911) | — | A CONFIRMAR | — | — | — | — |
-| MH-058 | E se você encontrasse um exército inteiro enterrado? | Exército de Terracota (1974) | — | PRODUZIDO | episodios/exercito-enterrado-terracota/episode.json | episodios/exercito-enterrado-terracota/exercito-enterrado-terracota.mp4 | — | pipeline:c458274973e7c5e474b12336cdf7cc635bfad72028bc1713941b2b1c2f5a5c76 |
+| MH-058 | E se você encontrasse um exército inteiro enterrado? | Exército de Terracota (1974) | — | PUBLICADO | episodios/exercito-enterrado-terracota/episode.json | episodios/exercito-enterrado-terracota/exercito-enterrado-terracota.mp4 | https://www.youtube.com/watch?v=b6z8XgENHLs | pipeline:c458274973e7c5e474b12336cdf7cc635bfad72028bc1713941b2b1c2f5a5c76 |
 | MH-059 | E se você presenciasse a inauguração de uma cidade construída do zero? | Brasília (1960) | — | A CONFIRMAR | — | — | — | — |
 | MH-060 | E se você testemunhasse a abertura de uma passagem entre dois oceanos? | Canal do Panamá (1914) | — | A CONFIRMAR | — | — | — | — |
 | MH-061 | E se o voo de volta para casa nunca chegasse? | Acidente aéreo dos Mamonas Assassinas (1996) | — | PUBLICADO | episodios/mamonas-ultimo-voo/episode.json | episodios/mamonas-ultimo-voo/mamonas-ultimo-voo.mp4 | https://www.youtube.com/watch?v=5tpZ__jel20 | pipeline:8183194061321dfd2ca94f4d86cfd262e55528952dcc406313a22188c63a63c3 |
