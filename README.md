@@ -54,6 +54,27 @@ python -m venv .venv-youtube
 
 Escopo `youtube.force-ssl`: consultar o canal, inserir vídeos e atualizar privacidade/agendamento; sem exclusão. Access/refresh tokens em `.youtube/token.dpapi`, cifrados por **Windows DPAPI do usuário atual**, renovados/persistidos automaticamente. Requer Windows; sem texto aberto ou portabilidade entre usuários.
 
+### YouTube Analytics API — retenção (somente leitura)
+
+Habilitar **YouTube Analytics API** no mesmo projeto Google Cloud do cliente OAuth Desktop existente. Chave de API não acessa as métricas privadas: é necessário consentimento OAuth da conta proprietária do canal. A implementação reutiliza transporte/DPAPI e usa token separado em `.youtube/analytics-token.dpapi`, com `yt-analytics.readonly` para relatórios e `youtube.readonly` para identificar canal e conferir a propriedade do vídeo. Não substitui o login de envio, não altera episódios/catálogo/checkpoints nem executa a pipeline. Nenhuma dependência adicional.
+
+```powershell
+.\ese.ps1 youtube analytics auth                 # navegador: autorizar as duas permissões de leitura
+.\ese.ps1 youtube analytics status               # consulta local, sem rede
+.\ese.ps1 youtube analytics status --remote      # confere canal e acesso à API
+.\ese.ps1 youtube analytics retencao primeiro-passo-na-lua --dry-run
+.\ese.ps1 youtube analytics retencao primeiro-passo-na-lua
+.\ese.ps1 youtube analytics retencao primeiro-passo-na-lua --inicio 2026-12-01 --fim 2026-12-12
+```
+
+`retencao` resolve o ID pelo manifesto ou pelo vínculo explícito no catálogo. `--video ID_OU_URL` permite um vínculo ausente, sem gravá-lo; conflito com publicação conhecida bloqueia. `--dry-run` não autentica, acessa rede nem grava relatórios. A consulta real verifica que o vídeo pertence ao canal autenticado. Padrão: últimos 28 dias terminando ontem em Fortaleza; `--inicio`/`--fim` são inclusivos e interpretados pela API nos dias do fuso do Pacífico. O YouTube só retorna dados disponíveis, que podem estar atrasados; não presumir cobertura de todo o período.
+
+Gera `desempenho/<slug>/analytics-<inicio>_<fim>.json`, `.csv` e `.md`: resposta original, canal/vídeo/período, métricas do período, hashes das ferramentas e curva por posição. Converte `elapsedVideoTimeRatio` e `audienceWatchRatio` para porcentagem, sem interpolar ou limitar valores de repetição. Resumo: visualizações, visualizações engajadas, duração e porcentagem médias assistidas, inscritos ganhos/perdidos. Relatórios existentes exigem `--sobrescrever`; não modifica os relatórios editoriais anteriores. Sem curva, registra `no-data`, sem preencher retenção com zero ou inventar uma análise. A legenda temporal da API não equivale a medição quadro a quadro, e visualizações não são contagem exata da amostra da curva.
+
+O Markdown inclui o comando `yt.ps1 retencao` para a skill correlacionar o CSV ao roteiro. O adaptador editorial existente exige ≥8 pontos, ≥50% de cobertura e retenção ≤200%; a coleta preserva valores maiores e informa esse limite. Dados novos costumam levar 1–2 dias. API desativada, autorização insuficiente ou vídeo de outro canal produzem erro controlado; nenhum token, chave ou resposta OAuth é exibido nos relatórios.
+
+Fontes: [autorização OAuth](https://developers.google.com/youtube/reporting/guides/authorization), [relatório de retenção](https://developers.google.com/youtube/analytics/channel_reports#video-audience-retention-reports), [reports.query](https://developers.google.com/youtube/analytics/reference/reports/query), [disponibilidade dos dados](https://support.google.com/youtube/answer/9314415?hl=pt-BR).
+
 `.gitignore`: `client_secret*.json*`, `.env*`, `.youtube/`, tokens/sessões e `.venv-youtube/`. Conferir `git ls-files` antes de compartilhar: exclusões não removem segredos já versionados. Nunca inserir tokens, URLs de sessão ou JSON OAuth nos episódios. Backup de episódio exclui cofre global. Credencial Desktop fica no arquivo local; cofre cifra tokens/registros de upload.
 
 ### Validação, metadados e aprovação

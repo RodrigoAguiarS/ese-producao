@@ -60,7 +60,7 @@ Recebimento de legado: sob confirmação explícita do usuário, `youtube videos
 |---|---|---|---|---|---|---|---|---|
 | MH-001 | E se você testemunhasse o primeiro passo da humanidade na Lua? | Apollo 11 (1969) | episodios/primeiro-passo-na-lua/FACTS.md | PUBLICADO | episodios/primeiro-passo-na-lua/episode.json | episodios/primeiro-passo-na-lua/primeiro-passo-na-lua.mp4 | https://www.youtube.com/watch?v=wBK1YPq2z-8 | histórico:5687172a807dfa23557678df55adebbf619f6202f84784680a154d1441cfab4e |
 | MH-002 | E se você fosse o primeiro humano a viajar ao espaço? | Yuri Gagarin (1961) | — | A CONFIRMAR | — | — | — | — |
-| MH-003 | E se você ficasse preso no espaço a caminho da Lua? | Apollo 13 (1970) | — | PRODUZIDO | episodios/apollo-13-preso-no-espaco/episode.json | episodios/apollo-13-preso-no-espaco/apollo-13-preso-no-espaco.mp4 | — | pipeline:8f21c9e01c31bcea1af275dc0b0484fa415961e8e47f91ec899cab6ecb9445a4 |
+| MH-003 | E se você ficasse preso no espaço a caminho da Lua? | Apollo 13 (1970) | — | PUBLICADO | episodios/apollo-13-preso-no-espaco/episode.json | episodios/apollo-13-preso-no-espaco/apollo-13-preso-no-espaco.mp4 | https://www.youtube.com/watch?v=lEYv9tdESlc | pipeline:8f21c9e01c31bcea1af275dc0b0484fa415961e8e47f91ec899cab6ecb9445a4 |
 | MH-004 | E se você testemunhasse o início da era espacial? | Sputnik 1 (1957) | — | A CONFIRMAR | — | — | — | — |
 | MH-005 | E se uma missão espacial terminasse em desastre após 73 segundos? | Challenger (1986) | episodios/challenger-73-segundos/FACTS.md | PUBLICADO | episodios/challenger-73-segundos/episode.json | episodios/challenger-73-segundos/challenger-73-segundos.mp4 | https://www.youtube.com/watch?v=x7ifsWImS6E | histórico:c254bdab03a2d48a72aff6acef0b41b7effc25edb8ea9b3dc794fdd28f6c8bd4 |
 | MH-006 | E se você testemunhasse o primeiro pouso em Vênus? | Programa Venera | episodios/venera-16-missoes-venus/FACTS.md | PUBLICADO | episodios/venera-16-missoes-venus/episode.json | episodios/venera-16-missoes-venus/venera-16-missoes-venus.mp4 | https://www.youtube.com/watch?v=b2iUnlKzrAU | histórico:cdac69868c78d848b6d2ae9aa389bdb6b4b2ae6e8300b35936a7de6a43432a58 |
@@ -136,7 +136,7 @@ Recebimento de legado: sob confirmação explícita do usuário, `youtube videos
 | MH-055 | E se um muro dividisse sua cidade durante décadas? | Muro de Berlim (1961–1989) | — | PENDENTE | — | — | — | — |
 | MH-056 | E se um navio ficasse preso no gelo da Antártida? | Expedição Endurance (1914–1916) | — | PENDENTE | — | — | — | — |
 | MH-057 | E se você testemunhasse a primeira chegada ao Polo Sul? | Expedição Amundsen (1911) | — | PENDENTE | — | — | — | — |
-| MH-058 | E se você encontrasse um exército inteiro enterrado? | Exército de Terracota (1974) | — | PENDENTE | — | — | — | — |
+| MH-058 | E se você encontrasse um exército inteiro enterrado? | Exército de Terracota (1974) | — | PRODUZIDO | episodios/exercito-enterrado-terracota/episode.json | episodios/exercito-enterrado-terracota/exercito-enterrado-terracota.mp4 | — | pipeline:c458274973e7c5e474b12336cdf7cc635bfad72028bc1713941b2b1c2f5a5c76 |
 | MH-059 | E se você presenciasse a inauguração de uma cidade construída do zero? | Brasília (1960) | — | PENDENTE | — | — | — | — |
 | MH-060 | E se você testemunhasse a abertura de uma passagem entre dois oceanos? | Canal do Panamá (1914) | — | PENDENTE | — | — | — | — |
 

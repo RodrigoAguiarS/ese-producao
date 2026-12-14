@@ -27,7 +27,7 @@ Voz editorial: `config/voice.md` (cópia `~/.claude/youtube/voice.md`). Ferramen
 - **Fecho ("ship it, or change it?"):** não criar parada. Apresentar ganchos, descrição e tags na próxima parada de PRODUCAO.md ou pedida pelo usuário (ex.: autorização do lote/revisão final).
 - **Teste das três buscas (yt-seo):** se uma palavra das buscas faltar no título aprovado, levar a palavra para as duas primeiras linhas da descrição e informar o usuário. Não trocar o título por conta própria.
 - **Fatos:** nunca inventar número, fala, fonte ou métrica. Fontes e licenças continuam em FACTS.md e CREDITS.
-- **Sem dados, sem conclusão:** sem coleta de nicho, `fila` mantém a ordem do catálogo e diz que não priorizou; sem exportação do Studio, não há análise de retenção; sem pelo menos três vídeos publicados com URL, o yt-audit registra a limitação.
+- **Sem dados, sem conclusão:** sem coleta de nicho, `fila` mantém a ordem do catálogo e diz que não priorizou; sem exportação do Studio ou curva real da Analytics API, não há análise de retenção; sem pelo menos três vídeos publicados com URL, o yt-audit registra a limitação.
 
 ## Catálogo e status
 
@@ -37,6 +37,7 @@ Fonte única de temas, IDs, status, vínculos e provas: MOMENTOS-HISTORICOS.md, 
 
 - **Audiência de nicho (yt-viral):** lista de vídeos públicos, com pelo menos quatro por canal, no formato `[{"channel","title","views","url","duration"}]` ou no JSON de `yt-dlp --flat-playlist -J <canal>` (yt-dlp não está instalado aqui). Só páginas públicas; nunca sessão logada.
 - **Retenção (yt-retention):** no Studio, vídeo > Análise > Engajamento > gráfico de retenção > baixar. `retencao` aceita ponto e vírgula, vírgula decimal, tempo `m:ss` e eixo em porcentagem ou segundos; confere o cabeçalho para escolher as colunas e avisa se a duração do export difere da do episódio. Informar `--visualizacoes` para a amostra ser avaliada. Os relatórios ficam em `desempenho/<slug>/` (fora de `episodios/`, sem tocar nos manifestos).
+- **Coleta direta:** `ese.ps1 youtube analytics auth` autoriza a leitura em token separado; `ese.ps1 youtube analytics retencao <slug>` baixa CSV/JSON e registra período, origem e limites. Configuração, argumentos e erros: [README.md — YouTube Analytics API](README.md#youtube-analytics-api--retenção-somente-leitura). O Markdown gerado contém o comando para analisar o CSV com a skill; `no-data` não é retenção zero. Nenhuma coleta aprova/reescreve o filme ou publica conteúdo.
 - Os limiares do `retention.py` (por exemplo 25 % de perda nos 30 s iniciais) são para vídeos longos. Em Short, comparar vídeos do canal entre si.
 
 ## Comandos

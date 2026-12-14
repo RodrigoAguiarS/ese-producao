@@ -106,6 +106,11 @@ def dependencies():
 
 
 class Client:
+    scopes = SCOPES
+    token_name = 'token'
+    auth_command = 'youtube auth'
+    require_saved_scopes = False
+
     def __init__(self, vault, auth=False, secrets=None):
         Credentials, Flow, Session, Request, requests = dependencies()
         self.vault, self.network_error = vault, requests.RequestException
@@ -116,23 +121,29 @@ class Client:
                     or installed.get('auth_uri') != 'https://accounts.google.com/o/oauth2/auth'
                     or installed.get('token_uri') != 'https://oauth2.googleapis.com/token'):
                 raise UserError('Credenciais devem ser OAuth Desktop App com endpoints oficiais Google.')
-            flow = Flow.from_client_config(cfg, SCOPES, autogenerate_code_verifier=True)
+            flow = Flow.from_client_config(cfg, self.scopes, autogenerate_code_verifier=True)
             self.creds = flow.run_local_server(host='127.0.0.1', port=0, open_browser=True,
                                               access_type='offline', prompt='consent', timeout_seconds=300,
                                               authorization_prompt_message='Autorize o aplicativo no navegador.')
             if not self.creds.refresh_token:
-                raise UserError('Google não forneceu refresh token; refaça youtube auth.')
+                raise UserError('Google não forneceu refresh token; refaça ' + self.auth_command + '.')
         else:
-            saved = vault.read('token')
+            saved = vault.read(self.token_name)
             if not saved:
-                raise UserError('Sem autenticação: execute youtube auth.')
-            self.creds = Credentials.from_authorized_user_info(saved, SCOPES)
+                raise UserError('Sem autenticação: execute ' + self.auth_command + '.')
+            if self.require_saved_scopes and not set(self.scopes) <= set(saved.get('scopes', [])):
+                raise UserError('Permissões de leitura incompletas; execute ' + self.auth_command + '.')
+            self.creds = Credentials.from_authorized_user_info(saved, self.scopes)
+        if self.require_saved_scopes:
+            granted = self.creds.granted_scopes if self.creds.granted_scopes is not None else self.creds.scopes
+            if not set(self.scopes) <= set(granted or []):
+                raise UserError('Permissões de leitura não concedidas; execute ' + self.auth_command + '.')
         if not self.creds.valid:
             try:
                 self.creds.refresh(Request())
             except Exception as exc:
-                raise UserError('Não foi possível renovar OAuth. Confira rede, revogação e youtube auth.') from exc
-        vault.write('token', json.loads(self.creds.to_json()))
+                raise UserError('Não foi possível renovar OAuth. Confira rede, revogação e ' + self.auth_command + '.') from exc
+        vault.write(self.token_name, json.loads(self.creds.to_json()))
         self.http = Session(self.creds)
 
     def request(self, method, url, **kwargs):
@@ -140,7 +151,7 @@ class Client:
         try:
             return self.http.request(method, url, timeout=(15, 120), allow_redirects=False, **kwargs)
         finally:
-            self.vault.write('token', json.loads(self.creds.to_json()))
+            self.vault.write(self.token_name, json.loads(self.creds.to_json()))
 
     def get(self, resource, **params):
         response = self.request('GET', API + resource, params=params)
@@ -557,6 +568,8 @@ def parser():
     comments_parser(commands)
     from youtube_videos import add_parser as videos_parser
     videos_parser(commands)
+    from youtube_analytics import add_parser as analytics_parser
+    analytics_parser(commands)
     for name in ('upload', 'schedule'):
         cmd = commands.add_parser(name)
         cmd.add_argument('episode')
@@ -578,6 +591,9 @@ def parser():
 def main(argv=None):
     args = parser().parse_args(argv)
     root = args.root.resolve()
+    if args.command == 'analytics':
+        from youtube_analytics import run
+        return run(root, args)
     if args.command == 'videos':
         from youtube_videos import run
         return run(root, args)
