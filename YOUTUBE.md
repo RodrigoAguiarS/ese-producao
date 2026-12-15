@@ -6,8 +6,6 @@ Voz editorial: `config/voice.md` (cópia `~/.claude/youtube/voice.md`). Ferramen
 
 ## Onde cada skill entra
 
-Na produção de um episódio, aplicar automaticamente `yt-script`, `yt-package` e `yt-seo` nas etapas abaixo; ler seus SKILL.md quando chegar à etapa, sem carregar todas as 11 skills. Usar config/voice.md como perfil editorial existente, sem pedir três vídeos para recriá-lo. Não abrir auditoria, pesquisa de concorrentes, calendário, análise de retenção, cortes ou comentários por rotina: seguir as condições da tabela. `yt-shorts` extrai cortes de vídeos maiores; não é requisito para produzir um Short original. Instruções locais abaixo prevalecem sobre heurísticas e paradas das skills.
-
 | Momento da pipeline | Skill | Uso | Dono do resultado |
 |---|---|---|---|
 | Entrada: escolher o próximo tema de MOMENTOS-HISTORICOS.md | **yt-viral** | `.\yt.ps1 fila --audiencia coleta.json` ordena os pendentes pelo múltiplo de cada vídeo sobre a mediana do próprio canal | usuário aprova a ordem; o catálogo não muda sozinho |
@@ -59,7 +57,8 @@ python -B -m unittest tests.test_youtube         # testes sintéticos do adaptad
 Produção só começa sob pedido. Exemplo:
 
 ```text
-Produza MH-027 seguindo PROMPT-VIDEO.md.
+Produza MH-027 seguindo AGENTS.md, PRODUCAO.md e YOUTUBE.md.
+Antes de escrever, use yt-script (cinco ganchos, retenção por beat) e config/voice.md; na publicação, yt-seo e conferência do título.
 ```
 
 Analisar um vídeo publicado (o usuário informa a URL e o export):

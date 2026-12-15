@@ -9,7 +9,6 @@ Fluxo oficial e autoridade das regras. Pedido mínimo: tema (PROMPT-VIDEO.md). L
 - Lemo é somente leitura. Novos episódios ficam em `episodios/<slug>/`; preservar arquivos e registros dos antigos, sem migrar manifestos ou renovar aprovações por rotina.
 - Usar ferramentas existentes; adaptadores autorais só quando necessários. Reutilizar infraestrutura com direção/composição próprias. Sem protótipo no fluxo novo.
 - Backup só sob pedido explícito, nunca por rotina de criação/correção/entrega/envio nem como pré-condição de etapa.
-- Apoio editorial automático: seguir YOUTUBE.md e config/voice.md; usar `yt-script` no roteiro, `yt-package` no título/capa e `yt-seo` na descrição/tags. Demais skills só nas condições de YOUTUBE.md, sem exigir que o usuário as liste no prompt.
 
 ## Fluxo de trabalho
 

@@ -1,21 +1,30 @@
 # Pedir ou retomar um vídeo
 
-Leia AGENTS.md, PRODUCAO.md e [YOUTUBE.md](YOUTUBE.md); aplique as skills por etapa e a voz editorial de config/voice.md. Este prompt cobre produção local. Envio: [PROMPT-ENVIO.md](PROMPT-ENVIO.md); comentários: [PROMPT-COMENTARIOS.md](PROMPT-COMENTARIOS.md).
+Leia AGENTS.md e PRODUCAO.md; não copie os guias no pedido. Este prompt cobre produção local. Envio: [PROMPT-ENVIO.md](PROMPT-ENVIO.md); comentários: [PROMPT-COMENTARIOS.md](PROMPT-COMENTARIOS.md). Podem ser operados em outra conversa/modelo.
 
 ## Novo vídeo
 
 ```text
-Produza [tema ou MH-XXX] seguindo PROMPT-VIDEO.md.
+Produza um vídeo completo do canal E SE...? seguindo AGENTS.md e PRODUCAO.md.
+ESCOPO: criar, revisar e entregar os arquivos locais. Não executar upload, publicação, agendamento ou operações de comentários.
+BACKUP: não criar backups do episódio por rotina; somente se eu pedir explicitamente.
+TEMA OU ID: [tema ou MH-XXX de MOMENTOS-HISTORICOS.md]
+ESTILO: [padrão da série / automático fora da série / nome do estilo]
+FORMATO: vertical curto
+ROTEIRO: crie a partir do tema
+ACERVO (Momentos Históricos): pesquise, baixe e use registros autênticos pertinentes, conforme MOMENTOS-HISTORICOS.md; justifique ausências.
+OBSERVAÇÕES: nenhuma
 ```
 
-Padrões automáticos: vídeo completo do canal E SE...?, produção e entrega de arquivos locais, vertical curto, roteiro criado a partir do tema e sem backup de rotina. Upload, publicação, agendamento e comentários exigem pedido separado. Estilo padrão na série; fora dela, apresentar opções conforme PRODUCAO.md. Momentos Históricos segue MOMENTOS-HISTORICOS.md, incluindo pesquisa, download e uso de acervo autêntico pertinente, com direitos verificados e ausências justificadas.
-
-Usar `yt-script` antes da voz; `yt-package` e `yt-seo` na preparação dos materiais de publicação, conforme YOUTUBE.md. Não é necessário listar skills no pedido. Informe apenas exceções ao padrão, roteiro próprio, materiais ou storyboard desejado. Autorizações de voz e revisões seguem PRODUCAO.md.
+Só o tema é obrigatório. Estilo automático fora da série apresenta opções; na série, vale seu padrão. Informe roteiro próprio, materiais, formato ou storyboard em OBSERVAÇÕES. Voz/vídeo seguem o canal; gastos ElevenLabs exigem autorização do lote (PRODUCAO.md).
 
 ## Retomada ou correção
 
 ```text
-Retome [slug] seguindo PROMPT-VIDEO.md. Alteração: [descreva ou informe nenhuma].
+Retome [slug] seguindo AGENTS.md e PRODUCAO.md.
+ESCOPO: produção local, sem enviar ao YouTube ou operar comentários.
+BACKUP: não criar backups do episódio por rotina; somente se eu pedir explicitamente.
+ALTERAÇÃO SOLICITADA: [descreva ou informe nenhuma]
 ```
 
 O agente consulta contexto, status, tratamento e decisões antes de agir. Aproveita resultados válidos e mantém explícitas as revisões pendentes.
