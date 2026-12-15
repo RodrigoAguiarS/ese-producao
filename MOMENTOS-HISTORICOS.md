@@ -9,7 +9,8 @@ Fonte editorial da série: pautas, IDs, vínculos e provas. Técnica e entregas:
 - Estilo padrão `hd-2d`; o usuário pode pedir outro. Seguir PRODUCAO.md: STYLE.md inteiro e três estruturas antes do demo.
 - Fatos reais, com contexto, datas, locais e pessoas. Título começa com "E se". Extrapolação (ex.: repetir hoje um evento) é identificada e separada dos fatos.
 - Fontes primárias e instituições especializadas; registrar em FACTS.md e CREDITS. A coluna Fontes é ponto de partida, não pesquisa concluída.
-- Mídia histórica autêntica (fotos, documentos, áudios) só quando licenciada, com origem, autoria e atribuição verificadas por arquivo. Reconstruções identificadas; imagem gerada por IA nunca é apresentada como arquivo histórico.
+- Skills automáticas conforme YOUTUBE.md e config/voice.md: `yt-script` (gancho e roteiro), `yt-package` (título/capa) e `yt-seo` (descrição/tags). Preservar título aprovado, rigor histórico e acervo autêntico; técnicas de retenção não autorizam inventar fatos ou dramatizar registros. Outras skills só nas condições de YOUTUBE.md; não usar `yt-shorts` só por ser um vídeo vertical curto.
+- Acervo histórico obrigatório na pesquisa: buscar fotos, filmagens, documentos e áudios originais, priorizando fontes primárias. Baixar e incorporar os registros pertinentes com origem, autoria e direitos de uso verificados por arquivo; registrar fontes/créditos em FACTS.md e CREDITS e os usos em TREATMENT.md e episode.json. Usar áudio original quando disponível e relevante, com tradução fiel quando necessária. Se não houver material utilizável ou uma categoria não contribuir para o recorte, justificar no tratamento. Reconstruções identificadas; imagem ou voz sintética nunca substitui um registro autêntico sem identificação.
 - Vítimas e sobreviventes com respeito: sem imagens gráficas, diálogos inventados ou sensacionalismo. Separar causa comprovada, interpretação e incerteza.
 - Revisão final pendente impede entrega; sincronização não aprova mídia.
 
@@ -86,7 +87,7 @@ Regras:
 | MH-031 | E se conseguíssemos fotografar um buraco negro? | Event Horizon Telescope (2019) | — | A CONFIRMAR | — | — | — | — |
 | MH-032 | E se uma nave conseguisse mudar a órbita de um asteroide? | DART (2022) | — | A CONFIRMAR | — | — | — | — |
 | MH-033 | E se uma estação espacial caísse na Terra? | Skylab (1979) | — | A CONFIRMAR | — | — | — | — |
-| MH-034 | E se você pilotasse o primeiro veículo na Lua? | Apollo 15 (1971) | — | A CONFIRMAR | — | — | — | — |
+| MH-034 | E se você pilotasse o primeiro veículo na Lua? | Apollo 15 (1971) | Resumo oficial da missão (NASA SP-4029): https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_15a_Summary.htm ; NSSDC, Lunar Roving Vehicle: https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_lrv.html ; LROC, rovers soviéticos (Lunokhod 1): https://www.lroc.asu.edu/images/11 | EM PRODUÇÃO | episodios/pilotar-veiculo-lunar-apollo-15/episode.json | — | — | validação/entrega pendente |
 | MH-035 | E se uma cidade inteira fosse sufocada por uma nuvem tóxica? | Bhopal (1984) | — | A CONFIRMAR | — | — | — | — |
 | MH-036 | E se um lago liberasse uma nuvem mortal de gás? | Lago Nyos (1986) | — | A CONFIRMAR | — | — | — | — |
 | MH-037 | E se uma cidade fosse inundada por uma onda de melaço? | Boston (1919) | — | A CONFIRMAR | — | — | — | — |
@@ -112,7 +113,7 @@ Regras:
 | MH-057 | E se você testemunhasse a primeira chegada ao Polo Sul? | Expedição Amundsen (1911) | — | A CONFIRMAR | — | — | — | — |
 | MH-058 | E se você encontrasse um exército inteiro enterrado? | Exército de Terracota (1974) | — | PUBLICADO | episodios/exercito-enterrado-terracota/episode.json | episodios/exercito-enterrado-terracota/exercito-enterrado-terracota.mp4 | https://www.youtube.com/watch?v=b6z8XgENHLs | pipeline:c458274973e7c5e474b12336cdf7cc635bfad72028bc1713941b2b1c2f5a5c76 |
 | MH-059 | E se você presenciasse a inauguração de uma cidade construída do zero? | Brasília (1960) | — | A CONFIRMAR | — | — | — | — |
-| MH-060 | E se você testemunhasse a abertura de uma passagem entre dois oceanos? | Canal do Panamá (1914) | — | A CONFIRMAR | — | — | — | — |
+| MH-060 | E se você testemunhasse a abertura de uma passagem entre dois oceanos? | Canal do Panamá (1914) | The Canal Record, v. 7 (19/08/1914, 07/01/1914 e 15/10/1913): https://archive.org/details/canalrecord7152isth ; Autoridade do Canal do Panamá: https://pancanal.com/en/end-of-the-construction/ ; National Archives (RG 185): https://www.archives.gov/publications/prologue/1997/summer/panama-canal | PRODUZIDO | episodios/abertura-canal-do-panama/episode.json | episodios/abertura-canal-do-panama/abertura-canal-do-panama.mp4 | — | pipeline:8ec9028fcb6895d120eba7109e315e163601af9eca3c2b8ffa8645dfa9f560b5 |
 | MH-061 | E se o voo de volta para casa nunca chegasse? | Acidente aéreo dos Mamonas Assassinas (1996) | — | PUBLICADO | episodios/mamonas-ultimo-voo/episode.json | episodios/mamonas-ultimo-voo/mamonas-ultimo-voo.mp4 | https://www.youtube.com/watch?v=5tpZ__jel20 | pipeline:8183194061321dfd2ca94f4d86cfd262e55528952dcc406313a22188c63a63c3 |
 
 ## Prompt reutilizável
