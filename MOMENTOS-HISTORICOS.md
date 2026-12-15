@@ -1,17 +1,15 @@
 # Momentos Históricos — E SE...?
 
-Fonte editorial da série: pautas, IDs, vínculos e provas. Técnica e entregas: PRODUCAO.md. Ler este catálogo não inicia produção.
+Fonte editorial da série: diretrizes, acervo, pautas, IDs, vínculos e provas. Entrada e mapa de leitura: [AGENTS.md](AGENTS.md). Técnica e entregas: [PRODUCAO.md](PRODUCAO.md). Ler este catálogo não inicia produção.
 
 ## Diretrizes permanentes da série
 
-- Português brasileiro em narração, tela, legendas, documentos e publicação; preservar nomes próprios, citações e identificadores.
-- Perfil `short-vertical`: 1080 × 1920, 90 a 180 s com vinheta (preferir cerca de 95 s). FPS vem do STYLE.md.
-- Estilo padrão `hd-2d`; o usuário pode pedir outro. Seguir PRODUCAO.md: STYLE.md inteiro e três estruturas antes do demo.
+- Idioma, perfis/FPS, direção e revisões: seguir PRODUCAO.md. Na série, usar `short-vertical` (preferir cerca de 95 s) e estilo `hd-2d`, salvo pedido do usuário.
 - Fatos reais, com contexto, datas, locais e pessoas. Título começa com "E se". Extrapolação (ex.: repetir hoje um evento) é identificada e separada dos fatos.
 - Fontes primárias e instituições especializadas; registrar em FACTS.md e CREDITS. A coluna Fontes é ponto de partida, não pesquisa concluída.
 - Acervo histórico obrigatório na pesquisa: buscar fotos, filmagens, documentos e áudios originais, priorizando fontes primárias. Baixar e incorporar os registros pertinentes com origem, autoria e direitos de uso verificados por arquivo; registrar fontes/créditos em FACTS.md e CREDITS e os usos em TREATMENT.md e episode.json. Usar áudio original quando disponível e relevante, com tradução fiel quando necessária. Se não houver material utilizável ou uma categoria não contribuir para o recorte, justificar no tratamento. Reconstruções identificadas; imagem ou voz sintética nunca substitui um registro autêntico sem identificação.
 - Vítimas e sobreviventes com respeito: sem imagens gráficas, diálogos inventados ou sensacionalismo. Separar causa comprovada, interpretação e incerteza.
-- Revisão final pendente impede entrega; sincronização não aprova mídia.
+- Sincronização não aprova mídia; critérios de entrega em PRODUCAO.md, “Aprovações e revisão final”.
 
 ## Controle de produção
 
@@ -117,10 +115,4 @@ Regras:
 
 ## Prompt reutilizável
 
-Usar somente quando o usuário pedir produção:
-
-```text
-Produza um episódio de Momentos Históricos. ID: [MH-XXX]. Se for A CONFIRMAR, conferir o acervo antes de criar.
-Siga AGENTS.md, PRODUCAO.md e as diretrizes desta série. Vídeo e documentação em português brasileiro.
-Retome um episódio já vinculado; não crie duplicata. Após a entrega validada, sincronize o catálogo.
-```
+Exemplos de novo pedido e retomada: [PROMPT-VIDEO.md](PROMPT-VIDEO.md). Entrada do agente: [AGENTS.md](AGENTS.md). Após a entrega validada, sincronizar o catálogo conforme “Controle de produção”.

@@ -1,6 +1,6 @@
 # Skills do YouTube no canal E SE...?
 
-As 11 skills `yt-*` (`youtube-agent-skill`, em `~/.agents/skills`) complementam a pipeline. Em conflito, AGENTS.md/PRODUCAO.md prevalecem. Não substituem direção, STYLE.md, storyboard solicitado ou verificadores, nem criam etapas, aprovações ou validadores. Publicação exige operação explícita separada.
+Aplicação das 11 skills `yt-*` (`youtube-agent-skill`, em `~/.agents/skills`). Entrada: [AGENTS.md](AGENTS.md); autoridade e fluxo: [PRODUCAO.md](PRODUCAO.md#fonte-de-verdade-de-cada-regra). As skills complementam a pipeline; não criam etapas, aprovações ou validadores.
 
 Voz editorial: `config/voice.md` (cópia `~/.claude/youtube/voice.md`). Ferramenta: `tools/youtube.py`, wrapper `.\yt.ps1`. Não alterar Lemo nem código das skills. Consultar skills conforme a tabela; comandos completos: [README.md](README.md#referência-de-ytps1).
 
@@ -22,7 +22,7 @@ Voz editorial: `config/voice.md` (cópia `~/.claude/youtube/voice.md`). Ferramen
 - **Título e thumbnail:** o título (aprovado no catálogo) começa com "E se" e termina em "?". A thumbnail leva o título integral (PRODUCAO.md). A regra de três palavras e de não repetir o título, do yt-package, não se aplica. Mudar o título de um item do catálogo exige aprovação do usuário.
 - **Gancho/fecho:** seguir config/voice.md: título, data, lugar e risco. O final obrigatório de PRODUCAO.md prevalece sobre yt-script: pergunta final e convite exato, nessa ordem.
 - **Ritmo:** usar o planejamento de config/voice.md, não 150 palavras/minuto; duração real em `timeline.json`.
-- **Idioma:** `hookscore.py`/`title.py` usam padrões ingleses; suas notas não medem audiência. `yt.ps1 gancho` mostra os 15 s iniciais sem nota. Audiência exige dados do Studio.
+- **Idioma:** `hookscore.py`/`title.py` usam padrões ingleses; suas notas não medem audiência. Critérios para dados de audiência: “Dados reais”, abaixo.
 - **Ganchos do yt-script em português:** não rodar `hookscore.py` nem apresentar notas, mesmo que a skill peça. Como a primeira fala é sempre o título, os cinco ganchos variam da segunda frase em diante; compará-los pelas três funções dos 15 s iniciais (confirmar o título, abrir uma pergunta, provar que há desfecho) e mostrar ao usuário os dois melhores com esse motivo. Depois de escrever `lines.json`, conferir com `yt.ps1 gancho`, que informa se os tempos vêm da voz real ou da estimativa por caracteres.
 - **Fecho ("ship it, or change it?"):** não criar parada. Apresentar ganchos, descrição e tags na próxima parada de PRODUCAO.md ou pedida pelo usuário (ex.: autorização do lote/revisão final).
 - **Teste das três buscas (yt-seo):** se uma palavra das buscas faltar no título aprovado, levar a palavra para as duas primeiras linhas da descrição e informar o usuário. Não trocar o título por conta própria.
@@ -54,12 +54,7 @@ Fonte única de temas, IDs, status, vínculos e provas: MOMENTOS-HISTORICOS.md, 
 python -B -m unittest tests.test_youtube         # testes sintéticos do adaptador
 ```
 
-Produção só começa sob pedido. Exemplo:
-
-```text
-Produza MH-027 seguindo AGENTS.md, PRODUCAO.md e YOUTUBE.md.
-Antes de escrever, use yt-script (cinco ganchos, retenção por beat) e config/voice.md; na publicação, yt-seo e conferência do título.
-```
+Pedidos de produção: [PROMPT-VIDEO.md](PROMPT-VIDEO.md); seleção de skills conforme “Onde cada skill entra”.
 
 Analisar um vídeo publicado (o usuário informa a URL e o export):
 

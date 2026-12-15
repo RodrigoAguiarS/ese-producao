@@ -8,7 +8,7 @@ Infraestrutura de pesquisa, direção, voz, animação, som, legendas, validaç�
 | [PROMPT-ENVIO.md](PROMPT-ENVIO.md) | Envio/agendamento pela operação explícita `youtube`, após entrega aprovada |
 | [PROMPT-COMENTARIOS.md](PROMPT-COMENTARIOS.md) | Consulta, rascunhos e respostas autorizadas |
 
-Podem usar conversas/modelos distintos. Transferir slug, caminhos e pendências sem repetir criação/revisões. **Agentes:** ler AGENTS.md/PRODUCAO.md; consultar neste README só a seção operacional necessária.
+Podem usar conversas/modelos distintos. Transferir slug, caminhos e pendências sem repetir criação/revisões. **Agentes:** começar pelo [mapa de leitura de AGENTS.md](AGENTS.md#mapa-de-leitura); consultar neste README só a seção operacional necessária.
 
 ## Índice
 
@@ -292,12 +292,12 @@ Testes offline: `python -B -m unittest discover -s tests -p test_youtube_api.py 
 | Fonte | Responsabilidade |
 |---|---|
 | Este README | Arquitetura, ambiente, interface implementada e operação |
-| [AGENTS.md](AGENTS.md) | Contrato de comportamento dos agentes de IA |
+| [AGENTS.md](AGENTS.md) | Entrada única, mapa de leitura e referências dos agentes de IA |
 | [PRODUCAO.md](PRODUCAO.md) | Protocolo oficial, autoridade das regras, entregáveis e critérios de aprovação |
 | [config/canal.json](config/canal.json) | Perfis, formato, duração e padrões do canal |
 | [config/pipeline-template.json](config/pipeline-template.json) | Grafo e contratos iniciais dos episódios novos |
 | `episodios/<slug>/episode.json` | Etapas, ferramentas, parâmetros e insumos efetivamente usados pelo episódio |
-| [MOMENTOS-HISTORICOS.md](MOMENTOS-HISTORICOS.md) | Pautas, IDs, vínculos, status editorial e publicação da série |
+| [MOMENTOS-HISTORICOS.md](MOMENTOS-HISTORICOS.md) | Diretrizes editoriais, acervo, pautas, IDs, vínculos, status e publicação da série |
 | [YOUTUBE.md](YOUTUBE.md) | Aplicação das skills editoriais ao canal |
 | Lemo: `STYLE.md`, `DIRECTOR.md`, `TECHNIQUE.md`, `core/README.md` | Estilo, direção e contratos das ferramentas externas |
 

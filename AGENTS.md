@@ -1,10 +1,20 @@
 # Produção do canal E SE...?
 
-**Leia PRODUCAO.md antes de agir:** define fluxo, leituras obrigatórias e autoridade das regras. Execute só o pedido; depois consulte os trechos necessários/alterados.
+Entrada única para agentes. Antes de agir, leia [PRODUCAO.md](PRODUCAO.md): regras essenciais, fluxo, fontes de verdade e aprovações. Depois siga o mapa abaixo, consultando as referências da etapa e os trechos necessários/alterados.
 
-- **Preservação:** Lemo (`lemo_root` em config/ambiente.local.json) é somente leitura: não editar nem instalar dependências. Novos episódios: `episodios/<slug>/`; preservar arquivos, manifestos e aprovações antigos.
-- **Retomada/compactação:** executar `.\ese.ps1 contexto <slug>` e `status <slug>`; ler TREATMENT.md, DECISOES.md e PENDENCIAS.md, se existir. Registrar imediatamente pedidos, restrições, decisões e avaliações pendentes com `decidir`.
-- **Execução:** usar ese.ps1 e ferramentas existentes; adaptadores autorais só quando necessários. Reutilizar infraestrutura, sem copiar composições. Declarar arquivos/ferramentas consumidos por etapa em episode.json.
-- **Revisão:** declarar inspecionado/não inspecionado; nunca inventar inspeção/audição. Só o usuário aprova audio-review; agente nunca usa `--human`. Storyboard solicitado: apresentar e aguardar aprovação antes de voz, animação ou render. Revisão pendente não é entrega aprovada.
-- **Momentos Históricos:** consultar MOMENTOS-HISTORICOS.md e acervo; retomar vínculos, evitar duplicatas e não inferir publicação.
-- **Saídas:** resumir resultados/erros; diagnosticar antes de repetir. Usar folhas reduzidas, ampliar quando necessário e não reabrir imagens inalteradas.
+## Mapa de leitura
+
+| Quando | Ler/consultar | Responsabilidade |
+|---|---|---|
+| Receber pedido de vídeo | [Entrada e escopo](PRODUCAO.md#entrada-e-escopo); [PROMPT-VIDEO.md](PROMPT-VIDEO.md) só para exemplos de pedido | Padrões e limites do trabalho local |
+| Tema/ID de Momentos Históricos | [Diretrizes da série](MOMENTOS-HISTORICOS.md#diretrizes-permanentes-da-série), [controle](MOMENTOS-HISTORICOS.md#controle-de-produção) e linha do ID no [catálogo](MOMENTOS-HISTORICOS.md#catálogo) | Acervo autêntico, recorte, estilo padrão, vínculo e status |
+| Criar ou retomar; após compactação | [Fluxo de trabalho](PRODUCAO.md#fluxo-de-trabalho), item 2; contexto/status e TREATMENT.md, DECISOES.md, PENDENCIAS.md do episódio | Continuidade, decisões e pendências |
+| Pesquisar e dirigir | [Direção](PRODUCAO.md#direção-o-que-o-treatmentmd-precisa-conter), fluxo item 3 e guias do Lemo ali exigidos | Fontes, estruturas, planos e estilo; respeitar a ordem tratamento/demo |
+| Usar apoio editorial do YouTube | [YOUTUBE.md](YOUTUBE.md) e [config/voice.md](config/voice.md); SKILL.md pertinente à etapa | Seleção e limites das skills existentes |
+| Preparar código, voz ou executar etapas | [Referência técnica](PRODUCAO.md#referência-técnica), especialmente Narração, Manifesto e parâmetros, Cache e retomada; README operacional pertinente | Insumos, ferramentas, custos e execução |
+| Inspecionar, renderizar e entregar | [Aprovações e revisão final](PRODUCAO.md#aprovações-e-revisão-final) e [Entregáveis](PRODUCAO.md#entregáveis) | Evidências, audição humana, arquivos finais e estado real da entrega |
+| Enviar/agendar ou operar comentários, sob pedido | [PROMPT-ENVIO.md](PROMPT-ENVIO.md) ou [PROMPT-COMENTARIOS.md](PROMPT-COMENTARIOS.md), depois a seção operacional indicada | Operações externas separadas da produção |
+
+## Onde manter as regras
+
+[PRODUCAO.md — Fonte de verdade de cada regra](PRODUCAO.md#fonte-de-verdade-de-cada-regra) define os responsáveis e a precedência. Este arquivo orienta a leitura; prompts são exemplos de entrada. Ao atualizar uma regra, editar seu documento responsável e usar referências nos demais, sem copiar seu conteúdo. O mapa não dispensa leituras integrais exigidas pelo fluxo.

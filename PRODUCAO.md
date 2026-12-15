@@ -1,6 +1,6 @@
 # Produção do canal E SE...?
 
-Fluxo oficial e autoridade das regras. Pedido mínimo: tema (PROMPT-VIDEO.md). Ler o fluxo e carregar referências conforme a etapa; leituras obrigatórias abaixo permanecem integrais.
+Fluxo oficial e autoridade das regras. Entrada e mapa de leitura: [AGENTS.md](AGENTS.md). Exemplos de pedido: [PROMPT-VIDEO.md](PROMPT-VIDEO.md). Leituras obrigatórias abaixo permanecem integrais.
 
 ## Regras essenciais
 
@@ -9,6 +9,12 @@ Fluxo oficial e autoridade das regras. Pedido mínimo: tema (PROMPT-VIDEO.md). L
 - Lemo é somente leitura. Novos episódios ficam em `episodios/<slug>/`; preservar arquivos e registros dos antigos, sem migrar manifestos ou renovar aprovações por rotina.
 - Usar ferramentas existentes; adaptadores autorais só quando necessários. Reutilizar infraestrutura com direção/composição próprias. Sem protótipo no fluxo novo.
 - Backup só sob pedido explícito, nunca por rotina de criação/correção/entrega/envio nem como pré-condição de etapa.
+
+## Entrada e escopo
+
+Um pedido de produção precisa apenas do tema ou ID. Por padrão: produzir o vídeo completo do canal E SE...?, criar o roteiro a partir do tema e usar o perfil `short-vertical`. Em Momentos Históricos, aplicar as diretrizes e o estilo padrão de MOMENTOS-HISTORICOS.md; fora da série, a escolha automática de estilo segue o fluxo abaixo. Pedidos explícitos de roteiro próprio, materiais, formato, estilo ou storyboard prevalecem sobre os padrões aplicáveis.
+
+Produção cobre criar, revisar e entregar arquivos locais. Upload, publicação em plataformas, agendamento e operações de comentários são pedidos separados, com seus fluxos em PROMPT-ENVIO.md e PROMPT-COMENTARIOS.md. A etapa `publicacao` apenas prepara materiais locais.
 
 ## Fluxo de trabalho
 
@@ -38,7 +44,8 @@ Seguir os donos abaixo; exceções explícitas deste manual prevalecem sobre gui
 | Exceções pedidas pelo usuário | `exceptions` de episode.json (estruturadas, com arquivo de decisão) | tools/regras.py `perfil` |
 | Decisões e restrições em andamento | episodios/<slug>/DECISOES.md; pendências e avaliações em PENDENCIAS.md | `decidir`, `contexto`, hook |
 | Entrega (thumbnail, youtube.md, créditos) | este arquivo | check_thumbnail.py, check_youtube.py |
-| Pautas e acompanhamento de Momentos Históricos | MOMENTOS-HISTORICOS.md | tools/catalogo.py; `ese.ps1 momentos` |
+| Diretrizes editoriais, acervo, pautas e acompanhamento de Momentos Históricos | MOMENTOS-HISTORICOS.md | direção; tools/catalogo.py; `ese.ps1 momentos` |
+| Aplicação e exceções das skills do YouTube | YOUTUBE.md; voz editorial em config/voice.md | apoio editorial por etapa |
 
 Preservar verificadores do Lemo. Validar pelo perfil/FPS do estilo, sem número fixo de cenas. Zonas do Shorts só quando aplicáveis; demais falhas reprovam.
 
@@ -121,6 +128,8 @@ Usar `CONCLUÍDA` só após verificar MP4 em reprodução contínua, transiçõe
 ## Entregáveis
 
 Todo episódio novo entrega MP4, legendas, poster.jpg, thumbnail.jpg, youtube.md, áudios, fontes/código, TREATMENT.md, FACTS.md, DECISOES.md, CREDITS, REBUILD.md e relatórios de validação/revisão. `publicacao` gera capa e textos; `publicacao-check` os confere, sem publicar em plataformas. Inspecionar também capa, recortes e textos na revisão final.
+
+Na resposta final: slug, pasta, caminhos do MP4, SRT, thumbnail.jpg e youtube.md, estado real das revisões/entrega e pendências. Encerrar o escopo de produção aí; o resumo permite retomar o envio em outra conversa com PROMPT-ENVIO.md.
 
 ### Thumbnail (todo episódio novo)
 
