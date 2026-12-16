@@ -1,13 +1,17 @@
 """Adaptador das skills yt-* (youtube-agent-skill) para o canal E SE...?
 
-Somente leitura sobre o catálogo e os episódios. Escreve apenas em desempenho/<slug>/ (relatórios de retenção) e,
-com `voz --sync`, na cópia do perfil de voz que as skills leem. Não publica, não acessa a rede e não altera MOMENTOS-HISTORICOS.md.
+Somente leitura sobre o catálogo e os episódios. Escreve relatórios em desempenho/ e,
+com `voz --sync`, na cópia do perfil de voz que as skills leem. Apenas `recomendar` acessa
+listagens públicas na rede. Não publica nem altera MOMENTOS-HISTORICOS.md.
 
     python tools/youtube.py check                                   # skills, ferramentas Python, voz e catálogo
     python tools/youtube.py voz [--sync]                            # config/voice.md × ~/.claude/youtube/voice.md
     python tools/youtube.py fila [--audiencia coleta.json]          # pendentes do catálogo, duplicatas e evidência
+    python tools/youtube.py recomendar [--top 3] [--json]           # pesquisa pública automática + yt-viral
     python tools/youtube.py titulo "E se ...?" | --slug <slug>      # lint de título (adaptado ao português)
     python tools/youtube.py gancho <slug>                           # primeiros 15 s do roteiro, sem nota
+    python tools/youtube.py ganchos candidatos.json [--titulo "E se ...?"] [--json]
+    python tools/youtube.py roteiro <slug> [--json]                 # executa yt-script e verifica roteiro completo
     python tools/youtube.py retencao <slug> export-studio.csv [--visualizacoes N] [--data AAAA-MM-DD]
                             [--eixo auto|porcentagem|segundos|fracao] [--sobrescrever]
     O <slug> é o identificador do episódio (caminho relativo a episodios/; agrupamentos como trilogia/parte-1 valem).
@@ -112,8 +116,7 @@ def cmd_check(_):
                       for i in range(14))
         (tmp / 'a.srt').write_text(srt, encoding='utf-8')
         (tmp / 'ret.csv').write_text('pos,ret\n' + ''.join(f'{i},{100 - i * 0.6 - (14 if i == 5 else 0)}\n' for i in range(0, 101, 5)), encoding='utf-8')
-        # Texto sintético neutro: o hookscore.py só é executado como teste técnico. Ganchos do canal (português) nunca são
-        # pontuados (YOUTUBE.md); o resultado é descartado e só o código de saída e o JSON válido contam.
+        # Este teste do CLI original usa texto sintético; ganchos reais usam o adaptador pt-BR abaixo.
         (tmp / 'hooks.txt').write_text('Technical fixture sentence used only to confirm that the tool runs.\n', encoding='utf-8')
         coleta = [{'channel': c, 'title': f'Vídeo {n}', 'views': 1000 * (n + 1) * (5 if (c, n) == ('A', 3) else 1), 'url': f'u{c}{n}'}
                   for c in 'AB' for n in range(5)]
@@ -135,6 +138,15 @@ def cmd_check(_):
         ok('yt-script/hooks.json (21 fórmulas) lido por hookscore.py e swipe.py')
     else:
         bad('yt-script/hooks.json ausente')
+    try:
+        from hookscore_pt import score_hooks
+        score_hooks('E se uma sonda chegasse a Vênus?', [{'id': 'teste', 'formula': 'the-question',
+                    'text': 'Como ela enviaria imagens sob tanta pressão?',
+                    'on_screen': '[ON SCREEN: Mostrar a sonda em Vênus.]', 'reason': 'Pergunta concreta com consequência física.'}],
+                    read_json(ROOT / 'config/yt-script.json'))
+        ok('yt-script: motor original executado com critérios pt-BR (teste sintético)')
+    except (ValueError, OSError) as exc:
+        bad('yt-script pt-BR: ' + str(exc))
     state = voice_state()
     (ok if state[0] else bad)('voz: ' + state[1])
     try:
@@ -259,6 +271,11 @@ def cmd_fila(args):
 
 # ---------------------------------------------------------------- título e gancho
 
+
+def cmd_recomendar(args):
+    from youtube_recomendar import recommend
+    return recommend(ROOT, args, run_tool, skills_dir())
+
 def cmd_titulo(args):
     title = args.title or read_json(episode_dir(args.slug) / 'episode.json')['title']
     print(f'"{title}"  ({len(title)} caracteres)')
@@ -320,9 +337,51 @@ def cmd_gancho(args):
     print('\nObservações estruturais (não é nota de audiência):')
     for k, v in facts:
         print(f'  {k}: {v if not isinstance(v, bool) else ("sim" if v else "não")}')
-    print('\nhookscore.py pontua padrões do inglês ("you", "why", "lose"...) e dá nota baixa a ganchos aprovados em português; '
-          'não usar a nota aqui. Avaliar as três funções do yt-script: confirmar o título, abrir uma pergunta e provar que há desfecho.')
+    print('\nEsta consulta mostra a abertura e os tempos; pontue as alternativas com `yt.ps1 ganchos` '
+          'e confira o roteiro completo com `yt.ps1 roteiro` (adaptador pt-BR do yt-script).')
     return 0
+
+
+def cmd_ganchos(args):
+    from hookscore_pt import score_hooks
+    try:
+        data = read_json(args.arquivo)
+        title = args.titulo or (data.get('title', '') if isinstance(data, dict) else '')
+        hooks = data.get('hooks') if isinstance(data, dict) else data
+        report = score_hooks(title, hooks, read_json(ROOT / 'config/yt-script.json'))
+        if args.json:
+            print(json.dumps(report, ensure_ascii=False, indent=2))
+        else:
+            print('Ganchos em português — notas heurísticas, sem previsão de audiência.\n')
+            for hook in report['hooks']:
+                print(f'{hook["id"]}: {hook["score"]}/100 — {hook["opening"]}')
+                print('  ' + '; '.join(f'{k}: {v}' for k, v in hook['properties'].items()))
+                print(f'  {hook["formula_id"]}; {hook["estimated_seconds"]:.2f} s estimados. {hook["formula_reason"]}')
+                for key, explanation in hook['explanations'].items():
+                    print('  ' + key + ': ' + explanation)
+            print('\nDois melhores: ' + ', '.join(report['top_two']))
+        return 0
+    except (ValueError, OSError) as exc:
+        print(json.dumps({'erro': str(exc)}, ensure_ascii=False) if args.json else 'ERRO: ' + str(exc))
+        return 1
+
+
+def cmd_roteiro(args):
+    from pipeline import lock
+    from yt_script import approve_choice, execute, render_markdown
+    try:
+        episode = episode_dir(args.slug)
+        if args.aprovar_escolha and not args.human:
+            raise ValueError('Exceção de escolha exige --human; somente o usuário pode registrar esta aprovação.')
+        with lock(episode):
+            if args.aprovar_escolha:
+                approve_choice(ROOT, episode, args.note or '')
+            report = execute(ROOT, episode)
+        print(json.dumps(report, ensure_ascii=False, indent=2) if args.json else render_markdown(report))
+        return 0 if report['ok'] else 1
+    except (ValueError, OSError) as exc:
+        print(json.dumps({'erro': str(exc)}, ensure_ascii=False) if args.json else 'ERRO: ' + str(exc))
+        return 1
 
 
 # ---------------------------------------------------------------- retenção
@@ -601,6 +660,18 @@ def date_argument(text):
         raise argparse.ArgumentTypeError(str(exc)) from None
 
 
+def bounded_number(low, high, kind=int):
+    def parse(text):
+        try:
+            value = kind(text)
+        except ValueError:
+            raise argparse.ArgumentTypeError('informe um número válido.') from None
+        if not low <= value <= high:
+            raise argparse.ArgumentTypeError(f'o valor deve estar entre {low} e {high}.')
+        return value
+    return parse
+
+
 def main(argv=None):
     sys.stdout.reconfigure(encoding='utf-8')
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -609,8 +680,30 @@ def main(argv=None):
     p = sub.add_parser('voz'); p.add_argument('--sync', action='store_true'); p.set_defaults(fn=cmd_voz)
     p = sub.add_parser('fila'); p.add_argument('--audiencia'); p.add_argument('--json', action='store_true')
     p.add_argument('--status', default='PENDENTE,A CONFIRMAR'); p.set_defaults(fn=cmd_fila)
+    p = sub.add_parser('recomendar', help='pesquisar pautas disponíveis com dados públicos e yt-viral, sem produzir vídeos')
+    p.add_argument('--top', type=bounded_number(1, 10), default=3, help='quantidade máxima de recomendações (padrão: 3)')
+    p.add_argument('--ids', help='opcional: pesquisar apenas estes IDs, separados por vírgula (ex.: MH-009,MH-020)')
+    p.add_argument('--por-tema', type=bounded_number(1, 10), default=3, help='máximo de vídeos correspondentes por tema (padrão: 3)')
+    p.add_argument('--por-canal', type=bounded_number(4, 30), default=12, help='uploads de referência por canal/faixa, mínimo 4 (padrão: 12)')
+    p.add_argument('--workers', type=bounded_number(1, 4), default=4, help='leituras públicas simultâneas (padrão: 4)')
+    p.add_argument('--timeout', type=bounded_number(3, 45), default=20, help='limite de espera de cada leitura em segundos (padrão: 20)')
+    p.add_argument('--min-multiplo', type=bounded_number(1, 100, float), default=2.0, help='múltiplo mínimo sobre a mediana amostral (padrão: 2)')
+    p.add_argument('--min-canais', type=bounded_number(1, 10), default=2, help='canais distintos com evidência por recomendação (padrão: 2)')
+    p.add_argument('--min-mediana', type=bounded_number(1, 1000000), default=100, help='mediana mínima das visualizações de referência (padrão: 100)')
+    p.add_argument('--json', action='store_true', help='resultado estruturado; progresso somente em stderr')
+    p.set_defaults(fn=cmd_recomendar)
     p = sub.add_parser('titulo'); p.add_argument('title', nargs='?'); p.add_argument('--slug'); p.set_defaults(fn=cmd_titulo)
     p = sub.add_parser('gancho'); p.add_argument('slug'); p.set_defaults(fn=cmd_gancho)
+    p = sub.add_parser('ganchos', help='pontuar alternativas em português com o motor do yt-script')
+    p.add_argument('arquivo', help='JSON com title/hooks ou lista de candidatos')
+    p.add_argument('--titulo', help='título do episódio; obrigatório se o JSON for uma lista ou plano sem title')
+    p.add_argument('--json', action='store_true'); p.set_defaults(fn=cmd_ganchos)
+    p = sub.add_parser('roteiro', help='executar yt-script e validar roteiro completo antes da voz')
+    p.add_argument('slug'); p.add_argument('--json', action='store_true')
+    p.add_argument('--aprovar-escolha', action='store_true', help='aprovar exceção de escolha fora do top 2 (somente usuário)')
+    p.add_argument('--human', action='store_true', help='aprovação registrada pelo usuário, nunca pelo agente')
+    p.add_argument('--note', help='justificativa concreta da aprovação humana')
+    p.set_defaults(fn=cmd_roteiro)
     p = sub.add_parser('retencao'); p.add_argument('slug'); p.add_argument('csv')
     p.add_argument('--visualizacoes', type=nonnegative_int)
     p.add_argument('--data', type=date_argument, help='AAAA-MM-DD, não futura; padrão: data local do computador')
@@ -622,6 +715,8 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if args.cmd == 'titulo' and not (args.title or args.slug):
         parser.error('informe o título ou --slug')
+    if args.cmd == 'recomendar' and args.min_canais > args.por_tema:
+        parser.error('--min-canais não pode superar --por-tema')
     return args.fn(args)
 
 

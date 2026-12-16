@@ -1,0 +1,41 @@
+{
+  "note": "Exemplo fictício para demonstrar o pontuador. Não é pauta aprovada nem evidência científica.",
+  "title": "E se uma sonda parasse de responder?",
+  "hooks": [
+    {
+      "id": "A",
+      "formula": "the-question",
+      "text": "Como recuperar o contato a milhões de quilômetros da Terra?",
+      "on_screen": "[ON SCREEN: Mostrar a sonda e a distância até a antena na Terra.]",
+      "reason": "A pergunta transforma a falha em um problema concreto de comunicação."
+    },
+    {
+      "id": "B",
+      "formula": "the-warning",
+      "text": "Sem energia para a antena, a sonda pode ficar em silêncio.",
+      "on_screen": "[ON SCREEN: Destacar a antena e mostrar a energia diminuindo no esquema.]",
+      "reason": "A consequência física apresenta o risco desta situação hipotética."
+    },
+    {
+      "id": "C",
+      "formula": "the-reveal",
+      "text": "Uma antena fora de posição pode explicar o silêncio. Mas como corrigir isso?",
+      "on_screen": "[ON SCREEN: Aproximar a sonda e revelar a orientação da antena.]",
+      "reason": "O mecanismo aparece na imagem e abre a pergunta sobre a correção."
+    },
+    {
+      "id": "D",
+      "formula": "the-comparison",
+      "text": "Falha de energia ou antena desalinhada? O mesmo silêncio pode ter causas diferentes.",
+      "on_screen": "[ON SCREEN: Comparar dois esquemas da sonda, com energia e orientação da antena.]",
+      "reason": "Duas causas possíveis organizam a investigação sem antecipar uma certeza."
+    },
+    {
+      "id": "E",
+      "formula": "the-before-after",
+      "text": "Antes, os dados chegam sem parar. Agora, a antena da Terra recebe apenas silêncio.",
+      "on_screen": "[ON SCREEN: Mostrar a transmissão da sonda e cortar para a ausência de sinal.]",
+      "reason": "A mudança de estado cria uma lacuna que o episódio precisa resolver."
+    }
+  ]
+}

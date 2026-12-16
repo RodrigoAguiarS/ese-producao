@@ -11,6 +11,8 @@ from pipeline import doctor
 
 
 def preflight(p):
+    from yt_script import assert_current
+    assert_current(p.root, p.episode, p.manifest)
     checks = []
 
     def check(name, ok, evidence):

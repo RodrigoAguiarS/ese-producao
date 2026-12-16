@@ -135,6 +135,9 @@ class Pipeline:
         values.update({k: str(v) for k, v in self.env.items() if isinstance(v, (str, int, float))})
         values.update(root=str(self.root), episode=str(self.episode), lib=str(self.lib),
                       slug=self.episode.name)  # {slug} é o nome da pasta; o identificador completo é episode_id
+        if '{yt_skills}' in str(value):
+            from hookscore_pt import skills_root
+            values['yt_skills'] = str(skills_root())
         return str(value).format_map(values)
 
     def order(self, targets):
@@ -450,6 +453,9 @@ class Pipeline:
             if path.is_file():
                 recorded_read[self.label(path)] = digest_file(path)
         for name in rule.get('checks', []):
+            if name == 'yt-script':
+                from yt_script import assert_current
+                assert_current(self.root, self.episode, self.manifest)
             if name == 'tratamento':
                 import regras
                 failed = [f'{n}: {e}' for n, ok, e in regras.treatment_checks(self.root, self.manifest, self.episode) if not ok]
@@ -583,6 +589,9 @@ def new_episode(root, slug, perfil=None, momentos=None):
     atomic_json(target / 'episode.json', manifest)
     atomic_json(target / 'production-state.json', {'schema_version': 1, 'steps': {}, 'updated_at': now()})
     atomic_json(target / 'lines.json', [])
+    if manifest.get('pipeline_revision', 0) >= 9:
+        from yt_script import PLAN, blank_plan
+        atomic_json(target / PLAN, blank_plan())
     (target / 'DECISOES.md').write_text(DECISIONS_HEADER, encoding='utf-8')
     if momentos_row:
         decide(root, slug, 'Série Momentos Históricos; ID ' + momentos + '; acontecimento: ' + momentos_row['Acontecimento'] +

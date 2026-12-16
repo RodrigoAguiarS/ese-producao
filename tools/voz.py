@@ -212,7 +212,10 @@ def generate(root, episode, plan_only=False):
     lib = Path(env['lemo_root']).resolve()
     if inside(episode, lib):
         raise ValueError('Não gerar dentro do Lemo.')
-    params = read_json(episode / 'episode.json')['params']
+    manifest = read_json(episode / 'episode.json')
+    from yt_script import assert_current
+    assert_current(root, episode, manifest)
+    params = manifest['params']
     lines = read_json(episode / 'lines.json')
     if not isinstance(lines, list) or not lines:
         raise ValueError('lines.json precisa conter falas, com id e text.')

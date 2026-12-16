@@ -289,6 +289,11 @@ class TemplateCacheTests(unittest.TestCase):
 
     def setUp(self):
         PipelineTests.setUp(self)
+        # Os caminhos de skills são insumos externos: nunca materializar fixtures na instalação real.
+        from unittest.mock import patch
+        isolated_skills = patch('hookscore_pt.skills_root', return_value=self.root / 'skills')
+        isolated_skills.start()
+        self.addCleanup(isolated_skills.stop)
         template = read_json(Path(__file__).resolve().parents[1] / 'config/pipeline-template.json')
         self.steps = copy.deepcopy(template['steps'])
         # Compatibilidade de manifestos históricos: não reinserir estas etapas no template atual.
@@ -405,6 +410,11 @@ class TemplateCacheTests(unittest.TestCase):
                 path = self.episode / name
                 path.write_text(path.read_text(encoding='utf-8') + ' alterado', encoding='utf-8')
                 p = self.pipeline()
+                if name != 'DECISOES.md':
+                    self.assertEqual(p.inspect('script-check')['status'], 'stale')
+                    self.assertEqual(p.inspect('direction')['status'], 'blocked')
+                    self.renew_fixture('script-check')
+                    p = self.pipeline()
                 self.assertEqual(p.inspect('direction')['status'], 'stale')
                 for sid in kept + ('deliver',):
                     self.assertEqual(p.inspect(sid)['status'], 'blocked', sid)
@@ -426,6 +436,10 @@ class TemplateCacheTests(unittest.TestCase):
                 self.assertNotEqual(p.inspect('deliver')['status'], 'passed')
         self.seed_all()
         (self.episode / 'lines.json').write_text('fala alterada', encoding='utf-8')
+        self.assertEqual(self.pipeline().inspect('voice')['status'], 'blocked')
+        self.renew_fixture('script-check')
+        self.renew_fixture('direction')
+        self.renew_fixture('preflight')
         self.assertEqual(self.pipeline().inspect('voice')['status'], 'stale')
 
     def test_render_effective_inputs_still_invalidate(self):
@@ -542,7 +556,8 @@ class VoiceTests(unittest.TestCase):
         original = Path(__file__).resolve().parents[1]
         with tempfile.TemporaryDirectory(prefix='ese-voice-limit-') as tmp:
             root = Path(tmp); (root / 'config').mkdir(); (root / 'library').mkdir()
-            for name in ('config/canal.json', 'config/pipeline-template.json', 'tools/voz.py', 'tools/voz_lote.py', 'tools/cache.py'):
+            for name in ('config/canal.json', 'config/pipeline-template.json', 'tools/voz.py', 'tools/voz_lote.py',
+                         'tools/cache.py', 'tools/yt_script.py', 'tools/hookscore_pt.py'):
                 (root / name).parent.mkdir(exist_ok=True); shutil.copyfile(original / name, root / name)
             atomic_json(root / 'config/ambiente.local.json', {
                 'lemo_root': str(root / 'library'), 'python': sys.executable, 'node': sys.executable, 'ffmpeg': sys.executable})

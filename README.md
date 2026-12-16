@@ -414,10 +414,11 @@ Pesquisa e direção precedem a execução: conferir pedido/acervo, registrar fo
 
 Grafo obrigatório: [PRODUCAO.md — Ordem de produção](PRODUCAO.md#ordem-de-produção); implementação: [config/pipeline-template.json](config/pipeline-template.json).
 
-O template atual tem **20 etapas**, com quatro revisões: `direction`, `audio-review`, `visual-review`, `deliver`. O motor percorre dependências sequencialmente e para na primeira falha/revisão. O manifesto do episódio é a fonte da execução efetiva.
+O template atual (revisão 9) tem **21 etapas**, com quatro revisões: `direction`, `audio-review`, `visual-review`, `deliver`. O motor percorre dependências sequencialmente e para na primeira falha/revisão. O manifesto do episódio é a fonte da execução efetiva.
 
 | Etapa | Resultado principal e pré-condição específica |
 |---|---|
+| `script-check` | Executa yt-script com pontuação pt-BR e verifica o roteiro; gera validation/yt-script.json e .md; bloqueia direção/voz se incompleto |
 | `direction` | Revisão de tratamento, fatos, decisões e guias; exige estudo do demo |
 | `preflight` | `validation/preflight.json`; ambiente, perfil, estilo, catálogo e tratamento |
 | `voice` | Tomadas WAV, `audio/voice/dur.json`, `validation/voice-usage.json`; falas e provedor definidos |
@@ -703,15 +704,18 @@ Busca de skills: `YT_SKILLS_DIR` → `~/.agents/skills` → `~/.claude/skills`; 
 
 ### Referência de yt.ps1
 
-**Sete comandos**, sem --root; todos aceitam -h/--help. Wrapper usa Python configurado; PATH só se nenhum estiver configurado. Não aprovam nem alteram a pipeline dos episódios.
+**Dez comandos**, sem --root; todos aceitam -h/--help. Wrapper usa Python configurado; PATH só se nenhum estiver configurado. Não iniciam produção nem alteram checkpoints; a exceção humana de escolha em `roteiro` registra apenas a decisão editorial vinculada aos insumos.
 
 | Sintaxe completa | Parâmetros, pré-condições, resultado e efeitos |
 |---|---|
 | `check` | Sem opções. Confere 11 skills, seis ferramentas com dados temporários sintéticos, perfil e catálogo. Retorna 1 se houver problemas; não altera episódios |
 | `voz [--sync]` | Flag falsa por padrão. Sem ela compara perfil/cópia; com ela cria/sobrescreve cópia no perfil do usuário. Não sintetiza |
 | `fila [--audiencia ARQUIVO] [--json] [--status LISTA]` | Audiência ausente, JSON falso, status padrão PENDENTE,A CONFIRMAR. Lê catálogo/acervo; coleta JSON permite múltiplos sobre mediana pelo swipe.py. Sem dados preserva ordem; não altera catálogo |
+| `recomendar [--top 3] [--ids IDS] [--json]` | Pesquisa automática nas listagens públicas do YouTube, amostras dos canais e execução real do yt-viral; até três recomendações por padrão. Só grava relatórios em desempenho/recomendacoes/; não inicia produção. Parâmetros e limites abaixo |
 | `titulo [title] [--slug SLUG]` | Exige texto ou slug; texto direto prevalece se ambos presentes. Lint local de comprimento/início/final/caixa alta. Retorna 1 nas violações; não altera título |
 | `gancho SLUG` | Slug obrigatório, episódio existente; mostra falas iniciadas antes de 15 s, sem nota. Usa timeline e marca estimate; sem timeline estima por 17,2 caracteres/s de `say` ou `text` em lines.json. Não grava |
+| `ganchos ARQUIVO [--titulo TEXTO] [--json]` | Pontua candidatos em português; JSON com title/hooks ou lista com título informado. Lê fórmulas e executa o cálculo original do yt-script com critérios pt-BR. Não grava nem aprova roteiro |
+| `roteiro SLUG [--json]` | Executa o método completo e grava validation/yt-script.json e .md. Código 0 apto para revisão de direção, 1 incompleto/erro. Não altera checkpoints; script-check registra a etapa na pipeline |
 | `retencao SLUG CSV [--visualizacoes N] [--data AAAA-MM-DD] [--eixo auto\|porcentagem\|segundos\|fracao] [--sobrescrever]` | Slug (identificador, aninhado vale) e CSV obrigatórios; timeline com duração; ≥8 pontos e cobertura ≥50%. `--data` AAAA-MM-DD não futura (padrão: data local do computador, registrada no relatório). Eixo ambíguo exige `--eixo`. Recusa relatório existente da mesma data sem `--sobrescrever`. Códigos: 0 gravado; 1 dados insuficientes/inválidos ou relatório existente; 2 uso |
 | `auditoria` | Sem opções. Lê catálogo/relatórios, mostra inventário e limitações. Não acessa plataformas nem inspeciona thumbnails automaticamente |
 
@@ -719,7 +723,71 @@ Exemplos: [YOUTUBE.md — Comandos](YOUTUBE.md#comandos).
 
 Coleta/export são arquivos fornecidos, não criados pelos exemplos. Coleta aceita lista ou objeto videos/entries com canal, título, views e URL; canais com <4 vídeos são excluídos da comparação. Retenção aceita delimitadores/decimais usuais, percentuais/tempos; detecção de eixo é heurística e exige conferência em vídeos curtos. Relatórios da mesma data só são sobrescritos com `--sobrescrever`.
 
-Regras locais prevalecem sobre heurísticas em inglês: gancho português sem nota, título aprovado sem troca automática e thumbnail com título integral. check ainda executa hookscore.py sintético como teste técnico, sem avaliação editorial do episódio. Consulte [YOUTUBE.md](YOUTUBE.md).
+Ganchos em português usam o adaptador do yt-script; título aprovado sem troca automática e thumbnail com título integral permanecem. `check` executa o CLI inglês com texto sintético e também verifica a execução do adaptador pt-BR; nenhuma das duas verificações avalia um episódio real. Consulte [YOUTUBE.md](YOUTUBE.md).
+
+### yt-script obrigatório — ganchos e roteiro em português
+
+```powershell
+# Exemplo fictício, sem criar episódio, gerar voz ou acessar a rede:
+.\yt.ps1 ganchos config/ganchos-exemplo.json
+.\yt.ps1 ganchos config/ganchos-exemplo.json --json
+
+# No episódio solicitado, após preencher o plano editorial e as falas:
+.\yt.ps1 ganchos episodios/<slug>/editorial/yt-script.json --titulo "E se ...?"
+.\yt.ps1 roteiro <slug>
+.\ese.ps1 run <slug> script-check
+```
+
+Novos episódios recebem `editorial/yt-script.json` estruturado, sem conteúdo aprovado. Preencher o arquivo conforme [YOUTUBE.md — Roteiros obrigatórios](YOUTUBE.md#roteiros-obrigatórios-com-yt-script). A metodologia é obrigatória; a direção continua julgando o mérito narrativo, a identidade, a ciência e as imagens.
+
+O plano usa `schema_version: 1`; `hooks` contém exatamente cinco objetos com `id`, `text` (só a continuação depois do título), `formula` (um ID das 21 fórmulas), `reason` e `on_screen`. Contém também `selected_hook`, `selection_reason`, `opening_line_ids`, `beats`, `opening_review`, `payoff_review`, `facts_review` e `selection_approval` (nulo por padrão).
+
+Cada unidade de `beats` declara `phase` (`hook`, `turn`, `body`, `payoff`, `close`), `line_ids`, `purpose` e `on_screen` no formato `[ON SCREEN: descrição concreta]`. Todas as falas devem aparecer uma única vez, em ordem, e as fases devem seguir essa progressão. A unidade inicial deve usar as primeiras falas contíguas e a imagem do candidato escolhido. As três avaliações em `opening_review` são `confirms_title`, `opens_question` e `proves_payoff`, cada uma com `line_ids` da abertura e `note`. `payoff_review` tem `line_ids` da entrega e `note`; `facts_review` explica a revisão e remete às evidências de FACTS.md.
+
+`tools/hookscore_pt.py` executa a função `score()` da skill instalada com critérios portugueses, mantendo o cálculo original (60% média + 40% pior critério). As fórmulas são declaradas pelo autor e conferidas contra hooks.json. Preserva Unicode/acentos, avalia título + continuação e imagem, não premia “você” ou morte, penaliza adjetivos vagos e usa o ritmo do canal em `config/yt-script.json`. Cada nota mostra seus critérios e limitações; não há corte numérico que comprove qualidade. A interpretação semântica, a adequação da fórmula e a fidelidade histórica são revisões editoriais.
+
+`tools/yt_script.py` verifica cinco alternativas distintas, top 2/escolha justificada, correspondência da abertura, duração estimada, progressão, cobertura visual de todas as falas, avaliações documentadas, pergunta final e convite oficial. A etapa gera `validation/yt-script.json` e `.md`, com painéis do top 2, cinco notas, roteiro completo e hashes dos insumos, método e skill. Código 0 significa apto para revisão, sem aprovação automática de mérito. O arquivo Markdown deve ser apresentado na próxima parada já prevista; sua existência não comprova apresentação ao usuário.
+
+Escolha fora do top 2: somente o usuário pode executar `yt.ps1 roteiro <slug> --aprovar-escolha --human --note "justificativa concreta"`. O agente nunca usa esse flag nem preenche a aprovação. A prova é vinculada aos insumos atuais e não dispensa qualquer outro critério. Não há nova aprovação humana de rotina para escolhas dentro do método.
+
+O template declara os arquivos externos da skill por `{yt_skills}` (`YT_SKILLS_DIR` explícito; senão ~/.agents/skills ou ~/.claude/skills). Alterar guia, fórmulas, pontuador, plano, falas, fatos, tratamento ou voz editorial invalida script-check e bloqueia direção/voz até renovar as evidências. O gerador de voz e o preflight conferem o relatório vigente também na chamada direta dos contratos novos. Essa verificação é um bloqueio editorial, separado da identidade do áudio: dependências bloqueiam e `cache.deps` da voz permanece vazio, permitindo reaproveitar tomadas idênticas após a renovação da direção.
+
+O template novo se aplica a novos roteiros/remasterizações; contratos legados e registros não são migrados automaticamente (PRODUCAO.md). Alterações no motor compartilhado podem tornar checkpoints antigos stale, sem renovar aprovações. Sem rede, TTS ou mídia real: `python -B -m unittest tests.test_yt_script`.
+
+### recomendar — pesquisa automática de pautas
+
+```powershell
+.\yt.ps1 recomendar
+.\yt.ps1 recomendar --top 3 --json
+.\yt.ps1 recomendar --ids 'MH-009,MH-020,MH-022'
+```
+
+Não precisa preparar `coleta.json`, autenticar o YouTube ou instalar dependências. Usa apenas a biblioteca padrão do Python e a instalação existente da skill `yt-viral`. O comando lê o catálogo inteiro por padrão, exclui pautas com produção/publicação/vínculo ou possível duplicata no acervo e pesquisa as demais por acontecimento. Um manifesto ilegível bloqueia a recomendação até conferir o acervo. Não cria episódios nem altera catálogo, manifestos, mídia ou aprovações.
+
+Lê somente a primeira página pública de resultados (`youtube.com/results`) e a aba pública de vídeos dos canais (`youtube.com/channel/ID/videos`), em interface pt/BR. Não usa cookies, OAuth, credenciais, mídia, endpoints internos ou paginação oculta; login/consentimento externo, bloqueio HTTP e layout ilegível viram limitação/erro controlado, sem contornar restrições. A consulta não garante o idioma da narração; podem aparecer vídeos estrangeiros ou títulos traduzidos.
+
+Cada tema usa os primeiros resultados correspondentes de canais distintos. A correspondência lexical normaliza acentos, ignora anos e preserva números de missão/voo; é conservadora e não substitui avaliação editorial/histórica. Para cada alvo, coleta uploads da listagem habitual do canal, separados em até/acima de 180 s e com idade aproximada entre 1/4 e 4 vezes a do alvo (idades inferiores a um dia contam como um dia). Exige idade pública legível, ao menos quatro uploads comparáveis e mediana de referência mínima de 100 visualizações. Esses filtros locais são conservadores, sem validação estatística: evitam comparar um sucesso antigo com uploads recém-publicados ou bases quase zero.
+
+Executa `yt-viral/swipe.py` sobre essa amostra mais, se ausente, o próprio alvo (uma única vez). Cada comparação tem um grupo separado; buscas sobre outros temas não contaminam sua mediana. O ranking usa a mediana dos múltiplos dos canais que atingem o mínimo; empates usam quantidade de canais e ID.
+
+| Opção | Padrão e limites |
+|---|---|
+| `--top` | 3; de 1 a 10, quantidade máxima, sem preencher posições sem evidências |
+| `--ids` | Todos os elegíveis; lista opcional de IDs existentes, separada por vírgulas, entre aspas no PowerShell |
+| `--por-tema` | 3; de 1 a 10 resultados de canais distintos por tema |
+| `--por-canal` | 12; de 4 a 30 uploads de referência por canal/faixa, conforme disponíveis na primeira página |
+| `--min-multiplo` | 2; de 1 a 100, múltiplo mínimo sobre a mediana amostral |
+| `--min-canais` | 2; de 1 a 10 canais com evidência por recomendação. Com 1, aceita evidência limitada a um único canal |
+| `--min-mediana` | 100; de 1 a 1.000.000 visualizações, piso da mediana dos uploads de referência |
+| `--workers` | 4; de 1 a 4 leituras simultâneas |
+| `--timeout` | 20 s; de 3 a 45 s por leitura |
+| `--json` | JSON único em stdout; progresso em stderr |
+
+Grava `desempenho/recomendacoes/<UTC>-<identificador>/recomendacoes.json` e `.md`, sem sobrescrever relatórios. Inclui recomendações, cinco referências, fontes/URLs, data, contagens e arredondamento, faixas, amostras, entrada/saída efetivas da skill, hashes do catálogo e da ferramenta, parâmetros, pautas excluídas, temas sem dados/sinal suficiente e erros parciais. Código 0: pelo menos uma recomendação; 1: nenhuma recomendação ou erro controlado; 2: argumentos inválidos. Menos de três resultados não é permissão para inventar evidências.
+
+Múltiplos são sinais relativos de uma amostra recente, influenciados pela idade dos vídeos e pelos resultados da busca; não representam probabilidade de viralizar. Contagens públicas abreviadas são aproximadas. Duração não comprova Shorts; abas exclusivas de Shorts não são coletadas. As fórmulas usam padrões ingleses e podem ficar `Unclassified`, sem afetar o múltiplo. Acervo, licenças, fontes primárias e viabilidade ainda precisam de avaliação antes de produzir. Pautas A CONFIRMAR continuam exigindo conciliação. A pesquisa termina na recomendação.
+
+Verificação sem rede/produção: `python -B -m unittest tests.test_youtube_recomendar tests.test_youtube`.
 
 <a id="auxiliares"></a>
 ## Ferramentas auxiliares
@@ -894,6 +962,6 @@ Guias externos sob lemo_root: AGENTS.md, DIRECTOR.md, TECHNIQUE.md, core/README.
 
 ### Alcance da validação documental
 
-Interfaces: 13 comandos de ese.ps1 (três operações Momentos), sete de yt.ps1, 20 etapas e auxiliares/legados acima. Validar parsers, sintaxe PowerShell, links/âncoras e grafo conforme código/template. Não executar exemplos que escrevam produção para conferir documentação.
+Interfaces: 13 comandos de ese.ps1 (três operações Momentos), dez de yt.ps1, 21 etapas e auxiliares/legados acima. Validar parsers, sintaxe PowerShell, links/âncoras e grafo conforme código/template. Não executar exemplos que escrevam produção para conferir documentação.
 
 Exemplos que dependem de conteúdo autoral não constituem testes de produção.

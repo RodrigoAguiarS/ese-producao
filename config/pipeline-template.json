@@ -3,11 +3,29 @@
   "editorial_order": null,
   "steps": [
     {
+      "id": "script-check",
+      "deps": [],
+      "inputs": [
+        "editorial/yt-script.json", "lines.json", "FACTS.md", "TREATMENT.md",
+        "{root}/config/voice.md", "{root}/config/yt-script.json",
+        "{root}/tools/yt_script.py", "{root}/tools/hookscore_pt.py", "{root}/tools/ambiente.py",
+        "{yt_skills}/yt-script/SKILL.md", "{yt_skills}/yt-script/hookscore.py", "{yt_skills}/yt-script/hooks.json"
+      ],
+      "outputs": ["validation/yt-script.json", "validation/yt-script.md"],
+      "command": ["{python}", "-B", "{root}/tools/yt_script.py", "--root", "{root}", "--episode", "{episode}"],
+      "cache": {
+        "params": [], "env": ["python"],
+        "manifest": ["title", "style", "perfil", "serie", "pipeline_revision"]
+      }
+    },
+    {
       "id": "direction",
       "kind": "review",
       "inputs": [
         "TREATMENT.md",
         "FACTS.md",
+        "validation/yt-script.json",
+        "validation/yt-script.md",
         "{lib}/styles/{style}/STYLE.md",
         "{lib}/output/QUALITY-GUIDELINES-E-SE.md",
         "{lib}/output/PROMPT-MESTRE-E-SE.md",
@@ -44,13 +62,15 @@
           "{lib}/DIRECTOR.md",
           "{lib}/TECHNIQUE.md",
           "{lib}/styles/{style}/STYLE.md",
-          "{lib}/styles/{style}/DEMO.md"
+          "{lib}/styles/{style}/DEMO.md",
+          "{yt_skills}/yt-script/SKILL.md",
+          "{root}/config/voice.md"
         ],
         "checks": [
-          "tratamento"
+          "tratamento", "yt-script"
         ]
       },
-      "deps": []
+      "deps": ["script-check"]
     },
     {
       "id": "preflight",
@@ -117,7 +137,9 @@
         "{lib}/core/tts/tts_zh.py",
         "{root}/tools/voz_lote.py",
         "{root}/tools/voz.py",
-        "{root}/tools/cache.py"
+        "{root}/tools/cache.py",
+        "{root}/tools/yt_script.py",
+        "{root}/tools/hookscore_pt.py"
       ],
       "outputs": [
         "audio/voice/*.wav",
@@ -819,6 +841,9 @@
         "validate"
       ],
       "inputs": [
+        "editorial/yt-script.json",
+        "validation/yt-script.json",
+        "validation/yt-script.md",
         "{slug}.mp4",
         "{slug}.srt",
         "poster.jpg",
@@ -862,5 +887,5 @@
       }
     }
   ],
-  "pipeline_revision": 8
+  "pipeline_revision": 9
 }

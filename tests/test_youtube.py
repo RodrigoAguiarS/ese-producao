@@ -170,25 +170,32 @@ class Gancho(Fixture):
 
 
 class DiagnosticoEditorial(Fixture):
-    def test_check_nao_pontua_gancho_em_portugues(self):
+    def test_check_separa_cli_ingles_sintetico_do_adaptador_portugues(self):
         base = self.root / 'skills'
         for skill in youtube.SKILLS:
             (base / skill).mkdir(parents=True)
             (base / skill / 'SKILL.md').write_text(f'---\nname: {skill}\n---\n', encoding='utf-8')
         (base / 'yt-script').joinpath('hooks.json').write_text('[]', encoding='utf-8')
         seen = {}
+        (self.root / 'config').mkdir()
+        original = Path(__file__).resolve().parents[1]
+        import shutil
+        shutil.copyfile(original / 'config/yt-script.json', self.root / 'config/yt-script.json')
 
         def fake(skill, args, cwd=None, json_out=False):
             if skill == 'yt-script':
                 seen['hooks'] = (Path(cwd) / 'hooks.txt').read_text(encoding='utf-8')
             return '{}'
         with unittest.mock.patch.object(youtube, 'skills_dir', lambda: base), unittest.mock.patch.object(youtube, 'run_tool', fake), \
-                unittest.mock.patch.object(youtube, 'voice_state', lambda: (True, 'ok')):
+                unittest.mock.patch.object(youtube, 'voice_state', lambda: (True, 'ok')), \
+                unittest.mock.patch('hookscore_pt.score_hooks', return_value={}) as portuguese:
             code, out = run(youtube.cmd_check, None)
         self.assertEqual(code, 0, out)
         self.assertNotRegex(seen['hooks'], r'(?i)\bE se\b|[ãõáéíóúç]')  # texto sintético neutro, nunca um gancho do canal
         self.assertIn('a nota é descartada', out)
         self.assertNotRegex(out, r'\d+/100|WEAK|VERDICT')
+        portuguese.assert_called_once()
+        self.assertIn('pt-BR', out)
 
 
 class Titulo(unittest.TestCase):

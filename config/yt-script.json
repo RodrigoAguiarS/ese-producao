@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "language": "pt-BR",
+  "hook_seconds": 15,
+  "chars_per_second": 17.2,
+  "planning_words_per_second": [2.0, 2.6],
+  "closing_invite": "Inscreva-se no canal e descubra mais cenários incríveis!",
+  "note": "Adaptação autorizada do yt-script ao E SE...?: título falado primeiro, tom documental, ganchos em português e estimativa pelo ritmo do canal. Notas são heurísticas, sem previsão de audiência ou comprovação factual."
+}

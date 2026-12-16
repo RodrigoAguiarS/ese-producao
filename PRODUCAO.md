@@ -9,6 +9,7 @@ Fluxo oficial e autoridade das regras. Entrada e mapa de leitura: [AGENTS.md](AG
 - Lemo é somente leitura. Novos episódios ficam em `episodios/<slug>/`; preservar arquivos e registros dos antigos, sem migrar manifestos ou renovar aprovações por rotina.
 - Usar ferramentas existentes; adaptadores autorais só quando necessários. Reutilizar infraestrutura com direção/composição próprias. Sem protótipo no fluxo novo.
 - Backup só sob pedido explícito, nunca por rotina de criação/correção/entrega/envio nem como pré-condição de etapa.
+- Todo roteiro novo segue efetivamente o yt-script, com pontuação pt-BR e evidências de execução. Método e critérios: [YOUTUBE.md — Roteiros obrigatórios](YOUTUBE.md#roteiros-obrigatórios-com-yt-script). Identidade, fatos, direção artística e aprovações continuam obrigatórios; a skill prevalece sobre preferências editoriais antigas no seu domínio.
 
 ## Entrada e escopo
 
@@ -20,7 +21,7 @@ Produção cobre criar, revisar e entregar arquivos locais. Upload, publicação
 
 1. **Entrada:** conferir pedido, acervo e AGENTS.md do Lemo. Momentos Históricos: consultar MOMENTOS-HISTORICOS.md (pauta/estilo padrão/vínculos/status); retomar vinculados. Publicação exige URL explícita.
 2. **Novo/retomada:** conferir duplicatas antes de `new`. Na retomada/compactação, executar `contexto <slug>`/`status <slug>`; ler TREATMENT.md, DECISOES.md e PENDENCIAS.md, se existir. Registrar imediatamente pedidos, restrições, escolhas e avaliações pendentes com `decidir`, só por acréscimo: `pedido|restricao|decisao` muda o filme (DECISOES.md); `pendencia|avaliacao` acompanha sem invalidar etapas (PENDENCIAS.md).
-3. **Direção:** consultar catálogo/styles/README.md; recomendações não excluem estilos. Fora da série, automático apresenta três opções ao usuário. Escolhido: registrar `style` em episode.json, ler STYLE.md inteiro, PROMPT-MESTRE/QUALITY-GUIDELINES e seções usadas de DIRECTOR.md/TECHNIQUE.md. Escrever três estruturas **antes** de abrir DEMO.md; estudar demo, rodar `estudo-demo` e finalizar planos, mesmo com FPS já declarado no STYLE.md. Storyboard solicitado: preparar/apresentar e aguardar aprovação antes de voz, animação ou render.
+3. **Direção e roteiro:** consultar catálogo/styles/README.md; recomendações não excluem estilos. Fora da série, automático apresenta três opções ao usuário. Escolhido: registrar `style` em episode.json, ler STYLE.md inteiro, PROMPT-MESTRE/QUALITY-GUIDELINES e seções usadas de DIRECTOR.md/TECHNIQUE.md. Escrever três estruturas **antes** de abrir DEMO.md; estudar demo, rodar `estudo-demo` e finalizar planos, mesmo com FPS já declarado no STYLE.md. Executar yt-script conforme YOUTUBE.md, preencher `editorial/yt-script.json` e conferir `script-check` antes de aprovar direção. Apresentar os dois ganchos melhores com notas na próxima parada já prevista, sem criar uma aprovação humana adicional por rotina. Storyboard solicitado: preparar/apresentar e aguardar aprovação antes de voz, animação ou render.
 4. **Preparação:** preencher `title`, `style`, `perfil`, `editorial_order`, `previous_episodes`, `exceptions`, `params` e falas; mtime não define ordem editorial. Consultar core/README.md e README da vinheta ao criar código/adaptadores. Declarar todos os arquivos/ferramentas/parâmetros consumidos por etapa em episode.json.
 5. **Execução:** seguir o grafo. Antes do render: rodar `rastreio`, corrigir declarações, revisar visualmente, rodar `run <slug> audio-check`, registrar medições em `validation/audio-review.md` e pedir audição ao usuário. Voz/pausa recusada altera timeline e descarta render. Usuário pode dispensar espera para render; audição pendente ainda bloqueia master. Rastreio auxilia, sem substituir inventário completo. Correções: diagnosticar causa, renovar só etapas/revisões afetadas e reutilizar resultados válidos.
 6. **Revisão e entrega:** seguir os critérios de aprovação abaixo, conferir o MP4 e os materiais de publicação e registrar `deliver`.
@@ -37,15 +38,17 @@ Seguir os donos abaixo; exceções explícitas deste manual prevalecem sobre gui
 |---|---|---|
 | Formato, duração, perfil, limites de plano, loudness | config/canal.json (perfis) | tools/regras.py |
 | FPS de saída, invariantes visuais, materiais | STYLE.md do estilo (citado em `params.fps_evidence`) | tools/regras.py `fps_check` |
-| Método de direção, câmera, atuação, ritmo, revisão | DIRECTOR.md e TECHNIQUE.md do Lemo | direção + revisões |
-| Rigor científico, originalidade, texto do canal | output/PROMPT-MESTRE-E-SE.md e QUALITY-GUIDELINES-E-SE.md do Lemo | direção |
+| Método de direção, câmera, atuação, ritmo visual, revisão | DIRECTOR.md e TECHNIQUE.md do Lemo | direção + revisões |
+| Rigor científico, originalidade e honestidade das afirmações | output/PROMPT-MESTRE-E-SE.md e QUALITY-GUIDELINES-E-SE.md do Lemo | direção |
+| Roteiro, ganchos, progressão narrativa e retenção planejada | yt-script/SKILL.md; aplicação/adaptações do canal em YOUTUBE.md; voz em config/voice.md | script-check + revisão de direção |
+| Parâmetros da pontuação pt-BR e texto do convite final | config/yt-script.json | hookscore_pt.py + yt_script.py; este manual descreve o contrato |
 | Estilos disponíveis | config/catalogo-estilos.json (gerado por tools/catalogo.py) | seleção + preflight |
 | Ordem e dependências das etapas | config/pipeline-template.json | tools/pipeline.py |
 | Exceções pedidas pelo usuário | `exceptions` de episode.json (estruturadas, com arquivo de decisão) | tools/regras.py `perfil` |
 | Decisões e restrições em andamento | episodios/<slug>/DECISOES.md; pendências e avaliações em PENDENCIAS.md | `decidir`, `contexto`, hook |
 | Entrega (thumbnail, youtube.md, créditos) | este arquivo | check_thumbnail.py, check_youtube.py |
 | Diretrizes editoriais, acervo, pautas e acompanhamento de Momentos Históricos | MOMENTOS-HISTORICOS.md | direção; tools/catalogo.py; `ese.ps1 momentos` |
-| Aplicação e exceções das skills do YouTube | YOUTUBE.md; voz editorial em config/voice.md | apoio editorial por etapa |
+| Aplicação e exceções das skills do YouTube | YOUTUBE.md; parâmetros pt-BR em config/yt-script.json | yt-script obrigatório para roteiros; demais skills conforme sua etapa |
 
 Preservar verificadores do Lemo. Validar pelo perfil/FPS do estilo, sem número fixo de cenas. Zonas do Shorts só quando aplicáveis; demais falhas reprovam.
 
@@ -72,7 +75,7 @@ Escolher um perfil existente não exige exceção. Pedidos fora dos limites conf
 ## Ordem de produção
 
 ```text
-direction → preflight → voice → voice-check → timeline
+script-check → direction → preflight → voice → voice-check → timeline
 timeline ──→ events ──→ audio → audio-check → audio-review (humano)
 timeline ──→ subtitles
 events + subtitles → readcheck → proof → visual-review
@@ -97,7 +100,7 @@ TREATMENT.md exige (sem quantidade fixa de cenas/planos):
 
 Formato/som: decisões concretas, sem tamanho mínimo. Validador confere presença/intervalos; revisão avalia adequação, rigor e qualidade.
 
-`approve direction` exige `--read` de DIRECTOR.md, TECHNIQUE.md, STYLE.md e DEMO.md e roda esses checks do tratamento.
+`approve direction` exige `--read` de DIRECTOR.md, TECHNIQUE.md, STYLE.md, DEMO.md e, no contrato novo, yt-script/SKILL.md e config/voice.md; roda os checks do tratamento e confere o relatório editorial vigente. Pontuação não comprova qualidade narrativa ou precisão factual: a revisão de direção deve avaliar os motivos, a promessa e sua entrega.
 
 ## Aprovações e revisão final
 
@@ -129,6 +132,8 @@ Usar `CONCLUÍDA` só após verificar MP4 em reprodução contínua, transiçõe
 
 Todo episódio novo entrega MP4, legendas, poster.jpg, thumbnail.jpg, youtube.md, áudios, fontes/código, TREATMENT.md, FACTS.md, DECISOES.md, CREDITS, REBUILD.md e relatórios de validação/revisão. `publicacao` gera capa e textos; `publicacao-check` os confere, sem publicar em plataformas. Inspecionar também capa, recortes e textos na revisão final.
 
+O contrato novo inclui `editorial/yt-script.json`, `validation/yt-script.json` e `validation/yt-script.md`, com alternativas, pontuações e roteiro vinculado às falas. Esses arquivos documentam a aplicação da skill; não substituem FACTS.md nem aprovam o filme.
+
 Na resposta final: slug, pasta, caminhos do MP4, SRT, thumbnail.jpg e youtube.md, estado real das revisões/entrega e pendências. Encerrar o escopo de produção aí; o resumo permite retomar o envio em outra conversa com PROMPT-ENVIO.md.
 
 ### Thumbnail (todo episódio novo)
@@ -147,7 +152,7 @@ Exibir o título nos primeiros segundos da cena 1, junto com gancho, voz e prime
 
 ### Final com pergunta e convite falado (todo vídeo novo)
 
-Pedido do usuário: a narração termina com duas falas em `lines.json`. A penúltima é a pergunta final do episódio, também exibida na tela por `outro.json`. A última é o convite, com este texto: "Inscreva-se no canal e descubra mais cenários incríveis!". Ele substitui o texto "Inscreva-se no E SE...?" dos guias do Lemo. O convite termina até 0,25 s depois do início da vinheta, conforme `core/branding/ese-outro/README.md` do Lemo.
+Pedido do usuário: a narração termina com duas falas em `lines.json`. A penúltima é a pergunta final do episódio, também exibida na tela por `outro.json`. A última é o convite definido em `config/yt-script.json` (`closing_invite`), atualmente: "Inscreva-se no canal e descubra mais cenários incríveis!". Ele substitui o texto "Inscreva-se no E SE...?" dos guias do Lemo. O convite termina até 0,25 s depois do início da vinheta, conforme `core/branding/ese-outro/README.md` do Lemo.
 
 Pergunta na tela desde o início da fala, discreta durante o convite, sem tocar a legenda. `outro.json`: `question.lead` = segundos do `t0` do cue da pergunta até início da vinheta; `question.highlight: "last"` põe última palavra em amarelo. Verificador detecta amarelo antes da vinheta; inspeção confirma palavra/composição nas provas.
 
@@ -283,6 +288,8 @@ Pastas/configurações completas invalidam com qualquer alteração no conjunto;
 Protótipo retirado do template/instruções atuais. Não reescrever manifestos antigos; `prototype-check` só reconstrói os que já o declaram. Catálogo anterior em `historico/`, fora dos comandos ativos; filmes/registros intactos.
 
 Template só para novos episódios. Não migrar manifestos/estados/etapas/escopos/aprovações antigos nem acrescentar etapas/pendências humanas retroativas. Sem `cache`, todos os parâmetros/ambiente/Python compartilhados permanecem na identidade. Preservar `tools/profile_checks.py` próprio dos antigos; novos usam canal.json/`exceptions`.
+
+A revisão 9 inclui o bloqueio `script-check`. Roteiro novo/remasterização de um legado deve usar novo episódio com o template atual e referência ao original em `previous_episodes`, preservando a entrega e os registros antigos. Retomada sem reescrita mantém o contrato original. Não iniciar remasterização apenas para adotar a regra.
 
 Preservar registros históricos não garante checkpoints atuais: mudanças no motor podem invalidá-los. Não renovar aprovações automaticamente. Atualizar escopos antigos apenas após conferir insumos e renovar as revisões afetadas.
 
