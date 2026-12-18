@@ -18,6 +18,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
+import canais
 import ambiente
 from cache import atomic_json, digest, digest_file, inside, read_json
 
@@ -234,7 +235,8 @@ def generate(root, episode, plan_only=False):
     if plan_only:
         raise ValueError('--plan está disponível para ElevenLabs; nenhuma chamada foi feita.')
     generator = lib / 'core/tts/tts_zh.py'
-    tools = [generator, root / 'tools/voz.py', root / 'tools/cache.py']
+    shared = canais.engine_root(root) / 'tools'
+    tools = [generator, shared / 'voz.py', shared / 'cache.py']
     engine = {str(p): digest_file(p) for p in tools}
     try:
         engine['edge-tts-version'] = importlib.metadata.version('edge-tts')

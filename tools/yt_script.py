@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import sys
 
+import canais
 import ambiente
 from cache import atomic_json, digest, digest_file, inside, read_json
 from hookscore_pt import engine_files, normalize, score_hooks, words
@@ -137,7 +138,7 @@ def build_report(root, episode):
     check('indicações visuais fora da narração', all('[ON SCREEN:' not in l['text'] and '[ON SCREEN:' not in l.get('say', '') for l in lines), 'As marcações ficam no plano editorial, sem serem narradas.')
     for name in ('FACTS.md', 'TREATMENT.md'):
         check(name + ' preenchido', (episode / name).is_file() and bool((episode / name).read_text(encoding='utf-8').strip()), name)
-    shared_root = Path(ambiente.read_config(root).get('shared_root', root))
+    shared_root = Path(ambiente.read_config(root).get('shared_root') or canais.engine_root(root))
     source_paths = [episode / PLAN, episode / 'lines.json', episode / 'FACTS.md', episode / 'TREATMENT.md',
                     root / 'config/voice.md', root / 'config/yt-script.json', shared_root / 'tools/hookscore_pt.py', shared_root / 'tools/yt_script.py']
     sources = {str(p.resolve()): digest_file(p) for p in source_paths if p.is_file()}

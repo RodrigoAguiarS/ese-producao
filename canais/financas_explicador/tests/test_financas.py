@@ -120,7 +120,7 @@ class ChannelTests(Fixture):
         self.assertEqual(self.c.manifest['params']['fps'], 30)
         self.assertEqual(self.c.manifest['params']['voice_max_new_characters'], 0)
         self.assertEqual(self.c.manifest['style'], 'financas_explicador')
-        self.assertEqual(read_json(SHARED / 'config/canal.json')['perfis']['short-vertical']['duration_range'], [90, 180])
+        self.assertEqual(read_json(pipeline.select_channel_root(SHARED) / 'config/canal.json')['perfis']['short-vertical']['duration_range'], [90, 180])
 
     def test_cannot_write_outside_episode(self):
         with self.assertRaises(ValueError):
@@ -128,11 +128,12 @@ class ChannelTests(Fixture):
 
     def test_adapter_refuses_legacy_root(self):
         with self.assertRaisesRegex(ValueError, 'exclusivo'):
-            stages.Context(SHARED, 'inexistente')
+            stages.Context(pipeline.select_channel_root(SHARED), 'inexistente')
 
     def test_original_cli_root_is_default(self):
-        self.assertEqual(pipeline.select_channel_root(SHARED), SHARED)
-        self.assertEqual(pipeline.select_channel_root(SHARED, 'ese'), SHARED)
+        default = pipeline.select_channel_root(SHARED)
+        self.assertEqual(pipeline.select_channel_root(SHARED, 'ese'), default)
+        self.assertEqual(pipeline.select_channel_root(SHARED, 'e_se'), default)
         self.assertEqual(pipeline.select_channel_root(SHARED, 'financas_explicador'), PROFILE)
 
     def test_selector_rejects_paths_and_unknown_channel(self):

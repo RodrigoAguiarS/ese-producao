@@ -9,7 +9,7 @@ import subprocess
 import sys
 
 ROOT=Path(sys.argv[1]).resolve();EP=Path(sys.argv[2]).resolve()
-sys.path.insert(0,str(ROOT/'tools'))
+sys.path.insert(0,str(Path(__file__).resolve().parent))
 from cache import atomic_json,digest_file
 from pipeline import Pipeline
 p=Pipeline(ROOT,EP)

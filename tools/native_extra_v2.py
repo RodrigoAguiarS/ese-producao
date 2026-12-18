@@ -14,7 +14,7 @@ import soundfile as sf
 from PIL import Image,ImageDraw
 
 ROOT=Path(sys.argv[1]).resolve();EP=Path(sys.argv[2]).resolve()
-ENV=json.loads((ROOT/'config/ambiente.local.json').read_text(encoding='utf-8-sig'))
+sys.path.insert(0,str(Path(__file__).resolve().parent));import ambiente;ENV=ambiente.read_config(ROOT)
 FF=ENV['ffmpeg'];FP=str(Path(FF).with_name('ffprobe.exe'))
 T=json.loads((EP/'timeline.json').read_text(encoding='utf-8'));MP4=EP/(EP.name+'.mp4')
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()

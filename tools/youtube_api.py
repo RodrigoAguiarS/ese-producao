@@ -19,6 +19,7 @@ import time
 import unicodedata
 from urllib.parse import urlparse
 
+import canais
 from cache import atomic_json, digest, digest_file, inside, read_json
 from check_youtube import blocks
 from pipeline import Pipeline, lock, now
@@ -589,8 +590,9 @@ def parser():
 
 
 def main(argv=None):
+    channel, argv = canais.pop_channel(sys.argv[1:] if argv is None else argv)
     args = parser().parse_args(argv)
-    root = args.root.resolve()
+    root = canais.select(args.root, channel)
     if args.command == 'analytics':
         from youtube_analytics import run
         return run(root, args)
@@ -645,9 +647,9 @@ def main(argv=None):
                 'operation': 'update-status' if args.update_existing else 'upload',
                 'body': body, 'inputs': {str(video.relative_to(p.episode)): digest_file(video),
                                        'youtube.md': digest_file(p.episode / 'youtube.md')},
-                'tools': {f'tools/{name}': digest_file(root / 'tools' / name)
+                'tools': {f'tools/{name}': digest_file(canais.engine_root(root) / 'tools' / name)
                           for name in ('youtube_api.py', 'youtube_comments.py', 'youtube_videos.py', 'pipeline.py', 'cache.py', 'check_youtube.py')}}
-        plan['tools']['requirements/youtube.txt'] = digest_file(root / 'requirements/youtube.txt')
+        plan['tools']['requirements/youtube.txt'] = digest_file(canais.engine_root(root) / 'requirements/youtube.txt')
         plan['assets'] = assets
         plan['inputs'].update({spec['file']: spec['sha256'] for spec in assets.values()})
         print(json.dumps(plan, ensure_ascii=False, indent=2))
