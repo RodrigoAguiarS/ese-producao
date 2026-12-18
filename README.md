@@ -12,14 +12,30 @@ Podem usar conversas/modelos distintos. Transferir slug, caminhos e pendências 
 
 ## Canais
 
-O motor (`tools/`, `tests/`, `requirements/`, `ese.ps1`, `yt.ps1`) é um só. Cada canal é uma raiz completa em `canais/<id>/`:
+O motor é um só; cada canal é uma raiz completa em `canais/<id>/`, com configuração, episódios, cache, registros e conta do YouTube próprios.
 
-| Canal | Pasta | Seleção |
-|---|---|---|
-| E SE...? (padrão) | [canais/e_se](canais/e_se/AGENTS.md) | sem `--canal`, ou `--canal e_se` |
-| Finanças | [canais/financas_explicador](canais/financas_explicador/README.md) | `--canal financas_explicador` ou `financas.ps1` |
+```text
+ese-producao/
+├─ tools/  tests/  requirements/     motor compartilhado
+├─ config/                           ambiente.exemplo.json e ambiente.local.json
+├─ ese.ps1  yt.ps1                   comandos (rodar na raiz)
+├─ AGENTS.md  PRODUCAO.md  README.md
+└─ canais/
+   ├─ e_se/                          E SE...? (canal padrão)
+   └─ financas_explicador/           finanças
+```
 
-**Caminhos deste README** como `config/`, `episodios/`, `cache/`, `desempenho/`, `backups/` e `.youtube/` são relativos à raiz do canal. `--canal` vale para `ese.ps1` (inclusive `youtube`) e `yt.ps1`. Cada canal tem o próprio `config/ambiente.local.json` ou herda o da raiz. Manifestos que declaram `{root}/tools/...` continuam válidos: o motor resolve na pasta compartilhada.
+| Canal | Pasta | Seleção | Documentos |
+|---|---|---|---|
+| E SE...? (padrão) | `canais/e_se/` | sem `--canal`, `--canal e_se` ou `ese` | [AGENTS](canais/e_se/AGENTS.md), [PRODUCAO.md](PRODUCAO.md) |
+| Finanças | `canais/financas_explicador/` | `--canal financas_explicador` ou `financas.ps1` | [README](canais/financas_explicador/README.md), [catálogo](canais/financas_explicador/FINANCAS_VIDEOS.md) |
+
+- **Caminhos deste README** como `config/`, `episodios/`, `cache/`, `desempenho/`, `backups/`, `historico/` e `.youtube/` são relativos à raiz do canal.
+- `--canal` vale para `ese.ps1` (inclusive `youtube`), `yt.ps1` e `tools/contexto.py`. `momentos`, `yt.ps1 fila`/`recomendar` e o catálogo de Momentos Históricos são do E SE...?.
+- Cada canal usa o próprio `config/ambiente.local.json`; se ele não existir, herda o da raiz.
+- Manifestos que declaram `{root}/tools/...` continuam válidos: o que não existe na raiz do canal é resolvido na raiz do motor, exceto `episodios/` (regra em [tools/canais.py](tools/canais.py)).
+- Canal novo: criar `canais/<id>/config/` com `canal.json` (com `channel_id` igual ao nome da pasta), `pipeline-template.json`, `voice.md` e `yt-script.json`. O canal de finanças é o exemplo com etapas próprias.
+- [tools/migrar_canais.py](tools/migrar_canais.py) moveu o E SE...? da raiz para `canais/e_se/` em 2026-12-17. Só serve para outra cópia local que ainda tenha o acervo na raiz; sem `--aplicar`, apenas simula.
 
 ## Índice
 
@@ -50,7 +66,7 @@ O motor (`tools/`, `tests/`, `requirements/`, `ese.ps1`, `yt.ps1`) é um só. Ca
 ### Preparação e credenciais
 
 1. Google Cloud: habilitar **YouTube Data API v3**, configurar consentimento e usuários de teste quando aplicável; criar cliente OAuth **Desktop app**.
-2. Salvar `G:\ese-producao\canais\<id>\client_secrets.json` (um por canal, com token e conta próprios) (fallback `client_secrets.json.json`) ou usar `auth --client-secrets CAMINHO`. Exige seção `installed`; cliente Web recusado.
+2. Salvar `canais\<id>\client_secrets.json` (fallback `client_secrets.json.json`), um por canal, ou usar `auth --client-secrets CAMINHO`. Exige seção `installed`; cliente Web recusado.
 3. Preparar ambiente **no produtor**, separado do Lemo; não instalar no Python/venv da biblioteca:
 
 ```powershell
@@ -60,6 +76,8 @@ python -m venv .venv-youtube
 .\ese.ps1 youtube status
 .\ese.ps1 youtube status --remote
 ```
+
+Outro canal: acrescentar `--canal <id>` a qualquer comando `youtube`, inclusive `auth`. Cada canal tem token e cofre próprios em `canais/<id>/.youtube/`; conferir o canal de destino com `status --remote` antes do primeiro envio.
 
 `youtube` usa `.venv-youtube/Scripts/python.exe`, senão o Python configurado, sem instalar; demais comandos seguem sua resolução. Requer Python ≥3.9. Reautorizar/trocar conta: `auth`, selecionando o canal correto.
 
@@ -317,11 +335,12 @@ A referência de interface foi conferida no código-fonte. As regras editoriais 
 <a id="arquitetura"></a>
 ## Arquitetura técnica
 
-`ese.ps1` → `tools/ese.ps1` → `tools/pipeline.py` → adaptadores técnicos/autorais → Lemo/TTS/ASR → mídia → revisões/checkpoints.
+`ese.ps1` → `tools/ese.ps1` → `tools/pipeline.py` (raiz do canal por `tools/canais.py`) → adaptadores técnicos/autorais → Lemo/TTS/ASR → mídia → revisões/checkpoints.
 
 | Componente | Implementação e comportamento |
 |---|---|
 | Interface PowerShell | Encaminha argumentos ao Python e preserva o código de saída |
+| Canais | [tools/canais.py](tools/canais.py): separa raiz do motor e raiz do canal, resolve `--canal` e os caminhos compartilhados |
 | Orquestrador | [tools/pipeline.py](tools/pipeline.py): valida o DAG, ordena dependências, executa subprocessos sequenciais, aplica locks e registra resultados |
 | Persistência/cache | [tools/cache.py](tools/cache.py): JSON atômico e hashes; comparação de insumos, saídas e escopos por etapa |
 | Regras | [tools/regras.py](tools/regras.py): perfis, exceções, FPS, tratamento e reclassificação contextual dos checks oficiais |
@@ -345,20 +364,27 @@ A referência de interface foi conferida no código-fonte. As regras editoriais 
 <a id="estrutura"></a>
 ## Estrutura de diretórios
 
+Na raiz do repositório:
+
 | Diretório | Conteúdo |
 |---|---|
-| `canais/<id>/` | Raiz de cada canal; as pastas abaixo, exceto motor e `.claude/`, ficam nela |
-| `config/` | ambiente.local.json (local/ignorado), canal.json, pipeline-template.json, catalogo-estilos.json e voice.md |
-| `tools/`, `tests/`, `requirements/` (raiz) | Motor, adaptadores e regressões sintéticas unittest |
+| `tools/`, `tests/`, `requirements/` | Motor, adaptadores e regressões sintéticas unittest |
+| `config/` | ambiente.exemplo.json e ambiente.local.json (local/ignorado) |
+| `canais/<id>/` | Raiz de cada canal |
+| `.claude/settings.json` | Hooks; CLAUDE.md importa AGENTS.md |
+
+Em cada canal (nem todo canal tem todas):
+
+| Diretório | Conteúdo |
+|---|---|
+| `config/` | canal.json, pipeline-template.json, voice.md, yt-script.json, ambiente.local.json e, no E SE...?, catalogo-estilos.json |
 | `episodios/<slug>/` | Fontes, estado, áudio, provas, logs e entregas; artefatos em [Artefatos e manifesto](#artefatos) |
-| `assets/`, `cache/` | Recursos auxiliares (inclusive Eldoria); cache compartilhado de voz/ASR |
+| `assets/`, `cache/` | Recursos auxiliares (inclusive Eldoria); cache de voz/ASR do canal |
 | `desempenho/<slug>/` | Retenção editorial |
 | `logs/`, `backups/`, `historico/` | Registros auxiliares, ZIPs locais e documentos editoriais arquivados |
-| `.claude/settings.json` | Hooks; CLAUDE.md importa AGENTS.md/YOUTUBE.md |
+| `.youtube/`, `client_secrets.json` | Credenciais do canal, ignoradas pelo Git |
 
-Entradas: `ese.ps1`/`yt.ps1`; documentos da raiz em [Documentação complementar](#documentacao).
-
-`episodios/`, `cache/`, `backups/`, `**/logs/`, locks, bytecode e mídia MP4/WAV/MP3 são ignorados pelo [Git](.gitignore). Versionar infraestrutura não protege as produções locais. `desempenho/` não possui exclusão geral no `.gitignore` atual; revise dados antes de versionar relatórios. Logs de etapas ficam dentro do episódio.
+O [Git](.gitignore) ignora, na raiz e dentro dos canais, `episodios/`, `cache/`, `backups/`, `desempenho/`, `historico/`, `logs/`, `ambiente.local.json`, credenciais, locks, bytecode e mídia MP4/WAV/MP3. Arquivos de `historico/` já versionados continuam no repositório. Versionar infraestrutura não protege as produções locais.
 
 <a id="requisitos"></a>
 ## Pré-requisitos
@@ -381,7 +407,7 @@ O Lemo consultado declara `playwright-core` e `three` no Node; seus requisitos P
 ## Instalação e configuração
 
 1. Obtenha este checkout e uma instalação existente do Lemo em diretórios separados. Prepare dependências em ambiente próprio; não instale ou atualize arquivos dentro do Lemo durante a produção.
-2. Copie `config/ambiente.exemplo.json` para `config/ambiente.local.json` (ignorado pelo Git) e ajuste os caminhos. Instale os pacotes de forma explícita, no ambiente do Python configurado: `python -m pip install -r requirements/base.txt`. `doctor` e a produção nunca instalam nada.
+2. Copie `config/ambiente.exemplo.json` para `config/ambiente.local.json` (ignorado pelo Git) e ajuste os caminhos. Os canais herdam esse arquivo; um `canais/<id>/config/ambiente.local.json` existente prevalece e precisa ser atualizado junto (os scripts antigos do E SE...? leem o do canal). Instale os pacotes de forma explícita, no ambiente do Python configurado: `python -m pip install -r requirements/base.txt`. `doctor` e a produção nunca instalam nada.
 3. `new` cria `episodios/` quando ela não existe.
 4. Rode o diagnóstico e corrija os itens ausentes antes de produzir.
 
@@ -424,7 +450,7 @@ Configurar chave não autoriza gastos. O canal cria episódios com teto ElevenLa
 
 Pesquisa e direção precedem a execução: conferir pedido/acervo, registrar fontes/licenças, selecionar estilo, desenvolver três estruturas, estudar demo e preparar planos/código. `new` apenas inicializa o episódio.
 
-Grafo obrigatório: [PRODUCAO.md — Ordem de produção](PRODUCAO.md#ordem-de-produção); implementação: [config/pipeline-template.json](canais/e_se/config/pipeline-template.json).
+Grafo obrigatório: [PRODUCAO.md — Ordem de produção](PRODUCAO.md#ordem-de-produção); implementação: [config/pipeline-template.json](canais/e_se/config/pipeline-template.json). Cada canal tem o próprio template; o desta seção é o do E SE...?.
 
 O template atual (revisão 9) tem **21 etapas**, com quatro revisões: `direction`, `audio-review`, `visual-review`, `deliver`. O motor percorre dependências sequencialmente e para na primeira falha/revisão. O manifesto do episódio é a fonte da execução efetiva.
 
@@ -462,12 +488,12 @@ Fontes: [tools/pipeline.py](tools/pipeline.py) e [tools/ese.ps1](tools/ese.ps1).
 ### Convenções e opções globais
 
 ```powershell
-.\ese.ps1 [--root DIRETORIO] COMANDO [ARGUMENTOS]
-# Exemplo concreto de seleção explícita da raiz:
-.\ese.ps1 --root . list
+.\ese.ps1 [--root DIRETORIO] COMANDO [ARGUMENTOS] [--canal ID]
+# Canal de finanças:
+.\ese.ps1 list --canal financas_explicador
 ```
 
-`--root` é opcional, precede o comando e usa por padrão a raiz deduzida da localização de `pipeline.py`. O wrapper continua lendo o Python do checkout que o contém. Não há `--Resume`, `--force`, `reject`, `reset`, `render` ou `deliver` como comandos de primeiro nível: etapas são alvos de `run` ou `approve`.
+`--canal` é opcional e vem depois do comando; omitido, usa `canais/e_se/`. `--root` é opcional, precede o comando e indica a raiz do motor ou de um canal; por padrão é deduzida da localização de `pipeline.py`. O wrapper continua lendo o Python do checkout que o contém. Não há `--Resume`, `--force`, `reject`, `reset`, `render` ou `deliver` como comandos de primeiro nível: etapas são alvos de `run` ou `approve`.
 
 Nas sintaxes, `<...>` indica argumento obrigatório e `[...]` indica opcional; substitua marcadores antes de executar. Para episódios existentes, `Pipeline` aceita slug/caminho relativo sob `episodios/` ou absoluto contido nessa pasta. `new` exige identificador simples; `contexto` e `decidir` destinam-se ao slug. Use aspas para espaços e listas com `;`.
 
@@ -716,7 +742,7 @@ Busca de skills: `YT_SKILLS_DIR` → `~/.agents/skills` → `~/.claude/skills`; 
 
 ### Referência de yt.ps1
 
-**Dez comandos**, sem --root; todos aceitam -h/--help. Wrapper usa Python configurado; PATH só se nenhum estiver configurado. Não iniciam produção nem alteram checkpoints; a exceção humana de escolha em `roteiro` registra apenas a decisão editorial vinculada aos insumos.
+**Dez comandos**, sem --root; todos aceitam -h/--help e `--canal ID`. `voz --sync` é só do canal padrão. Wrapper usa Python configurado; PATH só se nenhum estiver configurado. Não iniciam produção nem alteram checkpoints; a exceção humana de escolha em `roteiro` registra apenas a decisão editorial vinculada aos insumos.
 
 | Sintaxe completa | Parâmetros, pré-condições, resultado e efeitos |
 |---|---|
@@ -819,7 +845,7 @@ $pythonEse = (Get-Content -Raw .\config\ambiente.local.json | ConvertFrom-Json).
 | Interface completa | Contrato |
 |---|---|
 | `catalogo.py [--check]` | Sem flag regenera config/catalogo-estilos.json; `--check` é somente leitura e compara slugs, nomes, categorias, demos, recomendações e totais com o que o Lemo gera hoje (falha com código 1 e lista diferenças). |
-| `contexto.py [slug]` | Sem slug mesma seleção automática do comando contexto; imprime sem escrita, também usado por hooks |
+| `contexto.py [slug] [--canal ID]` | Sem `--canal`, usa o canal com o registro de episódio mais recente; sem slug, o episódio mais recente dele. Imprime sem escrita, também usado por hooks |
 | `voz.py --root ROOT --episode EP [--plan]` | Root/caminho do episódio obrigatórios. Flag falsa por padrão; ElevenLabs planeja sem rede/escrita; sem flag gera/reutiliza tomadas e relatórios. Edge rejeita planejamento ElevenLabs |
 | `voz_lote.py --root ROOT --episode EP [--plan]` | Mesmo contrato de voz.py, usado pela etapa voice do template. Lê o teto de `params.voice_max_new_characters` (ausente = 0), que não participa da identidade da etapa; recusa teto diferente de zero em `params.elevenlabs` |
 | `voz_externa.py --root ROOT --episode EP [--ingest PASTA]` | Root/episódio obrigatórios, ingest ausente. Exige episódio sob episodios/. Ingest copia originais sem sobrescrever conteúdo diferente; sem ele valida/converte tomadas com voice_source.kind external |
@@ -844,7 +870,7 @@ Importação usa pasta padrão audio/voice-source, um arquivo por ID (.mp3/.wav/
 
 ### Utilitários especializados e históricos
 
-Interfaces especializadas, sem scaffold; exigem manifesto/recursos compatíveis. Chamada direta não aprova revisões/registra etapas. Posicionais obrigatórios, sem defaults/help; não executar para inspeção documental. Proteção de native_*, prepare_part*, thumbnail_stage e publish_thumbnail: runner (`ESE_PIPELINE=1`) aceita manifestos que as declaram; chamada direta exige `ESE_HISTORICO=1` (prepare_part* só assim). Sem autorização de ambiente: código 2, sem escrita.
+Interfaces especializadas, sem scaffold; exigem manifesto/recursos compatíveis. Chamada direta não aprova revisões/registra etapas. Nesses scripts, ROOT é a raiz do canal. Posicionais obrigatórios, sem defaults/help; não executar para inspeção documental. Proteção de native_*, prepare_part*, thumbnail_stage e publish_thumbnail: runner (`ESE_PIPELINE=1`) aceita manifestos que as declaram; chamada direta exige `ESE_HISTORICO=1` (prepare_part* só assim). Sem autorização de ambiente: código 2, sem escrita.
 
 | Script e argumentos completos (sob tools/) | Finalidade e artefatos/efeitos |
 |---|---|
@@ -866,8 +892,8 @@ Exemplos de chamada, somente para episódios preparados para esses contratos:
 
 ```powershell
 $ambienteEse = Get-Content -Raw .\config\ambiente.local.json | ConvertFrom-Json
-$episodioEse = (Resolve-Path .\episodios\exemplo-documentario).Path
-& $ambienteEse.python -B .\tools\stage_licenses.py . $episodioEse
+$episodioEse = (Resolve-Path .\canais\e_se\episodios\exemplo-documentario).Path
+& $ambienteEse.python -B .\tools\stage_licenses.py .\canais\e_se $episodioEse
 & $ambienteEse.python -B .\tools\export_short.py $episodioEse
 # Antes de executar verificações de página, configurar LEMO_OPUSCAR_HOME:
 $env:LEMO_OPUSCAR_HOME = $ambienteEse.lemo_root
@@ -938,17 +964,19 @@ As cópias de backup já existentes são preservadas e só entram em uma recuper
 ```powershell
 $pythonEse = (Get-Content -Raw .\config\ambiente.local.json | ConvertFrom-Json).python
 & $pythonEse -B -m unittest discover -s tests -p "test_*.py"
+& $pythonEse -B -m unittest discover -s canais\financas_explicador\tests
 .\ese.ps1 doctor
 & $pythonEse -B .\tools\catalogo.py --check
 ```
 
-Suítes [test_pipeline.py](tests/test_pipeline.py), [test_regras.py](tests/test_regras.py) e [test_youtube.py](tests/test_youtube.py) usam fixtures temporárias/sintéticas. Integrações editoriais podem ser ignoradas sem scripts das skills. Não renderizam filmes nem aprovam episódios reais. Testes/diagnóstico não comprovam rede TTS, GPU/render ou carregamento ASR.
+Suítes [test_pipeline.py](tests/test_pipeline.py), [test_regras.py](tests/test_regras.py) , [test_youtube.py](tests/test_youtube.py) e [test_canais.py](tests/test_canais.py) usam fixtures temporárias/sintéticas. Integrações editoriais podem ser ignoradas sem scripts das skills. Não renderizam filmes nem aprovam episódios reais. Testes/diagnóstico não comprovam rede TTS, GPU/render ou carregamento ASR.
 
 <a id="lacunas"></a>
 ## Divergências e lacunas conhecidas
 
 Limites atuais:
 
+- Depois da mudança para `canais/`, checkpoints antigos do E SE...? aparecem `stale`; a prova de entrega do catálogo continua válida. Episódios antigos não foram renderizados de novo após o ajuste dos caminhos.
 - Alterar `tools/pipeline.py` muda a identidade do motor; checkpoints antigos podem ficar `stale`. Não renovar aprovações automaticamente.
 - Python ≥3.9 e Node ≥20: mínimos por análise estática; a validação anterior usou Python 3.11, sem testar todas as versões/dependências.
 - Rastreio não cobre caminhos totalmente calculados, pacotes nem acessos transitivos a parâmetros; `episode.json` continua obrigatório.
@@ -959,7 +987,9 @@ Documentação/testes de infraestrutura não comprovam produção completa, film
 <a id="documentacao"></a>
 ## Documentação complementar
 
-- [AGENTS.md](AGENTS.md): comportamento dos agentes.
+- [AGENTS.md](AGENTS.md): comportamento dos agentes e escolha do canal.
+- [canais/e_se/AGENTS.md](canais/e_se/AGENTS.md): pasta do E SE...?.
+- [Finanças](canais/financas_explicador/README.md): operação, [catálogo](canais/financas_explicador/FINANCAS_VIDEOS.md) e [entrada do yt-script](canais/financas_explicador/prompts/yt-script.md).
 - [PRODUCAO.md](PRODUCAO.md): protocolo, regras e contratos de produção.
 - [PROMPT-VIDEO.md](canais/e_se/PROMPT-VIDEO.md): criação, retomada e aprovação sonora.
 - [PROMPT-ENVIO.md](canais/e_se/PROMPT-ENVIO.md): envio/agendamento e configurações do YouTube, separado da criação.

@@ -2,7 +2,7 @@
 
 Fluxo oficial e autoridade das regras. Entrada e mapa de leitura: [AGENTS.md](AGENTS.md). Exemplos de pedido: [PROMPT-VIDEO.md](canais/e_se/PROMPT-VIDEO.md). Leituras obrigatórias abaixo permanecem integrais.
 
-Este manual vale para o canal E SE...? (`canais/e_se/`). `config/`, `episodios/` e demais caminhos de acervo são relativos a essa pasta; `tools/` fica na raiz do repositório. O canal de finanças segue o [próprio README](canais/financas_explicador/README.md).
+Este manual vale para o canal E SE...? (`canais/e_se/`). `config/`, `episodios/` e demais caminhos de acervo são relativos a essa pasta; `tools/` fica na raiz do repositório, onde os comandos são executados (sem `--canal`, valem para este canal). O canal de finanças segue o [próprio README](canais/financas_explicador/README.md).
 
 ## Regras essenciais
 
@@ -229,8 +229,8 @@ Entregáveis adicionais (CREDITS, REBUILD.md, provas de movimento) continuam obr
 - `lines.json`: falas com `{id,text,say?,voice?}`. `text` é exibido; `say` ajusta pronúncia. Parâmetros de voz estão em Narração.
 - FPS: definir `params.fps` pela saída do estilo, distinguindo-a dos sprites; citar trecho literal em `params.fps_evidence`, com `file` e `quote`. Confirmar primeiro em STYLE.md; consultar DEMO.md para FPS se necessário. Sem declaração, citar o padrão 24 fps de DIRECTOR.md.
 - Cada item de `exceptions` exige `tipo`, `valor`, `pedido_usuario: true` e `decisao` com caminho de arquivo existente (ex.: `sources/decisao-x.md`). Exemplos de `tipo`/`valor`: `duracao` → `[90, 240]` segundos; `formato` → `[1920, 1080]` pixels; `fps` → `24` (inteiro). São exemplos, não autorização para mudar o perfil.
-- Obter caminhos do Lemo por `LEMO_OPUSCAR_HOME` ou config/ambiente.local.json; não depender da posição relativa do episódio.
-- Hooks .claude/settings.json executam tools/contexto.py na compactação/retomada; outros agentes executam contexto. Reler guias necessários; resumo não substitui STYLE.md.
+- Obter caminhos do Lemo por `LEMO_OPUSCAR_HOME` ou config/ambiente.local.json (o do canal; sem ele, o da raiz); não depender da posição relativa do episódio.
+- Hooks .claude/settings.json executam tools/contexto.py na compactação/retomada (canal com o registro de episódio mais recente; `--canal ID` fixa outro); outros agentes executam contexto. Reler guias necessários; resumo não substitui STYLE.md.
 
 ### Narração
 
@@ -255,7 +255,7 @@ Preparar `tools/make_publicacao.py` antes de executar; reutilizar renderizadores
 
 `run episodio etapa` retoma sem --Resume: executa dependências, reutiliza insumos/saídas idênticos e para no primeiro erro/revisão pendente. `--dry-run`/`status` não escrevem estado. `running` interrompido não conclui; término do processo libera locks.
 
-Cache de etapa é **local ao episódio**, verificado por SHA-256. `cache/voice` guarda tomadas técnicas por texto falado, voz, rate, pitch, gerador e versão FFmpeg. Falas aprovadas são copiadas para o episódio; remover o cache não remove entregas.
+Cache de etapa é **local ao episódio**, verificado por SHA-256. `cache/voice`, próprio de cada canal, guarda tomadas técnicas por texto falado, voz, rate, pitch, gerador e versão FFmpeg. Falas aprovadas são copiadas para o episódio; remover o cache não remove entregas.
 
 #### Insumos e escopo
 

@@ -19,14 +19,14 @@ Para um único vídeo, substituir “todos os vídeos” pelo slug, ID ou URL e 
 ```text
 No projeto G:\ese-producao, consulte os comentários ainda não respondidos do canal inteiro.
 Use .\ese.ps1 youtube comments list --unanswered --all.
-Prepare respostas em português brasileiro, seguindo config/voice.md.
+Prepare respostas em português brasileiro, seguindo canais/e_se/config/voice.md.
 Quando a resposta depender de fatos do filme, consulte apenas as fontes relevantes do episódio; não invente informações.
 Registre cada resposta proposta com youtube comments draft, usando o video_id e o comment_id corretos.
 Apresente, por vídeo: autor, comentário original, resposta proposta, link e draft_id.
 Não publique respostas. Aguarde minha revisão e autorização individual de cada texto.
 ```
 
-O agente escreve; `draft` só salva localmente, sem chamar modelos/gerar respostas. Para aspas/várias linhas, usar `--text-file` em arquivo ignorado pelo Git (ex.: `.youtube/`), sem expor dados/credenciais. Não modificar o episódio.
+O agente escreve; `draft` só salva localmente, sem chamar modelos/gerar respostas. Para aspas/várias linhas, usar `--text-file` em arquivo ignorado pelo Git (ex.: `canais/e_se/.youtube/`), sem expor dados/credenciais. Não modificar o episódio.
 
 ## Publicar um rascunho revisado
 

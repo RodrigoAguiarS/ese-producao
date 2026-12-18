@@ -2,7 +2,7 @@
 
 Aplicação das 11 skills `yt-*` (`youtube-agent-skill`, em `~/.agents/skills`). Entrada: [AGENTS.md](../../AGENTS.md); autoridade e fluxo: [PRODUCAO.md](../../PRODUCAO.md#fonte-de-verdade-de-cada-regra). O yt-script é a autoridade metodológica obrigatória para roteiros novos, aplicada pela etapa local script-check. As demais skills mantêm seus papéis de apoio por etapa.
 
-Voz editorial: `config/voice.md` (cópia `~/.claude/youtube/voice.md`). Ferramenta: `tools/youtube.py`, wrapper `.\yt.ps1`. Não alterar Lemo nem código das skills. Consultar skills conforme a tabela; comandos completos: [README.md](../../README.md#referência-de-ytps1).
+Voz editorial: `config/voice.md` (cópia `~/.claude/youtube/voice.md`). Ferramenta: `../../tools/youtube.py`, wrapper `.\yt.ps1`, executado na raiz do repositório (este canal é o padrão). Os demais caminhos deste documento são relativos a `canais/e_se/`. Não alterar Lemo nem código das skills. Consultar skills conforme a tabela; comandos completos: [README.md](../../README.md#referência-de-ytps1).
 
 ## Onde cada skill entra
 
