@@ -601,57 +601,169 @@ def validate_video(c, preview_mode=False):
     print(json.dumps({'ok': True, 'mp4': str(target), 'duration': duration, 'audio': True}, ensure_ascii=False))
 
 
+_UN = ['zero', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove', 'dez', 'onze', 'doze',
+       'treze', 'quatorze', 'quinze', 'dezesseis', 'dezessete', 'dezoito', 'dezenove']
+_DEZ = ['', '', 'vinte', 'trinta', 'quarenta', 'cinquenta', 'sessenta', 'setenta', 'oitenta', 'noventa']
+_CEM = ['', 'cento', 'duzentos', 'trezentos', 'quatrocentos', 'quinhentos', 'seiscentos', 'setecentos',
+        'oitocentos', 'novecentos']
+
+
+def inteiro_pt(n):
+    """Inteiro (0 a 999.999) por extenso em português brasileiro."""
+    if n < 20:
+        return _UN[n]
+    if n < 100:
+        return _DEZ[n // 10] + ('' if n % 10 == 0 else ' e ' + _UN[n % 10])
+    if n == 100:
+        return 'cem'
+    if n < 1000:
+        return _CEM[n // 100] + ('' if n % 100 == 0 else ' e ' + inteiro_pt(n % 100))
+    if n < 1_000_000:
+        k, r = divmod(n, 1000)
+        head = 'mil' if k == 1 else inteiro_pt(k) + ' mil'
+        return head + ('' if r == 0 else (' e ' if r < 100 or r % 100 == 0 else ' ') + inteiro_pt(r))
+    return str(n)
+
+
+def numeros_por_extenso(text):
+    """Grafia única para comparar transcrições: o Whisper alterna entre "8,5%" e "oito vírgula cinco por cento".
+    Só a grafia muda; valores e palavras continuam os da transcrição."""
+    def falar(m):
+        whole, dec, pct = m.group(1).replace('.', ''), m.group(2), m.group(3)
+        if whole == '0' and dec == '5' and pct:
+            return 'meio por cento'
+        out = inteiro_pt(int(whole))
+        if dec:
+            out += ' vírgula ' + (' '.join(_UN[int(d)] for d in dec) if dec.startswith('0') else inteiro_pt(int(dec)))
+        return out + (' por cento' if pct else '')
+    return re.sub(r'(?<![\d,.])(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d+))?\s*(%)?', falar, text)
+
+
+def final_asr(c):
+    """ASR final do canal: os mesmos limiares do motor (0,85 contra o roteiro; 0,95 entre narração e master),
+    comparando as transcrições com os números numa grafia única; as notas sem normalização ficam no relatório."""
+    p = c.pipeline()
+    timeline = read_json(c.path('timeline.json'))
+    result = tecnico.transcribe(p, [('voice', c.path('audio/narracao.wav')),
+                                    ('mix', c.path('audio/mix-final-aac.wav'))])
+    expected = ' '.join(cue['text'] for cue in timeline['cues'])
+    for value in result.values():
+        value['similarity_raw'] = tecnico.similarity(expected, value['text'])
+        value['similarity'] = tecnico.similarity(numeros_por_extenso(expected), numeros_por_extenso(value['text']))
+    pair_raw = tecnico.similarity(result['voice']['text'], result['mix']['text'])
+    pair = tecnico.similarity(numeros_por_extenso(result['voice']['text']), numeros_por_extenso(result['mix']['text']))
+    result['comparison'] = {'voice_x_mix': pair, 'voice_x_mix_raw': pair_raw, 'thresholds': {'script': .85, 'voice_x_mix': .95},
+                            'normalization': 'números por extenso em pt-BR (numeros_por_extenso), só na comparação'}
+    c.write('validation/full-transcriptions.json', result)
+    if min(result[k]['similarity'] for k in ('voice', 'mix')) < .85 or pair < .95:
+        raise ValueError('ASR final divergente: diagnosticar validation/full-transcriptions.json.')
+    print(f'ASR final concluído: roteiro {result["voice"]["similarity"]:.3f}/{result["mix"]["similarity"]:.3f}, '
+          f'narração × master {pair:.3f} (sem normalização {pair_raw:.3f}).')
+
+
+PUBLICATION_KEYS = {'capa', 'descricao', 'fontes', 'creditos', 'hashtags'}
+
+
+def publication_options(manifest):
+    """Chave opcional `publicacao` do episode.json: capa, descrição, fontes legíveis, créditos e hashtags."""
+    opts = manifest.get('publicacao') or {}
+    if not isinstance(opts, dict) or set(opts) - PUBLICATION_KEYS:
+        raise ValueError('publicacao aceita só: ' + ', '.join(sorted(PUBLICATION_KEYS)))
+    capa = opts.get('capa', {})
+    if not isinstance(capa, dict) or set(capa) - {'t', 'titulo_pela_pagina'}:
+        raise ValueError('publicacao.capa aceita só t e titulo_pela_pagina.')
+    t = capa.get('t', 2.0)
+    if not number(t) or t < 0:
+        raise ValueError('publicacao.capa.t deve ser um instante em segundos.')
+    fontes = opts.get('fontes', [])
+    if (not isinstance(fontes, list) or any(not isinstance(f, dict) or not isinstance(f.get('nome'), str)
+            or not f['nome'].strip() or not re.fullmatch(r'https?://\S+', str(f.get('url', ''))) for f in fontes)):
+        raise ValueError('publicacao.fontes: lista de {nome, url http(s)}.')
+    for key in ('creditos', 'hashtags'):
+        value = opts.get(key, [])
+        if not isinstance(value, list) or any(not isinstance(x, str) or not x.strip() for x in value):
+            raise ValueError('publicacao.' + key + ' deve ser lista de textos.')
+    if any(not h.startswith('#') or ' ' in h for h in opts.get('hashtags', [])):
+        raise ValueError('publicacao.hashtags: cada item começa com # e não tem espaço.')
+    descricao = opts.get('descricao', '')
+    if not isinstance(descricao, str):
+        raise ValueError('publicacao.descricao deve ser texto.')
+    return {'t': float(t), 'titulo_pela_pagina': bool(capa.get('titulo_pela_pagina', False)),
+            'descricao': descricao.strip(), 'fontes': fontes, 'creditos': opts.get('creditos', []),
+            'hashtags': opts.get('hashtags', [])}
+
+
+def publication_texts(manifest, cfg, facts, opts):
+    """youtube.md e CREDITS: texto puro, sem rede; testável sem render."""
+    title = manifest['title']
+    descricao = opts['descricao'] or (title + '\nExemplo educativo; conferir hipóteses e fontes do episódio.')
+    if opts['fontes']:
+        fontes = '\n'.join(f"- {f['nome']}: {f['url']}" for f in opts['fontes'])
+    else:
+        fontes = '\n'.join(dict.fromkeys(re.findall(r'https?://[^\s)>\]|]+', facts)))
+    tags = ' '.join(opts['hashtags'] or ['#Finanças', '#EducaçãoFinanceira', '#Shorts'])
+    # Seções em blocos ```text: formato lido pelo envio (tools/youtube_api.py) e pelo check_youtube.
+    youtube = ('# Materiais de publicação — não publicado\n\n## Título\n\n```text\n' + title + '\n```\n\n'
+               + '## Descrição\n\n```text\n' + descricao + '\n```\n\nFONTES\n' + fontes + '\n\n'
+               + '## Tags\n\n```text\n' + tags + '\n```\n')
+    credits = ['Narração: ElevenLabs, Multilingual v2. Voz: ' + cfg['voice'] + '.',
+               'Render: ferramentas Lemo-Opuscar, somente leitura.',
+               'Visual: estilo ' + str(manifest.get('style')) + ' do Lemo-Opuscar; código e recursos do episódio.']
+    credits += opts['creditos'] or ['Recursos visuais de terceiros (fontes, texturas, imagens): não declarados em '
+                                    'episode.json (publicacao.creditos); conferir antes de publicar.']
+    return youtube, '\n'.join(credits) + '\n'
+
+
 def publication(c):
-    """Capa: quadro do vídeo renderizado (estilo do episódio) com o título integral por cima."""
+    """Capa: quadro da página do episódio em modo capa (?capa=1: sem legendas queimadas), com o título
+    uma única vez — desenhado pela página (publicacao.capa.titulo_pela_pagina) ou por esta etapa."""
     from PIL import Image, ImageDraw, ImageFont
+    opts = publication_options(c.manifest)
     width, height = c.manifest['params']['width'], c.manifest['params']['height']
     with tempfile.TemporaryDirectory(prefix='capa-', dir=c.episode) as folder:
-        frame = Path(folder) / 'quadro.png'
-        c.call([c.env['ffmpeg'], '-y', '-v', 'error', '-ss', '2', '-i', c.path('video-silent.mp4'),
-                '-frames:v', '1', frame])
-        image = Image.open(frame).convert('RGB').resize((width, height))
-    shade = Image.new('RGBA', image.size, (0, 0, 0, 0))
-    band = ImageDraw.Draw(shade)
-    for y in range(height // 2, height):
-        band.line((0, y, width, y), fill=(5, 6, 9, int(215 * (y - height // 2) / (height / 2))))
-    image = Image.alpha_composite(image.convert('RGBA'), shade).convert('RGB')
-    draw = ImageDraw.Draw(image)
-    font_path = Path(os.environ.get('WINDIR', 'C:/Windows')) / 'Fonts/arialbd.ttf'
-    font = ImageFont.truetype(str(font_path), 88) if font_path.is_file() else ImageFont.load_default(size=88)
-    words, rows, row = c.manifest['title'].split(), [], ''
-    for word in words:
-        candidate = (row + ' ' + word).strip()
-        if draw.textbbox((0, 0), candidate, font=font)[2] > width - 260 and row:
+        c.call([c.env['node'], c.lib / 'core/render/still.mjs', c.episode, str(opts['t']),
+                '--size', f'{width}x{height}', '--q', 'capa=1', '--prefix', 'capa_', '--out', folder])
+        frames = sorted(Path(folder).glob('capa_*.jpg'))
+        if len(frames) != 1:
+            raise ValueError('Quadro da capa não gerado.')
+        image = Image.open(frames[0]).convert('RGB').resize((width, height))
+    if not opts['titulo_pela_pagina']:
+        shade = Image.new('RGBA', image.size, (0, 0, 0, 0))
+        band = ImageDraw.Draw(shade)
+        for y in range(height // 2, height):
+            band.line((0, y, width, y), fill=(5, 6, 9, int(215 * (y - height // 2) / (height / 2))))
+        image = Image.alpha_composite(image.convert('RGBA'), shade).convert('RGB')
+        draw = ImageDraw.Draw(image)
+        font_path = Path(os.environ.get('WINDIR', 'C:/Windows')) / 'Fonts/arialbd.ttf'
+        font = ImageFont.truetype(str(font_path), 88) if font_path.is_file() else ImageFont.load_default(size=88)
+        words, rows, row = c.manifest['title'].split(), [], ''
+        for word in words:
+            candidate = (row + ' ' + word).strip()
+            if draw.textbbox((0, 0), candidate, font=font)[2] > width - 260 and row:
+                rows.append(row)
+                row = word
+            else:
+                row = candidate
+        if row:
             rows.append(row)
-            row = word
-        else:
-            row = candidate
-    if row:
-        rows.append(row)
-    if len(rows) > 5:
-        raise ValueError('Título não cabe na capa; revisar composição.')
-    y = height - c.visual['safe_area']['bottom'] - len(rows) * 110 - 40
-    for row in rows:
-        draw.text((100, y), row, font=font, fill=c.captions['text_color'], stroke_width=4,
-                  stroke_fill=c.captions['outline_color'])
-        y += 110
+        if len(rows) > 5:
+            raise ValueError('Título não cabe na capa; revisar composição.')
+        y = height - c.visual['safe_area']['bottom'] - len(rows) * 110 - 40
+        for row in rows:
+            draw.text((100, y), row, font=font, fill=c.captions['text_color'], stroke_width=4,
+                      stroke_fill=c.captions['outline_color'])
+            y += 110
     image.save(c.path('thumbnail.jpg'), quality=94)
     c.call([c.env['ffmpeg'], '-y', '-v', 'error', '-ss', '1', '-i',
             c.path('video-silent.mp4'), '-frames:v', '1', c.path('poster.jpg')])
-    facts = c.path('FACTS.md').read_text(encoding='utf-8')
-    urls = list(dict.fromkeys(re.findall(r'https?://[^\s)>\]]+', facts)))
-    c.text('youtube.md', '# Materiais de publicação — não publicado\n\n## Título\n\n' +
-           c.manifest['title'] + '\n\n## Descrição\n\n' + c.manifest['title'] +
-           '\nExemplo educativo; conferir hipóteses e fontes do episódio.\n\nFONTES\n' +
-           '\n'.join(urls) + '\n\n#Finanças #EducaçãoFinanceira #Shorts\n')
-    c.text('CREDITS', 'Narração: ElevenLabs, Multilingual v2. Voz: ' + c.cfg['voice'] +
-           '.\nRender: ferramentas Lemo-Opuscar, somente leitura.\n'
-           'Visual: estilo do Lemo-Opuscar escolhido para o episódio; código e recursos do episódio.\n'
-           'Tipografia: fonte de sistema; sem distribuição de arquivo de fonte.\n')
+    youtube, credits = publication_texts(c.manifest, c.cfg, c.path('FACTS.md').read_text(encoding='utf-8'), opts)
+    c.text('youtube.md', youtube)
+    c.text('CREDITS', credits)
     c.text('REBUILD.md', '# Reconstrução\n\nExecutar pela pipeline com --canal financas_explicador.\n'
            'Fontes de conteúdo em FACTS.md; voz e alinhamento em audio/voice/.\n'
            'TTS remoto pode ser não determinístico; preservar o cache adquirido.\n')
     c.write('validation/publicacao.json', {'thumbnail': digest_file(c.path('thumbnail.jpg')),
+            'capa': {'t': opts['t'], 'modo': 'pagina ?capa=1', 'titulo_pela_pagina': opts['titulo_pela_pagina']},
             'youtube': digest_file(c.path('youtube.md')), 'logo': False, 'published': False})
 
 
@@ -691,7 +803,9 @@ def main(argv=None):
     elif args.action == 'audio-check':
         from audio_check import audio_check
         audio_check(c.pipeline())
-    elif args.action in ('readcheck', 'master', 'final-asr'):
+    elif args.action == 'final-asr':
+        final_asr(c)
+    elif args.action in ('readcheck', 'master'):
         getattr(tecnico, args.action.replace('-', '_'))(c.pipeline())
     elif args.action == 'preview-check':
         validate_video(c, True)

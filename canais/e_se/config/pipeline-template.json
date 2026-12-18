@@ -289,7 +289,8 @@
         "timeline.json",
         "events.json",
         "audio/narracao-raw.wav",
-        "{lib}/core/branding/ese-outro/audio"
+        "{lib}/core/branding/ese-outro/audio",
+        "{root}/tools/faixas.py"
       ],
       "outputs": [
         "audio/narracao.wav",
@@ -361,13 +362,55 @@
       }
     },
     {
-      "id": "audio-review",
-      "kind": "review",
+      "id": "audio-asr",
       "deps": [
         "audio-check"
       ],
       "inputs": [
+        "timeline.json",
+        "audio/narracao.wav",
+        "audio/mix.wav",
+        "{root}/tools/conferencias.py",
+        "{root}/tools/tecnico.py",
+        "{root}/tools/cache.py",
+        "{root}/config/canal.json"
+      ],
+      "outputs": [
+        "validation/audio-asr.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/conferencias.py",
+        "audio-asr",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "cache": {
+        "params": [
+          "asr_prompt",
+          "asr_model",
+          "lufs"
+        ],
+        "env": [
+          "python",
+          "ffmpeg"
+        ],
+        "manifest": []
+      }
+    },
+    {
+      "id": "audio-review",
+      "kind": "review",
+      "deps": [
+        "audio-check",
+        "audio-asr"
+      ],
+      "inputs": [
         "validation/audio-checks.json",
+        "validation/audio-asr.json",
         "audio/narracao.wav",
         "audio/musica.wav",
         "audio/efeitos.wav",
@@ -501,13 +544,62 @@
       }
     },
     {
+      "id": "determinism",
+      "deps": [
+        "readcheck"
+      ],
+      "inputs": [
+        "index.html",
+        "src",
+        "timeline.json",
+        "outro.json",
+        "{lib}/core/render/*.mjs",
+        "{root}/tools/conferencias.py",
+        "{root}/tools/tecnico.py",
+        "{root}/tools/cache.py"
+      ],
+      "outputs": [
+        "validation/determinism.json",
+        "stills/determinismo/a/*.jpg",
+        "stills/determinismo/b/*.jpg"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/conferencias.py",
+        "determinism",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "timeout_seconds": 3600,
+      "cache": {
+        "params": [
+          "width",
+          "height",
+          "fps",
+          "determinism_times",
+          "determinism_tolerance"
+        ],
+        "env": [
+          "python",
+          "node",
+          "browser"
+        ],
+        "manifest": []
+      }
+    },
+    {
       "id": "visual-review",
       "kind": "review",
       "deps": [
-        "proof"
+        "proof",
+        "determinism"
       ],
       "inputs": [
         "validation/proof-index.json",
+        "validation/determinism.json",
         "style-proof.jpg",
         "contact-sheet.jpg",
         "comparacao.jpg",

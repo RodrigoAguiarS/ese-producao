@@ -163,6 +163,52 @@ class ChannelTests(Fixture):
             self.assertIn('src', p.by_id[sid]['inputs'], sid)
         self.assertEqual(p.by_id['film-data']['outputs'], ['film-data.json', 'src/legendas.mjs'])
 
+    def test_final_asr_compares_numbers_in_a_single_spelling(self):
+        cases = {'8,5% ao ano': 'oito vírgula cinco por cento ao ano', '0,5% ao mês': 'meio por cento ao mês',
+                 'em 13,75%.': 'em treze vírgula setenta e cinco por cento.', 'seriam 116,': 'seriam cento e dezesseis,',
+                 'R$ 1.000': 'R$ mil', '100% da Selic': 'cem por cento da Selic', '2.500': 'dois mil e quinhentos',
+                 '1,05': 'um vírgula zero cinco', 'texto sem número': 'texto sem número'}
+        for raw, spoken in cases.items():
+            with self.subTest(raw=raw):
+                self.assertEqual(stages.numeros_por_extenso(raw), spoken)
+        source = (PROFILE / 'tools/stages.py').read_text(encoding='utf-8')
+        self.assertIn("pair < .95", source)
+        self.assertIn("< .85", source)
+
+    def test_publication_texts_use_episode_options_and_honest_defaults(self):
+        manifest = {'title': 'Pergunta sintética?', 'style': 'estilo-x'}
+        default = stages.publication_options(manifest)
+        self.assertEqual((default['t'], default['titulo_pela_pagina']), (2.0, False))
+        youtube, credits = stages.publication_texts(manifest, self.c.cfg, 'Fonte: https://exemplo.gov.br/a.', default)
+        self.assertIn('Pergunta sintética?', youtube)
+        self.assertIn('https://exemplo.gov.br/a.', youtube)
+        # O envio lê título e descrição apenas dentro de blocos ```text.
+        self.assertIn('## Título\n\n```text\nPergunta sintética?\n```', youtube)
+        self.assertIn('## Descrição\n\n```text\n', youtube)
+        self.assertNotIn('fonte de sistema', credits)
+        self.assertIn('não declarados', credits)
+        manifest['publicacao'] = {'capa': {'t': 1.5, 'titulo_pela_pagina': True}, 'descricao': 'Texto.',
+                                  'fontes': [{'nome': 'Lei sintética', 'url': 'https://exemplo.gov.br/lei'}],
+                                  'creditos': ['Tipografia: fonte sintética (OFL).'], 'hashtags': ['#Teste']}
+        opts = stages.publication_options(manifest)
+        youtube, credits = stages.publication_texts(manifest, self.c.cfg, '', opts)
+        self.assertIn('- Lei sintética: https://exemplo.gov.br/lei', youtube)
+        self.assertIn('#Teste', youtube)
+        self.assertIn('Tipografia: fonte sintética (OFL).', credits)
+        for bad in ({'extra': 1}, {'capa': {'t': -1}}, {'fontes': [{'nome': 'x', 'url': 'ftp://x'}]},
+                    {'hashtags': ['sem cerquilha']}):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                stages.publication_options({'title': 'x', 'publicacao': bad})
+
+    def test_publication_renders_page_in_cover_mode_and_tracks_options(self):
+        p = pipeline.Pipeline(self.root, 'teste')
+        step = p.by_id['publicacao']
+        for item in ('index.html', 'src', 'film-data.json'):
+            self.assertIn(item, step['inputs'])
+        self.assertIn('publicacao', step['cache']['manifest'])
+        source = (PROFILE / 'tools/stages.py').read_text(encoding='utf-8')
+        self.assertIn("'--q', 'capa=1'", source)
+
     def test_visual_config_has_no_style_of_its_own(self):
         for key in ('style_id', 'fps', 'background', 'foreground', 'accent', 'components'):
             self.assertNotIn(key, self.c.visual)

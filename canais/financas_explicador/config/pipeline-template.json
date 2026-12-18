@@ -909,6 +909,10 @@
       ],
       "inputs": [
         "video-silent.mp4",
+        "{lib}/core/render/*.mjs",
+        "film-data.json",
+        "src",
+        "index.html",
         "FACTS.md",
         "timeline.json",
         "{root}/config/canal.json",
@@ -952,7 +956,8 @@
           "channel_id",
           "title",
           "style",
-          "perfil"
+          "perfil",
+          "publicacao"
         ]
       }
     },
@@ -1120,6 +1125,8 @@
       ],
       "inputs": [
         "{slug}.mp4",
+        "{slug}.srt",
+        "thumbnail.jpg",
         "timeline.json",
         "validation/proof-index.json",
         "index.html",

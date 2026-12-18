@@ -106,6 +106,9 @@ ASR usa a ferramenta compartilhada. Quando a transcrição escreve números
 como dígitos, o campo asr pode representar os mesmos valores para a comparação;
 nunca trocar os fatos pelo que o ASR ouviu. Essa representação deve preservar
 os valores e o significado da fala, sem alterar a narração para satisfazer o ASR.
+No ASR final (narração e master), as duas transcrições e o roteiro são comparados com os números numa
+grafia única (por extenso), porque o Whisper alterna entre "8,5%" e "oito vírgula cinco por cento";
+os limiares (0,85 e 0,95) não mudam e as notas sem normalização ficam no relatório.
 
 ## Construir a prévia e revisar
 
@@ -140,7 +143,12 @@ com a nota e os arquivos efetivamente inspecionados. Depois executar master,
 publicacao-check, validate e a revisão final pelo grafo. Entrega exige inspeção
 do MP4, materiais de publicação e reprodução contínua, sem inventar evidências.
 
-publicacao gera capa, poster, textos e créditos locais. Não faz upload.
+publicacao gera capa, poster, textos e créditos locais. Não faz upload. A capa é um quadro da página do
+episódio em modo capa (`?capa=1`: sem legendas queimadas), no instante `publicacao.capa.t` do episode.json
+(padrão 2 s); o título entra uma vez, pela página (`titulo_pela_pagina: true`) ou por esta etapa. A chave
+opcional `publicacao` também traz `descricao`, `fontes` (nome e URL), `creditos` (fontes, texturas e outros
+recursos de terceiros, com licença) e `hashtags` para youtube.md e CREDITS; sem ela, CREDITS avisa que os
+recursos de terceiros não foram declarados.
 
 Publicação é operação separada: `ese.ps1 youtube ... --canal financas_explicador` usa `.youtube/` e `client_secrets.json` deste canal, nunca a conta do E SE...?. O canal ainda precisa ser autorizado (`youtube auth --canal financas_explicador`); conferir o destino antes do primeiro envio.
 

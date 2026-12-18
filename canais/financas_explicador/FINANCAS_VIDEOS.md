@@ -79,7 +79,7 @@ Regras:
 | FIN-022 | 4 | 3 perguntas antes de investir em qualquer coisa | “Antes de investir, responda 3 perguntas. Se não souber a segunda, não invista.” | — | PENDENTE | — | — | — | — |
 | FIN-023 | 4 | Tesouro Selic para iniciante | “Tesouro Selic é o investimento mais seguro do país. Mas não é para tudo.” | — | PENDENTE | — | — | — | — |
 | FIN-024 | 4 | CDB de liquidez diária: quando faz sentido | “CDB de liquidez diária rende mais que poupança. Mas tem condição.” | — | PENDENTE | — | — | — | — |
-| FIN-025 | 4 | Poupança ainda vale a pena? | “Poupança ainda vale a pena? Depende do prazo. E do objetivo.” | — | PENDENTE | — | — | — | — |
+| FIN-025 | 4 | Poupança ainda vale a pena? | “Poupança ainda vale a pena? Depende do prazo. E do objetivo.” | — | EM PRODUÇÃO | episodios/poupanca-ainda-vale-a-pena/episode.json | — | — | validação/entrega pendente |
 | FIN-026 | 4 | Renda fixa vs renda variável (diferença simples) | “Renda fixa ou variável? A diferença não é o risco. É a previsibilidade.” | — | PENDENTE | — | — | — | — |
 | FIN-027 | 4 | Como começar a investir com R$ 100 | “Com R$ 100 já dá para investir. Mas o primeiro passo não é o investimento.” | — | PENDENTE | — | — | — | — |
 | FIN-028 | 4 | O que é CDI e por que ele aparece em tudo | “CDI aparece em todo lugar. Mas você sabe o que é?” | — | PENDENTE | — | — | — | — |
