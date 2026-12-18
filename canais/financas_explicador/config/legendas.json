@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "burn_in": true,
+  "source": "elevenlabs-with-timestamps",
+  "alignment_preference": [
+    "normalized_alignment",
+    "alignment"
+  ],
+  "words_per_block": {
+    "min": 3,
+    "max": 4
+  },
+  "remainder_policy": "redistribute-within-utterance; allow-short-block-only-for-an-utterance-shorter-than-three-words",
+  "highlight_active_word": true,
+  "text_color": "#F5F2E8",
+  "active_word_color": "#D6AD55",
+  "outline_color": "#101116",
+  "export_srt": true,
+  "timestamps": {
+    "unit": "seconds",
+    "input_granularity": "character",
+    "output_granularity": "word",
+    "preserve_audio_origin": true,
+    "trim_requires_offset_compensation": true,
+    "reject_missing_or_non_monotonic_alignment": true,
+    "automatic_whisper_fallback": false
+  },
+  "note": "Contrato implementado no adaptador financeiro; blocos globais de 3–4 palavras podem cruzar falas para evitar restos curtos. O minimo legado de 1,8 s nao se aplica a este perfil."
+}

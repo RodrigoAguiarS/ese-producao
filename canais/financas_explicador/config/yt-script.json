@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "language": "pt-BR",
+  "hook_seconds": 3,
+  "chars_per_second": 15,
+  "planning_words_per_second": [
+    2.0,
+    2.5
+  ],
+  "closing_invite": "Salve este vídeo e comente sua dúvida.",
+  "title_first": false,
+  "require_final_question": false,
+  "allow_second_person": true,
+  "forbidden_opening": [
+    "olá",
+    "oi pessoal",
+    "bem-vindo",
+    "bem-vinda",
+    "inscreva-se"
+  ],
+  "note": "Opcoes editoriais consumidas pelo adaptador compartilhado; duracao e gancho conferidos com voz real. Estimativas nao preveem audiencia."
+}

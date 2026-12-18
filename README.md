@@ -4,11 +4,22 @@ Infraestrutura de pesquisa, direção, voz, animação, som, legendas, validaç�
 
 | Pedido | Escopo |
 |---|---|
-| [PROMPT-VIDEO.md](PROMPT-VIDEO.md) | Produção local até entrega: MP4, SRT, capa e SEO; sem envio/comentários |
-| [PROMPT-ENVIO.md](PROMPT-ENVIO.md) | Envio/agendamento pela operação explícita `youtube`, após entrega aprovada |
-| [PROMPT-COMENTARIOS.md](PROMPT-COMENTARIOS.md) | Consulta, rascunhos e respostas autorizadas |
+| [PROMPT-VIDEO.md](canais/e_se/PROMPT-VIDEO.md) | Produção local até entrega: MP4, SRT, capa e SEO; sem envio/comentários |
+| [PROMPT-ENVIO.md](canais/e_se/PROMPT-ENVIO.md) | Envio/agendamento pela operação explícita `youtube`, após entrega aprovada |
+| [PROMPT-COMENTARIOS.md](canais/e_se/PROMPT-COMENTARIOS.md) | Consulta, rascunhos e respostas autorizadas |
 
 Podem usar conversas/modelos distintos. Transferir slug, caminhos e pendências sem repetir criação/revisões. **Agentes:** começar pelo [mapa de leitura de AGENTS.md](AGENTS.md#mapa-de-leitura); consultar neste README só a seção operacional necessária.
+
+## Canais
+
+O motor (`tools/`, `tests/`, `requirements/`, `ese.ps1`, `yt.ps1`) é um só. Cada canal é uma raiz completa em `canais/<id>/`:
+
+| Canal | Pasta | Seleção |
+|---|---|---|
+| E SE...? (padrão) | [canais/e_se](canais/e_se/AGENTS.md) | sem `--canal`, ou `--canal e_se` |
+| Finanças | [canais/financas_explicador](canais/financas_explicador/README.md) | `--canal financas_explicador` ou `financas.ps1` |
+
+**Caminhos deste README** como `config/`, `episodios/`, `cache/`, `desempenho/`, `backups/` e `.youtube/` são relativos à raiz do canal. `--canal` vale para `ese.ps1` (inclusive `youtube`) e `yt.ps1`. Cada canal tem o próprio `config/ambiente.local.json` ou herda o da raiz. Manifestos que declaram `{root}/tools/...` continuam válidos: o motor resolve na pasta compartilhada.
 
 ## Índice
 
@@ -39,7 +50,7 @@ Podem usar conversas/modelos distintos. Transferir slug, caminhos e pendências 
 ### Preparação e credenciais
 
 1. Google Cloud: habilitar **YouTube Data API v3**, configurar consentimento e usuários de teste quando aplicável; criar cliente OAuth **Desktop app**.
-2. Salvar `G:\ese-producao\client_secrets.json` (fallback `client_secrets.json.json`) ou usar `auth --client-secrets CAMINHO`. Exige seção `installed`; cliente Web recusado.
+2. Salvar `G:\ese-producao\canais\<id>\client_secrets.json` (um por canal, com token e conta próprios) (fallback `client_secrets.json.json`) ou usar `auth --client-secrets CAMINHO`. Exige seção `installed`; cliente Web recusado.
 3. Preparar ambiente **no produtor**, separado do Lemo; não instalar no Python/venv da biblioteca:
 
 ```powershell
@@ -196,7 +207,7 @@ Gravação com lock/substituição atômica; mudanças concorrentes de catálogo
 
 Teste offline: `python -B -m unittest discover -s tests -p test_youtube_videos.py -v`.
 
-**Recebimento legado:** fonte de requisitos/efeitos em [MOMENTOS-HISTORICOS.md — Controle de produção](MOMENTOS-HISTORICOS.md#controle-de-produção). Só após confirmação explícita real do recebimento: `youtube videos receive-legacy MH-XXX --video episodios/<slug>/<slug>.mp4 --url URL_PUBLICA --note "Confirmação realmente dada pelo usuário"`. Exige MP4 no episódio vinculado e vídeo público/processado do canal. Nunca substituir provas `pipeline:`/`histórico:`, sobrescrever conflitos ou concluir novos vídeos automaticamente. Recibo `historico/recebimentos-legados/MH-XXX.json` → catálogo PUBLICADO, MP4, URL e `recebido-legado:<hash-do-recibo>`; `momentos check/sync` confere hashes. Auditoria conserva catálogo anterior no cofre. Não altera checkpoints/relatórios/aprovações nem comprova nova revisão audiovisual/técnica.
+**Recebimento legado:** fonte de requisitos/efeitos em [MOMENTOS-HISTORICOS.md — Controle de produção](canais/e_se/MOMENTOS-HISTORICOS.md#controle-de-produção). Só após confirmação explícita real do recebimento: `youtube videos receive-legacy MH-XXX --video episodios/<slug>/<slug>.mp4 --url URL_PUBLICA --note "Confirmação realmente dada pelo usuário"`. Exige MP4 no episódio vinculado e vídeo público/processado do canal. Nunca substituir provas `pipeline:`/`histórico:`, sobrescrever conflitos ou concluir novos vídeos automaticamente. Recibo `historico/recebimentos-legados/MH-XXX.json` → catálogo PUBLICADO, MP4, URL e `recebido-legado:<hash-do-recibo>`; `momentos check/sync` confere hashes. Auditoria conserva catálogo anterior no cofre. Não altera checkpoints/relatórios/aprovações nem comprova nova revisão audiovisual/técnica.
 
 #### Comentários e respostas com revisão
 
@@ -294,11 +305,11 @@ Testes offline: `python -B -m unittest discover -s tests -p test_youtube_api.py 
 | Este README | Arquitetura, ambiente, interface implementada e operação |
 | [AGENTS.md](AGENTS.md) | Entrada única, mapa de leitura e referências dos agentes de IA |
 | [PRODUCAO.md](PRODUCAO.md) | Protocolo oficial, autoridade das regras, entregáveis e critérios de aprovação |
-| [config/canal.json](config/canal.json) | Perfis, formato, duração e padrões do canal |
-| [config/pipeline-template.json](config/pipeline-template.json) | Grafo e contratos iniciais dos episódios novos |
+| [config/canal.json](canais/e_se/config/canal.json) | Perfis, formato, duração e padrões do canal |
+| [config/pipeline-template.json](canais/e_se/config/pipeline-template.json) | Grafo e contratos iniciais dos episódios novos |
 | `episodios/<slug>/episode.json` | Etapas, ferramentas, parâmetros e insumos efetivamente usados pelo episódio |
-| [MOMENTOS-HISTORICOS.md](MOMENTOS-HISTORICOS.md) | Diretrizes editoriais, acervo, pautas, IDs, vínculos, status e publicação da série |
-| [YOUTUBE.md](YOUTUBE.md) | Aplicação das skills editoriais ao canal |
+| [MOMENTOS-HISTORICOS.md](canais/e_se/MOMENTOS-HISTORICOS.md) | Diretrizes editoriais, acervo, pautas, IDs, vínculos, status e publicação da série |
+| [YOUTUBE.md](canais/e_se/YOUTUBE.md) | Aplicação das skills editoriais ao canal |
 | Lemo: `STYLE.md`, `DIRECTOR.md`, `TECHNIQUE.md`, `core/README.md` | Estilo, direção e contratos das ferramentas externas |
 
 A referência de interface foi conferida no código-fonte. As regras editoriais e de aprovação continuam sob a autoridade de PRODUCAO.md. Manifestos antigos conservam seus contratos; mudanças no template não os migram automaticamente. O Lemo é somente leitura neste projeto.
@@ -336,8 +347,9 @@ A referência de interface foi conferida no código-fonte. As regras editoriais 
 
 | Diretório | Conteúdo |
 |---|---|
+| `canais/<id>/` | Raiz de cada canal; as pastas abaixo, exceto motor e `.claude/`, ficam nela |
 | `config/` | ambiente.local.json (local/ignorado), canal.json, pipeline-template.json, catalogo-estilos.json e voice.md |
-| `tools/`, `tests/` | Motor, adaptadores e regressões sintéticas unittest |
+| `tools/`, `tests/`, `requirements/` (raiz) | Motor, adaptadores e regressões sintéticas unittest |
 | `episodios/<slug>/` | Fontes, estado, áudio, provas, logs e entregas; artefatos em [Artefatos e manifesto](#artefatos) |
 | `assets/`, `cache/` | Recursos auxiliares (inclusive Eldoria); cache compartilhado de voz/ASR |
 | `desempenho/<slug>/` | Retenção editorial |
@@ -412,7 +424,7 @@ Configurar chave não autoriza gastos. O canal cria episódios com teto ElevenLa
 
 Pesquisa e direção precedem a execução: conferir pedido/acervo, registrar fontes/licenças, selecionar estilo, desenvolver três estruturas, estudar demo e preparar planos/código. `new` apenas inicializa o episódio.
 
-Grafo obrigatório: [PRODUCAO.md — Ordem de produção](PRODUCAO.md#ordem-de-produção); implementação: [config/pipeline-template.json](config/pipeline-template.json).
+Grafo obrigatório: [PRODUCAO.md — Ordem de produção](PRODUCAO.md#ordem-de-produção); implementação: [config/pipeline-template.json](canais/e_se/config/pipeline-template.json).
 
 O template atual (revisão 9) tem **21 etapas**, com quatro revisões: `direction`, `audio-review`, `visual-review`, `deliver`. O motor percorre dependências sequencialmente e para na primeira falha/revisão. O manifesto do episódio é a fonte da execução efetiva.
 
@@ -510,7 +522,7 @@ Com `--momentos`, copia título, aplica `hd-2d`/`short-vertical`, grava `serie`,
 | `sync` | Confere manifestos, checkpoints, relatórios e hashes; atualiza vínculos/status/evidência no catálogo sob lock na raiz. Não modifica episódios nem aprova mídia |
 | `--importar-historico` | Booleano, falso por padrão, só com sync; aceita evidência histórica conferida sem renovar pipeline atual |
 
-Vínculo sem entrega comprovada implica EM PRODUÇÃO; evidência válida implica PRODUZIDO ou PUBLICADO se houver URL explícita. `sync` não descobre URLs. Evidências já registradas são preservadas pelos hashes da mídia/relatórios, sem reabrir entregas automaticamente por mudança posterior de motor. Consulte [MOMENTOS-HISTORICOS.md](MOMENTOS-HISTORICOS.md).
+Vínculo sem entrega comprovada implica EM PRODUÇÃO; evidência válida implica PRODUZIDO ou PUBLICADO se houver URL explícita. `sync` não descobre URLs. Evidências já registradas são preservadas pelos hashes da mídia/relatórios, sem reabrir entregas automaticamente por mudança posterior de motor. Consulte [MOMENTOS-HISTORICOS.md](canais/e_se/MOMENTOS-HISTORICOS.md).
 
 ### Contexto e decisões
 
@@ -658,7 +670,7 @@ Não há `reject` nem estado persistido de rejeição. Use `decidir --tipo avali
 <a id="direcao"></a>
 ## Direção artística
 
-Seleção, leituras, tratamento, FPS, storyboard e exceções: [PRODUCAO.md — Fluxo de trabalho](PRODUCAO.md#fluxo-de-trabalho) e [Direção](PRODUCAO.md#direção-o-que-o-treatmentmd-precisa-conter). Perfis, limites, durações preferidas e padrões de voz/LUFS/vinheta: [config/canal.json](config/canal.json). Estilo padrão da série: [MOMENTOS-HISTORICOS.md](MOMENTOS-HISTORICOS.md#diretrizes-permanentes-da-série).
+Seleção, leituras, tratamento, FPS, storyboard e exceções: [PRODUCAO.md — Fluxo de trabalho](PRODUCAO.md#fluxo-de-trabalho) e [Direção](PRODUCAO.md#direção-o-que-o-treatmentmd-precisa-conter). Perfis, limites, durações preferidas e padrões de voz/LUFS/vinheta: [config/canal.json](canais/e_se/config/canal.json). Estilo padrão da série: [MOMENTOS-HISTORICOS.md](canais/e_se/MOMENTOS-HISTORICOS.md#diretrizes-permanentes-da-série).
 
 CLI sem `--style`: preencher manifesto após escolha. `prototype-check` só em contratos históricos, nunca no fluxo novo.
 
@@ -698,7 +710,7 @@ Semântica de `deps`, `cache.deps`, escopos, identidade e contratos antigos: [PR
 <a id="skills"></a>
 ## Skills e integrações editoriais
 
-Aplicação editorial, limites, dados reais e voz: [YOUTUBE.md](YOUTUBE.md) e [config/voice.md](config/voice.md). CLAUDE.md importa AGENTS.md/YOUTUBE.md; hooks [.claude/settings.json](.claude/settings.json) executam contexto.py na compactação/início/retomada. Outros agentes executam contexto explicitamente.
+Aplicação editorial, limites, dados reais e voz: [YOUTUBE.md](canais/e_se/YOUTUBE.md) e [config/voice.md](canais/e_se/config/voice.md). CLAUDE.md importa AGENTS.md/YOUTUBE.md; hooks [.claude/settings.json](.claude/settings.json) executam contexto.py na compactação/início/retomada. Outros agentes executam contexto explicitamente.
 
 Busca de skills: `YT_SKILLS_DIR` → `~/.agents/skills` → `~/.claude/skills`; raiz deve conter `yt-viral/SKILL.md`. Cópia da voz editorial: `~/.claude/youtube/voice.md`; não é síntese TTS. `yt-edit` só participa do smoke check técnico, não da edição habitual gerada.
 
@@ -719,26 +731,26 @@ Busca de skills: `YT_SKILLS_DIR` → `~/.agents/skills` → `~/.claude/skills`; 
 | `retencao SLUG CSV [--visualizacoes N] [--data AAAA-MM-DD] [--eixo auto\|porcentagem\|segundos\|fracao] [--sobrescrever]` | Slug (identificador, aninhado vale) e CSV obrigatórios; timeline com duração; ≥8 pontos e cobertura ≥50%. `--data` AAAA-MM-DD não futura (padrão: data local do computador, registrada no relatório). Eixo ambíguo exige `--eixo`. Recusa relatório existente da mesma data sem `--sobrescrever`. Códigos: 0 gravado; 1 dados insuficientes/inválidos ou relatório existente; 2 uso |
 | `auditoria` | Sem opções. Lê catálogo/relatórios, mostra inventário e limitações. Não acessa plataformas nem inspeciona thumbnails automaticamente |
 
-Exemplos: [YOUTUBE.md — Comandos](YOUTUBE.md#comandos).
+Exemplos: [YOUTUBE.md — Comandos](canais/e_se/YOUTUBE.md#comandos).
 
 Coleta/export são arquivos fornecidos, não criados pelos exemplos. Coleta aceita lista ou objeto videos/entries com canal, título, views e URL; canais com <4 vídeos são excluídos da comparação. Retenção aceita delimitadores/decimais usuais, percentuais/tempos; detecção de eixo é heurística e exige conferência em vídeos curtos. Relatórios da mesma data só são sobrescritos com `--sobrescrever`.
 
-Ganchos em português usam o adaptador do yt-script; título aprovado sem troca automática e thumbnail com título integral permanecem. `check` executa o CLI inglês com texto sintético e também verifica a execução do adaptador pt-BR; nenhuma das duas verificações avalia um episódio real. Consulte [YOUTUBE.md](YOUTUBE.md).
+Ganchos em português usam o adaptador do yt-script; título aprovado sem troca automática e thumbnail com título integral permanecem. `check` executa o CLI inglês com texto sintético e também verifica a execução do adaptador pt-BR; nenhuma das duas verificações avalia um episódio real. Consulte [YOUTUBE.md](canais/e_se/YOUTUBE.md).
 
 ### yt-script obrigatório — ganchos e roteiro em português
 
 ```powershell
 # Exemplo fictício, sem criar episódio, gerar voz ou acessar a rede:
-.\yt.ps1 ganchos config/ganchos-exemplo.json
-.\yt.ps1 ganchos config/ganchos-exemplo.json --json
+.\yt.ps1 ganchos canais/e_se/config/ganchos-exemplo.json
+.\yt.ps1 ganchos canais/e_se/config/ganchos-exemplo.json --json
 
 # No episódio solicitado, após preencher o plano editorial e as falas:
-.\yt.ps1 ganchos episodios/<slug>/editorial/yt-script.json --titulo "E se ...?"
+.\yt.ps1 ganchos canais/e_se/episodios/<slug>/editorial/yt-script.json --titulo "E se ...?"
 .\yt.ps1 roteiro <slug>
 .\ese.ps1 run <slug> script-check
 ```
 
-Novos episódios recebem `editorial/yt-script.json` estruturado, sem conteúdo aprovado. Preencher o arquivo conforme [YOUTUBE.md — Roteiros obrigatórios](YOUTUBE.md#roteiros-obrigatórios-com-yt-script). A metodologia é obrigatória; a direção continua julgando o mérito narrativo, a identidade, a ciência e as imagens.
+Novos episódios recebem `editorial/yt-script.json` estruturado, sem conteúdo aprovado. Preencher o arquivo conforme [YOUTUBE.md — Roteiros obrigatórios](canais/e_se/YOUTUBE.md#roteiros-obrigatórios-com-yt-script). A metodologia é obrigatória; a direção continua julgando o mérito narrativo, a identidade, a ciência e as imagens.
 
 O plano usa `schema_version: 1`; `hooks` contém exatamente cinco objetos com `id`, `text` (só a continuação depois do título), `formula` (um ID das 21 fórmulas), `reason` e `on_screen`. Contém também `selected_hook`, `selection_reason`, `opening_line_ids`, `beats`, `opening_review`, `payoff_review`, `facts_review` e `selection_approval` (nulo por padrão).
 
@@ -801,7 +813,7 @@ $pythonEse = (Get-Content -Raw .\config\ambiente.local.json | ConvertFrom-Json).
 & $pythonEse -B .\tools\catalogo.py --check
 & $pythonEse -B .\tools\catalogo.py
 & $pythonEse -B .\tools\contexto.py apollo-13-preso-no-espaco
-& $pythonEse -B .\tools\voz.py --root . --episode .\episodios\apollo-13-preso-no-espaco --plan
+& $pythonEse -B .\tools\voz.py --root .\canais\e_se --episode .\canais\e_se\episodios\apollo-13-preso-no-espaco --plan
 ```
 
 | Interface completa | Contrato |
@@ -814,8 +826,8 @@ $pythonEse = (Get-Content -Raw .\config\ambiente.local.json | ConvertFrom-Json).
 
 ```powershell
 # Somente para episódio preparado para importar arquivos próprios:
-& $pythonEse -B .\tools\voz_externa.py --root . --episode .\episodios\exemplo-documentario --ingest C:\Materiais\narracao
-& $pythonEse -B .\tools\voz_externa.py --root . --episode .\episodios\exemplo-documentario
+& $pythonEse -B .\tools\voz_externa.py --root .\canais\e_se --episode .\canais\e_se\episodios\exemplo-documentario --ingest C:\Materiais\narracao
+& $pythonEse -B .\tools\voz_externa.py --root .\canais\e_se --episode .\canais\e_se\episodios\exemplo-documentario
 ```
 
 Importação usa pasta padrão audio/voice-source, um arquivo por ID (.mp3/.wav/.flac/.m4a/.ogg). Ajustes voice_source padrão: onset_db=-55, pre_s=0.03, post_s=0.10, fade_s=0.005, min_s=0.8, max_s=30. Saída PCM 24 bits mono na taxa original, dur.json e validation/voice-import.json. É diferente do WAV TTS PCM 16 bits/24 kHz; não existe voice_provider external: adapte etapa/insumos do manifesto.
@@ -949,13 +961,13 @@ Documentação/testes de infraestrutura não comprovam produção completa, film
 
 - [AGENTS.md](AGENTS.md): comportamento dos agentes.
 - [PRODUCAO.md](PRODUCAO.md): protocolo, regras e contratos de produção.
-- [PROMPT-VIDEO.md](PROMPT-VIDEO.md): criação, retomada e aprovação sonora.
-- [PROMPT-ENVIO.md](PROMPT-ENVIO.md): envio/agendamento e configurações do YouTube, separado da criação.
-- [PROMPT-COMENTARIOS.md](PROMPT-COMENTARIOS.md): consulta do canal/vídeo, rascunhos e autorização de respostas.
-- [MOMENTOS-HISTORICOS.md](MOMENTOS-HISTORICOS.md): catálogo e conciliação do acervo.
-- [YOUTUBE.md](YOUTUBE.md): integração editorial e dados reais.
-- [config/voice.md](config/voice.md): voz editorial.
-- [config/canal.json](config/canal.json), [config/pipeline-template.json](config/pipeline-template.json), [config/catalogo-estilos.json](config/catalogo-estilos.json): configurações versionadas.
+- [PROMPT-VIDEO.md](canais/e_se/PROMPT-VIDEO.md): criação, retomada e aprovação sonora.
+- [PROMPT-ENVIO.md](canais/e_se/PROMPT-ENVIO.md): envio/agendamento e configurações do YouTube, separado da criação.
+- [PROMPT-COMENTARIOS.md](canais/e_se/PROMPT-COMENTARIOS.md): consulta do canal/vídeo, rascunhos e autorização de respostas.
+- [MOMENTOS-HISTORICOS.md](canais/e_se/MOMENTOS-HISTORICOS.md): catálogo e conciliação do acervo.
+- [YOUTUBE.md](canais/e_se/YOUTUBE.md): integração editorial e dados reais.
+- [config/voice.md](canais/e_se/config/voice.md): voz editorial.
+- [config/canal.json](canais/e_se/config/canal.json), [config/pipeline-template.json](canais/e_se/config/pipeline-template.json), [config/catalogo-estilos.json](canais/e_se/config/catalogo-estilos.json): configurações versionadas.
 - [CLAUDE.md](CLAUDE.md) e [.claude/settings.json](.claude/settings.json): entrada/hooks do Claude.
 
 Guias externos sob lemo_root: AGENTS.md, DIRECTOR.md, TECHNIQUE.md, core/README.md, core/branding/ese-outro/README.md, styles/README.md, styles/<style>/STYLE.md, styles/<style>/DEMO.md e output/ indicados em PRODUCAO.md. Licenças/créditos dos recursos usados devem constar de cada episódio.

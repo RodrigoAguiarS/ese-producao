@@ -20,6 +20,8 @@ import shutil
 import sys
 from pathlib import Path
 
+import canais
+
 CONFIG = 'config/ambiente.local.json'
 EXAMPLE = 'config/ambiente.exemplo.json'
 HOME_VARIABLE = 'LEMO_OPUSCAR_HOME'
@@ -28,17 +30,23 @@ KNOWN = ('schema_version', 'lemo_root') + EXECUTABLES + ('browser',)
 
 
 def read_config(root):
-    """Conteúdo do JSON local ({} se o arquivo não existe). JSON ilegível é erro objetivo."""
-    path = Path(root) / CONFIG
+    """Conteúdo do JSON local ({} se o arquivo não existe). JSON ilegível é erro objetivo.
+
+    Canal (canais/<id>) sem arquivo próprio herda o do motor, com shared_root apontando para ele.
+    """
+    path, shared = Path(root) / CONFIG, {}
     if not path.is_file():
-        return {}
+        base = canais.engine_root(root)
+        if base == Path(root).resolve() or not (base / CONFIG).is_file():
+            return {}
+        path, shared = base / CONFIG, {'shared_root': str(base)}
     try:
         data = json.loads(path.read_text(encoding='utf-8-sig'))
     except ValueError as exc:
         raise ValueError(f'{CONFIG} não é um JSON válido ({exc.__class__.__name__}); corrija a sintaxe.') from None
     if not isinstance(data, dict):
         raise ValueError(f'{CONFIG} deve conter um objeto JSON.')
-    return data
+    return {**shared, **data}
 
 
 def _text(config, key):

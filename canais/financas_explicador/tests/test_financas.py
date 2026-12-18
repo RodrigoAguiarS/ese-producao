@@ -1,0 +1,387 @@
+"""Regressões em temporários; sem síntese paga e sem escrita no acervo E SE."""
+import base64
+import contextlib
+import copy
+import importlib.util
+import io
+import json
+import math
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+import urllib.error
+
+PROFILE = Path(__file__).resolve().parents[1]
+SHARED = PROFILE.parents[1]
+sys.path.insert(0, str(SHARED / 'tools'))
+sys.path.insert(0, str(PROFILE / 'tools'))
+import stages
+import pipeline
+import hookscore_pt
+from cache import atomic_json, digest_file, read_json
+
+
+def aligned(text='Uma conta simples.'):
+    chars = list(text)
+    return {'characters': chars, 'character_start_times_seconds': [i * .04 for i in range(len(chars))],
+            'character_end_times_seconds': [(i + 1) * .04 for i in range(len(chars))]}
+
+
+class AlignmentTests(unittest.TestCase):
+    def test_characters_become_real_word_offsets(self):
+        result = stages.alignment_words(aligned('Três juros crescem.'))
+        self.assertEqual([w['word'] for w in result], ['Três', 'juros', 'crescem.'])
+        self.assertEqual(result[0]['start'], 0)
+        self.assertAlmostEqual(result[1]['start'], .2)
+        self.assertAlmostEqual(result[-1]['end'], len('Três juros crescem.') * .04)
+
+    def test_rejects_missing_damaged_or_non_finite_alignment(self):
+        cases = [None, {}, dict(aligned(), character_end_times_seconds=[]),
+                 dict(aligned(), characters=['duas'] * len(aligned()['characters']))]
+        for value in (float('nan'), float('inf'), -.1):
+            item = aligned()
+            item['character_start_times_seconds'][0] = value
+            cases.append(item)
+        item = aligned()
+        item['character_start_times_seconds'][4] = .01
+        cases.append(item)
+        for item in cases:
+            with self.subTest(item=item), self.assertRaises(ValueError):
+                stages.alignment_words(item)
+
+    def test_grouping_keeps_all_words_order_and_three_or_four(self):
+        for count in range(6, 151):
+            words = [{'word': str(i), 'start': i / 3, 'end': i / 3 + .2} for i in range(count)]
+            groups = stages.group_words(words)
+            self.assertEqual([word for group in groups for word in group], words)
+            self.assertTrue(all(len(group) in (3, 4) for group in groups))
+
+    def test_impossible_small_partition_is_explicit(self):
+        with self.assertRaises(ValueError):
+            stages.group_words([{'word': str(i)} for i in range(5)])
+        self.assertEqual(len(stages.group_words([{'word': 'curto'}])[0]), 1)
+
+    def test_visual_data_must_be_finite_labeled_and_sourced(self):
+        good = {'type': 'bar_chart', 'title': 'Exemplo', 'unit': 'R$', 'illustrative': True,
+                'data': [{'label': 'A', 'value': 100}, {'label': 'B', 'value': 110}]}
+        self.assertEqual(stages.validate_visual(good), good)
+        for update in ({'type': 'unknown'}, {'unit': ''}, {'unit': True}, {'illustrative': False},
+                       {'data': [{'label': 'A', 'value': float('nan')}, {'label': 'B', 'value': 1}]}):
+            with self.subTest(update=update), self.assertRaises(ValueError):
+                stages.validate_visual(dict(good, **update))
+
+    def test_text_and_diagram_components_normalize_missing_data(self):
+        for kind in ('animated_text', 'simple_diagram'):
+            self.assertEqual(stages.validate_visual({'type': kind, 'title': 'Texto'})['data'], [])
+        with self.assertRaises(ValueError):
+            stages.validate_visual({'type': 'simple_diagram', 'data': [{'label': ''}]})
+
+
+class Fixture(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory(prefix='financas-test-')
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name)
+        shutil.copytree(PROFILE / 'config', self.root / 'config')
+        shutil.copytree(PROFILE / 'templates', self.root / 'templates')
+        with contextlib.redirect_stdout(io.StringIO()):
+            pipeline.new_episode(self.root, 'teste')
+            self.c = stages.Context(self.root, 'teste')
+            stages.init(self.c)
+        self.c = stages.Context(self.root, 'teste')
+        self.lines = [{'id': 'H', 'text': 'Uma conta simples.'},
+                      {'id': 'B1', 'text': 'Outro texto sintético.'},
+                      {'id': 'B2', 'text': 'Outro texto sintético.'}]
+        atomic_json(self.c.path('lines.json'), self.lines)
+        atomic_json(self.c.path('editorial/yt-script.json'),
+                    {'beats': [{'phase': 'hook', 'line_ids': ['H']}, {'phase': 'body', 'line_ids': ['B1', 'B2']}]})
+
+    def jobs(self):
+        with patch.object(self.c, 'current') as current:
+            jobs, plan = stages.voice_jobs(self.c)
+            current.assert_called_once()
+        return jobs, plan
+
+    def fill_cache(self, job):
+        job['source'].parent.mkdir(parents=True, exist_ok=True)
+        job['source'].write_bytes(b'purchased-test-bytes')
+        atomic_json(job['alignment'], aligned())
+        atomic_json(job['meta'], {'sha256': digest_file(job['source']),
+                    'alignment_sha256': digest_file(job['alignment'])})
+
+
+class ChannelTests(Fixture):
+    def test_initialization_has_fps_and_zero_budget(self):
+        self.assertEqual(self.c.manifest['params']['fps'], 30)
+        self.assertEqual(self.c.manifest['params']['voice_max_new_characters'], 0)
+        self.assertEqual(self.c.manifest['style'], 'financas_explicador')
+        self.assertEqual(read_json(pipeline.select_channel_root(SHARED) / 'config/canal.json')['perfis']['short-vertical']['duration_range'], [90, 180])
+
+    def test_cannot_write_outside_episode(self):
+        with self.assertRaises(ValueError):
+            self.c.text('../outside.txt', 'not allowed')
+
+    def test_adapter_refuses_legacy_root(self):
+        with self.assertRaisesRegex(ValueError, 'exclusivo'):
+            stages.Context(pipeline.select_channel_root(SHARED), 'inexistente')
+
+    def test_original_cli_root_is_default(self):
+        default = pipeline.select_channel_root(SHARED)
+        self.assertEqual(pipeline.select_channel_root(SHARED, 'ese'), default)
+        self.assertEqual(pipeline.select_channel_root(SHARED, 'e_se'), default)
+        self.assertEqual(pipeline.select_channel_root(SHARED, 'financas_explicador'), PROFILE)
+
+    def test_selector_rejects_paths_and_unknown_channel(self):
+        for value in ('../elsewhere', r'C:\elsewhere', 'a/b', '', 'no-such-channel'):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                pipeline.select_channel_root(SHARED, value)
+
+    def test_new_episode_does_not_silently_approve_reviews(self):
+        p = pipeline.Pipeline(self.root, 'teste')
+        self.assertEqual(p.state['steps'], {})
+        for name in ('audio-review.md', 'visual-review.md', 'final-review.md'):
+            self.assertIn('Não inspecionado', self.c.path('validation/' + name).read_text(encoding='utf-8'))
+
+    def test_render_and_master_gates_preserved(self):
+        p = pipeline.Pipeline(self.root, 'teste')
+        self.assertEqual(set(p.by_id['render']['deps']), {'audio-check', 'visual-review'})
+        self.assertIn('audio-review', p.by_id['master']['deps'])
+        self.assertTrue(p.by_id['audio-review']['review']['human'])
+        self.assertNotIn('audio-review', p.order(['preview-check']))
+
+    def test_all_stage_commands_inputs_and_outputs_validate(self):
+        p = pipeline.Pipeline(self.root, 'teste')
+        self.assertEqual(len(p.order(['deliver'])), 21)
+        for step in p.steps:
+            self.assertTrue(step['inputs'])
+            self.assertTrue(step['outputs'])
+            for arg in step.get('command', []):
+                self.assertNotIn('{', p.expand(arg))
+            for output in step['outputs']:
+                self.assertTrue(stages.inside(self.c.path(p.expand(output)), self.c.episode))
+        self.assertIn('{shared_root}/tools/*.py', p.by_id['voice']['inputs'])
+        self.assertNotIn('voice_max_new_characters', p.by_id['voice']['cache']['params'])
+
+
+class VoiceTests(Fixture):
+    def test_hook_override_fixed_voice_speed_and_unique_budget(self):
+        jobs, plan = self.jobs()
+        self.assertEqual(jobs[0]['payload']['voice_settings']['stability'], .38)
+        self.assertEqual(jobs[1]['payload']['voice_settings']['stability'], .5)
+        self.assertTrue(all(j['payload']['voice_settings']['speed'] == 1 for j in jobs))
+        self.assertTrue(all(j['voice'] == self.c.cfg['voice'] for j in jobs))
+        self.assertEqual(plan['new_requests'], 2)
+        self.assertEqual(plan['new_characters'], len(self.lines[0]['text']) + len(self.lines[1]['text']))
+        self.assertTrue(all(stages.inside(j['source'], self.root) for j in jobs))
+
+    def test_plan_has_no_writes_or_remote_calls(self):
+        before = {str(p.relative_to(self.root)): digest_file(p) for p in self.root.rglob('*') if p.is_file()}
+        with patch.object(self.c, 'current'), patch.object(stages.urllib.request, 'urlopen') as request:
+            with contextlib.redirect_stdout(io.StringIO()):
+                stages.voice(self.c, plan_only=True)
+            request.assert_not_called()
+        after = {str(p.relative_to(self.root)): digest_file(p) for p in self.root.rglob('*') if p.is_file()}
+        self.assertEqual(before, after)
+
+    def test_zero_budget_stops_before_api(self):
+        with patch.object(self.c, 'current'), patch.object(stages.urllib.request, 'urlopen') as request:
+            with contextlib.redirect_stdout(io.StringIO()), self.assertRaisesRegex(ValueError, 'teto'):
+                stages.voice(self.c)
+            request.assert_not_called()
+
+    def test_failed_batch_also_resets_character_authorization(self):
+        self.c.manifest['params']['voice_max_new_characters'] = 1
+        self.c.write('episode.json', self.c.manifest)
+        with patch.object(self.c, 'current'), patch.object(stages.urllib.request, 'urlopen') as request:
+            with contextlib.redirect_stdout(io.StringIO()), self.assertRaisesRegex(ValueError, 'teto'):
+                stages.voice(self.c)
+            request.assert_not_called()
+        self.assertEqual(read_json(self.c.path('episode.json'))['params']['voice_max_new_characters'], 0)
+
+    def test_plan_preserves_existing_authorization_without_writes(self):
+        self.c.manifest['params']['voice_max_new_characters'] = 500
+        self.c.write('episode.json', self.c.manifest)
+        before = digest_file(self.c.path('episode.json'))
+        with patch.object(self.c, 'current'), contextlib.redirect_stdout(io.StringIO()):
+            stages.voice(self.c, plan_only=True)
+        self.assertEqual(digest_file(self.c.path('episode.json')), before)
+
+    def test_rejects_changed_voice_model_and_line_settings(self):
+        for target, value in (('voice', 'A' * 20), ('voice_provider', 'edge'),
+                              ('elevenlabs', dict(self.c.cfg['elevenlabs'], model_id='other'))):
+            before = self.c.manifest['params'][target]
+            self.c.manifest['params'][target] = value
+            with self.subTest(target=target), self.assertRaises(ValueError):
+                self.jobs()
+            self.c.manifest['params'][target] = before
+        self.lines[1]['elevenlabs_voice_settings'] = {'speed': 1.2}
+        atomic_json(self.c.path('lines.json'), self.lines)
+        with self.assertRaises(ValueError):
+            self.jobs()
+
+    def test_cached_alignment_and_audio_are_both_required(self):
+        jobs, _ = self.jobs()
+        for job in jobs:
+            self.fill_cache(job)
+        _, plan = self.jobs()
+        self.assertEqual(plan['new_requests'], 0)
+        jobs[0]['alignment'].write_text('{}', encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, 'Cache incompleto'):
+            self.jobs()
+
+    def test_uncertain_request_never_retries(self):
+        jobs, _ = self.jobs()
+        atomic_json(jobs[0]['pending'], {'request': 'uncertain'})
+        with self.assertRaisesRegex(ValueError, 'Cobrança incerta'):
+            self.jobs()
+
+    def test_endpoint_and_success_response_saved_together(self):
+        jobs, _ = self.jobs()
+        job = jobs[0]
+        result = {'audio_base64': base64.b64encode(b'audio-synthetic').decode(), 'normalized_alignment': aligned()}
+        class Response:
+            headers = {'request-id': 'test-request', 'character-cost': '17'}
+            def __enter__(self): return self
+            def __exit__(self, *_): pass
+            def read(self): return json.dumps(result).encode()
+        with patch.object(stages.urllib.request, 'urlopen', return_value=Response()) as request:
+            stages.download_timestamps(job, 'test-key')
+        self.assertIn('/with-timestamps?', request.call_args[0][0].full_url)
+        self.assertTrue(stages.cached_job(job))
+        self.assertFalse(job['pending'].exists())
+        self.assertEqual(read_json(job['meta'])['request_id'], 'test-request')
+
+    def test_missing_alignment_keeps_purchased_audio_and_blocks_retry(self):
+        jobs, _ = self.jobs()
+        job = jobs[0]
+        class Response:
+            headers = {}
+            def __enter__(self): return self
+            def __exit__(self, *_): pass
+            def read(self): return json.dumps({'audio_base64': base64.b64encode(b'purchased').decode()}).encode()
+        with patch.object(stages.urllib.request, 'urlopen', return_value=Response()), self.assertRaises(ValueError):
+            stages.download_timestamps(job, 'test-key')
+        self.assertEqual(job['source'].read_bytes(), b'purchased')
+        self.assertTrue(job['pending'].exists())
+        with self.assertRaisesRegex(ValueError, 'Cobrança incerta'):
+            self.jobs()
+
+    def test_timeout_and_exclusive_pending_avoid_double_purchase(self):
+        jobs, _ = self.jobs()
+        job = jobs[0]
+        with patch.object(stages.urllib.request, 'urlopen', side_effect=TimeoutError()), self.assertRaises(ValueError):
+            stages.download_timestamps(job, 'test-key')
+        self.assertTrue(job['pending'].exists())
+        with patch.object(stages.urllib.request, 'urlopen') as request, self.assertRaisesRegex(ValueError, 'já pendente'):
+            stages.download_timestamps(job, 'test-key')
+        request.assert_not_called()
+
+
+class EditorialTests(unittest.TestCase):
+    def test_financial_options_consumed_by_actual_yt_script(self):
+        # Reuse an existing explicitly synthetic fixture; this is not a production script.
+        sys.path.insert(0, str(SHARED / 'tests'))
+        from test_yt_script import ScriptTests
+        fixture = ScriptTests('test_all_five_scored_full_script_and_reports_are_current')
+        fixture.setUp()
+        try:
+            cfg = read_json(PROFILE / 'config/yt-script.json')
+            atomic_json(fixture.root / 'config/yt-script.json', cfg)
+            fixture.cfg = cfg
+            fixture.title = 'Contagem sintética'
+            fixture.manifest['title'] = fixture.title
+            texts = ['Como contar 3 itens?', 'Qual dos 3?', 'Por que contar?', 'Três pontos na tela.', 'Uma conta simples.']
+            for hook, text in zip(fixture.hooks, texts):
+                hook['text'] = text
+            selected = hookscore_pt.score_hooks(fixture.title, fixture.hooks, cfg)['top_two'][0]
+            fixture.select(selected)
+            fixture.lines = [line for line in fixture.lines if line['id'] not in ('F1', 'F6')]
+            fixture.lines[2]['text'] = 'Você confere este exemplo sintético.'
+            fixture.plan['opening_line_ids'] = ['F2']
+            fixture.plan['beats'][0]['line_ids'] = ['F2']
+            fixture.plan['beats'][-1]['line_ids'] = ['F7']
+            fixture.save()
+            atomic_json(fixture.episode / 'episode.json', fixture.manifest)
+            report = stages.yt_script.execute(fixture.root, fixture.episode)
+            self.assertTrue(report['ok'], [item for item in report['checks'] if not item['ok']])
+            stages.yt_script.assert_current(fixture.root, fixture.episode)
+            self.assertEqual(report['scores']['hooks'][0]['opening'], report['scores']['hooks'][0]['text'])
+            cfg['allow_second_person'] = False
+            atomic_json(fixture.root / 'config/yt-script.json', cfg)
+            self.assertFalse(stages.yt_script.build_report(fixture.root, fixture.episode)['ok'])
+        finally:
+            fixture.doCleanups()
+
+
+class MediaIntegrationTests(Fixture):
+    def test_real_timeline_audio_srt_browser_and_readcheck(self):
+        import numpy as np
+        import soundfile as sf
+        from PIL import Image
+        for line, seconds in zip(self.lines, (2., 26., 26.)):
+            at = np.arange(round(seconds * 24000)) / 24000
+            samples = .08 * np.sin(2 * np.pi * 180 * at)
+            path = self.c.path('audio/voice/' + line['id'] + '.wav')
+            path.parent.mkdir(parents=True, exist_ok=True)
+            sf.write(path, samples, 24000, subtype='PCM_16')
+        timed = {}
+        for line, count, seconds in zip(self.lines, (3, 84, 84), (1.5, 25.5, 25.5)):
+            step = seconds / count
+            timed[line['id']] = [{'word': 'teste' + str(i), 'start': i * step, 'end': i * step + step * .8}
+                                  for i in range(count)]
+        atomic_json(self.c.path('audio/voice/words-elevenlabs.json'), timed)
+        visual = {'type': 'bar_chart', 'title': 'Contagem', 'unit': 'itens', 'illustrative': True,
+                  'data': [{'label': 'A', 'value': 10}, {'label': 'B', 'value': 20}, {'label': 'C', 'value': 30}]}
+        atomic_json(self.c.path('editorial/yt-script.json'),
+                    {'opening_line_ids': ['H'],
+                     'beats': [{'phase': 'hook', 'line_ids': ['H'], 'on_screen': '[ON SCREEN: Pontos sintéticos.]',
+                                'visual': {'type': 'animated_text', 'title': '', 'data': []}},
+                               {'phase': 'body', 'line_ids': ['B1', 'B2'],
+                                'on_screen': '[ON SCREEN: Gráfico sintético de contagem.]', 'visual': visual}]})
+        self.c.manifest['title'] = 'Contagem sintética'
+        self.c.write('episode.json', self.c.manifest)
+        with contextlib.redirect_stdout(io.StringIO()):
+            stages.timeline(self.c)
+            stages.audio(self.c)
+            stages.subtitles(self.c)
+            stages.page(self.c)
+            stages.tecnico.readcheck(self.c.pipeline())
+            from audio_check import audio_check
+            audio_check(self.c.pipeline())
+        tl = read_json(self.c.path('timeline.json'))
+        self.assertTrue(45 <= tl['duration'] <= 65)
+        self.assertTrue(all(len(cue['words']) in (3, 4) for cue in tl['cues']))
+        self.assertTrue(self.c.path('teste.srt').is_file())
+        self.assertTrue(read_json(self.c.path('validation/audio-checks.json'))['ok'])
+        self.assertTrue(read_json(self.c.path('validation/readcheck.json'))['ok'])
+        screenshot = self.c.path('active.png')
+        script = ("import {openDemo,closeServer} from " +
+                  json.dumps((self.c.lib / 'core/render/page.mjs').as_uri()) + ";\n"
+                  "const {browser,page}=await openDemo(" + json.dumps(str(self.c.episode)) +
+                  ",{w:1080,h:1920,gl:false});\n"
+                  "await page.evaluate(()=>window.render(.1));\n"
+                  "console.log(JSON.stringify(await page.evaluate(()=>({"
+                  "contract:window.FILM_CONTRACT,first:window.SUBTITLE_STATE(.1),"
+                  "second:window.SUBTITLE_STATE(.6),"
+                  "boxes:window.TEXTS().every(b=>b.x0>=0&&b.x1<=1080&&b.y0>=0&&b.y1<1300)}))));\n"
+                  "await page.screenshot({path:" + json.dumps(str(screenshot)) + "});\n"
+                  "await browser.close();closeServer();")
+        result = self.c.call([self.c.env['node'], '--input-type=module', '-e', script])
+        states = json.loads(result.stdout.strip().splitlines()[-1])
+        self.assertEqual(states['contract']['channel'], 'financas_explicador')
+        self.assertFalse(states['contract']['logo'])
+        self.assertTrue(states['contract']['burnIn'])
+        self.assertEqual(states['first']['active'], 0)
+        self.assertEqual(states['second']['active'], 1)
+        self.assertTrue(states['boxes'])
+        pixels = np.asarray(Image.open(screenshot).convert('RGB'))
+        self.assertGreater(int(np.all(pixels == (214, 173, 85), axis=2).sum()), 1000)
+
+
+if __name__ == '__main__':
+    unittest.main()

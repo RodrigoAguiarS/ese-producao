@@ -37,9 +37,9 @@ class ScriptTests(unittest.TestCase):
         self.env.start(); self.addCleanup(self.env.stop)
         (self.root / 'config').mkdir()
         for name in ('voice.md', 'yt-script.json', 'canal.json', 'pipeline-template.json'):
-            shutil.copyfile(ORIGINAL / 'config' / name, self.root / 'config' / name)
+            shutil.copyfile(ORIGINAL / 'canais/e_se/config' / name, self.root / 'config' / name)
         (self.root / 'tools').mkdir()
-        for name in ('yt_script.py', 'hookscore_pt.py', 'cache.py', 'ambiente.py'):
+        for name in ('yt_script.py', 'hookscore_pt.py', 'cache.py', 'ambiente.py', 'canais.py'):
             shutil.copyfile(ORIGINAL / 'tools' / name, self.root / 'tools' / name)
         atomic_json(self.root / 'config/ambiente.local.json', {'lemo_root': str(self.root / 'library'), 'python': sys.executable})
         self.cfg = read_json(self.root / 'config/yt-script.json')

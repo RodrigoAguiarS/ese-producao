@@ -37,7 +37,7 @@ Para publicar, registre a autorização explícita do usuário com youtube comme
 Não altere o texto aprovado nem envie outros rascunhos.
 ```
 
-Seguir [README.md — autorização de respostas](README.md#comentários-e-respostas-com-revisão): `--approval-note` registra autorização real da conversa e hash de texto/alvo, sem terminal interativo. Conjunto identificado de rascunhos revisados pode ser autorizado; alternativa manual: `RESPONDER <draft_id>`. Texto alterado exige outro rascunho e nova revisão. Listar/preparar não autoriza publicar; limitar-se aos textos/alvos autorizados.
+Seguir [README.md — autorização de respostas](../../README.md#comentários-e-respostas-com-revisão): `--approval-note` registra autorização real da conversa e hash de texto/alvo, sem terminal interativo. Conjunto identificado de rascunhos revisados pode ser autorizado; alternativa manual: `RESPONDER <draft_id>`. Texto alterado exige outro rascunho e nova revisão. Listar/preparar não autoriza publicar; limitar-se aos textos/alvos autorizados.
 
 ## Limites da tarefa
 
@@ -47,4 +47,4 @@ Seguir [README.md — autorização de respostas](README.md#comentários-e-respo
 - Não executar produção, uploads de vídeo ou alterações nos manifestos/aprovações. Para dúvidas factuais sem fonte disponível, sinalizar a necessidade de revisão em vez de improvisar.
 - Em falha ou envio incerto, preservar o cofre/journal e usar a reconciliação existente. Nunca duplicar uma resposta para tentar corrigir um timeout.
 
-Os detalhes de `list`, `draft`, `show` e `publish` estão no [README.md](README.md#youtube-api).
+Os detalhes de `list`, `draft`, `show` e `publish` estão no [README.md](../../README.md#youtube-api).

@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "style_id": "financas_explicador",
+  "name": "Explicador financeiro",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "background": "#101116",
+  "foreground": "#F5F2E8",
+  "accent": "#D6AD55",
+  "components": [
+    "animated_text",
+    "bar_chart",
+    "line_chart",
+    "comparison",
+    "simple_diagram"
+  ],
+  "logo": false,
+  "opening_sting": false,
+  "first_three_seconds": {
+    "show_hook": true,
+    "show_relevant_visual": true,
+    "greeting": false,
+    "logo": false,
+    "opening_sting": false
+  },
+  "charts": {
+    "label_units": true,
+    "label_illustrative_data": true,
+    "source_required_for_real_data": true,
+    "no_fabricated_performance": true
+  },
+  "safe_area": {
+    "left": 72,
+    "right": 180,
+    "top": 240,
+    "bottom": 420
+  },
+  "note": "Componentes implementados em templates/film.mjs; usar beats[].visual. Readcheck e provas validam cada episodio; sem branding E SE."
+}

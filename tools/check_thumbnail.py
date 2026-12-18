@@ -95,7 +95,8 @@ def cli(argv):
         return 0 if argv else 2
     if argv[0] == 'atual':
         parser = argparse.ArgumentParser(prog='check_thumbnail.py atual')
-        parser.add_argument('episodio'); parser.add_argument('--root', type=_P, default=_P(__file__).resolve().parents[1])
+        import canais
+        parser.add_argument('episodio'); parser.add_argument('--root', type=_P, default=canais.default_root())
         args = parser.parse_args(argv[1:])
         import ambiente, episodios
         root = args.root.resolve()

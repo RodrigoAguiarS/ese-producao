@@ -1,6 +1,8 @@
 # Produção do canal E SE...?
 
-Fluxo oficial e autoridade das regras. Entrada e mapa de leitura: [AGENTS.md](AGENTS.md). Exemplos de pedido: [PROMPT-VIDEO.md](PROMPT-VIDEO.md). Leituras obrigatórias abaixo permanecem integrais.
+Fluxo oficial e autoridade das regras. Entrada e mapa de leitura: [AGENTS.md](AGENTS.md). Exemplos de pedido: [PROMPT-VIDEO.md](canais/e_se/PROMPT-VIDEO.md). Leituras obrigatórias abaixo permanecem integrais.
+
+Este manual vale para o canal E SE...? (`canais/e_se/`). `config/`, `episodios/` e demais caminhos de acervo são relativos a essa pasta; `tools/` fica na raiz do repositório. O canal de finanças segue o [próprio README](canais/financas_explicador/README.md).
 
 ## Regras essenciais
 
@@ -9,7 +11,7 @@ Fluxo oficial e autoridade das regras. Entrada e mapa de leitura: [AGENTS.md](AG
 - Lemo é somente leitura. Novos episódios ficam em `episodios/<slug>/`; preservar arquivos e registros dos antigos, sem migrar manifestos ou renovar aprovações por rotina.
 - Usar ferramentas existentes; adaptadores autorais só quando necessários. Reutilizar infraestrutura com direção/composição próprias. Sem protótipo no fluxo novo.
 - Backup só sob pedido explícito, nunca por rotina de criação/correção/entrega/envio nem como pré-condição de etapa.
-- Todo roteiro novo segue efetivamente o yt-script, com pontuação pt-BR e evidências de execução. Método e critérios: [YOUTUBE.md — Roteiros obrigatórios](YOUTUBE.md#roteiros-obrigatórios-com-yt-script). Identidade, fatos, direção artística e aprovações continuam obrigatórios; a skill prevalece sobre preferências editoriais antigas no seu domínio.
+- Todo roteiro novo segue efetivamente o yt-script, com pontuação pt-BR e evidências de execução. Método e critérios: [YOUTUBE.md — Roteiros obrigatórios](canais/e_se/YOUTUBE.md#roteiros-obrigatórios-com-yt-script). Identidade, fatos, direção artística e aprovações continuam obrigatórios; a skill prevalece sobre preferências editoriais antigas no seu domínio.
 
 ## Entrada e escopo
 
@@ -197,7 +199,7 @@ Em `youtube.md`, incluir capítulos apenas no horizontal quando a estrutura perm
 .\ese.ps1 run nome-do-episodio <etapa> [--dry-run]
 .\ese.ps1 approve nome-do-episodio <etapa> --note "..." --read "DIRECTOR.md;TECHNIQUE.md"   # evidências lidas do relatório
 .\ese.ps1 approve nome-do-episodio audio-review --human --note "..."   # SOMENTE o usuário, depois de ouvir
-python tools/voz_lote.py --root . --episode episodios/<slug> --plan  # ElevenLabs: consulta local, sem gerar nem gastar
+python tools/voz_lote.py --root canais/e_se --episode canais/e_se/episodios/<slug> --plan  # ElevenLabs: consulta local, sem gerar nem gastar
 python tools/catalogo.py [--check]                  # regenera/confere o catálogo de estilos
 ```
 

@@ -13,10 +13,11 @@ import sys
 from pathlib import Path
 
 import ambiente
+import canais
 import episodios
 from cache import atomic_json, read_json, digest_file, inside
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = canais.default_root()
 
 
 def build(root, lib):

@@ -41,7 +41,7 @@ class Fixture(unittest.TestCase):
         (self.root / 'tools').mkdir()
         (self.root / 'episodios').mkdir()
         for name in ('canal.json', 'pipeline-template.json'):
-            shutil.copyfile(ORIGINAL / 'config' / name, self.root / 'config' / name)
+            shutil.copyfile(ORIGINAL / 'canais/e_se/config' / name, self.root / 'config' / name)
         self.lib = self.root / 'lib'
         (self.lib / 'styles/teste').mkdir(parents=True)
         (self.lib / 'styles/teste/STYLE.md').write_text(STYLE, encoding='utf-8')
@@ -315,7 +315,7 @@ class PublicationTests(Fixture):
             self.assertEqual(main(self.episode),0)
 
     def test_template_declara_geracao_conferencia_e_entrega(self):
-        steps={s['id']:s for s in read_json(ORIGINAL/'config/pipeline-template.json')['steps']}
+        steps={s['id']:s for s in read_json(ORIGINAL/'canais/e_se/config/pipeline-template.json')['steps']}
         self.assertIn('thumbnail.jpg',steps['publicacao']['outputs'])
         self.assertIn('youtube.md',steps['publicacao']['outputs'])
         self.assertIn('publicacao-check',steps['validate']['deps'])
@@ -614,7 +614,7 @@ class ConsumptionTests(Fixture):
             prototype_check(SimpleNamespace(manifest={'steps': []}))
 
     def test_template_atual_sem_prototipo(self):
-        template = read_json(ORIGINAL / 'config/pipeline-template.json')
+        template = read_json(ORIGINAL / 'canais/e_se/config/pipeline-template.json')
         self.assertNotIn('optional_steps', template)
         self.assertFalse(any(s['id'].startswith('prototype') for s in template['steps']))
 

@@ -93,7 +93,7 @@ def score_hooks(title, hooks, config, base=None):
         if normalize(hook['text']).startswith(normalize(title)):
             raise ValueError('text deve conter só a continuação; o título já é acrescentado pelo pontuador.')
         ids.add(hook['id']); texts.add(normalize(hook['text']))
-        full = title.strip() + ' ' + hook['text'].strip()
+        full = (title.strip() + ' ' if config.get('title_first', True) else '') + hook['text'].strip()
         body = fold(hook['text'])
         visual = fold(hook['on_screen'])
         salient = {w for w in words(fold(title)) if w not in STOP and len(w) > 2}

@@ -16,6 +16,7 @@ import glob
 import re
 from pathlib import Path
 
+import canais
 from cache import inside
 
 SKIP = ('validation', 'logs', 'stills', 'prototype', 'strips', 'backups')
@@ -142,7 +143,7 @@ class Analysis:
     def __init__(self, p):
         self.p, self.errors, self.warnings, self.limits = p, [], [], []
         self.declared = self.declared_files()
-        self.bases = (p.episode, p.root, p.episode / 'src', p.episode / 'tools')
+        self.bases = tuple(dict.fromkeys((p.episode, p.root, canais.engine_root(p.root), p.episode / 'src', p.episode / 'tools')))
 
     def declared_files(self):
         found = set()
@@ -164,7 +165,7 @@ class Analysis:
         """Arquivo que conta como insumo não declarado (dentro do episódio fora das pastas geradas, ou do produtor)."""
         p = self.p
         file = Path(file)
-        if str(file.resolve()) in self.declared or not (inside(file, p.episode) or inside(file, p.root)):
+        if str(file.resolve()) in self.declared or not (inside(file, p.episode) or inside(file, canais.engine_root(p.root))):
             return False
         if inside(file, p.episode) and file.relative_to(p.episode).parts[0] in SKIP:
             return False
@@ -206,9 +207,14 @@ class Analysis:
         self.errors = [text for _, text in unique]
         return {'erros': self.errors, 'avisos': sorted(dict.fromkeys(self.warnings)), 'limites': self.limits}
 
+    def short(self, file):
+        file = Path(file).resolve()
+        base = self.p.root if inside(file, self.p.root) else canais.engine_root(self.p.root)
+        return file.relative_to(base).as_posix()
+
     def add_error(self, source, file):
         if self.relevant(file):
-            self.errors.append((str(Path(file).resolve()), f'{source.name} → {Path(file).resolve().relative_to(self.p.root).as_posix()}'))
+            self.errors.append((str(Path(file).resolve()), f'{source.name} → {self.short(file)}'))
 
     def literal_errors(self, source, literals):
         for ref in dict.fromkeys(literals):
@@ -228,7 +234,7 @@ class Analysis:
 
     def python_module(self, source, module, names):
         parts = module.split('.')
-        roots = (source.parent, self.p.episode / 'tools', self.p.episode / 'src', self.p.episode, self.p.root / 'tools')
+        roots = (source.parent, self.p.episode / 'tools', self.p.episode / 'src', self.p.episode, canais.engine_root(self.p.root) / 'tools')
         hits = []
         for base in roots:
             for candidate in (base.joinpath(*parts).with_suffix('.py'), base.joinpath(*parts, '__init__.py')):
@@ -258,7 +264,7 @@ class Analysis:
                 pending = []
                 for hit in glob.glob(str(base / pattern.lstrip('./') if pattern.startswith('./') else base / pattern), recursive=True):
                     if Path(hit).is_file() and self.relevant(hit):
-                        pending.append(Path(hit).resolve().relative_to(self.p.root).as_posix())
+                        pending.append(self.short(hit))
                 if pending:
                     self.warnings.append(f'{source.name}: caminho dinâmico "{pattern}" corresponde a {len(pending)} arquivo(s) '
                                          f'sem declaração (ex.: {pending[0]}); confirmar se são consumidos.')

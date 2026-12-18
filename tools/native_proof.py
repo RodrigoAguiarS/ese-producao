@@ -10,7 +10,7 @@ from PIL import Image,ImageOps,ImageDraw
 
 import sys
 ROOT=Path(sys.argv[1]).resolve();EP=Path(sys.argv[2]).resolve();ST=json.loads((EP/'src/story.json').read_text(encoding='utf-8'))
-E=json.loads((ROOT/'config/ambiente.local.json').read_text(encoding='utf-8-sig'));LIB=Path(E['lemo_root'])
+sys.path.insert(0,str(Path(__file__).resolve().parent));import ambiente;E=ambiente.read_config(ROOT);LIB=Path(E['lemo_root'])
 T=json.loads((EP/'timeline.json').read_text(encoding='utf-8'));OUT=EP/'stills/proof';OUT.mkdir(parents=True,exist_ok=True)
 times=[];pairs=[]
 for s in T['scenes']:
@@ -45,4 +45,4 @@ small=Image.open(path(pairs[2][1]));small.resize((270,480),Image.Resampling.NEAR
 (EP/'validation/proof-index.json').write_text(json.dumps({'pairs':pairs,'signature':style[1],'critical':critical,'outro_frames':[round(T['duration']-.05,3),round(T['outro']['t0']+.8,3)],'actual_page':True},indent=2),encoding='utf-8')
 print('3 style frames, 16 scene frames, critical strips and comparisons captured from actual code.')
 
-subprocess.run([E['node'],str(ROOT/'tools/native_page_v2.mjs'),str(EP)],check=True,env=os.environ.copy())
+subprocess.run([E['node'],str(Path(__file__).with_name('native_page_v2.mjs')),str(EP)],check=True,env=os.environ.copy())

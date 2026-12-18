@@ -15,6 +15,7 @@ import zipfile
 from pathlib import Path
 
 import ambiente
+import canais
 import episodios
 from cache import atomic_json, digest, digest_file, inside, read_json
 
@@ -138,7 +139,12 @@ class Pipeline:
         if '{yt_skills}' in str(value):
             from hookscore_pt import skills_root
             values['yt_skills'] = str(skills_root())
-        return str(value).format_map(values)
+        result = str(value).format_map(values)
+        if str(value).startswith('{root}/'):
+            shared = canais.shared_file(self.root, result)
+            if shared != Path(result):
+                return str(shared)
+        return result
 
     def order(self, targets):
         result, visiting, seen = [], set(), set()
@@ -195,15 +201,16 @@ class Pipeline:
             select = lambda source, keys: {k: source[k] for k in keys if k in source}
             deps = {d: {k: self.state['steps'].get(d, {}).get(k) for k in ('fingerprint', 'outputs')}
                     for d in scope.get('deps', step.get('deps', []))}
-            engine = {name: digest_file(self.root / 'tools' / name)
-                      for name in ('pipeline.py', 'cache.py') if (self.root / 'tools' / name).is_file()}
+            tools = canais.engine_root(self.root) / 'tools'
+            engine = {name: digest_file(tools / name)
+                      for name in ('pipeline.py', 'cache.py') if (tools / name).is_file()}
             return digest({'version': 2, 'step': step, 'inputs': self.files(step['inputs']),
                            'deps': deps, 'env': select(self.env, scope.get('env', [])),
                            'params': select(self.manifest.get('params', {}), scope.get('params', [])),
                            'manifest': select(self.manifest, scope.get('manifest', [])),
                            'command': [self.expand(v) for v in step.get('command', [])],
                            'engine': engine})
-        code = {p.name: digest_file(p) for p in (self.root / 'tools').glob('*.py')}
+        code = {p.name: digest_file(p) for p in (canais.engine_root(self.root) / 'tools').glob('*.py')}
         deps = {d: {k: self.state['steps'].get(d, {}).get(k) for k in ('fingerprint', 'outputs')}
                 for d in step.get('deps', [])}
         return digest({'step': step, 'inputs': self.files(step['inputs']), 'deps': deps,
@@ -559,6 +566,8 @@ def new_episode(root, slug, perfil=None, momentos=None):
         raise ValueError('episodios existe, mas não é uma pasta.')
     # Conferir tudo antes de criar pastas: um erro não pode deixar o episódio pela metade.
     channel = read_json(root / 'config/canal.json')
+    if channel.get('production_ready', True) is not True:
+        raise ValueError('Canal configurado, mas integração de produção ainda pendente; nenhum episódio criado.')
     manifest = read_json(root / 'config/pipeline-template.json')
     perfil = perfil or channel['perfil_padrao']
     if perfil not in channel['perfis']:
@@ -701,6 +710,11 @@ def backup(p):
     print(f'Backup completo: {dest} ({count} arquivos). Cópia local; mantenha também backup em outro dispositivo.')
 
 
+def select_channel_root(root, channel=None):
+    """Raiz do canal; regra em tools/canais.py."""
+    return canais.select(root, channel)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=ROOT)
@@ -735,8 +749,10 @@ def main():
             command.add_argument('--inspected', default='', help='globs separados por ; dos arquivos realmente abertos')
             command.add_argument('--read', default='', help='guias lidos, separados por ;')
             command.add_argument('--human', action='store_true', help='SOMENTE o usuário: aprovação perceptual humana')
+    for command in sub.choices.values():
+        command.add_argument('--canal', metavar='ID', help='Canal em canais/; omitido usa e_se.')
     args = parser.parse_args()
-    root = args.root.resolve()
+    root = canais.select(args.root, args.canal)
     if args.action == 'momentos':
         from catalogo import momentos_read, momentos_sync, momentos_summary
         if args.importar_historico and args.operation != 'sync':

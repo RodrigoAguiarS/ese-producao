@@ -1,6 +1,6 @@
 # Momentos Históricos — E SE...?
 
-Fonte editorial da série: diretrizes, acervo, pautas, IDs, vínculos e provas. Entrada e mapa de leitura: [AGENTS.md](AGENTS.md). Técnica e entregas: [PRODUCAO.md](PRODUCAO.md). Ler este catálogo não inicia produção.
+Fonte editorial da série: diretrizes, acervo, pautas, IDs, vínculos e provas. Entrada e mapa de leitura: [AGENTS.md](../../AGENTS.md). Técnica e entregas: [PRODUCAO.md](../../PRODUCAO.md). Ler este catálogo não inicia produção.
 
 ## Diretrizes permanentes da série
 
@@ -84,7 +84,7 @@ Regras:
 | MH-031 | E se conseguíssemos fotografar um buraco negro? | Event Horizon Telescope (2019) | — | A CONFIRMAR | — | — | — | — |
 | MH-032 | E se uma nave conseguisse mudar a órbita de um asteroide? | DART (2022) | — | A CONFIRMAR | — | — | — | — |
 | MH-033 | E se uma estação espacial caísse na Terra? | Skylab (1979) | — | A CONFIRMAR | — | — | — | — |
-| MH-034 | E se você pilotasse o primeiro veículo na Lua? | Apollo 15 (1971) | Resumo oficial da missão (NASA SP-4029): https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_15a_Summary.htm ; NSSDC, Lunar Roving Vehicle: https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_lrv.html ; LROC, rovers soviéticos (Lunokhod 1): https://www.lroc.asu.edu/images/11 | EM PRODUÇÃO | episodios/pilotar-veiculo-lunar-apollo-15/episode.json | — | — | validação/entrega pendente |
+| MH-034 | E se você pilotasse o primeiro veículo na Lua? | Apollo 15 (1971) | Resumo oficial da missão (NASA SP-4029): https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_15a_Summary.htm ; NSSDC, Lunar Roving Vehicle: https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_lrv.html ; LROC, rovers soviéticos (Lunokhod 1): https://www.lroc.asu.edu/images/11 | PRODUZIDO | episodios/pilotar-veiculo-lunar-apollo-15/episode.json | episodios/pilotar-veiculo-lunar-apollo-15/pilotar-veiculo-lunar-apollo-15.mp4 | — | pipeline:ea5fff0dfafa73edc0c2c66063c25c2415613277e24f0518c3ad29def4971f09 |
 | MH-035 | E se uma cidade inteira fosse sufocada por uma nuvem tóxica? | Bhopal (1984) | — | A CONFIRMAR | — | — | — | — |
 | MH-036 | E se um lago liberasse uma nuvem mortal de gás? | Lago Nyos (1986) | — | A CONFIRMAR | — | — | — | — |
 | MH-037 | E se uma cidade fosse inundada por uma onda de melaço? | Boston (1919) | — | A CONFIRMAR | — | — | — | — |
@@ -115,4 +115,4 @@ Regras:
 
 ## Prompt reutilizável
 
-Exemplos de novo pedido e retomada: [PROMPT-VIDEO.md](PROMPT-VIDEO.md). Entrada do agente: [AGENTS.md](AGENTS.md). Após a entrega validada, sincronizar o catálogo conforme “Controle de produção”.
+Exemplos de novo pedido e retomada: [PROMPT-VIDEO.md](PROMPT-VIDEO.md). Entrada do agente: [AGENTS.md](../../AGENTS.md). Após a entrega validada, sincronizar o catálogo conforme “Controle de produção”.

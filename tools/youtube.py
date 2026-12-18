@@ -31,10 +31,12 @@ import unicodedata
 from datetime import date
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import canais  # noqa: E402
 import episodios  # noqa: E402
 from catalogo import momentos_read  # noqa: E402
+
+ROOT = canais.default_root()
 
 SKILLS = ('yt-viral', 'yt-script', 'yt-package', 'yt-seo', 'yt-retention', 'yt-audit',
           'yt-plan', 'yt-shorts', 'yt-chapters', 'yt-edit', 'yt-comment')
@@ -163,7 +165,14 @@ def cmd_check(_):
 
 # ---------------------------------------------------------------- voz
 
+def secondary_channel():
+    """Canal que não é o padrão: a voz global (~/.claude/youtube) pertence ao padrão e não é trocada."""
+    return ROOT.parent.name == 'canais' and ROOT.name != canais.DEFAULT
+
+
 def voice_state():
+    if secondary_channel():
+        return VOICE_SOURCE.is_file(), f'canal {ROOT.name}: ler config/voice.md do canal; a voz global é do {canais.DEFAULT}'
     if not VOICE_SOURCE.is_file():
         return False, 'config/voice.md ausente'
     if not VOICE_COPY.is_file():
@@ -175,6 +184,9 @@ def voice_state():
 
 def cmd_voz(args):
     if args.sync:
+        if secondary_channel():
+            print(f'voz --sync é só do canal {canais.DEFAULT}; nada foi alterado.')
+            return 1
         VOICE_COPY.parent.mkdir(parents=True, exist_ok=True)
         VOICE_COPY.write_text(VOICE_SOURCE.read_text(encoding='utf-8').replace('\r\n', '\n'), encoding='utf-8', newline='\n')
     ok, msg = voice_state()
@@ -712,6 +724,11 @@ def main(argv=None):
     p.add_argument('--sobrescrever', action='store_true', help='substitui o relatório da mesma data (sem isso, recusa)')
     p.set_defaults(fn=cmd_retencao)
     sub.add_parser('auditoria').set_defaults(fn=cmd_auditoria)
+    channel, argv = canais.pop_channel(sys.argv[1:] if argv is None else argv)
+    if channel is not None:
+        global ROOT, VOICE_SOURCE
+        ROOT = canais.select(ROOT, channel)
+        VOICE_SOURCE = ROOT / 'config' / 'voice.md'
     args = parser.parse_args(argv)
     if args.cmd == 'titulo' and not (args.title or args.slug):
         parser.error('informe o título ou --slug')
