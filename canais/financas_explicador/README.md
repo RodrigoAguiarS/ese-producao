@@ -18,7 +18,7 @@ acompanha os arquivos desta implementação.
 
 ## Seleção e isolamento
 
-Sem --canal, ese.ps1 continua selecionando o E SE. O perfil explícito tem raiz
+Sem --canal, ese.ps1 seleciona o E SE (canais/e_se). O perfil explícito tem raiz
 própria: canais/financas_explicador. Episódios, cache, logs, configuração e
 revisões financeiras ficam nessa raiz, sem migração do acervo anterior.
 
@@ -68,7 +68,7 @@ O FPS de 30 é deste estilo. Dados e taxas hipotéticos ficam identificados.
 ~~~
 
 Revisão não é automática: conferir os materiais antes de usar approve.
-O wrapper yt.ps1 antigo permanece ligado ao E SE; para este canal, executar
+O yt.ps1 usa o E SE quando não recebe --canal; para este canal, executar
 a etapa script-check com a flag explícita, conforme acima.
 
 ## Voz, orçamento e timestamps
@@ -131,7 +131,9 @@ publicacao-check, validate e a revisão final pelo grafo. Entrega exige inspeç�
 do MP4, materiais de publicação e reprodução contínua, sem inventar evidências.
 
 publicacao gera capa, poster, textos e créditos locais. Não faz upload. A
-API de publicação do YouTube, autenticação e contas do E SE não foram alteradas.
+Publicação é operação separada: `ese.ps1 youtube ... --canal financas_explicador`
+usa `.youtube/` e `client_secrets.json` deste canal, nunca a conta do E SE.
+Autorizar e conferir o canal de destino antes do primeiro envio.
 
 ## Testes
 

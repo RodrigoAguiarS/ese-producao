@@ -1,6 +1,6 @@
 # Momentos Históricos — E SE...?
 
-Fonte editorial da série: diretrizes, acervo, pautas, IDs, vínculos e provas. Entrada e mapa de leitura: [AGENTS.md](AGENTS.md). Técnica e entregas: [PRODUCAO.md](PRODUCAO.md). Ler este catálogo não inicia produção.
+Fonte editorial da série: diretrizes, acervo, pautas, IDs, vínculos e provas. Entrada e mapa de leitura: [AGENTS.md](../../AGENTS.md). Técnica e entregas: [PRODUCAO.md](../../PRODUCAO.md). Ler este catálogo não inicia produção.
 
 ## Diretrizes permanentes da série
 
@@ -115,4 +115,4 @@ Regras:
 
 ## Prompt reutilizável
 
-Exemplos de novo pedido e retomada: [PROMPT-VIDEO.md](PROMPT-VIDEO.md). Entrada do agente: [AGENTS.md](AGENTS.md). Após a entrega validada, sincronizar o catálogo conforme “Controle de produção”.
+Exemplos de novo pedido e retomada: [PROMPT-VIDEO.md](PROMPT-VIDEO.md). Entrada do agente: [AGENTS.md](../../AGENTS.md). Após a entrega validada, sincronizar o catálogo conforme “Controle de produção”.

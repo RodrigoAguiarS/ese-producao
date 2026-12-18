@@ -1,8 +1,8 @@
 # Skills do YouTube no canal E SE...?
 
-Aplicação das 11 skills `yt-*` (`youtube-agent-skill`, em `~/.agents/skills`). Entrada: [AGENTS.md](AGENTS.md); autoridade e fluxo: [PRODUCAO.md](PRODUCAO.md#fonte-de-verdade-de-cada-regra). O yt-script é a autoridade metodológica obrigatória para roteiros novos, aplicada pela etapa local script-check. As demais skills mantêm seus papéis de apoio por etapa.
+Aplicação das 11 skills `yt-*` (`youtube-agent-skill`, em `~/.agents/skills`). Entrada: [AGENTS.md](../../AGENTS.md); autoridade e fluxo: [PRODUCAO.md](../../PRODUCAO.md#fonte-de-verdade-de-cada-regra). O yt-script é a autoridade metodológica obrigatória para roteiros novos, aplicada pela etapa local script-check. As demais skills mantêm seus papéis de apoio por etapa.
 
-Voz editorial: `config/voice.md` (cópia `~/.claude/youtube/voice.md`). Ferramenta: `tools/youtube.py`, wrapper `.\yt.ps1`. Não alterar Lemo nem código das skills. Consultar skills conforme a tabela; comandos completos: [README.md](README.md#referência-de-ytps1).
+Voz editorial: `config/voice.md` (cópia `~/.claude/youtube/voice.md`). Ferramenta: `tools/youtube.py`, wrapper `.\yt.ps1`. Não alterar Lemo nem código das skills. Consultar skills conforme a tabela; comandos completos: [README.md](../../README.md#referência-de-ytps1).
 
 ## Onde cada skill entra
 
@@ -43,7 +43,7 @@ Escolher fora do top 2 exige justificativa e aprovação humana vinculada aos in
 
 Critérios pontuados: promessa (correspondência lexical ao título), curiosidade (marcas portuguesas de lacuna/pergunta), concretude (nomes/números), clareza/tempo e indicação visual. A função original combina 60% da média com 40% do pior critério; cada relatório mostra como os valores foram obtidos. Não há nota mínima que garanta aprovação editorial. Repetir “você” ou palavras de morte não rende pontos; adjetivos vagos reduzem clareza. Estimativa de abertura considera também o título e a pronúncia em `say`, quando definida nas falas; a voz real/timeline continua sendo a referência temporal final.
 
-Aplicação técnica, schema, comandos e cache: [README.md — yt-script obrigatório](README.md#yt-script-obrigatório--ganchos-e-roteiro-em-português). Contratos legados e remasterizações: [PRODUCAO.md — Episódios existentes](PRODUCAO.md#episódios-existentes).
+Aplicação técnica, schema, comandos e cache: [README.md — yt-script obrigatório](../../README.md#yt-script-obrigatório--ganchos-e-roteiro-em-português). Contratos legados e remasterizações: [PRODUCAO.md — Episódios existentes](../../PRODUCAO.md#episódios-existentes).
 
 ## Catálogo e status
 
@@ -52,9 +52,9 @@ Fonte única de temas, IDs, status, vínculos e provas: MOMENTOS-HISTORICOS.md, 
 ## Dados reais
 
 - **Audiência de nicho (yt-viral):** lista de vídeos públicos, com pelo menos quatro por canal, no formato `[{"channel","title","views","url","duration"}]` ou no JSON de `yt-dlp --flat-playlist -J <canal>` (yt-dlp não está instalado aqui). Só páginas públicas; nunca sessão logada.
-- **Pesquisa automática:** `recomendar` lê anonimamente listagens públicas, coleta amostras independentes dos canais e executa a skill. Guarda dados, método, limites, exclusões e resultados em `desempenho/recomendacoes/`. Não inventa recomendações para completar três posições; múltiplos não são probabilidades nem validação histórica. Detalhes, parâmetros e limites: [README.md — recomendar](README.md#recomendar--pesquisa-automática-de-pautas).
+- **Pesquisa automática:** `recomendar` lê anonimamente listagens públicas, coleta amostras independentes dos canais e executa a skill. Guarda dados, método, limites, exclusões e resultados em `desempenho/recomendacoes/`. Não inventa recomendações para completar três posições; múltiplos não são probabilidades nem validação histórica. Detalhes, parâmetros e limites: [README.md — recomendar](../../README.md#recomendar--pesquisa-automática-de-pautas).
 - **Retenção (yt-retention):** no Studio, vídeo > Análise > Engajamento > gráfico de retenção > baixar. `retencao` aceita ponto e vírgula, vírgula decimal, tempo `m:ss` e eixo em porcentagem ou segundos; confere o cabeçalho para escolher as colunas e avisa se a duração do export difere da do episódio. Informar `--visualizacoes` para a amostra ser avaliada. Os relatórios ficam em `desempenho/<slug>/` (fora de `episodios/`, sem tocar nos manifestos).
-- **Coleta direta:** `ese.ps1 youtube analytics auth` autoriza a leitura em token separado; `ese.ps1 youtube analytics retencao <slug>` baixa CSV/JSON e registra período, origem e limites. Configuração, argumentos e erros: [README.md — YouTube Analytics API](README.md#youtube-analytics-api--retenção-somente-leitura). O Markdown gerado contém o comando para analisar o CSV com a skill; `no-data` não é retenção zero. Nenhuma coleta aprova/reescreve o filme ou publica conteúdo.
+- **Coleta direta:** `ese.ps1 youtube analytics auth` autoriza a leitura em token separado; `ese.ps1 youtube analytics retencao <slug>` baixa CSV/JSON e registra período, origem e limites. Configuração, argumentos e erros: [README.md — YouTube Analytics API](../../README.md#youtube-analytics-api--retenção-somente-leitura). O Markdown gerado contém o comando para analisar o CSV com a skill; `no-data` não é retenção zero. Nenhuma coleta aprova/reescreve o filme ou publica conteúdo.
 - Os limiares do `retention.py` (por exemplo 25 % de perda nos 30 s iniciais) são para vídeos longos. Em Short, comparar vídeos do canal entre si.
 
 ## Comandos

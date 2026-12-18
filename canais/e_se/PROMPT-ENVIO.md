@@ -29,7 +29,7 @@ Se o pedido incluir vários vídeos, preencher as decisões de cada episódio e 
 
 ## Categorias pelo nome
 
-Escolha na tabela [README.md — Validação, metadados e aprovação](README.md#validação-metadados-e-aprovação). `--category "Ciência e tecnologia"` converte o nome para ID; a API valida disponibilidade no Brasil. Informar bloqueios sem substituir a escolha. Idioma suportado: pt-BR.
+Escolha na tabela [README.md — Validação, metadados e aprovação](../../README.md#validação-metadados-e-aprovação). `--category "Ciência e tecnologia"` converte o nome para ID; a API valida disponibilidade no Brasil. Informar bloqueios sem substituir a escolha. Idioma suportado: pt-BR.
 
 ## Procedimento do operador ou agente
 
@@ -38,11 +38,11 @@ Escolha na tabela [README.md — Validação, metadados e aprovação](README.md
 3. Aplicar as decisões via CLI (`--category`, `--paid-promotion yes|no`, `--synthetic-media yes|no`, `--made-for-kids yes|no`), preferindo-a a editar manifestos/insumos aprovados. Respeitar registros existentes; não inferir decisões de youtube.md. Mudança de conteúdo volta à produção.
 4. Rodar `youtube upload <slug> ... --dry-run` ou `youtube schedule <slug> ... --at "AAAA-MM-DDTHH:MM:SS-03:00" --dry-run`. Apresentar título, categoria, privacidade, declarações, data/fuso, MP4, SRT e capa. Plano local não confirma aceitação/envio remoto.
 5. ID existente: retomar sem duplicar upload. `youtube assets <slug>` retoma só SRT/capa; `--update-existing` altera privacidade/agendamento/promoção paga do mesmo ID, sem mudar SEO ou filme.
-6. Público/agendado: seguir integralmente [README.md — autorização de publicação](README.md#validação-metadados-e-aprovação): apresentar canal, episódio, metadados, arquivos/hashes e data/fuso; perguntar na conversa e aguardar autorização explícita do plano. Registrar autorização real com `--approval-note`; mudança de canal, conteúdo, declarações, privacidade ou data exige nova revisão/autorização. Pode autorizar conjunto identificado de planos revisados. Alternativa manual: `PUBLICAR <slug>`; agente não a digita. Privado explicitamente solicitado pode ser enviado após validação.
+6. Público/agendado: seguir integralmente [README.md — autorização de publicação](../../README.md#validação-metadados-e-aprovação): apresentar canal, episódio, metadados, arquivos/hashes e data/fuso; perguntar na conversa e aguardar autorização explícita do plano. Registrar autorização real com `--approval-note`; mudança de canal, conteúdo, declarações, privacidade ou data exige nova revisão/autorização. Pode autorizar conjunto identificado de planos revisados. Alternativa manual: `PUBLICAR <slug>`; agente não a digita. Privado explicitamente solicitado pode ser enviado após validação.
 7. Conferir resultado. Capa pendente de processamento: registrar, consultar estado e retomar `youtube assets <slug>` após processar. Diagnosticar erros antes de repetir; preservar journal, IDs e hashes. Sem materiais confirmados, envio não está completo.
 8. Informar ID, URL, estado confirmado, materiais enviados/pendentes e agendamento. Privado/agendado não comprova publicação pública; não promover catálogo por inferência.
 
-Não usar `--human`, instalar dependências, alterar Lemo ou renovar aprovações. Entrega inválida bloqueia envio: informar ao responsável pela produção, sem refazer o filme. Aprovações técnicas, sonoras e finais permanecem obrigatórias. Parâmetros/erros: [README.md](README.md#youtube-api).
+Não usar `--human`, instalar dependências, alterar Lemo ou renovar aprovações. Entrega inválida bloqueia envio: informar ao responsável pela produção, sem refazer o filme. Aprovações técnicas, sonoras e finais permanecem obrigatórias. Parâmetros/erros: [README.md](../../README.md#youtube-api).
 
 ## Inventário e organização de Momentos Históricos
 
