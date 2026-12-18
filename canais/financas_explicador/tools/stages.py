@@ -171,9 +171,7 @@ def init(c):
         raise ValueError('init aceita somente episódio ainda sem voz.')
     params.setdefault('voice_max_new_characters', 0)
     params.setdefault('asr_prompt', 'Português brasileiro. Finanças pessoais e juros compostos.')
-    params['fps'] = params.get('fps') or c.visual['fps']
-    params['fps_evidence'] = {'file': 'config/visual.json', 'quote': str(c.visual['fps']) + ' fps'}
-    c.manifest['style'] = c.manifest.get('style') or c.visual['style_id']
+    # Estilo e FPS não são do canal: o estilo vem do Lemo (escolhido na direção) e o FPS, do STYLE.md dele.
     c.write('episode.json', c.manifest)
     reports = {
         'audio-review.md': '# Revisão sonora\n\n## Evidências inspecionadas\n\nNenhuma ainda.\n\n'
@@ -187,7 +185,7 @@ def init(c):
     for name, content in reports.items():
         if not c.path('validation/' + name).exists():
             c.text('validation/' + name, content)
-    print('Episódio financeiro configurado; preencher direção e executar yt-script antes da voz.')
+    print('Episódio financeiro configurado; escolher o estilo do Lemo, preencher a direção e executar yt-script antes da voz.')
 
 
 def check_profile(root):
@@ -196,7 +194,7 @@ def check_profile(root):
     template = read_json(root / 'config/pipeline-template.json')
     if cfg.get('channel_id') != CHANNEL or template.get('channel_id') != CHANNEL:
         raise ValueError('Canal ou template incorreto.')
-    expected = ['tools/stages.py', 'templates/index.html', 'templates/film.mjs', 'templates/style.css',
+    expected = ['tools/stages.py', 'templates/legendas.mjs', 'config/catalogo-estilos.json',
                 'config/visual.json', 'config/legendas.json', 'config/voice.md', 'prompts/yt-script.md']
     missing = [name for name in expected if not (root / name).is_file()]
     if missing or not template.get('steps'):
@@ -214,19 +212,16 @@ def preflight(c):
     check_profile(c.root)
     params = c.manifest['params']
     prof = c.cfg['perfis'][c.manifest['perfil']]
-    if (params['width'], params['height'], params.get('fps')) != (prof['width'], prof['height'], c.visual['fps']):
-        raise ValueError('Executar init: formato/FPS diferem do perfil.')
+    if (params['width'], params['height']) != (prof['width'], prof['height']):
+        raise ValueError('Executar init: formato difere do perfil.')
     if params['voice_provider'] != 'elevenlabs' or params['voice'] != c.cfg['voice']:
         raise ValueError('O canal exige sua voz fixa ElevenLabs.')
     if params['elevenlabs'] != c.cfg['elevenlabs']:
         raise ValueError('Parâmetros TTS diferem do perfil. Autorizar lote apenas em voice_max_new_characters.')
-    text = c.path('TREATMENT.md').read_text(encoding='utf-8')
-    for section in ('Estrutura A', 'Estrutura B', 'Estrutura C', 'Plano de planos', 'Formato vertical', 'Som e música'):
-        if '## ' + section not in text:
-            raise ValueError('Tratamento sem seção: ' + section)
     plan = read_json(c.path(yt_script.PLAN))
     for beat in plan['beats']:
-        validate_visual(beat.get('visual'))
+        if beat.get('visual') is not None:
+            validate_visual(beat['visual'])
     lines = read_json(c.path('lines.json'))
     first = ' '.join(line['text'] for line in lines[:2]).casefold()
     if any(term.casefold() in first for term in c.editorial.get('forbidden_opening', [])):
@@ -234,9 +229,14 @@ def preflight(c):
     missing = ambiente.problems(ambiente.resolve(c.root))
     if missing:
         raise ValueError('Ambiente inválido: ' + '; '.join(missing))
-    c.write('validation/preflight.json', {'ok': True, 'channel': CHANNEL,
-            'profile_sha256': digest_file(c.root / 'config/canal.json'),
-            'limits': 'Não comprova qualidade editorial, disponibilidade da API nem audição.'})
+    # Mesmas verificações do E SE: estilo do Lemo, catálogo, FPS citado do STYLE.md e tratamento (três estruturas,
+    # estudo do demo, plano de planos). Grava validation/preflight.json; o bloco financeiro é acrescentado abaixo.
+    from preflight import preflight as shared_preflight
+    shared_preflight(c.pipeline())
+    report = read_json(c.path('validation/preflight.json'))
+    report['financeiro'] = {'channel': CHANNEL, 'profile_sha256': digest_file(c.root / 'config/canal.json'),
+                            'limits': 'Não comprova qualidade editorial, disponibilidade da API nem audição.'}
+    c.write('validation/preflight.json', report)
 
 
 def voice_jobs(c):
@@ -430,7 +430,9 @@ def timeline(c):
                            't1': (cursor + len(samples)) / sr, 'text': line['text']})
         chunks.append(samples)
         cursor += len(samples)
-    fps = c.manifest['params']['fps']
+    fps = c.manifest['params'].get('fps')
+    if not number(fps) or fps <= 0:
+        raise ValueError('params.fps ausente: definir o FPS do estilo e citá-lo em params.fps_evidence (preflight).')
     total = math.ceil((cursor / sr + .15) * fps) / fps
     low, high = c.cfg['perfis'][c.manifest['perfil']]['duration_range']
     if not low <= total <= high:
@@ -442,7 +444,7 @@ def timeline(c):
     by_id = {u['id']: u for u in utterances}
     scenes = []
     for index, beat in enumerate(plan['beats']):
-        visual = validate_visual(beat.get('visual'))
+        visual = validate_visual(beat['visual']) if beat.get('visual') is not None else None
         start = by_id[beat['line_ids'][0]]['t0'] if index else 0.
         end = by_id[plan['beats'][index + 1]['line_ids'][0]]['t0'] if index + 1 < len(plan['beats']) else total
         scenes.append({'id': 's' + str(index + 1), 'title': beat['phase'], 'phase': beat['phase'],
@@ -458,7 +460,8 @@ def timeline(c):
     if hook_end > c.editorial['hook_seconds'] + .1:
         raise ValueError(f'Gancho real termina em {hook_end:.3f} s; ajustar roteiro antes do render.')
     c.write('timeline.json', {'duration': total, 'fps': fps, 'scenes': scenes, 'cues': cues,
-            'utterances': utterances, 'outro': {'enabled': False, 'duration': 0},
+            'utterances': utterances, 'width': c.manifest['params']['width'],
+            'height': c.manifest['params']['height'], 'outro': {'enabled': False, 'duration': 0},
             'hook': {'t0': hook_start, 'speech_end': hook_end},
             'subtitle_source': 'elevenlabs-with-timestamps', 'channel_id': CHANNEL})
     c.write('outro.json', {'enabled': False, 'duration': 0})
@@ -497,13 +500,13 @@ def subtitles(c):
     c.write('subtitles.json', {'source': 'elevenlabs-with-timestamps', 'cues': timeline['cues']})
 
 
-def page(c):
-    for name in ('index.html', 'film.mjs', 'style.css'):
-        source = c.root / 'templates' / name
-        dest = c.path(name)
-        shutil.copyfile(source, dest)
-    c.write('film-data.json', {'title': c.manifest['title'], 'timeline': read_json(c.path('timeline.json')),
-            'visual': c.visual, 'captions': c.captions})
+def film_data(c):
+    """Dados e ajuda de legendas para a página do episódio. A página (index.html e src/) é escrita para cada
+    vídeo, no estilo escolhido do Lemo; esta etapa não cria nem altera esse visual."""
+    c.path('src').mkdir(exist_ok=True)
+    shutil.copyfile(c.root / 'templates/legendas.mjs', c.path('src/legendas.mjs'))
+    c.write('film-data.json', {'title': c.manifest['title'], 'style': c.manifest.get('style'),
+            'timeline': read_json(c.path('timeline.json')), 'visual': c.visual, 'captions': c.captions})
 
 
 def proof(c):
@@ -512,7 +515,8 @@ def proof(c):
     times = sorted({round(s['t0'] + (s['t1'] - s['t0']) * f, 2)
                     for s in timeline['scenes'] for f in (.15, .5, .85)} | {0., 1., 2.5})
     c.call([c.env['node'], c.lib / 'core/render/still.mjs', c.episode, *map(str, times),
-            '--size', '1080x1920', '--out', c.path('stills/proof')])
+            '--size', f"{c.manifest['params']['width']}x{c.manifest['params']['height']}",
+            '--out', c.path('stills/proof')])
     width, height, columns = 270, 480, 3
     sheet = Image.new('RGB', (columns * width, math.ceil(len(times) / columns) * (height + 28)), '#101116')
     draw = ImageDraw.Draw(sheet)
@@ -523,7 +527,17 @@ def proof(c):
         sheet.paste(image, (x, y))
         draw.text((x + 8, y + height + 4), f'{at:.2f} s', fill='#D6AD55')
     sheet.save(c.path('contact-sheet.jpg'), quality=94)
-    sources = ['index.html', 'film.mjs', 'style.css', 'film-data.json', 'timeline.json']
+    poster = c.lib / 'styles' / c.manifest['style'] / 'poster.jpg'
+    if poster.is_file():
+        reference = Image.open(poster).convert('RGB')
+        reference.thumbnail((sheet.width, 480))
+        compare = Image.new('RGB', (sheet.width, sheet.height + reference.height + 28), '#101116')
+        compare.paste(sheet, (0, 0))
+        compare.paste(reference, (0, sheet.height + 28))
+        ImageDraw.Draw(compare).text((8, sheet.height + 8), 'DEMO DO ESTILO (referência do Lemo)', fill='#D6AD55')
+        compare.save(c.path('comparacao.jpg'), quality=94)
+    sources = ['index.html', 'film-data.json', 'timeline.json'] + sorted(
+        path.relative_to(c.episode).as_posix() for path in c.path('src').rglob('*') if path.is_file())
     c.write('validation/proof-index.json', {'times': times,
             'sources_sha256': {name: digest_file(c.path(name)) for name in sources},
             'proof_sha256': {str(path.relative_to(c.episode)): digest_file(path)
@@ -532,7 +546,8 @@ def proof(c):
 
 def render(c):
     c.call([c.env['node'], c.lib / 'core/render/video.mjs', c.episode,
-            '--fps', c.manifest['params']['fps'], '--workers', '3', '--size', '1080x1920',
+            '--fps', c.manifest['params']['fps'], '--workers', '3',
+            '--size', f"{c.manifest['params']['width']}x{c.manifest['params']['height']}",
             '--out', c.path('video-silent.mp4')])
 
 
@@ -563,7 +578,7 @@ def validate_video(c, preview_mode=False):
     checks = {
         'vertical_1080x1920': (video.get('width'), video.get('height')) == (1080, 1920),
         'h264': video.get('codec_name') == 'h264',
-        'fps': abs(float(rate[0]) / float(rate[1]) - c.visual['fps']) < .001,
+        'fps': abs(float(rate[0]) / float(rate[1]) - c.manifest['params']['fps']) < .001,
         'duration': low <= duration <= high and abs(duration - timeline['duration']) < .08,
         'audio': sound.get('codec_name') == 'aac' and int(sound.get('sample_rate', 0)) == 48000,
         'timestamps': timeline['subtitle_source'] == 'elevenlabs-with-timestamps',
@@ -578,7 +593,7 @@ def validate_video(c, preview_mode=False):
                                           for name, sha in proof['sources_sha256'].items())
     report = {'ok': all(checks.values()), 'checks': checks, 'mp4': str(target),
               'mp4_sha256': digest_file(target), 'duration': duration,
-              'audio_stream': sound, 'burn_in_source': 'film.mjs draws subtitles in Canvas before encoding',
+              'audio_stream': sound, 'burn_in_source': 'src/legendas.mjs draws subtitles in Canvas before encoding',
               'limits': 'Inspeção visual em movimento e audição humana são revisões separadas.'}
     c.write('validation/' + ('preview-checks.json' if preview_mode else 'technical-checks.json'), report)
     if not report['ok']:
@@ -587,15 +602,26 @@ def validate_video(c, preview_mode=False):
 
 
 def publication(c):
+    """Capa: quadro do vídeo renderizado (estilo do episódio) com o título integral por cima."""
     from PIL import Image, ImageDraw, ImageFont
-    image = Image.new('RGB', (1080, 1920), c.visual['background'])
+    width, height = c.manifest['params']['width'], c.manifest['params']['height']
+    with tempfile.TemporaryDirectory(prefix='capa-', dir=c.episode) as folder:
+        frame = Path(folder) / 'quadro.png'
+        c.call([c.env['ffmpeg'], '-y', '-v', 'error', '-ss', '2', '-i', c.path('video-silent.mp4'),
+                '-frames:v', '1', frame])
+        image = Image.open(frame).convert('RGB').resize((width, height))
+    shade = Image.new('RGBA', image.size, (0, 0, 0, 0))
+    band = ImageDraw.Draw(shade)
+    for y in range(height // 2, height):
+        band.line((0, y, width, y), fill=(5, 6, 9, int(215 * (y - height // 2) / (height / 2))))
+    image = Image.alpha_composite(image.convert('RGBA'), shade).convert('RGB')
     draw = ImageDraw.Draw(image)
     font_path = Path(os.environ.get('WINDIR', 'C:/Windows')) / 'Fonts/arialbd.ttf'
     font = ImageFont.truetype(str(font_path), 88) if font_path.is_file() else ImageFont.load_default(size=88)
     words, rows, row = c.manifest['title'].split(), [], ''
     for word in words:
         candidate = (row + ' ' + word).strip()
-        if draw.textbbox((0, 0), candidate, font=font)[2] > 820 and row:
+        if draw.textbbox((0, 0), candidate, font=font)[2] > width - 260 and row:
             rows.append(row)
             row = word
         else:
@@ -604,13 +630,11 @@ def publication(c):
         rows.append(row)
     if len(rows) > 5:
         raise ValueError('Título não cabe na capa; revisar composição.')
-    y = 440
+    y = height - c.visual['safe_area']['bottom'] - len(rows) * 110 - 40
     for row in rows:
-        draw.text((100, y), row, font=font, fill=c.visual['foreground'])
+        draw.text((100, y), row, font=font, fill=c.captions['text_color'], stroke_width=4,
+                  stroke_fill=c.captions['outline_color'])
         y += 110
-    # Decorative columns are explicitly not presented as financial data.
-    for x, height in zip((140, 360, 580, 800), (130, 240, 340, 480)):
-        draw.rounded_rectangle((x, 1370 - height, x + 120, 1370), radius=12, fill=c.visual['accent'])
     image.save(c.path('thumbnail.jpg'), quality=94)
     c.call([c.env['ffmpeg'], '-y', '-v', 'error', '-ss', '1', '-i',
             c.path('video-silent.mp4'), '-frames:v', '1', c.path('poster.jpg')])
@@ -622,7 +646,7 @@ def publication(c):
            '\n'.join(urls) + '\n\n#Finanças #EducaçãoFinanceira #Shorts\n')
     c.text('CREDITS', 'Narração: ElevenLabs, Multilingual v2. Voz: ' + c.cfg['voice'] +
            '.\nRender: ferramentas Lemo-Opuscar, somente leitura.\n'
-           'Gráficos e composição: código próprio do perfil financeiro.\n'
+           'Visual: estilo do Lemo-Opuscar escolhido para o episódio; código e recursos do episódio.\n'
            'Tipografia: fonte de sistema; sem distribuição de arquivo de fonte.\n')
     c.text('REBUILD.md', '# Reconstrução\n\nExecutar pela pipeline com --canal financas_explicador.\n'
            'Fontes de conteúdo em FACTS.md; voz e alinhamento em audio/voice/.\n'
@@ -645,7 +669,7 @@ def publication_check(c):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=['check', 'init', 'preflight', 'voice', 'voice-check',
-                        'timeline', 'audio', 'audio-check', 'subtitles', 'page', 'readcheck',
+                        'timeline', 'audio', 'audio-check', 'subtitles', 'film-data', 'readcheck',
                         'proof', 'render', 'preview', 'preview-check', 'publicacao',
                         'publicacao-check', 'master', 'final-asr', 'validate'])
     parser.add_argument('--root', type=Path, required=True)

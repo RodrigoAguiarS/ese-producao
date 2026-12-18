@@ -48,6 +48,7 @@
   "visual_config": "config/visual.json",
   "subtitles_config": "config/legendas.json",
   "thumbnail_horizontal_width": 1280,
-  "fps_policy": "Saída de 30 fps definida exclusivamente para o estilo explicador deste perfil em config/visual.json.",
-  "note": "Perfil isolado; TTS com timestamps em tools/stages.py, motor e yt-script compartilhados. Teto de gasto por episodio inicia em zero."
+  "fps_policy": "O FPS é o do STYLE.md do estilo escolhido, citado em params.fps_evidence (mesma regra do E SE...?).",
+  "note": "Perfil isolado; estilo do Lemo por episódio, TTS com timestamps em tools/stages.py, motor e yt-script compartilhados. Teto de gasto por episodio inicia em zero.",
+  "estudo_demo_min_instantes": 1
 }

@@ -16,7 +16,7 @@ O adaptador próprio é `tools/stages.py` (nesta pasta). O motor fica em `../../
 
 ## Criar e preparar
 
-O wrapper do perfil cria e completa FPS/estilo do manifesto:
+O wrapper do perfil cria o episódio e completa a voz e o formato do manifesto (o estilo e o FPS vêm da direção):
 
 ~~~powershell
 .\canais\financas_explicador\financas.ps1 check --production
@@ -44,13 +44,17 @@ as falas e indicações visuais a beats. O contrato de beats[].visual está no
 prompt. O Python yt_script.py valida essa saída; não é um serviço autônomo
 que gera texto a partir de um tema. Nenhum gerador substituto foi criado.
 
-Preencher FACTS.md e TREATMENT.md com fontes, três estruturas e direção.
-O estilo financeiro usa config/visual.json, não o estilo/branding do E SE.
-O FPS de 30 é deste estilo. Dados e taxas hipotéticos ficam identificados.
+Direção como no E SE...?: apresentar ao usuário três opções de estilo do Lemo que
+encaixem no tema (catálogo em config/catalogo-estilos.json, sem filtrar pelo
+histórico) e registrar a escolhida em `style` no episode.json. Ler STYLE.md, DIRECTOR.md e
+TECHNIQUE.md, escrever as três estruturas de TREATMENT.md antes de abrir DEMO.md,
+rodar `ese.ps1 estudo-demo meu-video --canal financas_explicador` e planejar os
+planos. O FPS é o do STYLE.md, citado em `params.fps_evidence`. FACTS.md traz as
+fontes. Dados e taxas hipotéticos ficam identificados. Nada do estilo/branding do E SE...?.
 
 ~~~powershell
 .\ese.ps1 run meu-video script-check --canal financas_explicador
-.\ese.ps1 approve meu-video direction --canal financas_explicador --note "Revisao concreta do roteiro e direcao" --read "voice.md;visual.json;yt-script.md;SKILL.md"
+.\ese.ps1 approve meu-video direction --canal financas_explicador --note "Revisao concreta do roteiro e direcao" --read "DIRECTOR.md;TECHNIQUE.md;STYLE.md;DEMO.md;voice.md;yt-script.md;SKILL.md"
 ~~~
 
 Revisão não é automática: conferir os materiais antes de usar approve.
@@ -93,7 +97,10 @@ os valores e o significado da fala, sem alterar a narração para satisfazer o A
 .\ese.ps1 run meu-video proof --canal financas_explicador
 ~~~
 
-Inspecionar contact-sheet.jpg, os quadros e readcheck; preencher
+A página do vídeo (`index.html` e `src/`) é escrita para cada episódio, no estilo
+escolhido, como no E SE...?; o contrato está em prompts/yt-script.md. A etapa
+film-data só grava `film-data.json` e `src/legendas.mjs` (legendas do canal).
+Inspecionar contact-sheet.jpg, comparacao.jpg (com o demo do estilo), os quadros e readcheck; preencher
 validation/visual-review.md com evidências e limites reais. Depois registrar
 a revisão visual e executar preview-check. A prévia não depende da audição
 humana, mas exige medições de áudio e revisão visual, como o render.
@@ -135,8 +142,8 @@ Os testes usam dados sintéticos em temporários, sem compra de voz, e exercitam
 |---|---|
 | `FINANCAS_VIDEOS.md` | Diretrizes, pautas, IDs e status |
 | `financas.ps1` | Wrapper do canal (check, new, init, plan e demais comandos) |
-| `config/` | canal.json, voice.md, yt-script.json, visual.json, legendas.json, pipeline-template.json e ambiente.local.json (local) |
+| `config/` | canal.json, voice.md, yt-script.json, visual.json (regras do canal, sem estilo), legendas.json, catalogo-estilos.json, pipeline-template.json e ambiente.local.json (local) |
 | `prompts/yt-script.md` | Entrada da skill yt-script |
 | `tools/stages.py` | Etapas próprias do canal |
-| `templates/` | index.html, film.mjs e style.css |
+| `templates/legendas.mjs` | Legendas de 3–4 palavras, copiadas para `src/` do episódio pela etapa film-data |
 | `tests/test_financas.py` | Testes do perfil |

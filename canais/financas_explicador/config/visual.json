@@ -1,20 +1,7 @@
 {
-  "schema_version": 1,
-  "style_id": "financas_explicador",
-  "name": "Explicador financeiro",
-  "width": 1080,
-  "height": 1920,
-  "fps": 30,
-  "background": "#101116",
-  "foreground": "#F5F2E8",
-  "accent": "#D6AD55",
-  "components": [
-    "animated_text",
-    "bar_chart",
-    "line_chart",
-    "comparison",
-    "simple_diagram"
-  ],
+  "schema_version": 2,
+  "name": "Regras visuais do canal (sem estilo próprio)",
+  "style_source": "O estilo vem do catálogo do Lemo-Opuscar, escolhido por episódio; o FPS é o do STYLE.md.",
   "logo": false,
   "opening_sting": false,
   "first_three_seconds": {
@@ -36,5 +23,5 @@
     "top": 240,
     "bottom": 420
   },
-  "note": "Componentes implementados em templates/film.mjs; usar beats[].visual. Readcheck e provas validam cada episodio; sem branding E SE."
+  "note": "Legendas por templates/legendas.mjs (cores em legendas.json). A página de cada episódio é escrita no estilo do Lemo; gráficos seguem charts."
 }

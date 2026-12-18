@@ -79,7 +79,13 @@
         "{yt_skills}/yt-script/SKILL.md",
         "{yt_skills}/yt-script/hooks.json",
         "{yt_skills}/yt-script/hookscore.py",
-        "{root}/prompts/yt-script.md"
+        "{root}/prompts/yt-script.md",
+        "{lib}/DIRECTOR.md",
+        "{lib}/TECHNIQUE.md",
+        "{lib}/styles/{style}/STYLE.md",
+        "{lib}/styles/{style}/DEMO.md",
+        "validation/estudo-demo.json",
+        "{root}/config/catalogo-estilos.json"
       ],
       "outputs": [
         "TREATMENT.md",
@@ -101,18 +107,27 @@
           "channel_id",
           "title",
           "style",
-          "perfil"
+          "perfil",
+          "editorial_order",
+          "previous_episodes",
+          "exceptions",
+          "pipeline_revision"
         ]
       },
       "review": {
         "checks": [
+          "tratamento",
           "yt-script"
         ],
         "read": [
           "{root}/config/voice.md",
           "{root}/config/visual.json",
           "{root}/prompts/yt-script.md",
-          "{yt_skills}/yt-script/SKILL.md"
+          "{yt_skills}/yt-script/SKILL.md",
+          "{lib}/DIRECTOR.md",
+          "{lib}/TECHNIQUE.md",
+          "{lib}/styles/{style}/STYLE.md",
+          "{lib}/styles/{style}/DEMO.md"
         ]
       }
     },
@@ -138,7 +153,11 @@
         "{yt_skills}/yt-script/hookscore.py",
         "{root}/tools/stages.py",
         "{shared_root}/tools/*.py",
-        "{root}/config/ambiente.local.json"
+        "{root}/config/ambiente.local.json",
+        "{lib}/styles/{style}/STYLE.md",
+        "{lib}/styles/{style}/DEMO.md",
+        "{root}/config/catalogo-estilos.json",
+        "validation/estudo-demo.json"
       ],
       "outputs": [
         "validation/preflight.json"
@@ -177,7 +196,11 @@
           "channel_id",
           "title",
           "style",
-          "perfil"
+          "perfil",
+          "editorial_order",
+          "previous_episodes",
+          "exceptions",
+          "pipeline_revision"
         ]
       }
     },
@@ -541,16 +564,13 @@
       }
     },
     {
-      "id": "page",
+      "id": "film-data",
       "deps": [
         "subtitles"
       ],
       "inputs": [
         "timeline.json",
         "subtitles.json",
-        "{root}/templates/index.html",
-        "{root}/templates/film.mjs",
-        "{root}/templates/style.css",
         "{root}/config/canal.json",
         "{root}/config/visual.json",
         "{root}/config/legendas.json",
@@ -558,19 +578,18 @@
         "{root}/config/voice.md",
         "{root}/tools/stages.py",
         "{shared_root}/tools/*.py",
-        "{root}/config/ambiente.local.json"
+        "{root}/config/ambiente.local.json",
+        "{root}/templates/legendas.mjs"
       ],
       "outputs": [
-        "index.html",
-        "film.mjs",
-        "style.css",
-        "film-data.json"
+        "film-data.json",
+        "src/legendas.mjs"
       ],
       "command": [
         "{python}",
         "-B",
         "{root}/tools/stages.py",
-        "page",
+        "film-data",
         "--root",
         "{root}",
         "--episode",
@@ -597,12 +616,11 @@
     {
       "id": "readcheck",
       "deps": [
-        "page"
+        "film-data"
       ],
       "inputs": [
         "index.html",
-        "film.mjs",
-        "style.css",
+        "src",
         "film-data.json",
         "timeline.json",
         "{lib}/core/render/*.mjs",
@@ -655,19 +673,20 @@
       ],
       "inputs": [
         "index.html",
-        "film.mjs",
-        "style.css",
+        "src",
         "film-data.json",
         "timeline.json",
         "{lib}/core/render/*.mjs",
         "{root}/tools/stages.py",
         "{shared_root}/tools/*.py",
-        "{root}/config/ambiente.local.json"
+        "{root}/config/ambiente.local.json",
+        "{lib}/styles/{style}/poster.jpg"
       ],
       "outputs": [
         "stills/proof/*.jpg",
         "contact-sheet.jpg",
-        "validation/proof-index.json"
+        "validation/proof-index.json",
+        "comparacao.jpg"
       ],
       "command": [
         "{python}",
@@ -709,7 +728,10 @@
         "validation/proof-index.json",
         "validation/visual-review.md",
         "TREATMENT.md",
-        "validation/readcheck.json"
+        "validation/readcheck.json",
+        "comparacao.jpg",
+        "{lib}/DIRECTOR.md",
+        "{lib}/TECHNIQUE.md"
       ],
       "outputs": [
         "validation/visual-review.md"
@@ -735,8 +757,7 @@
       ],
       "inputs": [
         "index.html",
-        "film.mjs",
-        "style.css",
+        "src",
         "film-data.json",
         "timeline.json",
         "{lib}/core/render/*.mjs",
@@ -839,8 +860,7 @@
         "timeline.json",
         "validation/proof-index.json",
         "index.html",
-        "film.mjs",
-        "style.css",
+        "src",
         "film-data.json",
         "{root}/config/canal.json",
         "{root}/config/visual.json",
@@ -1103,8 +1123,7 @@
         "timeline.json",
         "validation/proof-index.json",
         "index.html",
-        "film.mjs",
-        "style.css",
+        "src",
         "film-data.json",
         "validation/full-transcriptions.json",
         "{root}/config/canal.json",
