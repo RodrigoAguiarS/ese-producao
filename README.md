@@ -31,7 +31,7 @@ ese-producao/
 | Finanças | `canais/financas_explicador/` | `--canal financas_explicador` ou `financas.ps1` | [README](canais/financas_explicador/README.md), [catálogo](canais/financas_explicador/FINANCAS_VIDEOS.md) |
 
 - **Caminhos deste README** como `config/`, `episodios/`, `cache/`, `desempenho/`, `backups/`, `historico/` e `.youtube/` são relativos à raiz do canal.
-- `--canal` vale para `ese.ps1` (inclusive `youtube`), `yt.ps1` e `tools/contexto.py`. `momentos`, `yt.ps1 fila`/`recomendar` e o catálogo de Momentos Históricos são do E SE...?.
+- `--canal` vale para `ese.ps1` (inclusive `youtube`), `yt.ps1` e `tools/contexto.py`. `momentos`, `yt.ps1 fila`/`recomendar`/`auditoria` e `youtube videos sync-momentos` leem o catálogo do canal: `MOMENTOS-HISTORICOS.md` (E SE...?) ou `FINANCAS_VIDEOS.md` (finanças), declarado em `catalogo` no `canal.json`; sem essa chave vale o padrão do E SE...?. `new --momentos ID` (alias `--pauta`) aceita MH-xxx ou FIN-xxx conforme o canal.
 - Cada canal usa o próprio `config/ambiente.local.json`; se ele não existir, herda o da raiz.
 - Manifestos que declaram `{root}/tools/...` continuam válidos: o que não existe na raiz do canal é resolvido na raiz do motor, exceto `episodios/` (regra em [tools/canais.py](tools/canais.py)).
 - Canal novo: criar `canais/<id>/config/` com `canal.json` (com `channel_id` igual ao nome da pasta), `pipeline-template.json`, `voice.md` e `yt-script.json`. O canal de finanças é o exemplo com etapas próprias.
@@ -452,7 +452,7 @@ Pesquisa e direção precedem a execução: conferir pedido/acervo, registrar fo
 
 Grafo obrigatório: [PRODUCAO.md — Ordem de produção](PRODUCAO.md#ordem-de-produção); implementação: [config/pipeline-template.json](canais/e_se/config/pipeline-template.json). Cada canal tem o próprio template; o desta seção é o do E SE...?.
 
-O template atual (revisão 9) tem **21 etapas**, com quatro revisões: `direction`, `audio-review`, `visual-review`, `deliver`. O motor percorre dependências sequencialmente e para na primeira falha/revisão. O manifesto do episódio é a fonte da execução efetiva.
+O template atual (revisão 9) tem **23 etapas**, com quatro revisões: `direction`, `audio-review`, `visual-review`, `deliver`. O motor percorre dependências sequencialmente e para na primeira falha/revisão. O manifesto do episódio é a fonte da execução efetiva.
 
 | Etapa | Resultado principal e pré-condição específica |
 |---|---|
@@ -463,13 +463,15 @@ O template atual (revisão 9) tem **21 etapas**, com quatro revisões: `directio
 | `voice-check` | `validation/takes-asr.json`, `audio/voice/words-pt.json`; ASR por tomada |
 | `timeline` | `timeline.json`, `outro.json`, `audio/narracao-raw.wav`; adaptador autoral |
 | `events` | `events.json`; página e recursos disponíveis |
-| `audio` | `narracao.wav`, `musica.wav`, `efeitos.wav`, `ambiencia.wav`, `mix.wav` em `audio/`; adaptador autoral |
+| `audio` | `narracao.wav`, `musica.wav`, `efeitos.wav`, `ambiencia.wav`, `mix.wav` em `audio/`; adaptador autoral. Gravação original em outra língua: [tools/faixas.py](tools/faixas.py) |
 | `audio-check` | `validation/audio-checks.json`; integridade, duração, níveis e vinheta |
-| `audio-review` | `validation/audio-review.md`; medições e audição pelo usuário |
+| `audio-asr` | `validation/audio-asr.json`; ASR da narração e da mix (cadeia de áudio do master) com os limites do `final-asr` e sincronia oficial das legendas, antes da audição ([tools/conferencias.py](tools/conferencias.py)) |
+| `audio-review` | `validation/audio-review.md`; medições, conferência antecipada e audição pelo usuário |
 | `subtitles` | `<slug>.srt`; cues válidos, sem sobreposição e com duração mínima de 1,8 s |
 | `readcheck` | `validation/readcheck.json`; verificação oficial da página |
 | `proof` | `style-proof.jpg`, `contact-sheet.jpg`, `comparacao.jpg`, `strips/*.jpg`, `validation/proof-index.json`; adaptador autoral |
-| `visual-review` | `validation/visual-review.md`; inspeção real e cobertura das tiras |
+| `determinism` | `validation/determinism.json`, `stills/determinismo/{a,b}/*.jpg`; um quadro por plano em duas ordens, diferença ≤ 4/255 |
+| `visual-review` | `validation/visual-review.md`; inspeção real, cobertura das tiras e determinismo aprovado |
 | `render` | `video-silent.mp4`; medições de áudio e revisão visual válidas |
 | `master` | `<slug>.mp4`, `audio/mix-final-aac.wav`, capítulos e loudnorm; áudio aprovado pelo usuário |
 | `final-asr` | `validation/full-transcriptions.json`; narração e mix pós-AAC |
@@ -969,7 +971,7 @@ $pythonEse = (Get-Content -Raw .\config\ambiente.local.json | ConvertFrom-Json).
 & $pythonEse -B .\tools\catalogo.py --check
 ```
 
-Suítes [test_pipeline.py](tests/test_pipeline.py), [test_regras.py](tests/test_regras.py) , [test_youtube.py](tests/test_youtube.py) e [test_canais.py](tests/test_canais.py) usam fixtures temporárias/sintéticas. Integrações editoriais podem ser ignoradas sem scripts das skills. Não renderizam filmes nem aprovam episódios reais. Testes/diagnóstico não comprovam rede TTS, GPU/render ou carregamento ASR.
+Suítes [test_pipeline.py](tests/test_pipeline.py), [test_regras.py](tests/test_regras.py), [test_youtube.py](tests/test_youtube.py), [test_canais.py](tests/test_canais.py) e [test_conferencias.py](tests/test_conferencias.py) usam fixtures temporárias/sintéticas. Integrações editoriais podem ser ignoradas sem scripts das skills. Não renderizam filmes nem aprovam episódios reais. Testes/diagnóstico não comprovam rede TTS, GPU/render ou carregamento ASR.
 
 <a id="lacunas"></a>
 ## Divergências e lacunas conhecidas
@@ -1004,6 +1006,6 @@ Guias externos sob lemo_root: AGENTS.md, DIRECTOR.md, TECHNIQUE.md, core/README.
 
 ### Alcance da validação documental
 
-Interfaces: 13 comandos de ese.ps1 (três operações Momentos), dez de yt.ps1, 21 etapas e auxiliares/legados acima. Validar parsers, sintaxe PowerShell, links/âncoras e grafo conforme código/template. Não executar exemplos que escrevam produção para conferir documentação.
+Interfaces: 13 comandos de ese.ps1 (três operações Momentos), dez de yt.ps1, 23 etapas e auxiliares/legados acima. Validar parsers, sintaxe PowerShell, links/âncoras e grafo conforme código/template. Não executar exemplos que escrevam produção para conferir documentação.
 
 Exemplos que dependem de conteúdo autoral não constituem testes de produção.

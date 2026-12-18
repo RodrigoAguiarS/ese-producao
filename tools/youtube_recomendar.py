@@ -23,7 +23,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 import uuid
 
 import episodios
-from catalogo import momentos_read
+from catalogo import catalog_spec, momentos_read
 
 MAX_PAGE = 8_000_000
 VIDEO_ID = re.compile(r'^[A-Za-z0-9_-]{11}$')
@@ -231,7 +231,7 @@ def eligible(root, rows, ids=None):
         if ids and row['ID'] not in ids:
             continue
         reason = ''
-        if row['Status'] not in {'PENDENTE', 'A CONFIRMAR'}:
+        if row['Status'] not in set(catalog_spec(root)['sem_manifesto']):
             reason = 'já produzido, publicado ou em produção'
         elif any(row[k] != '—' for k in ('Manifesto', 'Vídeo', 'Publicação')):
             reason = 'possui vínculo de produção/publicação'
@@ -324,7 +324,7 @@ def md_text(text):
 
 
 def markdown(report):
-    lines = ['# Recomendações de temas — E SE...?', '', f'Coleta: {report["coletado_em"]}', '',
+    lines = [f'# Recomendações de temas — {report["canal"]}', '', f'Coleta: {report["coletado_em"]}', '',
              f'Pesquisados: {report["temas_pesquisados"]}. Recomendações: {len(report["recomendacoes"])} de {report["top"]} solicitadas.', '']
     for n, rec in enumerate(report['recomendacoes'], 1):
         lines += [f'## {n}. {rec["id"]} — {rec["titulo"]}', '', rec['motivo'],
@@ -360,7 +360,7 @@ def recommend(root, args, run_tool, skills):
         ids = {s.upper() for s in re.split(r'[,\s]+', args.ids.strip()) if s} if args.ids else None
         candidates, skipped = eligible(root, rows, ids)
         client = PublicListings(timeout=args.timeout)
-        queries = {r['ID']: r['Acontecimento'] + ' história' for r in candidates}
+        queries = {r['ID']: r['Acontecimento'] + catalog_spec(root)['busca_sufixo'] for r in candidates}
         searches, search_errors = parallel(list(queries.items()),
                                            client.search, args.workers, 'Pesquisando temas')
         public_searches = dict(searches)
@@ -383,7 +383,7 @@ def recommend(root, args, run_tool, skills):
         signals = rank(candidates, evidence, args.min_multiplo)
         ranking = [r for r in signals if r['canais'] >= args.min_canais]
         refs = {v['id']: v for values in evidence.values() for v in values if v['multiple'] >= args.min_multiplo}
-        report = {'schema_version': 1, 'coletado_em': datetime.now(timezone.utc).isoformat(),
+        report = {'schema_version': 1, 'canal': catalog_spec(root)['rotulo'], 'coletado_em': datetime.now(timezone.utc).isoformat(),
                   'catalogo_sha256': hashlib.sha256(catalog.encode()).hexdigest(), 'top': args.top,
                   'temas_pesquisados': len(candidates), 'recomendacoes': ranking[:args.top], 'ranking': ranking,
                   'sinais_limitados': [{'id': r['ID'], 'motivo': f'Menos de {args.min_canais} canais atingiram {args.min_multiplo:g}×.'}

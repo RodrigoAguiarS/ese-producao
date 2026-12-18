@@ -163,6 +163,52 @@ class ChannelTests(Fixture):
             self.assertIn('src', p.by_id[sid]['inputs'], sid)
         self.assertEqual(p.by_id['film-data']['outputs'], ['film-data.json', 'src/legendas.mjs'])
 
+    def test_final_asr_compares_numbers_in_a_single_spelling(self):
+        cases = {'8,5% ao ano': 'oito vírgula cinco por cento ao ano', '0,5% ao mês': 'meio por cento ao mês',
+                 'em 13,75%.': 'em treze vírgula setenta e cinco por cento.', 'seriam 116,': 'seriam cento e dezesseis,',
+                 'R$ 1.000': 'R$ mil', '100% da Selic': 'cem por cento da Selic', '2.500': 'dois mil e quinhentos',
+                 '1,05': 'um vírgula zero cinco', 'texto sem número': 'texto sem número'}
+        for raw, spoken in cases.items():
+            with self.subTest(raw=raw):
+                self.assertEqual(stages.numeros_por_extenso(raw), spoken)
+        source = (PROFILE / 'tools/stages.py').read_text(encoding='utf-8')
+        self.assertIn("pair < .95", source)
+        self.assertIn("< .85", source)
+
+    def test_publication_texts_use_episode_options_and_honest_defaults(self):
+        manifest = {'title': 'Pergunta sintética?', 'style': 'estilo-x'}
+        default = stages.publication_options(manifest)
+        self.assertEqual((default['t'], default['titulo_pela_pagina']), (2.0, False))
+        youtube, credits = stages.publication_texts(manifest, self.c.cfg, 'Fonte: https://exemplo.gov.br/a.', default)
+        self.assertIn('Pergunta sintética?', youtube)
+        self.assertIn('https://exemplo.gov.br/a.', youtube)
+        # O envio lê título e descrição apenas dentro de blocos ```text.
+        self.assertIn('## Título\n\n```text\nPergunta sintética?\n```', youtube)
+        self.assertIn('## Descrição\n\n```text\n', youtube)
+        self.assertNotIn('fonte de sistema', credits)
+        self.assertIn('não declarados', credits)
+        manifest['publicacao'] = {'capa': {'t': 1.5, 'titulo_pela_pagina': True}, 'descricao': 'Texto.',
+                                  'fontes': [{'nome': 'Lei sintética', 'url': 'https://exemplo.gov.br/lei'}],
+                                  'creditos': ['Tipografia: fonte sintética (OFL).'], 'hashtags': ['#Teste']}
+        opts = stages.publication_options(manifest)
+        youtube, credits = stages.publication_texts(manifest, self.c.cfg, '', opts)
+        self.assertIn('- Lei sintética: https://exemplo.gov.br/lei', youtube)
+        self.assertIn('#Teste', youtube)
+        self.assertIn('Tipografia: fonte sintética (OFL).', credits)
+        for bad in ({'extra': 1}, {'capa': {'t': -1}}, {'fontes': [{'nome': 'x', 'url': 'ftp://x'}]},
+                    {'hashtags': ['sem cerquilha']}):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                stages.publication_options({'title': 'x', 'publicacao': bad})
+
+    def test_publication_renders_page_in_cover_mode_and_tracks_options(self):
+        p = pipeline.Pipeline(self.root, 'teste')
+        step = p.by_id['publicacao']
+        for item in ('index.html', 'src', 'film-data.json'):
+            self.assertIn(item, step['inputs'])
+        self.assertIn('publicacao', step['cache']['manifest'])
+        source = (PROFILE / 'tools/stages.py').read_text(encoding='utf-8')
+        self.assertIn("'--q', 'capa=1'", source)
+
     def test_visual_config_has_no_style_of_its_own(self):
         for key in ('style_id', 'fps', 'background', 'foreground', 'accent', 'components'):
             self.assertNotIn(key, self.c.visual)
@@ -430,6 +476,90 @@ class MediaIntegrationTests(Fixture):
         self.assertTrue(states['boxes'])
         pixels = np.asarray(Image.open(screenshot).convert('RGB'))
         self.assertGreater(int(np.all(pixels == (214, 173, 85), axis=2).sum()), 1000)
+
+
+CATALOG = """# Finanças — Catálogo
+
+## Diretrizes permanentes do canal
+
+- Fatos conferidos em fontes oficiais.
+
+## Catálogo
+
+| ID | Cluster | Pauta | Gancho sugerido (0–3 s) | Fontes | Status | Manifesto | Vídeo | Publicação | Evidência |
+|---|---|---|---|---|---|---|---|---|---|
+| FIN-001 | 1 | Quanto guardar de reserva (3 vs 6 meses) | “3 ou 6 meses?” | — | PENDENTE | — | — | — | — |
+| FIN-002 | 1 | Onde deixar a reserva (liquidez diária) | “Qualquer lugar não serve.” | — | PENDENTE | — | — | — | — |
+| FIN-003 | 2 | Poupança ainda vale a pena? | “Depende do prazo.” | — | PENDENTE | — | — | — | — |
+"""
+
+
+class CatalogTests(unittest.TestCase):
+    """O catálogo de finanças usa o mesmo motor do Momentos Históricos, com colunas e regras próprias."""
+
+    def setUp(self):
+        import catalogo
+        self.catalogo = catalogo
+        self.temporary = tempfile.TemporaryDirectory(prefix='financas-catalogo-')
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name)
+        shutil.copytree(PROFILE / 'config', self.root / 'config')
+        (self.root / 'FINANCAS_VIDEOS.md').write_text(CATALOG, encoding='utf-8')
+
+    def create(self, slug, key):
+        with contextlib.redirect_stdout(io.StringIO()):
+            pipeline.new_episode(self.root, slug, momentos=key)
+
+    def test_rows_use_the_channel_columns_and_keep_extra_ones(self):
+        spec = self.catalogo.catalog_spec(self.root)
+        self.assertEqual((spec['arquivo'], spec['prefixo_id'], spec['sem_manifesto']), ('FINANCAS_VIDEOS.md', 'FIN', ['PENDENTE']))
+        _, rows = self.catalogo.momentos_read(self.root)
+        self.assertEqual([r['ID'] for r in rows], ['FIN-001', 'FIN-002', 'FIN-003'])
+        self.assertEqual(rows[0]['Título'], 'Quanto guardar de reserva (3 vs 6 meses)')
+        self.assertEqual(rows[0]['_Cluster'], '1')
+        self.assertEqual(self.catalogo.format_row(self.root, rows[0]), CATALOG.splitlines()[-3])
+
+    def test_new_episode_links_row_without_touching_other_lines_or_style(self):
+        self.create('reserva', 'FIN-001')
+        manifest = read_json(self.root / 'episodios/reserva/episode.json')
+        self.assertEqual(manifest['serie'], {'id': 'financas', 'episodio': 'FIN-001'})
+        self.assertIsNone(manifest['style'])
+        self.assertEqual(manifest['perfil'], 'short-vertical')
+        self.assertIn('Série Finanças; ID FIN-001; pauta: Quanto guardar', (self.root / 'episodios/reserva/DECISOES.md').read_text(encoding='utf-8'))
+        lines = (self.root / 'FINANCAS_VIDEOS.md').read_text(encoding='utf-8').splitlines()
+        original = CATALOG.splitlines()
+        changed = [i for i, (a, b) in enumerate(zip(original, lines)) if a != b]
+        self.assertEqual(len(changed), 1)
+        row = lines[changed[0]]
+        self.assertIn('| EM PRODUÇÃO | episodios/reserva/episode.json |', row)
+        self.assertIn('| 1 | Quanto guardar de reserva (3 vs 6 meses) | “3 ou 6 meses?” |', row)
+
+    def test_linked_or_foreign_ids_are_refused_and_nothing_is_created(self):
+        self.create('reserva', 'FIN-001')
+        with self.assertRaises(ValueError):
+            self.create('outra', 'FIN-001')
+        with self.assertRaises(ValueError):
+            self.create('outra', 'MH-001')
+        self.assertFalse((self.root / 'episodios/outra').exists())
+
+    def test_invalid_catalog_declaration_is_rejected(self):
+        path = self.root / 'config/canal.json'
+        channel = read_json(path)
+        channel['catalogo']['prefixo_id'] = 'f'
+        atomic_json(path, channel)
+        with self.assertRaises(ValueError):
+            self.catalogo.catalog_spec(self.root)
+
+    def test_recommendation_skips_linked_rows_and_matches_plain_language_titles(self):
+        import youtube_recomendar as recommend
+        self.create('reserva', 'FIN-001')
+        _, rows = self.catalogo.momentos_read(self.root)
+        candidates, skipped = recommend.eligible(self.root, rows)
+        self.assertEqual([r['ID'] for r in candidates], ['FIN-002', 'FIN-003'])
+        self.assertEqual([r['ID'] for r in skipped], ['FIN-001'])
+        self.assertTrue(recommend.related('Poupança ainda vale a pena?', 'A poupança vale a pena em 2026?'))
+        self.assertFalse(recommend.related('Poupança ainda vale a pena?', 'Como investir em ações'))
+        self.assertTrue(self.catalogo.catalog_spec(self.root)['busca_sufixo'].strip())
 
 
 if __name__ == '__main__':

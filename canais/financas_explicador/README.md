@@ -14,6 +14,23 @@ Sem `--canal`, ese.ps1 seleciona o E SE...? (`canais/e_se/`). Este canal tem rai
 
 O adaptador próprio é `tools/stages.py` (nesta pasta). O motor fica em `../../tools/` e é compartilhado com o E SE...?: mudanças nele podem invalidar checkpoints dos dois canais, sem renovar aprovações. `config/ambiente.local.json` é local; sem ele, o canal herda o da raiz.
 
+## Catálogo e atalhos
+
+As mesmas operações do E SE...? valem aqui, lendo [FINANCAS_VIDEOS.md](FINANCAS_VIDEOS.md) (tabela FIN-xxx com Cluster, Pauta e Gancho; declarada em `catalogo` no canal.json):
+
+~~~powershell
+.\yt.ps1 fila --canal financas_explicador                     # ordem do catálogo, duplicatas, audiência fornecida
+.\yt.ps1 recomendar --canal financas_explicador               # pesquisa pública + yt-viral; até 3 pautas
+.\yt.ps1 recomendar --canal financas_explicador --ids FIN-015,FIN-023 --min-canais 1
+.\ese.ps1 momentos status --canal financas_explicador         # também check e sync
+.\ese.ps1 youtube videos sync-momentos --canal financas_explicador --dry-run
+.\yt.ps1 auditoria --canal financas_explicador
+~~~
+
+`recomendar` pesquisa cada pauta em português (pauta + "finanças"), compara cada vídeo encontrado com a mediana do próprio canal e informa o múltiplo; é sinal relativo, não previsão de viralização, e não inicia produção. Títulos de finanças são genéricos: se nenhum canal confirmar, use `--min-canais 1` ou colete uma lista de nicho para `fila --audiencia`. Não se aplicam ao canal: `voz --sync` (a voz global é do E SE...?) e o histórico de recebimentos legados.
+
+`new --pauta FIN-xxx` (ou `--momentos`) vincula a pauta ao episódio: título inicial = texto da pauta, estilo vazio (escolhido na direção), sem recorte de série. A linha do catálogo muda para EM PRODUÇÃO e, com a entrega comprovada, PRODUZIDO; PUBLICADO só com URL.
+
 ## Criar e preparar
 
 O wrapper do perfil cria o episódio e completa a voz e o formato do manifesto (o estilo e o FPS vêm da direção):
@@ -89,6 +106,9 @@ ASR usa a ferramenta compartilhada. Quando a transcrição escreve números
 como dígitos, o campo asr pode representar os mesmos valores para a comparação;
 nunca trocar os fatos pelo que o ASR ouviu. Essa representação deve preservar
 os valores e o significado da fala, sem alterar a narração para satisfazer o ASR.
+No ASR final (narração e master), as duas transcrições e o roteiro são comparados com os números numa
+grafia única (por extenso), porque o Whisper alterna entre "8,5%" e "oito vírgula cinco por cento";
+os limiares (0,85 e 0,95) não mudam e as notas sem normalização ficam no relatório.
 
 ## Construir a prévia e revisar
 
@@ -123,7 +143,12 @@ com a nota e os arquivos efetivamente inspecionados. Depois executar master,
 publicacao-check, validate e a revisão final pelo grafo. Entrega exige inspeção
 do MP4, materiais de publicação e reprodução contínua, sem inventar evidências.
 
-publicacao gera capa, poster, textos e créditos locais. Não faz upload.
+publicacao gera capa, poster, textos e créditos locais. Não faz upload. A capa é um quadro da página do
+episódio em modo capa (`?capa=1`: sem legendas queimadas), no instante `publicacao.capa.t` do episode.json
+(padrão 2 s); o título entra uma vez, pela página (`titulo_pela_pagina: true`) ou por esta etapa. A chave
+opcional `publicacao` também traz `descricao`, `fontes` (nome e URL), `creditos` (fontes, texturas e outros
+recursos de terceiros, com licença) e `hashtags` para youtube.md e CREDITS; sem ela, CREDITS avisa que os
+recursos de terceiros não foram declarados.
 
 Publicação é operação separada: `ese.ps1 youtube ... --canal financas_explicador` usa `.youtube/` e `client_secrets.json` deste canal, nunca a conta do E SE...?. O canal ainda precisa ser autorizado (`youtube auth --canal financas_explicador`); conferir o destino antes do primeiro envio.
 

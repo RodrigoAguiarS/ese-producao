@@ -58,6 +58,8 @@ legenda, regras visuais e cores das legendas) e `src/legendas.mjs`. A página:
 - desenha as legendas no canvas por cima do estilo, na área segura de `visual.json`, sem logo,
   vinheta ou saudação nos três primeiros segundos;
 - identifica gráficos hipotéticos (`illustrative`) e mostra a fonte dos dados reais.
+- com `?capa=1` na URL (etapa publicacao), não desenha legendas; se compuser o título da capa, declarar
+  `publicacao.capa.titulo_pela_pagina: true` no episode.json (README, Master e entrega).
 
 Planejar 60 s e aceitar 45–65 s medidos após a voz. Não compensar excesso de
 texto acelerando a voz. O texto do CTA vem de `closing_invite` no JSON do canal.

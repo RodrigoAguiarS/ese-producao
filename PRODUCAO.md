@@ -78,9 +78,9 @@ Escolher um perfil existente não exige exceção. Pedidos fora dos limites conf
 
 ```text
 script-check → direction → preflight → voice → voice-check → timeline
-timeline ──→ events ──→ audio → audio-check → audio-review (humano)
+timeline ──→ events ──→ audio → audio-check → audio-asr → audio-review (humano)
 timeline ──→ subtitles
-events + subtitles → readcheck → proof → visual-review
+events + subtitles → readcheck → proof + determinism → visual-review
 audio-check + visual-review → render
 render → publicacao → publicacao-check
 render + audio + audio-review → master → final-asr
@@ -215,8 +215,10 @@ Reutilizar tools/voz.py e tools/tecnico.py para voz, ASR por tomada/cache, legen
 | tecnico.py estudo-demo | Registra referências e métricas disponíveis do demo em validation/estudo-demo.json. Só compara ocupação de fala com o episódio se timeline.json já existir; não repetir apenas para obter essa métrica |
 | tecnico.py voice-check | ASR pt por tomada, similaridade ≥ 0,92, dígitos e critical_terms; takes-asr.json e words-pt.json. Não alterar ciência para satisfazer ASR |
 | make_timeline.py (autoral) | Tomadas e timeline real, plano de vinheta; timeline.json, outro.json, audio/narracao-raw.wav. Cada cue tem id, t0, speech_end (fim real da fala), t1 e text; `outro` segue o contrato da vinheta. `scenes` são capítulos contíguos; quantidade vem da direção |
-| make_audio.py (autoral) | Lê eventos, produz stems e mix; não reescreve timeline nem tomadas |
+| make_audio.py (autoral) | Lê eventos, produz stems e mix; não reescreve timeline nem tomadas. Gravação original em outra língua (`timeline['historic']`): depois de somar a mix, aplicar `separar_falas_originais` de tools/faixas.py, que deixa na narração só o início de cada legenda da gravação e move o resto para os efeitos (a mix não muda) |
 | tecnico.py audio-check | tools/audio_check.py: cenas contíguas, duração no perfil, contrato da vinheta na timeline, duração dos cinco WAVs, amostras finitas, clipping, RMS relativo em t0/speech_end e loudness/true peak da mix. Não executa ASR nem audição |
+| conferencias.py audio-asr | Antes da audição humana: ASR da narração e da mix pela cadeia de áudio do master, com os limites do final-asr, e sincronia oficial das legendas (voz audível ≤ 0,08 s do t0); validation/audio-asr.json. Reprovação se corrige antes de pedir a audição |
+| conferencias.py determinism | Antes da revisão visual: um quadro por plano renderizado em ordem crescente e decrescente, diferença ≤ 4/255 (`params.determinism_times`/`determinism_tolerance` opcionais); validation/determinism.json. O validate_extra.py repete o teste no MP4 |
 | tecnico.py subtitles / readcheck / master / final-asr | SRT sem cues inválidos ou menores que 1,8 s; readcheck oficial; duas passagens de loudnorm sem recodificar o vídeo; transcrição de voz e mix pós-AAC |
 | proof.py (autoral) | quadros-estilo reais, dois por cena, comparação com demo e referências pertinentes, **strips/*.jpg** com quadros a cada 0,1–0,2 s, cobrindo gestos críticos e transições |
 | tecnico.py validate | Verificadores oficiais sem alteração, com relatório gerado na própria execução, reavaliação por perfil e FPS, depois tools/validate_extra.py do episódio; technical-checks.json |

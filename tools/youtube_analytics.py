@@ -86,7 +86,8 @@ def local_plan(root, args):
     manifest = read_json(episode / 'episode.json')
     ident = episodios.episode_id(root, episode)
     recorded = manifest.get('youtube', {}).get('publication', {}).get('video_id')
-    if not recorded and (root / 'MOMENTOS-HISTORICOS.md').is_file():
+    from catalogo import catalog_spec
+    if not recorded and (root / catalog_spec(root)['arquivo']).is_file():
         from catalogo import momentos_read
         _, rows = momentos_read(root)
         links = [row['Publicação'] for row in rows

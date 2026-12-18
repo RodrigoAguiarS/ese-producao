@@ -24,7 +24,7 @@ Fonte editorial do canal `financas_explicador`: diretrizes, pautas, IDs, ganchos
 Regras:
 
 - IDs FIN-001… são permanentes: não reutilizar. Preservar colunas; não usar `|` nas células; `—` = não registrado.
-- Sem manifesto, o status é PENDENTE. Ainda não há sincronização automática deste catálogo: mudar status só com a evidência correspondente (manifesto, relatórios de validate/entrega, URL) e registrar a mudança em "Decisões vigentes".
+- Sem manifesto, o status é PENDENTE. Vínculo, status e evidência são mantidos por `ese.ps1 momentos sync --canal financas_explicador` (também ao fim de `run`/`approve` de episódio vinculado) a partir de manifesto, checkpoints, relatórios e hashes; não editar à mão. A URL entra por `youtube videos sync-momentos`, nunca por inferência.
 - Não inventar fontes nem URLs. MP4, capa e textos de publicação não comprovam conclusão nem publicação.
 - Pautas do mesmo cluster não devem repetir a mesma promessa; ao produzir uma, conferir os vídeos já vinculados do cluster.
 
@@ -32,6 +32,9 @@ Regras:
 .\canais\financas_explicador\financas.ps1 check --production   # confere o perfil
 .\canais\financas_explicador\financas.ps1 new nome-do-video     # somente sob pedido de produção
 .\canais\financas_explicador\financas.ps1 plan nome-do-video    # caracteres de voz, sem gastar
+.\canais\financas_explicador\financas.ps1 new nome-do-video --pauta FIN-001   # vincula a pauta; o título inicial é a pauta
+.\ese.ps1 momentos status --canal financas_explicador       # contagens e próxima pauta
+.\yt.ps1 recomendar --canal financas_explicador             # pautas com mais sinal de audiência pública (não inicia produção)
 ```
 
 ## Decisões vigentes
@@ -76,7 +79,7 @@ Regras:
 | FIN-022 | 4 | 3 perguntas antes de investir em qualquer coisa | “Antes de investir, responda 3 perguntas. Se não souber a segunda, não invista.” | — | PENDENTE | — | — | — | — |
 | FIN-023 | 4 | Tesouro Selic para iniciante | “Tesouro Selic é o investimento mais seguro do país. Mas não é para tudo.” | — | PENDENTE | — | — | — | — |
 | FIN-024 | 4 | CDB de liquidez diária: quando faz sentido | “CDB de liquidez diária rende mais que poupança. Mas tem condição.” | — | PENDENTE | — | — | — | — |
-| FIN-025 | 4 | Poupança ainda vale a pena? | “Poupança ainda vale a pena? Depende do prazo. E do objetivo.” | — | PENDENTE | — | — | — | — |
+| FIN-025 | 4 | Poupança ainda vale a pena? | “Poupança ainda vale a pena? Depende do prazo. E do objetivo.” | — | EM PRODUÇÃO | episodios/poupanca-ainda-vale-a-pena/episode.json | — | — | validação/entrega pendente |
 | FIN-026 | 4 | Renda fixa vs renda variável (diferença simples) | “Renda fixa ou variável? A diferença não é o risco. É a previsibilidade.” | — | PENDENTE | — | — | — | — |
 | FIN-027 | 4 | Como começar a investir com R$ 100 | “Com R$ 100 já dá para investir. Mas o primeiro passo não é o investimento.” | — | PENDENTE | — | — | — | — |
 | FIN-028 | 4 | O que é CDI e por que ele aparece em tudo | “CDI aparece em todo lugar. Mas você sabe o que é?” | — | PENDENTE | — | — | — | — |
@@ -108,4 +111,4 @@ Siga o README.md e o prompts/yt-script.md do canal; use o gancho sugerido como u
 Só arquivos locais; sem upload. Mostre o top 2 de ganchos e o orçamento de voz antes de gerar áudio.
 ```
 
-Após a entrega validada, atualizar a linha do ID conforme "Controle de produção".
+Após a entrega validada, a linha do ID é atualizada pela sincronização ("Controle de produção"). O título do vídeo, se diferente da pauta, é decidido com o usuário antes da publicação.

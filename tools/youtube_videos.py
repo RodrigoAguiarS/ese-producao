@@ -14,13 +14,13 @@ import tempfile
 import unicodedata
 
 from cache import atomic_json, digest_file, inside, read_json
-from catalogo import MOMENTOS_COLUMNS, momentos_path, momentos_proof, momentos_read
+from catalogo import catalog_spec, format_row, id_pattern, momentos_path, momentos_proof, momentos_read
 from youtube_api import Client, UserError, Vault, lock, now
 from youtube_comments import positive, video_id
 
 
 def add_parser(commands):
-    cmd = commands.add_parser('videos', help='listar uploads/Shorts prováveis e conciliar Momentos Históricos')
+    cmd = commands.add_parser('videos', help='listar uploads/Shorts prováveis e conciliar o catálogo do canal')
     actions = cmd.add_subparsers(dest='videos_action', required=True)
     listing = actions.add_parser('list', help='inventário do canal autenticado, sem alterar vídeos ou catálogo')
     listing.add_argument('--all', action='store_true', help='percorrer toda a playlist de uploads')
@@ -30,10 +30,10 @@ def add_parser(commands):
     mode = sync.add_mutually_exclusive_group()
     mode.add_argument('--dry-run', action='store_true', help='apresentar plano sem editar o catálogo (padrão)')
     mode.add_argument('--apply', action='store_true', help='registrar URLs públicas e status comprovados no catálogo local')
-    sync.add_argument('--link', action='append', default=[], metavar='MH-001=ID_OU_URL',
+    sync.add_argument('--link', action='append', default=[], metavar='ID_DO_CATALOGO=ID_OU_URL',
                       help='associação explícita para título diferente/ambiguidade; pode repetir')
     legacy = actions.add_parser('receive-legacy', help='registrar recebimento de legado explicitamente confirmado pelo usuário')
-    legacy.add_argument('catalog_id', help='ID MH-XXX já vinculado ao episódio')
+    legacy.add_argument('catalog_id', help='ID do catálogo (MH-XXX, FIN-XXX) já vinculado ao episódio')
     legacy.add_argument('--video', type=Path, required=True, help='MP4 local, relativo à raiz do produtor')
     legacy.add_argument('--url', required=True, help='URL pública ou ID do vídeo já publicado')
     legacy.add_argument('--note', required=True, help='registrar a confirmação de recebimento realmente dada pelo usuário')
@@ -152,8 +152,8 @@ def explicit_links(root, values):
     links = {}
     for value in values:
         key, sep, reference = value.partition('=')
-        if not sep or not re.fullmatch(r'MH-\d{3}', key) or key in links:
-            raise UserError('--link deve ser MH-001=ID_OU_URL, sem repetir o ID do catálogo.')
+        if not sep or not re.fullmatch(id_pattern(root), key) or key in links:
+            raise UserError('--link deve ser ID_DO_CATALOGO=ID_OU_URL (por exemplo MH-001=...), sem repetir o ID.')
         if not reference.startswith(('https://', 'http://')) and not re.fullmatch(r'[A-Za-z0-9_-]{11}', reference):
             raise UserError('--link exige ID de vídeo ou URL oficial explícita.')
         links[key] = video_id(root, reference)
@@ -186,7 +186,7 @@ def catalog_plan(root, listing, links=None):
     if listing.get('partial') or listing.get('shorts_filter_is_estimate'):
         raise UserError('Conciliação exige inventário completo, sem filtro estimado de Shorts.')
     links = links or {}
-    catalog_sha = digest_file(root / 'MOMENTOS-HISTORICOS.md')
+    catalog_sha = digest_file(root / catalog_spec(root)['arquivo'])
     _, rows = momentos_read(root)
     if set(links) - {r['ID'] for r in rows}:
         raise UserError('--link menciona um ID inexistente no catálogo.')
@@ -254,7 +254,7 @@ def catalog_plan(root, listing, links=None):
         ident = entry.get('video_id')
         if ident and len(set(chosen_by_id.get(ident, []) + claimed.get(ident, []))) > 1:
             entry.update(state='blocked', reason='Mesmo upload associado a mais de uma pauta; conciliar sem duplicar URLs.')
-    if digest_file(root / 'MOMENTOS-HISTORICOS.md') != catalog_sha:
+    if digest_file(root / catalog_spec(root)['arquivo']) != catalog_sha:
         raise UserError('Catálogo mudou durante a consulta; refaça o plano.')
     return {'channel': listing['channel'], 'checked_at': listing['fetched_at'],
             'catalog_sha256': catalog_sha,
@@ -285,7 +285,7 @@ def apply_catalog(root, plan, vault):
     selected = {e['id']: e for e in plan['entries'] if e['state'] == 'ready'}
     if not selected:
         return plan
-    path = root / 'MOMENTOS-HISTORICOS.md'
+    path = root / catalog_spec(root)['arquivo']
     with lock(root):
         raw = path.read_bytes()
         if hashlib.sha256(raw).hexdigest() != plan['catalog_sha256']:
@@ -302,8 +302,8 @@ def apply_catalog(root, plan, vault):
             row.update(Status='PUBLICADO', **{'Publicação': entry['url']})
         def replace(match):
             key = match.group(1)
-            return '| ' + ' | '.join(by_id[key][c] for c in MOMENTOS_COLUMNS) + ' |' if key in selected else match.group(0)
-        text = re.sub(r'^\| (MH-\d{3}) \|[^\r\n]*', replace, raw.decode('utf-8'), flags=re.M)
+            return format_row(root, by_id[key]) if key in selected else match.group(0)
+        text = re.sub(r'^\| (' + id_pattern(root) + r') \|[^\r\n]*', replace, raw.decode('utf-8'), flags=re.M)
         updated = text.encode('utf-8')
         audit = vault.read('momentos-sync', {'history': []})
         record = {'at': now(), 'state': 'pending', 'channel': plan['channel'],
@@ -315,7 +315,7 @@ def apply_catalog(root, plan, vault):
                                          'catalogo.py', 'cache.py', 'pipeline.py', 'episodios.py', 'ambiente.py')}}
         audit['history'].append(record)
         vault.write('momentos-sync', audit)
-        fd, tmp = tempfile.mkstemp(prefix='MOMENTOS-HISTORICOS.', suffix='.tmp', dir=root)
+        fd, tmp = tempfile.mkstemp(prefix=Path(catalog_spec(root)['arquivo']).stem + '.', suffix='.tmp', dir=root)
         try:
             with os.fdopen(fd, 'wb') as out:
                 out.write(updated)
@@ -333,8 +333,8 @@ def apply_catalog(root, plan, vault):
 
 def receive_legacy(root, args, client, vault):
     """Registra o pedido explícito; mantém estados/revisões antigas sem alterações."""
-    if not args.note.strip() or not re.fullmatch(r'MH-\d{3}', args.catalog_id):
-        raise UserError('Informe ID MH-XXX e a confirmação de recebimento do usuário em --note.')
+    if not args.note.strip() or not re.fullmatch(id_pattern(root), args.catalog_id):
+        raise UserError('Informe o ID do catálogo (por exemplo MH-XXX) e a confirmação de recebimento do usuário em --note.')
     ident = explicit_links(root, [args.catalog_id + '=' + args.url])[args.catalog_id]
     channel = client.channel()
     data = client.get('videos', part='snippet,status,processingDetails', id=ident).get('items', [])
@@ -348,7 +348,7 @@ def receive_legacy(root, args, client, vault):
     if remote.get('id') != ident or remote.get('snippet', {}).get('channelId') != channel['id'] or not sent_and_ready(candidate):
         raise UserError('Recebimento exige vídeo público/processado do canal autenticado.')
     url = 'https://www.youtube.com/watch?v=' + ident
-    path = root / 'MOMENTOS-HISTORICOS.md'
+    path = root / catalog_spec(root)['arquivo']
     with lock(root):
         raw = path.read_bytes()
         _, rows = momentos_read(root)
@@ -390,13 +390,13 @@ def receive_legacy(root, args, client, vault):
         from catalogo import momentos_legacy_receipt
         if not momentos_legacy_receipt(root, row, episode):
             raise UserError('Recibo legado não passou pela conferência de integridade; catálogo preservado.')
-        text = re.sub(r'^\| ' + row['ID'] + r' \|[^\r\n]*', lambda m: '| ' + ' | '.join(row[c] for c in MOMENTOS_COLUMNS) + ' |', raw.decode('utf-8'), flags=re.M)
+        text = re.sub(r'^\| ' + row['ID'] + r' \|[^\r\n]*', lambda m: format_row(root, row), raw.decode('utf-8'), flags=re.M)
         updated = text.encode('utf-8')
         if updated != raw:
             record['after_sha256'] = hashlib.sha256(updated).hexdigest()
             audit['history'].append(record)
             vault.write('momentos-sync', audit)
-            fd, tmp = tempfile.mkstemp(prefix='MOMENTOS-HISTORICOS.', suffix='.tmp', dir=root)
+            fd, tmp = tempfile.mkstemp(prefix=Path(catalog_spec(root)['arquivo']).stem + '.', suffix='.tmp', dir=root)
             try:
                 with os.fdopen(fd, 'wb') as out:
                     out.write(updated)

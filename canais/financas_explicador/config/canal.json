@@ -50,5 +50,38 @@
   "thumbnail_horizontal_width": 1280,
   "fps_policy": "O FPS é o do STYLE.md do estilo escolhido, citado em params.fps_evidence (mesma regra do E SE...?).",
   "note": "Perfil isolado; estilo do Lemo por episódio, TTS com timestamps em tools/stages.py, motor e yt-script compartilhados. Teto de gasto por episodio inicia em zero.",
-  "estudo_demo_min_instantes": 1
+  "estudo_demo_min_instantes": 1,
+  "catalogo": {
+    "arquivo": "FINANCAS_VIDEOS.md",
+    "rotulo": "Finanças",
+    "prefixo_id": "FIN",
+    "colunas": {
+      "ID": "ID",
+      "Cluster": "_Cluster",
+      "Pauta": "Acontecimento",
+      "Gancho sugerido (0–3 s)": "_Gancho",
+      "Fontes": "Fontes",
+      "Status": "Status",
+      "Manifesto": "Manifesto",
+      "Vídeo": "Vídeo",
+      "Publicação": "Publicação",
+      "Evidência": "Evidência"
+    },
+    "titulo": "Acontecimento",
+    "prefixo_titulo": null,
+    "status": [
+      "PENDENTE",
+      "EM PRODUÇÃO",
+      "PRODUZIDO",
+      "PUBLICADO"
+    ],
+    "sem_manifesto": [
+      "PENDENTE"
+    ],
+    "serie": "financas",
+    "diretrizes": "Diretrizes permanentes do canal",
+    "estilo_padrao": null,
+    "busca_sufixo": " finanças",
+    "tema": "pauta"
+  }
 }
