@@ -9,7 +9,8 @@ Preencha por vídeo; exemplos não impõem decisões editoriais.
 ```text
 Trabalhe somente no envio ao YouTube de um vídeo pronto do projeto G:\ese-producao.
 Leia AGENTS.md, PRODUCAO.md e a seção YouTube Data API v3 do README.md.
-EPISÓDIO: [slug ou caminho da pasta dentro de episodios/]
+CANAL: E SE...? (canais/e_se)
+EPISÓDIO: [slug ou caminho da pasta dentro de canais/e_se/episodios/]
 MODO: [somente preparar o plano / enviar privado / publicar agora / agendar]
 DATA E HORA: [se agendar: DD/MM/AAAA às HH:MM, horário de Fortaleza; caso contrário, não se aplica]
 CATEGORIA: [nome de uma das categorias abaixo]

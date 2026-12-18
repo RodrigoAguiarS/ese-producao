@@ -1,6 +1,6 @@
 # Pedir ou retomar um vídeo
 
-Exemplos de pedido. Regras e mapa de leitura: [AGENTS.md](../../AGENTS.md). Padrões da produção local: [PRODUCAO.md — Entrada e escopo](../../PRODUCAO.md#entrada-e-escopo). Acrescente apenas o que quiser mudar nesses padrões.
+Exemplos de pedido. Regras e mapa de leitura: [AGENTS.md](../../AGENTS.md). Padrões da produção local: [PRODUCAO.md — Entrada e escopo](../../PRODUCAO.md#entrada-e-escopo). Acrescente apenas o que quiser mudar nesses padrões. Estes exemplos são do E SE...?; para finanças, usar o [prompt do catálogo financeiro](../financas_explicador/FINANCAS_VIDEOS.md#prompt-reutilizável).
 
 ## Novo vídeo
 

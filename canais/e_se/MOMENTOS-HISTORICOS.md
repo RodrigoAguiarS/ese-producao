@@ -1,6 +1,6 @@
 # Momentos Históricos — E SE...?
 
-Fonte editorial da série: diretrizes, acervo, pautas, IDs, vínculos e provas. Entrada e mapa de leitura: [AGENTS.md](../../AGENTS.md). Técnica e entregas: [PRODUCAO.md](../../PRODUCAO.md). Ler este catálogo não inicia produção.
+Fonte editorial da série: diretrizes, acervo, pautas, IDs, vínculos e provas. Entrada e mapa de leitura: [AGENTS.md](../../AGENTS.md). Técnica e entregas: [PRODUCAO.md](../../PRODUCAO.md). Ler este catálogo não inicia produção. Caminhos da tabela são relativos a `canais/e_se/`; os comandos rodam na raiz do repositório.
 
 ## Diretrizes permanentes da série
 

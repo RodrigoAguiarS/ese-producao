@@ -5,7 +5,9 @@ Motor único, um canal por pasta em `canais/`. Definir o canal antes de agir; se
 - **E SE...?** (`canais/e_se/`, padrão): mapa abaixo.
 - **Finanças** (`canais/financas_explicador/`): [README](canais/financas_explicador/README.md) e [catálogo](canais/financas_explicador/FINANCAS_VIDEOS.md). Não aplicar identidade, voz, CTA ou estética do E SE...?.
 
-Caminhos como `config/` e `episodios/` são relativos à pasta do canal.
+Caminhos como `config/` e `episodios/` são relativos à pasta do canal; comandos rodam na raiz do repositório. O motor (`tools/`) é compartilhado: mudança nele vale para todos os canais e precisa passar nos testes de ambos (README.md, “Verificação da infraestrutura”).
+
+## Canal E SE...?
 
 Entrada única para agentes. Antes de agir, leia [PRODUCAO.md](PRODUCAO.md): regras essenciais, fluxo, fontes de verdade e aprovações. Depois siga o mapa abaixo, consultando as referências da etapa e os trechos necessários/alterados.
 

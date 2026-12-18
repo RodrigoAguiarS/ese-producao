@@ -1,32 +1,18 @@
 # financas_explicador — operação
 
-Integração implementada. Usa o motor, a skill yt-script, o ASR, as medições
-sonoras e o render do Lemo existentes. A voz com timestamps, o agrupamento
-curto de legendas e os componentes gráficos ficam neste perfil.
+Canal de finanças pessoais e investimentos. Usa o motor compartilhado, a skill yt-script, o ASR, as medições sonoras e o render do Lemo. A voz com timestamps, o agrupamento curto de legendas e os componentes gráficos ficam neste perfil. Pautas: [FINANCAS_VIDEOS.md](FINANCAS_VIDEOS.md). Arquitetura e comandos gerais: [README.md da raiz](../../README.md).
 
 ## Uso por outro modelo
 
-O escopo desta implementação é a infraestrutura e o perfil. A produção de
-novos vídeos será conduzida por outro modelo, em outra execução. Nenhum LLM,
-serviço de geração textual ou dependência deste chat foi acrescentado ao motor.
+A produção de cada vídeo é conduzida por um modelo em execução própria. O motor não chama LLM nem serviço de geração textual.
 
-O outro modelo lê o perfil e executa a skill yt-script existente. Sua saída
-entra no episódio por lines.json, editorial/yt-script.json, TREATMENT.md e
-FACTS.md, conforme o contrato descrito abaixo. A pipeline valida esses insumos
-e executa voz, legendas, render e revisões. Nenhum episódio ou conteúdo gerado
-acompanha os arquivos desta implementação.
+O modelo lê o perfil e executa a skill yt-script existente. Sua saída entra no episódio por lines.json, editorial/yt-script.json, TREATMENT.md e FACTS.md, conforme o contrato abaixo. A pipeline valida esses insumos e executa voz, legendas, render e revisões.
 
 ## Seleção e isolamento
 
-Sem --canal, ese.ps1 seleciona o E SE (canais/e_se). O perfil explícito tem raiz
-própria: canais/financas_explicador. Episódios, cache, logs, configuração e
-revisões financeiras ficam nessa raiz, sem migração do acervo anterior.
+Sem `--canal`, ese.ps1 seleciona o E SE...? (`canais/e_se/`). Este canal tem raiz própria em `canais/financas_explicador/`: episódios, cache, logs, configuração, revisões e credenciais do YouTube ficam nela. Os comandos rodam na raiz do repositório; caminhos como `episodios/` e `config/` neste documento são relativos à pasta do canal.
 
-Apenas três arquivos compartilhados foram editados no diff aprovado:
-tools/pipeline.py, tools/yt_script.py e tools/hookscore_pt.py. Os padrões
-editoriais antigos permanecem como fallback. A mudança dos hashes desses
-scripts pode invalidar checkpoints antigos; nenhuma aprovação ou checkpoint
-legado foi renovado automaticamente.
+O adaptador próprio é `tools/stages.py` (nesta pasta). O motor fica em `../../tools/` e é compartilhado com o E SE...?: mudanças nele podem invalidar checkpoints dos dois canais, sem renovar aprovações. `config/ambiente.local.json` é local; sem ele, o canal herda o da raiz.
 
 ## Criar e preparar
 
@@ -130,10 +116,9 @@ com a nota e os arquivos efetivamente inspecionados. Depois executar master,
 publicacao-check, validate e a revisão final pelo grafo. Entrega exige inspeção
 do MP4, materiais de publicação e reprodução contínua, sem inventar evidências.
 
-publicacao gera capa, poster, textos e créditos locais. Não faz upload. A
-Publicação é operação separada: `ese.ps1 youtube ... --canal financas_explicador`
-usa `.youtube/` e `client_secrets.json` deste canal, nunca a conta do E SE.
-Autorizar e conferir o canal de destino antes do primeiro envio.
+publicacao gera capa, poster, textos e créditos locais. Não faz upload.
+
+Publicação é operação separada: `ese.ps1 youtube ... --canal financas_explicador` usa `.youtube/` e `client_secrets.json` deste canal, nunca a conta do E SE...?. O canal ainda precisa ser autorizado (`youtube auth --canal financas_explicador`); conferir o destino antes do primeiro envio.
 
 ## Testes
 
@@ -142,35 +127,16 @@ python -B -m unittest discover -s tests -q
 python -B -m unittest discover -s canais/financas_explicador/tests -q
 ~~~
 
-Foram aprovadas 361 regressões existentes e 27 verificações novas. Os testes
-novos usam dados sintéticos em temporários, sem compra de voz, e exercitam
-alinhamento, cache, limites de gasto, seleção, gates, ASR editorial, áudio,
-SRT, navegador, destaque ativo e readcheck real. Não são roteiros de produção.
+Os testes usam dados sintéticos em temporários, sem compra de voz, e exercitam alinhamento, cache, limites de gasto, seleção, gates, ASR editorial, áudio, SRT, navegador, destaque ativo e readcheck. Não são roteiros de produção. Usar o Python configurado em ambiente.local.json.
 
-## Inventário de fontes do novo perfil
+## Arquivos do perfil
 
-~~~text
-G:\ese-producao\canais\financas_explicador\README.md
-G:\ese-producao\canais\financas_explicador\financas.ps1
-G:\ese-producao\canais\financas_explicador\config\ambiente.local.json
-G:\ese-producao\canais\financas_explicador\config\canal.json
-G:\ese-producao\canais\financas_explicador\config\voice.md
-G:\ese-producao\canais\financas_explicador\config\yt-script.json
-G:\ese-producao\canais\financas_explicador\config\visual.json
-G:\ese-producao\canais\financas_explicador\config\legendas.json
-G:\ese-producao\canais\financas_explicador\config\pipeline-template.json
-G:\ese-producao\canais\financas_explicador\prompts\yt-script.md
-G:\ese-producao\canais\financas_explicador\tools\stages.py
-G:\ese-producao\canais\financas_explicador\templates\index.html
-G:\ese-producao\canais\financas_explicador\templates\film.mjs
-G:\ese-producao\canais\financas_explicador\templates\style.css
-G:\ese-producao\canais\financas_explicador\tests\test_financas.py
-~~~
-
-Os dez primeiros arquivos foram preparados na etapa anterior. Os cinco últimos
-foram acrescentados na integração aprovada. Artefatos, episódios e cache gerados
-ficam nesta mesma raiz. ambiente.local.json contém caminhos locais, sem segredos;
-adaptar em outra máquina. Os relatórios de futuros vídeos ficam na pasta validation
-de cada episódio. A conferência de preservação comparou 426 configurações
-e arquivos de estado anteriores por SHA-256, sem diferenças. O código passou
-nas 361 regressões existentes, nos 27 testes novos e em git diff --check.
+| Arquivo | Conteúdo |
+|---|---|
+| `FINANCAS_VIDEOS.md` | Diretrizes, pautas, IDs e status |
+| `financas.ps1` | Wrapper do canal (check, new, init, plan e demais comandos) |
+| `config/` | canal.json, voice.md, yt-script.json, visual.json, legendas.json, pipeline-template.json e ambiente.local.json (local) |
+| `prompts/yt-script.md` | Entrada da skill yt-script |
+| `tools/stages.py` | Etapas próprias do canal |
+| `templates/` | index.html, film.mjs e style.css |
+| `tests/test_financas.py` | Testes do perfil |
