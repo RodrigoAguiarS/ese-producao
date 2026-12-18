@@ -34,7 +34,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import canais  # noqa: E402
 import episodios  # noqa: E402
-from catalogo import momentos_read  # noqa: E402
+from catalogo import catalog_spec, momentos_read  # noqa: E402
 
 ROOT = canais.default_root()
 
@@ -156,7 +156,7 @@ def cmd_check(_):
         counts = {}
         for row in rows:
             counts[row['Status']] = counts.get(row['Status'], 0) + 1
-        ok('catálogo Momentos Históricos: ' + ', '.join(f'{v} {k}' for k, v in sorted(counts.items())))
+        ok(f'catálogo {catalog_spec(ROOT)["rotulo"]}: ' + ', '.join(f'{v} {k}' for k, v in sorted(counts.items())))
     except Exception as exc:  # noqa: BLE001
         bad(f'catálogo: {exc}')
     print('\nIntegração íntegra.' if not problems else f'\n{len(problems)} problema(s).')
@@ -242,7 +242,7 @@ def duplicate_hint(row, episodes):
 
 def cmd_fila(args):
     _, rows = momentos_read(ROOT)
-    wanted = [s.strip().upper() for s in args.status.split(',')]
+    wanted = [s.strip().upper() for s in (args.status or ','.join(catalog_spec(ROOT)['sem_manifesto'])).split(',')]
     pending = [r for r in rows if r['Status'] in wanted]
     episodes = existing_episodes()
     videos, thin = [], []
@@ -644,7 +644,7 @@ def cmd_auditoria(_):
     published = [r for r in rows if r['Publicação'] != '—']
     reports = sorted((ROOT / 'desempenho').glob('*/retencao-*.md')) if (ROOT / 'desempenho').is_dir() else []
     produced = [r for r in rows if r['Status'] in ('PRODUZIDO', 'PUBLICADO')]
-    print(f'Momentos Históricos: {len(produced)} produzidos, {len(published)} com URL de publicação registrada.')
+    print(f'{catalog_spec(ROOT)["rotulo"]}: {len(produced)} produzidos, {len(published)} com URL de publicação registrada.')
     print(f'Relatórios de retenção reais em desempenho/: {len(reports)}.')
     if len(published) < 3 or not reports:
         print('\nLimitação: sem pelo menos 3 vídeos publicados com URL e exportações do Studio, o yt-audit não tem dados '
@@ -691,10 +691,10 @@ def main(argv=None):
     sub.add_parser('check').set_defaults(fn=cmd_check)
     p = sub.add_parser('voz'); p.add_argument('--sync', action='store_true'); p.set_defaults(fn=cmd_voz)
     p = sub.add_parser('fila'); p.add_argument('--audiencia'); p.add_argument('--json', action='store_true')
-    p.add_argument('--status', default='PENDENTE,A CONFIRMAR'); p.set_defaults(fn=cmd_fila)
+    p.add_argument('--status', default=None, help='padrão: status sem manifesto do catálogo do canal'); p.set_defaults(fn=cmd_fila)
     p = sub.add_parser('recomendar', help='pesquisar pautas disponíveis com dados públicos e yt-viral, sem produzir vídeos')
     p.add_argument('--top', type=bounded_number(1, 10), default=3, help='quantidade máxima de recomendações (padrão: 3)')
-    p.add_argument('--ids', help='opcional: pesquisar apenas estes IDs, separados por vírgula (ex.: MH-009,MH-020)')
+    p.add_argument('--ids', help='opcional: pesquisar apenas estes IDs do catálogo, separados por vírgula (ex.: MH-009,MH-020 ou FIN-001,FIN-015)')
     p.add_argument('--por-tema', type=bounded_number(1, 10), default=3, help='máximo de vídeos correspondentes por tema (padrão: 3)')
     p.add_argument('--por-canal', type=bounded_number(4, 30), default=12, help='uploads de referência por canal/faixa, mínimo 4 (padrão: 12)')
     p.add_argument('--workers', type=bounded_number(1, 4), default=4, help='leituras públicas simultâneas (padrão: 4)')

@@ -31,7 +31,7 @@ ese-producao/
 | Finanças | `canais/financas_explicador/` | `--canal financas_explicador` ou `financas.ps1` | [README](canais/financas_explicador/README.md), [catálogo](canais/financas_explicador/FINANCAS_VIDEOS.md) |
 
 - **Caminhos deste README** como `config/`, `episodios/`, `cache/`, `desempenho/`, `backups/`, `historico/` e `.youtube/` são relativos à raiz do canal.
-- `--canal` vale para `ese.ps1` (inclusive `youtube`), `yt.ps1` e `tools/contexto.py`. `momentos`, `yt.ps1 fila`/`recomendar` e o catálogo de Momentos Históricos são do E SE...?.
+- `--canal` vale para `ese.ps1` (inclusive `youtube`), `yt.ps1` e `tools/contexto.py`. `momentos`, `yt.ps1 fila`/`recomendar`/`auditoria` e `youtube videos sync-momentos` leem o catálogo do canal: `MOMENTOS-HISTORICOS.md` (E SE...?) ou `FINANCAS_VIDEOS.md` (finanças), declarado em `catalogo` no `canal.json`; sem essa chave vale o padrão do E SE...?. `new --momentos ID` (alias `--pauta`) aceita MH-xxx ou FIN-xxx conforme o canal.
 - Cada canal usa o próprio `config/ambiente.local.json`; se ele não existir, herda o da raiz.
 - Manifestos que declaram `{root}/tools/...` continuam válidos: o que não existe na raiz do canal é resolvido na raiz do motor, exceto `episodios/` (regra em [tools/canais.py](tools/canais.py)).
 - Canal novo: criar `canais/<id>/config/` com `canal.json` (com `channel_id` igual ao nome da pasta), `pipeline-template.json`, `voice.md` e `yt-script.json`. O canal de finanças é o exemplo com etapas próprias.

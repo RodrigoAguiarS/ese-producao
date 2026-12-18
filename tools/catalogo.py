@@ -91,25 +91,67 @@ MOMENTOS_COLUMNS = ('ID', 'Título', 'Acontecimento', 'Fontes', 'Status', 'Manif
                     'Vídeo', 'Publicação', 'Evidência')
 MOMENTOS_STATUSES = {'A CONFIRMAR', 'PENDENTE', 'EM PRODUÇÃO', 'PRODUZIDO', 'PUBLICADO'}
 
+# Catálogo editorial de cada canal. O E SE...? não declara nada em canal.json e usa este padrão (Momentos Históricos).
+# Outro canal declara a chave "catalogo" em config/canal.json. Internamente toda linha usa as chaves do padrão (ID,
+# Título, Acontecimento, Fontes, Status, Manifesto, Vídeo, Publicação, Evidência); "colunas" liga cada coluna da tabela
+# a uma chave interna, e as chaves que começam com "_" são preservadas sem interpretação.
+DEFAULT_SPEC = {
+    'arquivo': 'MOMENTOS-HISTORICOS.md', 'rotulo': 'Momentos Históricos', 'prefixo_id': 'MH',
+    'colunas': {name: name for name in MOMENTOS_COLUMNS}, 'titulo': 'Título', 'prefixo_titulo': 'E se',
+    'status': ['A CONFIRMAR', 'PENDENTE', 'EM PRODUÇÃO', 'PRODUZIDO', 'PUBLICADO'],
+    'sem_manifesto': ['PENDENTE', 'A CONFIRMAR'], 'serie': 'momentos-historicos',
+    'diretrizes': 'Diretrizes permanentes da série', 'estilo_padrao': 'hd-2d', 'busca_sufixo': ' história',
+    'tema': 'acontecimento',
+}
+
+
+def catalog_spec(root):
+    """Catálogo do canal da raiz `root`: o declarado em config/canal.json ou o padrão do E SE...?."""
+    path = Path(root) / 'config/canal.json'
+    declared = read_json(path).get('catalogo') if path.is_file() else None
+    if not declared:
+        return DEFAULT_SPEC
+    spec = {**DEFAULT_SPEC, **declared}
+    required = ('ID', 'Fontes', 'Status', 'Manifesto', 'Vídeo', 'Publicação', 'Evidência')
+    internal = list(spec['colunas'].values())
+    if (not re.fullmatch(r'[A-Z]{2,5}', spec['prefixo_id']) or any(k not in internal for k in required)
+            or spec['titulo'] not in internal + ['Título'] or len(set(internal)) != len(internal)):
+        raise ValueError('config/canal.json: "catalogo" inválido (prefixo_id, colunas ou titulo).')
+    return spec
+
+
+def id_pattern(root):
+    """Regex (sem grupos) de um ID do catálogo do canal, por exemplo MH-\\d{3}."""
+    return re.escape(catalog_spec(root)['prefixo_id']) + r'-\d{3}'
+
+
+def format_row(root, row):
+    return '| ' + ' | '.join(row[key] for key in catalog_spec(root)['colunas'].values()) + ' |'
+
+
 def momentos_read(root):
     """O Markdown é a base editorial; não há uma segunda base de episódios."""
-    text = (Path(root) / 'MOMENTOS-HISTORICOS.md').read_text(encoding='utf-8')
-    rows = []
+    spec = catalog_spec(root)
+    label = spec['rotulo']
+    text = (Path(root) / spec['arquivo']).read_text(encoding='utf-8')
+    rows, keys = [], list(spec['colunas'].values())
     for line in text.splitlines():
-        if not line.startswith('| MH-'):
+        if not line.startswith('| ' + spec['prefixo_id'] + '-'):
             continue
         values = [v.strip() for v in line.strip().strip('|').split('|')]
-        if len(values) != len(MOMENTOS_COLUMNS):
-            raise ValueError('Colunas inválidas no catálogo Momentos Históricos: ' + line[:100])
-        rows.append(dict(zip(MOMENTOS_COLUMNS, values)))
+        if len(values) != len(keys):
+            raise ValueError(f'Colunas inválidas no catálogo {label}: ' + line[:100])
+        row = dict(zip(keys, values))
+        row.setdefault('Título', row[spec['titulo']])  # sem coluna de título, vale o tema; nunca é regravado
+        rows.append(row)
     if not rows:
-        raise ValueError('Catálogo Momentos Históricos vazio.')
+        raise ValueError(f'Catálogo {label} vazio.')
     ids, manifests = set(), set()
     for row in rows:
-        if not re.fullmatch(r'MH-\d{3}', row['ID']) or row['ID'] in ids:
+        if not re.fullmatch(id_pattern(root), row['ID']) or row['ID'] in ids:
             raise ValueError('ID duplicado ou numeração inválida: ' + row['ID'])
         ids.add(row['ID'])
-        if row['Status'] not in MOMENTOS_STATUSES or not row['Título'].startswith('E se'):
+        if row['Status'] not in spec['status'] or not row['Título'].startswith(spec['prefixo_titulo'] or ''):
             raise ValueError('Status ou título inválido: ' + row['ID'])
         if row['Manifesto'] != '—':
             if row['Manifesto'] in manifests:
@@ -122,7 +164,7 @@ def momentos_read(root):
             raise ValueError('URL de publicação inválida: ' + row['ID'])
         if row['Status'] == 'PUBLICADO' and row['Publicação'] == '—':
             raise ValueError('PUBLICADO exige URL explícita: ' + row['ID'])
-        if row['Status'] in ('EM PRODUÇÃO', 'PRODUZIDO', 'PUBLICADO') and row['Manifesto'] == '—':
+        if row['Status'] not in spec['sem_manifesto'] and row['Manifesto'] == '—':
             raise ValueError('Status sem manifesto: ' + row['ID'])
     return text, rows
 
@@ -130,16 +172,17 @@ def momentos_read(root):
 def momentos_path(root, value):
     path = (Path(root) / value).resolve()
     if not inside(path, Path(root) / 'episodios'):
-        raise ValueError('Caminho Momentos Históricos fora de episodios/: ' + value)
+        raise ValueError(f'Caminho {catalog_spec(root)["rotulo"]} fora de episodios/: ' + value)
     return path
 
 
 def momentos_prepare(root, key):
     """Valida antes de criar pasta ou manifesto; nunca inicia uma produção."""
+    spec = catalog_spec(root)
     text, rows = momentos_read(root)
     row = next((r for r in rows if r['ID'] == key), None)
     if not row:
-        raise ValueError('ID Momentos Históricos desconhecido: ' + key)
+        raise ValueError(f'ID {spec["rotulo"]} desconhecido: ' + key)
     if row['Status'] != 'PENDENTE' or row['Manifesto'] != '—':
         raise ValueError('Entrada já vinculada ou a conciliar; retome/confira o histórico: ' + key)
     for folder in episodios.discover(root):
@@ -147,11 +190,11 @@ def momentos_prepare(root, key):
         if manifest.get('title', '').strip().casefold() == row['Título'].strip().casefold():
             raise ValueError('Título já existe no acervo; vincule o manifesto antes de produzir: ' + key)
         series = manifest.get('serie', {})
-        if isinstance(series, dict) and series.get('id') == 'momentos-historicos' and series.get('episodio') == key:
-            raise ValueError('Episódio Momentos Históricos já vinculado em manifesto; sincronize e retome: ' + key)
-    directions = re.search(r'^## Diretrizes permanentes da série\n(.*?)(?=^## |\Z)', text, re.M | re.S)
+        if isinstance(series, dict) and series.get('id') == spec['serie'] and series.get('episodio') == key:
+            raise ValueError(f'Episódio {spec["rotulo"]} já vinculado em manifesto; sincronize e retome: ' + key)
+    directions = re.search(r'^## ' + re.escape(spec['diretrizes']) + r'\n(.*?)(?=^## |\Z)', text, re.M | re.S)
     if not directions:
-        raise ValueError('Diretrizes permanentes da série ausentes no catálogo.')
+        raise ValueError(f'"{spec["diretrizes"]}" ausente no catálogo.')
     return {**row, '_diretrizes': directions.group(1).strip()}
 
 
@@ -234,22 +277,22 @@ def momentos_links(root, rows):
     by_id = {r['ID']: r for r in rows}
     for manifest in (folder / 'episode.json' for folder in episodios.discover(root)):
         series = read_json(manifest).get('serie', {})
-        if not isinstance(series, dict) or series.get('id') != 'momentos-historicos':
+        if not isinstance(series, dict) or series.get('id') != catalog_spec(root)['serie']:
             continue
         key = series.get('episodio')
         if key not in by_id:
-            raise ValueError('Manifesto com ID Momentos Históricos desconhecido: ' + str(key))
+            raise ValueError(f'Manifesto com ID {catalog_spec(root)["rotulo"]} desconhecido: ' + str(key))
         row = by_id[key]
         relative = manifest.relative_to(root).as_posix()
         if row['Manifesto'] not in ('—', relative):
-            raise ValueError('Dois manifestos para o mesmo episódio Momentos Históricos: ' + key)
+            raise ValueError(f'Dois manifestos para o mesmo episódio {catalog_spec(root)["rotulo"]}: ' + key)
         row['Manifesto'] = relative
     linked = [r['Manifesto'] for r in rows if r['Manifesto'] != '—']
     if len(linked) != len(set(linked)):
         raise ValueError('Mesmo manifesto em dois episódios do catálogo.')
     for row in rows:
         if row['Manifesto'] != '—' and not momentos_path(root, row['Manifesto']).is_file():
-            raise ValueError('Manifesto Momentos Históricos ausente: ' + row['Manifesto'])
+            raise ValueError(f'Manifesto {catalog_spec(root)["rotulo"]} ausente: ' + row['Manifesto'])
     return by_id
 
 
@@ -257,19 +300,20 @@ def momentos_sync(root, import_history=False):
     """Atualiza apenas vínculo/status/evidência; preserva texto e decisões editoriais."""
     from pipeline import lock
     root = Path(root)
-    if not (root / 'MOMENTOS-HISTORICOS.md').exists():
-        raise ValueError('MOMENTOS-HISTORICOS.md ausente.')
+    spec = catalog_spec(root)
+    if not (root / spec['arquivo']).exists():
+        raise ValueError(spec['arquivo'] + ' ausente.')
     with lock(root):
         original, rows = momentos_read(root)
         by_id = momentos_links(root, rows)
         for row in rows:
             if row['Manifesto'] == '—':
-                if row['Status'] not in ('PENDENTE', 'A CONFIRMAR'):
+                if row['Status'] not in spec['sem_manifesto']:
                     raise ValueError('Status sem manifesto: ' + row['ID'])
                 continue
             manifest = momentos_path(root, row['Manifesto'])
             if not manifest.is_file():
-                raise ValueError('Manifesto Momentos Históricos ausente: ' + str(manifest))
+                raise ValueError(f'Manifesto {spec["rotulo"]} ausente: ' + str(manifest))
             proof = momentos_proof(root, row, manifest.parent, historical=import_history)
             if proof:
                 video, evidence = proof
@@ -281,26 +325,27 @@ def momentos_sync(root, import_history=False):
         # Atualizar cada linha pelo ID preserva categorias, ordem, cabeçalhos e notas.
         def replace_row(match):
             row = by_id[match.group(1)]
-            return '| ' + ' | '.join(row[c] for c in MOMENTOS_COLUMNS) + ' |'
-        updated = re.sub(r'^\| (MH-\d{3}) \|[^\n]*', replace_row, original, flags=re.M)
+            return format_row(root, row)
+        updated = re.sub(r'^\| (' + id_pattern(root) + r') \|[^\n]*', replace_row, original, flags=re.M)
         if updated != original:
             import os
             import tempfile
-            fd, name = tempfile.mkstemp(prefix='MOMENTOS-HISTORICOS.', suffix='.tmp', dir=root)
+            fd, name = tempfile.mkstemp(prefix=Path(spec['arquivo']).stem + '.', suffix='.tmp', dir=root)
             try:
                 with os.fdopen(fd, 'w', encoding='utf-8', newline='\n') as out:
                     out.write(updated)
                     out.flush(); os.fsync(out.fileno())
-                os.replace(name, root / 'MOMENTOS-HISTORICOS.md')
+                os.replace(name, root / spec['arquivo'])
             finally:
                 if os.path.exists(name):
                     os.unlink(name)
-        return momentos_summary(rows)
+        return momentos_summary(rows, root)
 
 
-def momentos_summary(rows):
-    return {'serie': 'Momentos Históricos', 'episodios': len(rows),
-            'status': {s: sum(r['Status'] == s for r in rows) for s in sorted(MOMENTOS_STATUSES)},
+def momentos_summary(rows, root=None):
+    spec = catalog_spec(root) if root is not None else DEFAULT_SPEC
+    return {'serie': spec['rotulo'], 'episodios': len(rows),
+            'status': {s: sum(r['Status'] == s for r in rows) for s in sorted(spec['status'])},
             'proximo': next(({k: r[k] for k in ('ID', 'Título', 'Acontecimento')}
                              for r in rows if r['Status'] == 'PENDENTE'), None),
             'em_producao': [r['ID'] for r in rows if r['Status'] == 'EM PRODUÇÃO']}

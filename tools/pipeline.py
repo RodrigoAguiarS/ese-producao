@@ -554,10 +554,10 @@ def new_episode(root, slug, perfil=None, momentos=None):
     episodios.check_slug(slug)
     momentos_row = None
     if momentos:
-        from catalogo import momentos_prepare
+        from catalogo import catalog_spec, momentos_prepare
         momentos_row = momentos_prepare(root, momentos)
         if perfil not in (None, 'short-vertical'):
-            raise ValueError('Momentos Históricos usa o perfil short-vertical.')
+            raise ValueError(f'{catalog_spec(root)["rotulo"]} usa o perfil short-vertical.')
         perfil = 'short-vertical'
     target = episodios.base(root) / slug
     if target.exists() or target.is_symlink():
@@ -590,7 +590,9 @@ def new_episode(root, slug, perfil=None, momentos=None):
                 step['inputs'] = [i for i in step['inputs'] if not i.endswith('core/tts/tts_zh.py')]
     manifest.update(title='', style=None, perfil=perfil, previous_episodes=[], exceptions=[], params=params)
     if momentos_row:
-        manifest.update(title=momentos_row['Título'], style='hd-2d', serie={'id': 'momentos-historicos', 'episodio': momentos})
+        from catalogo import catalog_spec
+        spec = catalog_spec(root)
+        manifest.update(title=momentos_row['Título'], style=spec['estilo_padrao'], serie={'id': spec['serie'], 'episodio': momentos})
         # A identidade editorial do episódio participa da direção sem consumir o catálogo mutável.
         for step in manifest['steps']:
             if step['id'] == 'direction' and 'cache' in step:
@@ -603,10 +605,10 @@ def new_episode(root, slug, perfil=None, momentos=None):
         atomic_json(target / PLAN, blank_plan())
     (target / 'DECISOES.md').write_text(DECISIONS_HEADER, encoding='utf-8')
     if momentos_row:
-        decide(root, slug, 'Série Momentos Históricos; ID ' + momentos + '; acontecimento: ' + momentos_row['Acontecimento'] +
+        decide(root, slug, f'Série {spec["rotulo"]}; ID ' + momentos + f'; {spec["tema"]}: ' + momentos_row['Acontecimento'] +
                '; título: ' + momentos_row['Título'] + '; fontes iniciais: ' + momentos_row['Fontes'] +
                '. Vídeo e documentos técnicos em português brasileiro. Diretrizes da série registradas na criação '
-               '(fonte: MOMENTOS-HISTORICOS.md):\n\n' + momentos_row['_diretrizes'], 'pedido')
+               f'(fonte: {spec["arquivo"]}):\n\n' + momentos_row['_diretrizes'], 'pedido')
         from catalogo import momentos_sync
         momentos_sync(root)
     print('Criado ' + str(target) + '. Preencha o brief, tratamento, falas e scripts autorais antes de executar.')
@@ -722,8 +724,9 @@ def main():
     sub.add_parser('doctor')
     sub.add_parser('list')
     new = sub.add_parser('new'); new.add_argument('episode'); new.add_argument('--perfil')
-    new.add_argument('--momentos', help='ID editorial de MOMENTOS-HISTORICOS.md; não duplica episódio vinculado')
-    mom = sub.add_parser('momentos', help='acompanhar Momentos Históricos sem iniciar produção')
+    new.add_argument('--momentos', '--pauta', dest='momentos', metavar='ID',
+                     help='ID do catálogo do canal (MH-XXX no E SE...?, FIN-XXX em finanças); não duplica episódio vinculado')
+    mom = sub.add_parser('momentos', help='acompanhar o catálogo do canal (Momentos Históricos, Finanças) sem iniciar produção')
     mom.add_argument('operation', choices=('status', 'sync', 'check'), default='status', nargs='?')
     mom.add_argument('--importar-historico', action='store_true', help='importar entregas históricas com hashes conferidos')
     ctx = sub.add_parser('contexto'); ctx.add_argument('episode', nargs='?')
@@ -761,7 +764,7 @@ def main():
             result = momentos_sync(root, import_history=args.importar_historico)
         else:
             _, rows = momentos_read(root)
-            result = momentos_summary(rows)
+            result = momentos_summary(rows, root)
             if args.operation == 'check':
                 from catalogo import momentos_links
                 momentos_links(root, rows)
@@ -851,15 +854,17 @@ def main():
 
 
 def momentos_after(root, p):
-    """Sincroniza MOMENTOS-HISTORICOS.md se o episódio estiver vinculado; devolve o resumo ou None."""
+    """Sincroniza o catálogo do canal se o episódio estiver vinculado; devolve o resumo ou None."""
     series = p.manifest.get('serie', {})
-    catalog = root / 'MOMENTOS-HISTORICOS.md'
-    linked = isinstance(series, dict) and series.get('id') == 'momentos-historicos'
+    from catalogo import catalog_spec, id_pattern
+    spec = catalog_spec(root)
+    catalog = root / spec['arquivo']
+    linked = isinstance(series, dict) and series.get('id') == spec['serie']
     if catalog.is_file():
         # Episódios antigos podem ser vinculados só pela tabela, sem reescrever o manifesto.
         relative = (p.episode / 'episode.json').relative_to(root).as_posix()
         linked = linked or any(relative in [c.strip() for c in line.split('|')]
-                               for line in catalog.read_text(encoding='utf-8').splitlines() if line.startswith('| MH-'))
+                               for line in catalog.read_text(encoding='utf-8').splitlines() if line.startswith('| ' + spec['prefixo_id'] + '-'))
     if not linked:
         return None
     from catalogo import momentos_sync
