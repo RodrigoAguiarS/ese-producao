@@ -71,20 +71,23 @@ def build_report(root, episode):
     by_id = {l['id']: l for l in lines}
     title = manifest.get('title', '')
     check('cinco alternativas diferentes pontuadas', len(scored['hooks']) == 5, str(len(scored['hooks'])))
-    check('título E se como primeira fala', title.startswith('E se') and title.endswith('?')
-          and normalize(lines[0]['text']) == normalize(title), lines[0]['text'])
+    title_first = cfg.get('title_first', True)
+    if title_first:
+        check('título E se como primeira fala', title.startswith('E se') and title.endswith('?')
+              and normalize(lines[0]['text']) == normalize(title), lines[0]['text'])
     selected = next((h for h in scored['hooks'] if h['id'] == plan.get('selected_hook')), None)
     check('gancho escolhido existe', selected is not None, str(plan.get('selected_hook')))
     check('escolha justificada', concrete_note(plan.get('selection_reason')), str(plan.get('selection_reason', '')))
     opening = plan.get('opening_line_ids')
-    valid_opening = (isinstance(opening, list) and len(opening) >= 2 and all(isinstance(i, str) for i in opening)
+    valid_opening = (isinstance(opening, list) and len(opening) >= (2 if title_first else 1) and all(isinstance(i, str) for i in opening)
                      and opening == order[:len(opening)])
     check('abertura vincula as primeiras falas contíguas', valid_opening, str(opening))
     opening = opening if valid_opening else []
-    continuation = ' '.join(by_id[i]['text'] for i in opening[1:])
+    continuation = ' '.join(by_id[i]['text'] for i in (opening[1:] if title_first else opening))
     check('continuação escolhida corresponde às falas', selected and normalize(continuation) == normalize(selected['text']), continuation)
     opening_seconds = sum(len(by_id[i].get('say', by_id[i]['text'])) for i in opening) / cfg['chars_per_second']
-    check('abertura cabe nos 15 s estimados', bool(opening) and opening_seconds <= cfg['hook_seconds'], f'{opening_seconds:.2f} s; estimativa, não voz medida')
+    opening_label = 'abertura cabe nos 15 s estimados' if cfg['hook_seconds'] == 15 else f"abertura cabe nos {cfg['hook_seconds']} s estimados"
+    check(opening_label, bool(opening) and opening_seconds <= cfg['hook_seconds'], f'{opening_seconds:.2f} s; estimativa, não voz medida')
     beats = plan.get('beats')
     if not isinstance(beats, list) or any(not isinstance(b, dict) for b in beats):
         raise ValueError('beats deve ser uma lista de unidades narrativas.')
@@ -121,17 +124,22 @@ def build_report(root, episode):
           and isinstance(payoff.get('line_ids'), list) and bool(payoff['line_ids'])
           and all(i in payoff_ids for i in payoff['line_ids']), str(payoff))
     check('revisão factual documentada', concrete_note(plan.get('facts_review')), str(plan.get('facts_review', '')))
-    check('pergunta final e convite oficial', len(lines) >= 3 and lines[-2]['text'].rstrip().endswith('?')
-          and lines[-1]['text'] == cfg['closing_invite'], 'Pergunta penúltima; convite exato na última fala.')
+    if cfg.get('require_final_question', True):
+        check('pergunta final e convite oficial', len(lines) >= 3 and lines[-2]['text'].rstrip().endswith('?')
+              and lines[-1]['text'] == cfg['closing_invite'], 'Pergunta penúltima; convite exato na última fala.')
+    else:
+        check('convite do canal no fechamento', lines[-1]['text'] == cfg['closing_invite'], 'Convite exato na última fala.')
     mid = ' '.join(l['text'] for l in lines[1:-2])
     early = ' '.join(l['text'] for l in lines[:-1])
-    check('voz documental sem você no desenvolvimento', not re.search(r'\bvoc[eê]\b', mid, re.I), 'Você fica no título e na pergunta final.')
+    if not cfg.get('allow_second_person', False):
+        check('voz documental sem você no desenvolvimento', not re.search(r'\bvoc[eê]\b', mid, re.I), 'Você fica no título e na pergunta final.')
     check('uma chamada à ação, apenas no fechamento', not re.search(r'\b(inscreva|inscrever|curta|compartilhe)\b|deixe (?:o |um )?like|antes de começar', early, re.I), 'Não antecipar convite nem inserir apresentação do canal.')
     check('indicações visuais fora da narração', all('[ON SCREEN:' not in l['text'] and '[ON SCREEN:' not in l.get('say', '') for l in lines), 'As marcações ficam no plano editorial, sem serem narradas.')
     for name in ('FACTS.md', 'TREATMENT.md'):
         check(name + ' preenchido', (episode / name).is_file() and bool((episode / name).read_text(encoding='utf-8').strip()), name)
+    shared_root = Path(ambiente.read_config(root).get('shared_root', root))
     source_paths = [episode / PLAN, episode / 'lines.json', episode / 'FACTS.md', episode / 'TREATMENT.md',
-                    root / 'config/voice.md', root / 'config/yt-script.json', root / 'tools/hookscore_pt.py', root / 'tools/yt_script.py']
+                    root / 'config/voice.md', root / 'config/yt-script.json', shared_root / 'tools/hookscore_pt.py', shared_root / 'tools/yt_script.py']
     sources = {str(p.resolve()): digest_file(p) for p in source_paths if p.is_file()}
     for p in source_paths[-4:]:
         if not p.is_file():

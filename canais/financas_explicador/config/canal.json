@@ -1,0 +1,53 @@
+{
+  "schema_version": 2,
+  "channel_id": "financas_explicador",
+  "language": "pt-BR",
+  "production_ready": true,
+  "integration_status": "integrado; revisoes por episodio permanecem obrigatorias",
+  "perfil_padrao": "short-vertical",
+  "perfis": {
+    "short-vertical": {
+      "width": 1080,
+      "height": 1920,
+      "preferred_duration": 60,
+      "duration_range": [
+        45,
+        65
+      ],
+      "shorts_zones": true
+    }
+  },
+  "voice_provider": "elevenlabs",
+  "voice": "oJebhZNaPllxk6W0LSBA",
+  "voice_selection": "Carla; metadados ElevenLabs confirmam pt e accent brazilian. ID fixo; revisao sonora obrigatoria por episodio.",
+  "elevenlabs": {
+    "model_id": "eleven_multilingual_v2",
+    "voice_settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "speed": 1.0
+    },
+    "max_new_characters": 0
+  },
+  "hook_voice_settings": {
+    "stability": 0.38
+  },
+  "tts_endpoint": "with-timestamps",
+  "voice_max_new_characters": 0,
+  "rate": "+0%",
+  "pitch": "+0Hz",
+  "lufs": -16,
+  "true_peak_max": -1,
+  "official_outro": false,
+  "outro_duration": 0,
+  "branding": {
+    "logo": false,
+    "opening_sting": false
+  },
+  "plano_max_segundos": 8,
+  "visual_config": "config/visual.json",
+  "subtitles_config": "config/legendas.json",
+  "thumbnail_horizontal_width": 1280,
+  "fps_policy": "Saída de 30 fps definida exclusivamente para o estilo explicador deste perfil em config/visual.json.",
+  "note": "Perfil isolado; TTS com timestamps em tools/stages.py, motor e yt-script compartilhados. Teto de gasto por episodio inicia em zero."
+}

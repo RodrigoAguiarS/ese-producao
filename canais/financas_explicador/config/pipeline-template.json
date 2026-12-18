@@ -1,0 +1,1194 @@
+{
+  "schema_version": 1,
+  "pipeline_revision": 9,
+  "channel_id": "financas_explicador",
+  "editorial_order": null,
+  "production_ready": true,
+  "steps": [
+    {
+      "id": "script-check",
+      "deps": [],
+      "inputs": [
+        "editorial/yt-script.json",
+        "lines.json",
+        "FACTS.md",
+        "TREATMENT.md",
+        "{root}/config/canal.json",
+        "{root}/config/visual.json",
+        "{root}/config/legendas.json",
+        "{root}/config/yt-script.json",
+        "{root}/config/voice.md",
+        "{yt_skills}/yt-script/SKILL.md",
+        "{yt_skills}/yt-script/hooks.json",
+        "{yt_skills}/yt-script/hookscore.py",
+        "{root}/tools/stages.py",
+        "{shared_root}/tools/*.py",
+        "{root}/config/ambiente.local.json"
+      ],
+      "outputs": [
+        "validation/yt-script.json",
+        "validation/yt-script.md"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{shared_root}/tools/yt_script.py",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "cache": {
+        "params": [],
+        "env": [
+          "python",
+          "node",
+          "ffmpeg",
+          "browser",
+          "lemo_root",
+          "shared_root"
+        ],
+        "manifest": [
+          "channel_id",
+          "title",
+          "style",
+          "perfil"
+        ]
+      }
+    },
+    {
+      "id": "direction",
+      "kind": "review",
+      "deps": [
+        "script-check"
+      ],
+      "inputs": [
+        "TREATMENT.md",
+        "FACTS.md",
+        "DECISOES.md",
+        "validation/yt-script.json",
+        "validation/yt-script.md",
+        "{root}/config/canal.json",
+        "{root}/config/visual.json",
+        "{root}/config/legendas.json",
+        "{root}/config/yt-script.json",
+        "{root}/config/voice.md",
+        "{root}/tools/stages.py",
+        "{shared_root}/tools/*.py",
+        "{root}/config/ambiente.local.json",
+        "{yt_skills}/yt-script/SKILL.md",
+        "{yt_skills}/yt-script/hooks.json",
+        "{yt_skills}/yt-script/hookscore.py",
+        "{root}/prompts/yt-script.md"
+      ],
+      "outputs": [
+        "TREATMENT.md",
+        "FACTS.md"
+      ],
+      "cache": {
+        "params": [
+          "width",
+          "height",
+          "fps",
+          "fps_evidence",
+          "preferred_duration",
+          "duration_range"
+        ],
+        "env": [
+          "shared_root"
+        ],
+        "manifest": [
+          "channel_id",
+          "title",
+          "style",
+          "perfil"
+        ]
+      },
+      "review": {
+        "checks": [
+          "yt-script"
+        ],
+        "read": [
+          "{root}/config/voice.md",
+          "{root}/config/visual.json",
+          "{root}/prompts/yt-script.md",
+          "{yt_skills}/yt-script/SKILL.md"
+        ]
+      }
+    },
+    {
+      "id": "preflight",
+      "deps": [
+        "direction"
+      ],
+      "inputs": [
+        "TREATMENT.md",
+        "FACTS.md",
+        "lines.json",
+        "editorial/yt-script.json",
+        "validation/yt-script.json",
+        "validation/yt-script.md",
+        "{root}/config/canal.json",
+        "{root}/config/visual.json",
+        "{root}/config/legendas.json",
+        "{root}/config/yt-script.json",
+        "{root}/config/voice.md",
+        "{yt_skills}/yt-script/SKILL.md",
+        "{yt_skills}/yt-script/hooks.json",
+        "{yt_skills}/yt-script/hookscore.py",
+        "{root}/tools/stages.py",
+        "{shared_root}/tools/*.py",
+        "{root}/config/ambiente.local.json"
+      ],
+      "outputs": [
+        "validation/preflight.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/stages.py",
+        "preflight",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "cache": {
+        "params": [
+          "width",
+          "height",
+          "fps",
+          "fps_evidence",
+          "preferred_duration",
+          "duration_range",
+          "voice",
+          "voice_provider",
+          "elevenlabs"
+        ],
+        "env": [
+          "python",
+          "node",
+          "ffmpeg",
+          "browser",
+          "lemo_root",
+          "shared_root"
+        ],
+        "manifest": [
+          "channel_id",
+          "title",
+          "style",
+          "perfil"
+        ]
+      }
+    },
+    {
+      "id": "voice",
+      "deps": [
+        "preflight"
+      ],
+      "inputs": [
+        "lines.json",
+        "editorial/yt-script.json",
+        "FACTS.md",
+        "TREATMENT.md",
+        "validation/yt-script.json",
+        "validation/yt-script.md",
+        "{root}/config/canal.json",
+        "{root}/config/visual.json",
+        "{root}/config/legendas.json",
+        "{root}/config/yt-script.json",
+        "{root}/config/voice.md",
+        "{yt_skills}/yt-script/SKILL.md",
+        "{yt_skills}/yt-script/hooks.json",
+        "{yt_skills}/yt-script/hookscore.py",
+        "{root}/tools/stages.py",
+        "{shared_root}/tools/*.py",
+        "{root}/config/ambiente.local.json"
+      ],
+      "outputs": [
+        "audio/voice/*.wav",
+        "audio/voice/alignment/*.json",
+        "audio/voice/dur.json",
+        "audio/voice/words-elevenlabs.json",
+        "validation/voice-usage.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/stages.py",
+        "voice",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "cache": {
+        "params": [
+          "voice",
+          "voice_provider",
+          "elevenlabs"
+        ],
+        "env": [
+          "python",
+          "node",
+          "ffmpeg",
+          "browser",
+          "lemo_root",
+          "shared_root"
+        ],
+        "manifest": [
+          "channel_id",
+          "title",
+          "style",
+          "perfil"
+        ]
+      }
+    },
+    {
+      "id": "voice-check",
+      "deps": [
+        "voice"
+      ],
+      "inputs": [
+        "lines.json",
+        "audio/voice/*.wav",
+        "{root}/config/canal.json",
+        "{root}/config/visual.json",
+        "{root}/config/legendas.json",
+        "{root}/config/yt-script.json",
+        "{root}/config/voice.md",
+        "{root}/tools/stages.py",
+        "{shared_root}/tools/*.py",
+        "{root}/config/ambiente.local.json"
+      ],
+      "outputs": [
+        "validation/takes-asr.json",
+        "audio/voice/words-pt.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/stages.py",
+        "voice-check",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "cache": {
+        "params": [
+          "asr_model",
+          "asr_prompt"
+        ],
+        "env": [
+          "python",
+          "node",
+          "ffmpeg",
+          "browser",
+          "lemo_root",
+          "shared_root"
+        ],
+        "manifest": [
+          "channel_id",
+          "title",
+          "style",
+          "perfil"
+        ]
+      }
+    },
+    {
+      "id": "timeline",
+      "deps": [
+        "voice-check"
+      ],
+      "inputs": [
+        "lines.json",
+        "editorial/yt-script.json",
+        "audio/voice/*.wav",
+        "audio/voice/words-elevenlabs.json",
+        "{root}/config/canal.json",
+        "{root}/config/visual.json",
+        "{root}/config/legendas.json",
+        "{root}/config/yt-script.json",
+        "{root}/config/voice.md",
+        "{root}/tools/stages.py",
+        "{shared_root}/tools/*.py",
+        "{root}/config/ambiente.local.json"
+      ],
+      "outputs": [
+        "timeline.json",
+        "outro.json",
+        "audio/narracao-raw.wav"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/stages.py",
+        "timeline",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "cache": {
+        "params": [
+          "width",
+          "height",
+          "fps",
+          "fps_evidence",
+          "preferred_duration",
+          "duration_range"
+        ],
+        "env": [
+          "python",
+          "node",
+          "ffmpeg",
+          "browser",
+          "lemo_root",
+          "shared_root"
+        ],
+        "manifest": [
+          "channel_id",
+          "title",
+          "style",
+          "perfil"
+        ]
+      }
+    },
+    {
+      "id": "audio",
+      "deps": [
+        "timeline"
+      ],
+      "inputs": [
+        "audio/narracao-raw.wav",
+        "{root}/tools/stages.py",
+        "{shared_root}/tools/*.py",
+        "{root}/config/ambiente.local.json"
+      ],
+      "outputs": [
+        "audio/narracao.wav",
+        "audio/mix.wav",
+        "audio/musica.wav",
+        "audio/efeitos.wav",
+        "audio/ambiencia.wav",
+        "validation/audio-production.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/stages.py",
+        "audio",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "cache": {
+        "params": [],
+        "env": [
+          "python",
+          "node",
+          "ffmpeg",
+          "browser",
+          "lemo_root",
+          "shared_root"
+        ],
+        "manifest": [
+          "channel_id",
+          "title",
+          "style",
+          "perfil"
+        ]
+      }
+    },
+    {
+      "id": "audio-check",
+      "deps": [
+        "audio"
+      ],
+      "inputs": [
+        "timeline.json",
+        "audio/narracao.wav",
+        "audio/mix.wav",
+        "audio/musica.wav",
+        "audio/efeitos.wav",
+        "audio/ambiencia.wav",
+        "{root}/config/canal.json",
+        "{root}/config/visual.json",
+        "{root}/config/legendas.json",
+        "{root}/config/yt-script.json",
+        "{root}/config/voice.md",
+        "{root}/tools/stages.py",
+        "{shared_root}/tools/*.py",
+        "{root}/config/ambiente.local.json"
+      ],
+      "outputs": [
+        "validation/audio-checks.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/stages.py",
+        "audio-check",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "cache": {
+        "params": [
+          "width",
+          "height",
+          "fps",
+          "fps_evidence",
+          "preferred_duration",
+          "duration_range",
+          "lufs"
+        ],
+        "env": [
+          "python",
+          "node",
+          "ffmpeg",
+          "browser",
+          "lemo_root",
+          "shared_root"
+        ],
+        "manifest": [
+          "channel_id",
+          "title",
+          "style",
+          "perfil"
+        ]
+      }
+    },
+    {
+      "id": "audio-review",
+      "kind": "review",
+      "deps": [
+        "audio-check"
+      ],
+      "inputs": [
+        "audio/narracao.wav",
+        "audio/mix.wav",
+        "validation/audio-checks.json",
+        "validation/audio-review.md"
+      ],
+      "outputs": [
+        "validation/audio-review.md"
+      ],
+      "cache": {
+        "params": [],
+        "env": [],
+        "manifest": [],
+        "deps": []
+      },
+      "review": {
+        "human": true,
+        "inspected_min": 1,
+        "coverage": [
+          "audio/narracao.wav",
+          "audio/mix.wav"
+        ]
+      }
+    },
+    {
+      "id": "subtitles",
+      "deps": [
+        "timeline"
+      ],
+      "inputs": [
+        "timeline.json",
+        "{root}/config/canal.json",
+        "{root}/config/visual.json",
+        "{root}/config/legendas.json",
+        "{root}/config/yt-script.json",
+        "{root}/config/voice.md",
+        "{root}/tools/stages.py",
+        "{shared_root}/tools/*.py",
+        "{root}/config/ambiente.local.json"
+      ],
+      "outputs": [
+        "{slug}.srt",
+        "subtitles.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/stages.py",
+        "subtitles",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "cache": {
+        "params": [],
+        "env": [
+          "python",
+          "node",
+          "ffmpeg",
+          "browser",
+          "lemo_root",
+          "shared_root"
+        ],
+        "manifest": [
+          "channel_id",
+          "title",
+          "style",
+          "perfil"
+        ]
+      }
+    },
+    {
+      "id": "page",
+      "deps": [
+        "subtitles"
+      ],
+      "inputs": [
+        "timeline.json",
+        "subtitles.json",
+        "{root}/templates/index.html",
+        "{root}/templates/film.mjs",
+        "{root}/templates/style.css",
+        "{root}/config/canal.json",
+        "{root}/config/visual.json",
+        "{root}/config/legendas.json",
+        "{root}/config/yt-script.json",
+        "{root}/config/voice.md",
+        "{root}/tools/stages.py",
+        "{shared_root}/tools/*.py",
+        "{root}/config/ambiente.local.json"
+      ],
+      "outputs": [
+        "index.html",
+        "film.mjs",
+        "style.css",
+        "film-data.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/stages.py",
+        "page",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "cache": {
+        "params": [],
+        "env": [
+          "python",
+          "node",
+          "ffmpeg",
+          "browser",
+          "lemo_root",
+          "shared_root"
+        ],
+        "manifest": [
+          "channel_id",
+          "title",
+          "style",
+          "perfil"
+        ]
+      }
+    },
+    {
+      "id": "readcheck",
+      "deps": [
+        "page"
+      ],
+      "inputs": [
+        "index.html",
+        "film.mjs",
+        "style.css",
+        "film-data.json",
+        "timeline.json",
+        "{lib}/core/render/*.mjs",
+        "{root}/tools/stages.py",
+        "{shared_root}/tools/*.py",
+        "{root}/config/ambiente.local.json"
+      ],
+      "outputs": [
+        "validation/readcheck.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/stages.py",
+        "readcheck",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "cache": {
+        "params": [
+          "width",
+          "height",
+          "fps",
+          "fps_evidence",
+          "preferred_duration",
+          "duration_range"
+        ],
+        "env": [
+          "python",
+          "node",
+          "ffmpeg",
+          "browser",
+          "lemo_root",
+          "shared_root"
+        ],
+        "manifest": [
+          "channel_id",
+          "title",
+          "style",
+          "perfil"
+        ]
+      }
+    },
+    {
+      "id": "proof",
+      "deps": [
+        "readcheck"
+      ],
+      "inputs": [
+        "index.html",
+        "film.mjs",
+        "style.css",
+        "film-data.json",
+        "timeline.json",
+        "{lib}/core/render/*.mjs",
+        "{root}/tools/stages.py",
+        "{shared_root}/tools/*.py",
+        "{root}/config/ambiente.local.json"
+      ],
+      "outputs": [
+        "stills/proof/*.jpg",
+        "contact-sheet.jpg",
+        "validation/proof-index.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/stages.py",
+        "proof",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "cache": {
+        "params": [],
+        "env": [
+          "python",
+          "node",
+          "ffmpeg",
+          "browser",
+          "lemo_root",
+          "shared_root"
+        ],
+        "manifest": [
+          "channel_id",
+          "title",
+          "style",
+          "perfil"
+        ]
+      }
+    },
+    {
+      "id": "visual-review",
+      "kind": "review",
+      "deps": [
+        "proof"
+      ],
+      "inputs": [
+        "contact-sheet.jpg",
+        "stills/proof/*.jpg",
+        "validation/proof-index.json",
+        "validation/visual-review.md",
+        "TREATMENT.md",
+        "validation/readcheck.json"
+      ],
+      "outputs": [
+        "validation/visual-review.md"
+      ],
+      "cache": {
+        "params": [],
+        "env": [],
+        "manifest": [],
+        "deps": []
+      },
+      "review": {
+        "inspected_min": 1,
+        "coverage": [
+          "contact-sheet.jpg"
+        ]
+      }
+    },
+    {
+      "id": "render",
+      "deps": [
+        "audio-check",
+        "visual-review"
+      ],
+      "inputs": [
+        "index.html",
+        "film.mjs",
+        "style.css",
+        "film-data.json",
+        "timeline.json",
+        "{lib}/core/render/*.mjs",
+        "{root}/tools/stages.py",
+        "{shared_root}/tools/*.py",
+        "{root}/config/ambiente.local.json"
+      ],
+      "outputs": [
+        "video-silent.mp4"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/stages.py",
+        "render",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "cache": {
+        "params": [
+          "width",
+          "height",
+          "fps",
+          "fps_evidence",
+          "preferred_duration",
+          "duration_range"
+        ],
+        "env": [
+          "python",
+          "node",
+          "ffmpeg",
+          "browser",
+          "lemo_root",
+          "shared_root"
+        ],
+        "manifest": [
+          "channel_id",
+          "title",
+          "style",
+          "perfil"
+        ],
+        "deps": []
+      }
+    },
+    {
+      "id": "preview",
+      "deps": [
+        "render",
+        "audio"
+      ],
+      "inputs": [
+        "video-silent.mp4",
+        "audio/mix.wav",
+        "timeline.json",
+        "{root}/tools/stages.py",
+        "{shared_root}/tools/*.py",
+        "{root}/config/ambiente.local.json"
+      ],
+      "outputs": [
+        "{slug}-preview.mp4",
+        "validation/preview.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/stages.py",
+        "preview",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "cache": {
+        "params": [],
+        "env": [
+          "python",
+          "node",
+          "ffmpeg",
+          "browser",
+          "lemo_root",
+          "shared_root"
+        ],
+        "manifest": [
+          "channel_id",
+          "title",
+          "style",
+          "perfil"
+        ]
+      }
+    },
+    {
+      "id": "preview-check",
+      "deps": [
+        "preview"
+      ],
+      "inputs": [
+        "{slug}-preview.mp4",
+        "timeline.json",
+        "validation/proof-index.json",
+        "index.html",
+        "film.mjs",
+        "style.css",
+        "film-data.json",
+        "{root}/config/canal.json",
+        "{root}/config/visual.json",
+        "{root}/config/legendas.json",
+        "{root}/config/yt-script.json",
+        "{root}/config/voice.md",
+        "{root}/tools/stages.py",
+        "{shared_root}/tools/*.py",
+        "{root}/config/ambiente.local.json"
+      ],
+      "outputs": [
+        "validation/preview-checks.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/stages.py",
+        "preview-check",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "cache": {
+        "params": [],
+        "env": [
+          "python",
+          "node",
+          "ffmpeg",
+          "browser",
+          "lemo_root",
+          "shared_root"
+        ],
+        "manifest": [
+          "channel_id",
+          "title",
+          "style",
+          "perfil"
+        ]
+      }
+    },
+    {
+      "id": "publicacao",
+      "deps": [
+        "render"
+      ],
+      "inputs": [
+        "video-silent.mp4",
+        "FACTS.md",
+        "timeline.json",
+        "{root}/config/canal.json",
+        "{root}/config/visual.json",
+        "{root}/config/legendas.json",
+        "{root}/config/yt-script.json",
+        "{root}/config/voice.md",
+        "{root}/tools/stages.py",
+        "{shared_root}/tools/*.py",
+        "{root}/config/ambiente.local.json"
+      ],
+      "outputs": [
+        "thumbnail.jpg",
+        "poster.jpg",
+        "youtube.md",
+        "CREDITS",
+        "REBUILD.md",
+        "validation/publicacao.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/stages.py",
+        "publicacao",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "cache": {
+        "params": [],
+        "env": [
+          "python",
+          "node",
+          "ffmpeg",
+          "browser",
+          "lemo_root",
+          "shared_root"
+        ],
+        "manifest": [
+          "channel_id",
+          "title",
+          "style",
+          "perfil"
+        ]
+      }
+    },
+    {
+      "id": "publicacao-check",
+      "deps": [
+        "publicacao"
+      ],
+      "inputs": [
+        "thumbnail.jpg",
+        "youtube.md",
+        "{root}/tools/stages.py",
+        "{shared_root}/tools/*.py",
+        "{root}/config/ambiente.local.json"
+      ],
+      "outputs": [
+        "validation/publicacao-checks.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/stages.py",
+        "publicacao-check",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "cache": {
+        "params": [],
+        "env": [
+          "python",
+          "node",
+          "ffmpeg",
+          "browser",
+          "lemo_root",
+          "shared_root"
+        ],
+        "manifest": [
+          "channel_id",
+          "title",
+          "style",
+          "perfil"
+        ]
+      }
+    },
+    {
+      "id": "master",
+      "deps": [
+        "render",
+        "audio",
+        "audio-review"
+      ],
+      "inputs": [
+        "video-silent.mp4",
+        "audio/mix.wav",
+        "timeline.json",
+        "{root}/config/canal.json",
+        "{root}/config/visual.json",
+        "{root}/config/legendas.json",
+        "{root}/config/yt-script.json",
+        "{root}/config/voice.md",
+        "{root}/tools/stages.py",
+        "{shared_root}/tools/*.py",
+        "{root}/config/ambiente.local.json"
+      ],
+      "outputs": [
+        "{slug}.mp4",
+        "audio/mix-final-aac.wav",
+        "chapters.ffmeta",
+        "validation/loudnorm-pass1.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/stages.py",
+        "master",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "cache": {
+        "params": [
+          "width",
+          "height",
+          "fps",
+          "fps_evidence",
+          "preferred_duration",
+          "duration_range",
+          "lufs"
+        ],
+        "env": [
+          "python",
+          "node",
+          "ffmpeg",
+          "browser",
+          "lemo_root",
+          "shared_root"
+        ],
+        "manifest": [
+          "channel_id",
+          "title",
+          "style",
+          "perfil"
+        ],
+        "deps": [
+          "render",
+          "audio"
+        ]
+      }
+    },
+    {
+      "id": "final-asr",
+      "deps": [
+        "master"
+      ],
+      "inputs": [
+        "audio/narracao.wav",
+        "audio/mix-final-aac.wav",
+        "timeline.json",
+        "{root}/tools/stages.py",
+        "{shared_root}/tools/*.py",
+        "{root}/config/ambiente.local.json"
+      ],
+      "outputs": [
+        "validation/full-transcriptions.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/stages.py",
+        "final-asr",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "cache": {
+        "params": [
+          "asr_model",
+          "asr_prompt"
+        ],
+        "env": [
+          "python",
+          "node",
+          "ffmpeg",
+          "browser",
+          "lemo_root",
+          "shared_root"
+        ],
+        "manifest": [
+          "channel_id",
+          "title",
+          "style",
+          "perfil"
+        ]
+      }
+    },
+    {
+      "id": "validate",
+      "deps": [
+        "final-asr",
+        "publicacao-check"
+      ],
+      "inputs": [
+        "{slug}.mp4",
+        "timeline.json",
+        "validation/proof-index.json",
+        "index.html",
+        "film.mjs",
+        "style.css",
+        "film-data.json",
+        "validation/full-transcriptions.json",
+        "{root}/config/canal.json",
+        "{root}/config/visual.json",
+        "{root}/config/legendas.json",
+        "{root}/config/yt-script.json",
+        "{root}/config/voice.md",
+        "{root}/tools/stages.py",
+        "{shared_root}/tools/*.py",
+        "{root}/config/ambiente.local.json"
+      ],
+      "outputs": [
+        "validation/technical-checks.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/stages.py",
+        "validate",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "cache": {
+        "params": [],
+        "env": [
+          "python",
+          "node",
+          "ffmpeg",
+          "browser",
+          "lemo_root",
+          "shared_root"
+        ],
+        "manifest": [
+          "channel_id",
+          "title",
+          "style",
+          "perfil"
+        ]
+      }
+    },
+    {
+      "id": "deliver",
+      "kind": "review",
+      "deps": [
+        "validate"
+      ],
+      "inputs": [
+        "{slug}.mp4",
+        "{slug}.srt",
+        "thumbnail.jpg",
+        "poster.jpg",
+        "youtube.md",
+        "CREDITS",
+        "REBUILD.md",
+        "TREATMENT.md",
+        "FACTS.md",
+        "DECISOES.md",
+        "validation/technical-checks.json",
+        "validation/audio-review.md",
+        "validation/visual-review.md",
+        "validation/final-review.md"
+      ],
+      "outputs": [
+        "validation/final-review.md"
+      ],
+      "cache": {
+        "params": [],
+        "env": [],
+        "manifest": [
+          "channel_id",
+          "title",
+          "style",
+          "perfil"
+        ]
+      },
+      "review": {
+        "inspected_min": 1,
+        "completion": "Estado da revisão final",
+        "completion_requires": [
+          "Reprodução contínua"
+        ]
+      }
+    }
+  ]
+}

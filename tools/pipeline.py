@@ -559,6 +559,8 @@ def new_episode(root, slug, perfil=None, momentos=None):
         raise ValueError('episodios existe, mas não é uma pasta.')
     # Conferir tudo antes de criar pastas: um erro não pode deixar o episódio pela metade.
     channel = read_json(root / 'config/canal.json')
+    if channel.get('production_ready', True) is not True:
+        raise ValueError('Canal configurado, mas integração de produção ainda pendente; nenhum episódio criado.')
     manifest = read_json(root / 'config/pipeline-template.json')
     perfil = perfil or channel['perfil_padrao']
     if perfil not in channel['perfis']:
@@ -701,6 +703,24 @@ def backup(p):
     print(f'Backup completo: {dest} ({count} arquivos). Cópia local; mantenha também backup em outro dispositivo.')
 
 
+def select_channel_root(root, channel=None):
+    """Canal omitido conserva a raiz e os contratos existentes do E SE."""
+    root = Path(root).resolve()
+    if channel is None or channel == 'ese':
+        return root
+    if not isinstance(channel, str) or not SAFE_ID.fullmatch(channel):
+        raise ValueError('ID de canal inválido.')
+    candidate = (root / 'canais' / channel).resolve()
+    if not inside(candidate, root) or candidate == root:
+        raise ValueError('Canal deve ficar dentro da pasta canais/.')
+    config = candidate / 'config/canal.json'
+    if not inside(config.resolve(), candidate) or not config.is_file():
+        raise ValueError('Canal inexistente ou configuração fora de sua pasta: ' + channel)
+    if read_json(config).get('channel_id') != channel:
+        raise ValueError('channel_id não corresponde ao canal selecionado.')
+    return candidate
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=ROOT)
@@ -735,8 +755,10 @@ def main():
             command.add_argument('--inspected', default='', help='globs separados por ; dos arquivos realmente abertos')
             command.add_argument('--read', default='', help='guias lidos, separados por ;')
             command.add_argument('--human', action='store_true', help='SOMENTE o usuário: aprovação perceptual humana')
+    for command in sub.choices.values():
+        command.add_argument('--canal', metavar='ID', help='Canal explícito; omitido mantém E SE.')
     args = parser.parse_args()
-    root = args.root.resolve()
+    root = select_channel_root(args.root, args.canal)
     if args.action == 'momentos':
         from catalogo import momentos_read, momentos_sync, momentos_summary
         if args.importar_historico and args.operation != 'sync':
