@@ -294,7 +294,7 @@ class TemplateCacheTests(unittest.TestCase):
         isolated_skills = patch('hookscore_pt.skills_root', return_value=self.root / 'skills')
         isolated_skills.start()
         self.addCleanup(isolated_skills.stop)
-        template = read_json(Path(__file__).resolve().parents[1] / 'config/pipeline-template.json')
+        template = read_json(Path(__file__).resolve().parents[1] / 'canais/e_se/config/pipeline-template.json')
         self.steps = copy.deepcopy(template['steps'])
         # Compatibilidade de manifestos históricos: não reinserir estas etapas no template atual.
         self.steps[2:2] = [{'id': 'prototype',
@@ -537,11 +537,11 @@ class TemplateCacheTests(unittest.TestCase):
 class VoiceTests(unittest.TestCase):
     def test_new_episode_inherits_channel_voice_and_requires_explicit_spending_limit(self):
         original = Path(__file__).resolve().parents[1]
-        channel = read_json(original / 'config/canal.json')
+        channel = read_json(original / 'canais/e_se/config/canal.json')
         with tempfile.TemporaryDirectory(prefix='ese-voice-default-') as tmp:
             root = Path(tmp); (root / 'config').mkdir(); (root / 'episodios').mkdir()
             for name in ('canal.json', 'pipeline-template.json'):
-                shutil.copyfile(original / 'config' / name, root / 'config' / name)
+                shutil.copyfile(original / 'canais/e_se/config' / name, root / 'config' / name)
             with contextlib.redirect_stdout(io.StringIO()):
                 new_episode(root, 'voice-default')
             manifest = read_json(root / 'episodios/voice-default/episode.json')
@@ -557,8 +557,9 @@ class VoiceTests(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix='ese-voice-limit-') as tmp:
             root = Path(tmp); (root / 'config').mkdir(); (root / 'library').mkdir()
             for name in ('config/canal.json', 'config/pipeline-template.json', 'tools/voz.py', 'tools/voz_lote.py',
-                         'tools/cache.py', 'tools/yt_script.py', 'tools/hookscore_pt.py'):
-                (root / name).parent.mkdir(exist_ok=True); shutil.copyfile(original / name, root / name)
+                         'tools/cache.py', 'tools/canais.py', 'tools/yt_script.py', 'tools/hookscore_pt.py'):
+                (root / name).parent.mkdir(exist_ok=True)
+                shutil.copyfile(original / ('canais/e_se/' + name if name.startswith('config/') else name), root / name)
             atomic_json(root / 'config/ambiente.local.json', {
                 'lemo_root': str(root / 'library'), 'python': sys.executable, 'node': sys.executable, 'ffmpeg': sys.executable})
             with contextlib.redirect_stdout(io.StringIO()):
@@ -584,7 +585,7 @@ class VoiceTests(unittest.TestCase):
             root = Path(tmp); episode = root / 'episodios/teste'; episode.mkdir(parents=True)
             (root / 'config').mkdir(); (root / 'tools').mkdir()
             lib = root / 'library'; (lib / 'core/tts').mkdir(parents=True)
-            for name in ('voz.py', 'cache.py'):
+            for name in ('voz.py', 'cache.py', 'canais.py'):
                 shutil.copyfile(Path(__file__).resolve().parents[1] / 'tools' / name, root / 'tools' / name)
             counter = root / 'calls.txt'
             # Fake service: emits PCM silence locally; never contacts Edge or loads a model.
@@ -830,7 +831,7 @@ class TechnicalTests(unittest.TestCase):
         self.path = Path(self.tmp.name)
         from types import SimpleNamespace
         (self.path / 'config').mkdir()
-        shutil.copyfile(Path(__file__).resolve().parents[1] / 'config/canal.json', self.path / 'config/canal.json')
+        shutil.copyfile(Path(__file__).resolve().parents[1] / 'canais/e_se/config/canal.json', self.path / 'config/canal.json')
         self.p = SimpleNamespace(episode=self.path, root=self.path, manifest={'params': {}})
 
     def tearDown(self):
@@ -871,7 +872,7 @@ class TechnicalTests(unittest.TestCase):
 
     def test_template_has_only_intentional_author_adapters(self):
         root = Path(__file__).resolve().parents[1]
-        template = read_json(root / 'config/pipeline-template.json')
+        template = read_json(root / 'canais/e_se/config/pipeline-template.json')
         by_id = {s['id']: s for s in template['steps']}
         for sid in ('voice-check', 'subtitles', 'readcheck', 'master', 'final-asr', 'validate'):
             self.assertIn('{root}/tools/tecnico.py', by_id[sid]['command'])
@@ -1020,7 +1021,7 @@ class TechnicalTests(unittest.TestCase):
         (root / 'config').mkdir(exist_ok=True); (root / 'episodios').mkdir()
         original = Path(__file__).resolve().parents[1]
         for name in ('canal.json', 'pipeline-template.json'):
-            shutil.copyfile(original / 'config' / name, root / 'config' / name)
+            shutil.copyfile(original / 'canais/e_se/config' / name, root / 'config' / name)
         with contextlib.redirect_stdout(io.StringIO()):
             new_episode(root, 'novo')
         with self.assertRaisesRegex(ValueError, 'já existe'):
@@ -1039,7 +1040,7 @@ class MomentosCatalogTests(unittest.TestCase):
             'lemo_root': str(self.root / 'library'), 'python': sys.executable})
         original = Path(__file__).resolve().parents[1]
         for name in ('canal.json', 'pipeline-template.json'):
-            shutil.copyfile(original / 'config' / name, self.root / 'config' / name)
+            shutil.copyfile(original / 'canais/e_se/config' / name, self.root / 'config' / name)
         self.columns = MOMENTOS_COLUMNS
         self.row = dict(zip(MOMENTOS_COLUMNS, ('MH-001', 'E se um marco mudasse a história?',
             'Evento histórico de teste', 'https://example.org/fonte', 'PENDENTE', '—', '—', '—', '—')))

@@ -180,7 +180,7 @@ class DiagnosticoEditorial(Fixture):
         (self.root / 'config').mkdir()
         original = Path(__file__).resolve().parents[1]
         import shutil
-        shutil.copyfile(original / 'config/yt-script.json', self.root / 'config/yt-script.json')
+        shutil.copyfile(original / 'canais/e_se/config/yt-script.json', self.root / 'config/yt-script.json')
 
         def fake(skill, args, cwd=None, json_out=False):
             if skill == 'yt-script':

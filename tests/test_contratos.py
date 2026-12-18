@@ -60,7 +60,7 @@ class Base(unittest.TestCase):
     def channel_files(self):
         (self.root / 'config').mkdir(exist_ok=True)
         for name in ('canal.json', 'pipeline-template.json'):
-            shutil.copyfile(ORIGINAL / 'config' / name, self.root / 'config' / name)
+            shutil.copyfile(ORIGINAL / 'canais/e_se/config' / name, self.root / 'config' / name)
 
     def episode(self, ident, steps=None, title='Episódio'):
         folder = self.root / 'episodios' / ident
