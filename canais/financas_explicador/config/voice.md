@@ -11,8 +11,9 @@ com indicação visual de gráfico simples, comparação, diagrama ou texto anim
 Usar gancho, virada, corpo, entrega da promessa e fechamento da skill yt-script.
 
 Objetivo de 60 s; aceitar 45–65 s com áudio real. A duração do MP4 prevalece sobre
-qualquer contagem de palavras. Formato 1080×1920. Fundo escuro, contraste claro e
-destaque dourado definidos em visual.json. Nenhuma vinheta de abertura.
+qualquer contagem de palavras. Formato 1080×1920. O estilo visual vem do catálogo do
+Lemo-Opuscar, escolhido para cada vídeo (três opções ao usuário, como no E SE...?);
+só as legendas e a área segura são do canal. Nenhuma vinheta de abertura.
 
 Narração por uma voz fixa do ElevenLabs, identificada em canal.json, modelo
 Multilingual v2, speed 1.0 e stability 0.50. Aplicar stability 0.38 somente às

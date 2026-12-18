@@ -82,6 +82,28 @@ class AlignmentTests(unittest.TestCase):
             stages.validate_visual({'type': 'simple_diagram', 'data': [{'label': ''}]})
 
 
+# Página mínima de episódio: o visual real é escrito a cada vídeo, no estilo do Lemo; aqui só importa o contrato.
+PAGE = '''<!doctype html><html><body style="margin:0"><canvas id="film" width="1080" height="1920"></canvas>
+<script type="module">
+import { drawSubtitles, subtitleState } from './src/legendas.mjs';
+const data = await (await fetch('film-data.json')).json();
+const g = document.getElementById('film').getContext('2d', { alpha: false });
+let boxes = [];
+window.DUR = data.timeline.duration;
+window.render = t => {
+  g.fillStyle = '#202428'; g.fillRect(0, 0, 1080, 1920);
+  g.fillStyle = '#ffffff'; g.font = '700 60px Arial'; g.fillText('Teste', 100, 400);
+  boxes = [{ id: 'teste', text: 'Teste', x0: 100, y0: 350, x1: 300, y1: 410 }];
+  drawSubtitles(g, data, t);
+};
+window.TEXTS = () => boxes;
+window.SUBTITLE_STATE = t => subtitleState(data.timeline, t);
+window.FILM_CONTRACT = { channel: 'financas_explicador', logo: false, openingSting: false, burnIn: true };
+window.render(0);
+window.READY = true;
+</script></body></html>'''
+
+
 class Fixture(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory(prefix='financas-test-')
@@ -116,11 +138,36 @@ class Fixture(unittest.TestCase):
 
 
 class ChannelTests(Fixture):
-    def test_initialization_has_fps_and_zero_budget(self):
-        self.assertEqual(self.c.manifest['params']['fps'], 30)
+    def test_initialization_leaves_style_and_fps_to_the_lemo_style(self):
+        self.assertIsNone(self.c.manifest['params'].get('fps'))
+        self.assertIsNone(self.c.manifest.get('style'))
+        self.assertNotIn('fps', self.c.visual)
+        self.assertNotIn('style_id', self.c.visual)
         self.assertEqual(self.c.manifest['params']['voice_max_new_characters'], 0)
-        self.assertEqual(self.c.manifest['style'], 'financas_explicador')
         self.assertEqual(read_json(pipeline.select_channel_root(SHARED) / 'config/canal.json')['perfis']['short-vertical']['duration_range'], [90, 180])
+
+    def test_template_uses_lemo_style_like_the_ese_channel(self):
+        p = pipeline.Pipeline(self.root, 'teste')
+        ids = [step['id'] for step in p.steps]
+        self.assertIn('film-data', ids)
+        self.assertNotIn('page', ids)
+        direction = p.by_id['direction']
+        for guide in ('STYLE.md', 'DEMO.md', 'DIRECTOR.md', 'TECHNIQUE.md'):
+            self.assertTrue(any(guide in item for item in direction['inputs']), guide)
+        self.assertEqual(direction['review']['checks'], ['tratamento', 'yt-script'])
+        self.assertFalse(any('QUALITY-GUIDELINES-E-SE' in item or 'PROMPT-MESTRE-E-SE' in item
+                             for item in direction['inputs']))
+        for step in p.steps:
+            self.assertFalse({'film.mjs', 'style.css'} & set(step['inputs']), step['id'])
+        for sid in ('readcheck', 'proof', 'render', 'validate'):
+            self.assertIn('src', p.by_id[sid]['inputs'], sid)
+        self.assertEqual(p.by_id['film-data']['outputs'], ['film-data.json', 'src/legendas.mjs'])
+
+    def test_visual_config_has_no_style_of_its_own(self):
+        for key in ('style_id', 'fps', 'background', 'foreground', 'accent', 'components'):
+            self.assertNotIn(key, self.c.visual)
+        self.assertFalse(self.c.visual['logo'])
+        self.assertTrue((self.c.root / 'config/catalogo-estilos.json').is_file())
 
     def test_cannot_write_outside_episode(self):
         with self.assertRaises(ValueError):
@@ -344,12 +391,14 @@ class MediaIntegrationTests(Fixture):
                                {'phase': 'body', 'line_ids': ['B1', 'B2'],
                                 'on_screen': '[ON SCREEN: Gráfico sintético de contagem.]', 'visual': visual}]})
         self.c.manifest['title'] = 'Contagem sintética'
+        self.c.manifest['params']['fps'] = 30
         self.c.write('episode.json', self.c.manifest)
         with contextlib.redirect_stdout(io.StringIO()):
             stages.timeline(self.c)
             stages.audio(self.c)
             stages.subtitles(self.c)
-            stages.page(self.c)
+            stages.film_data(self.c)
+            self.c.path('index.html').write_text(PAGE, encoding='utf-8')
             stages.tecnico.readcheck(self.c.pipeline())
             from audio_check import audio_check
             audio_check(self.c.pipeline())
