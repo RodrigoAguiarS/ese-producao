@@ -26,7 +26,7 @@ Não crie nem refaça vídeo, voz, animação, thumbnail, legendas ou SEO; não 
 Se faltar arquivo, decisão ou aprovação, informe a pendência e interrompa o envio.
 ```
 
-Se o pedido incluir vários vídeos, preencher as decisões de cada episódio e apresentar os planos separadamente. Não inventar datas ou copiar configurações de outro filme. Se o modo não foi escolhido, limitar-se a preparar o plano; a CLI usa privado por padrão quando um upload é explicitamente solicitado sem outra privacidade.
+Vários vídeos: decisões e planos separados por episódio, sem inventar datas nem copiar configurações de outro filme. Sem modo escolhido, só preparar o plano; a CLI usa privado por padrão quando um upload é explicitamente solicitado sem outra privacidade.
 
 ## Categorias pelo nome
 
@@ -34,16 +34,16 @@ Escolha na tabela [README.md — Validação, metadados e aprovação](../../REA
 
 ## Procedimento do operador ou agente
 
-1. Retomar conforme AGENTS.md; consultar só os trechos adicionais necessários. Não reabrir demos/reavaliar direção, mídia ou fontes por rotina, nem executar produção.
+1. Retomar por AGENTS.md, só com trechos adicionais necessários; sem produção ou releitura rotineira de demos/direção/mídia/fontes.
 2. Conferir arquivos/registro com `youtube status <slug>`; antes do envio real, conta/canal e remoto com `youtube status <slug> --remote`. Não exibir credenciais, tokens ou URLs secretas de sessão.
-3. Aplicar as decisões via CLI (`--category`, `--paid-promotion yes|no`, `--synthetic-media yes|no`, `--made-for-kids yes|no`), preferindo-a a editar manifestos/insumos aprovados. Respeitar registros existentes; não inferir decisões de youtube.md. Mudança de conteúdo volta à produção.
+3. Aplicar as decisões via CLI (`--category`, `--paid-promotion yes|no`, `--synthetic-media yes|no`, `--made-for-kids yes|no`), em vez de editar manifestos/insumos aprovados. Respeitar registros existentes; não inferir decisões de youtube.md. Mudança de conteúdo volta à produção.
 4. Rodar `youtube upload <slug> ... --dry-run` ou `youtube schedule <slug> ... --at "AAAA-MM-DDTHH:MM:SS-03:00" --dry-run`. Apresentar título, categoria, privacidade, declarações, data/fuso, MP4, SRT e capa. Plano local não confirma aceitação/envio remoto.
 5. ID existente: retomar sem duplicar upload. `youtube assets <slug>` retoma só SRT/capa; `--update-existing` altera privacidade/agendamento/promoção paga do mesmo ID, sem mudar SEO ou filme.
-6. Público/agendado: seguir integralmente [README.md — autorização de publicação](../../README.md#validação-metadados-e-aprovação): apresentar canal, episódio, metadados, arquivos/hashes e data/fuso; perguntar na conversa e aguardar autorização explícita do plano. Registrar autorização real com `--approval-note`; mudança de canal, conteúdo, declarações, privacidade ou data exige nova revisão/autorização. Pode autorizar conjunto identificado de planos revisados. Alternativa manual: `PUBLICAR <slug>`; agente não a digita. Privado explicitamente solicitado pode ser enviado após validação.
-7. Conferir resultado. Capa pendente de processamento: registrar, consultar estado e retomar `youtube assets <slug>` após processar. Diagnosticar erros antes de repetir; preservar journal, IDs e hashes. Sem materiais confirmados, envio não está completo.
+6. Público/agendado: cumprir integralmente [autorização de publicação](../../README.md#validação-metadados-e-aprovação), incluindo apresentação do plano, pergunta/espera na conversa, registro real com `--approval-note` e nova autorização após mudanças. Conjunto identificado de planos revisados pode ser autorizado junto. Alternativa manual: `PUBLICAR <slug>` (agente não digita). Privado explicitamente solicitado pode ser enviado após validação.
+7. Conferir resultado. Capa pendente de processamento: registrar, consultar estado e retomar `youtube assets <slug>` após processar. Diagnosticar erros antes de repetir; preservar journal, IDs e hashes. Sem materiais confirmados, o envio não está completo.
 8. Informar ID, URL, estado confirmado, materiais enviados/pendentes e agendamento. Privado/agendado não comprova publicação pública; não promover catálogo por inferência.
 
-Não usar `--human`, instalar dependências, alterar Lemo ou renovar aprovações. Entrega inválida bloqueia envio: informar ao responsável pela produção, sem refazer o filme. Aprovações técnicas, sonoras e finais permanecem obrigatórias. Parâmetros/erros: [README.md](../../README.md#youtube-api).
+Não usar `--human`, instalar dependências, alterar Lemo ou renovar aprovações. Entrega inválida bloqueia o envio: informar ao responsável pela produção, sem refazer o filme. Aprovações técnicas, sonoras e finais permanecem obrigatórias. Parâmetros/erros: [README.md](../../README.md#youtube-api).
 
 ## Inventário e organização de Momentos Históricos
 
@@ -55,4 +55,4 @@ Se eu solicitar aplicar, use --apply somente nas correspondências prontas, com 
 Informe ambiguidades, conflitos e pendências; não invente vínculos, URLs ou aprovações e não publique nenhum vídeo nessa organização.
 ```
 
-Para um título remoto diferente ou duplicado, o usuário pode indicar `--link MH-XXX=ID_OU_URL`. O comando preserva registros conflitantes para conciliação. Apenas produzir o inventário não altera o catálogo; Shorts prováveis não são prova de publicação pública.
+Título remoto diferente ou duplicado: o usuário pode indicar `--link MH-XXX=ID_OU_URL`; registros conflitantes são preservados para conciliação. Só o inventário não altera o catálogo; Shorts prováveis não provam publicação pública.

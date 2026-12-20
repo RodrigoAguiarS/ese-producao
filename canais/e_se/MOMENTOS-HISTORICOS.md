@@ -1,13 +1,13 @@
 # Momentos Históricos — E SE...?
 
-Fonte editorial da série: diretrizes, acervo, pautas, IDs, vínculos e provas. Entrada e mapa de leitura: [AGENTS.md](../../AGENTS.md). Técnica e entregas: [PRODUCAO.md](../../PRODUCAO.md). Ler este catálogo não inicia produção. Caminhos da tabela são relativos a `canais/e_se/`; os comandos rodam na raiz do repositório.
+Fonte editorial: diretrizes, acervo, pautas, IDs, vínculos e provas. Entrada: [AGENTS.md](../../AGENTS.md); técnica/entregas: [PRODUCAO.md](../../PRODUCAO.md). Leitura não inicia produção. Tabela relativa a `canais/e_se/`; comandos na raiz do repositório.
 
 ## Diretrizes permanentes da série
 
 - Idioma, perfis/FPS, direção e revisões: seguir PRODUCAO.md. Na série, usar `short-vertical` (preferir cerca de 95 s) e estilo `hd-2d`, salvo pedido do usuário.
 - Fatos reais, com contexto, datas, locais e pessoas. Título começa com "E se". Extrapolação (ex.: repetir hoje um evento) é identificada e separada dos fatos.
 - Fontes primárias e instituições especializadas; registrar em FACTS.md e CREDITS. A coluna Fontes é ponto de partida, não pesquisa concluída.
-- Acervo histórico obrigatório na pesquisa: buscar fotos, filmagens, documentos e áudios originais, priorizando fontes primárias. Baixar e incorporar os registros pertinentes com origem, autoria e direitos de uso verificados por arquivo; registrar fontes/créditos em FACTS.md e CREDITS e os usos em TREATMENT.md e episode.json. Usar áudio original quando disponível e relevante, com tradução fiel quando necessária. Se não houver material utilizável ou uma categoria não contribuir para o recorte, justificar no tratamento. Reconstruções identificadas; imagem ou voz sintética nunca substitui um registro autêntico sem identificação.
+- Pesquisar obrigatoriamente fotos, filmagens, documentos e áudios originais, priorizando fontes primárias. Baixar/incorporar registros pertinentes, verificando origem/autoria/direitos por arquivo; registrar fontes/créditos em FACTS.md/CREDITS e usos em TREATMENT.md/episode.json. Áudio original disponível/relevante exige uso e tradução fiel quando necessária. Justificar no tratamento material indisponível/inutilizável ou categoria sem contribuição ao recorte. Identificar reconstruções; nunca substituir registro autêntico por imagem/voz sintética sem identificação.
 - Vítimas e sobreviventes com respeito: sem imagens gráficas, diálogos inventados ou sensacionalismo. Separar causa comprovada, interpretação e incerteza.
 - Sincronização não aprova mídia; critérios de entrega em PRODUCAO.md, “Aprovações e revisão final”.
 
@@ -59,7 +59,7 @@ Regras:
 | MH-006 | E se você testemunhasse o primeiro pouso em Vênus? | Programa Venera | episodios/venera-16-missoes-venus/FACTS.md | PUBLICADO | episodios/venera-16-missoes-venus/episode.json | episodios/venera-16-missoes-venus/venera-16-missoes-venus.mp4 | https://www.youtube.com/watch?v=b2iUnlKzrAU | histórico:cdac69868c78d848b6d2ae9aa389bdb6b4b2ae6e8300b35936a7de6a43432a58 |
 | MH-007 | E se um telescópio espacial nascesse com um defeito? | Hubble e seu reparo | — | A CONFIRMAR | — | — | — | — |
 | MH-008 | E se você estivesse a bordo do Titanic? | Titanic (1912) | episodios/a-bordo-do-titanic/FACTS.md | PUBLICADO | episodios/a-bordo-do-titanic/episode.json | episodios/a-bordo-do-titanic/a-bordo-do-titanic.mp4 | https://www.youtube.com/watch?v=mQ1B6CW0BGE | histórico:eac77970f6aa38f85e472d4b69e7ca49d4ae325246d88586e66a07476f8796c2 |
-| MH-009 | E se você testemunhasse o fim da era dos dirigíveis? | Hindenburg (1937) | — | A CONFIRMAR | — | — | — | — |
+| MH-009 | E se você testemunhasse o fim da era dos dirigíveis? | Hindenburg (1937) | — | PRODUZIDO | episodios/fim-era-dirigiveis-hindenburg/episode.json | episodios/fim-era-dirigiveis-hindenburg/fim-era-dirigiveis-hindenburg.mp4 | — | pipeline:0107cdca8205081e9ba8dd8d86a2777f06b03a38e20e4598735738537ba4b695 |
 | MH-010 | E se uma montanha explodisse diante dos seus olhos? | Monte Santa Helena (1980) | — | A CONFIRMAR | — | — | — | — |
 | MH-011 | E se você estivesse em Pompeia no dia da erupção? | Vesúvio (79 d.C.) | — | A CONFIRMAR | — | — | — | — |
 | MH-012 | E se o oceano recuasse repentinamente? | Tsunami do Índico (2004) | — | A CONFIRMAR | — | — | — | — |
@@ -96,7 +96,7 @@ Regras:
 | MH-043 | E se uma erupção alterasse o clima do planeta? | Tambora (1815) | — | A CONFIRMAR | — | — | — | — |
 | MH-044 | E se 33 mineiros ficassem presos debaixo da Terra? | Resgate de Atacama (2010) | episodios/mineiros-presos-san-jose/FACTS.md | PUBLICADO | episodios/mineiros-presos-san-jose/episode.json | episodios/mineiros-presos-san-jose/mineiros-presos-san-jose.mp4 | https://www.youtube.com/watch?v=YTVPN8E7M5I | recebido-legado:f00049a7ec290887d843a4bb3c5cfb32390e16cf0b33ff8958183965d114e0ca |
 | MH-045 | E se você testemunhasse o nascimento do transistor? | Bell Labs (1947) | — | A CONFIRMAR | — | — | — | — |
-| MH-046 | E se uma máquina decifrasse mensagens secretas de guerra? | Bletchley Park e a Enigma | — | A CONFIRMAR | — | — | — | — |
+| MH-046 | E se uma máquina decifrasse mensagens secretas de guerra? | Bletchley Park e a Enigma | — | PRODUZIDO | episodios/maquina-decifrar-enigma/episode.json | episodios/maquina-decifrar-enigma/maquina-decifrar-enigma.mp4 | — | pipeline:f69e7b82639c00262eaaf31eb83542d62079df961c7ed7b5b54724a6d87fd126 |
 | MH-047 | E se você testemunhasse a primeira ligação por celular portátil? | Martin Cooper (1973) | — | A CONFIRMAR | — | — | — | — |
 | MH-048 | E se fosse possível ler o código da vida? | Projeto Genoma Humano | — | A CONFIRMAR | — | — | — | — |
 | MH-049 | E se um coração humano pudesse ser transplantado? | Primeiro transplante cardíaco humano (1967) | — | A CONFIRMAR | — | — | — | — |

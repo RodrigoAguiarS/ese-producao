@@ -1,11 +1,11 @@
 # Finanças — Catálogo de vídeos
 
-Fonte editorial do canal `financas_explicador`: diretrizes, pautas, IDs, ganchos sugeridos, vínculos e provas. Operação técnica: [README.md](README.md). Voz editorial: [config/voice.md](config/voice.md). Roteiro: [prompts/yt-script.md](prompts/yt-script.md). Ler este catálogo não inicia produção.
+Fonte editorial de `financas_explicador`: diretrizes, pautas, IDs, ganchos, vínculos e provas. Operação: [README.md](README.md); voz: [config/voice.md](config/voice.md); roteiro: [prompts/yt-script.md](prompts/yt-script.md). Leitura não inicia produção.
 
 ## Diretrizes permanentes do canal
 
 - Perfil, duração, voz e legendas: seguir `config/canal.json`, `config/visual.json` e `config/voice.md`; o estilo visual e o FPS vêm do Lemo, escolhidos por vídeo como no E SE...? (`short-vertical` 1080 × 1920, 45–65 s, preferir cerca de 60 s). Não herdar título "E se", vinheta, CTA ou estética do E SE.
-- O gancho sugerido é ponto de partida, não roteiro aprovado. A skill yt-script continua obrigatória: cinco alternativas pontuadas, top 2 e escolha registrada em `editorial/yt-script.json`. O gancho sugerido pode ser um dos cinco candidatos.
+- Gancho sugerido: ponto de partida, sem aprovação. Aplicar yt-script obrigatório: cinco alternativas pontuadas (sugestão pode ser uma), top 2 e escolha em `editorial/yt-script.json`.
 - Fatos, taxas, regras e limites conferidos em fontes oficiais na data da produção (por exemplo Banco Central, Tesouro Nacional, B3, CVM, Receita Federal, INSS/gov.br, Procon, birôs de crédito). Registrar em FACTS.md com data de consulta; a coluna Fontes é ponto de partida, não pesquisa concluída.
 - Taxas e rendimentos mudam: nunca fixar número sem fonte e data. Simulações e exemplos são identificados (`illustrative: true`); dados reais exigem `source`.
 - Educação financeira, não recomendação individual: sem promessa de rentabilidade, sem indicar produto, banco ou corretora específicos, sem "garantido". Separar fato, regra geral, exceção e opinião.

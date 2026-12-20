@@ -1,43 +1,43 @@
 # Voz editorial — canal E SE...?
 
-Perfil das skills `yt-*`; cópia em `~/.claude/youtube/voice.md` via `python tools/youtube.py voz --sync`.
-Fontes: sete roteiros entregues em `episodios/*/lines.json` (Titanic, 14-Bis, Challenger, Hudson, San José, Andes, Mamonas), PRODUCAO.md, MOMENTOS-HISTORICOS.md e config/canal.json. Hierarquia por domínio: PRODUCAO.md; metodologia de roteiro obrigatória: yt-script com as adaptações autorizadas em YOUTUBE.md. Este perfil preserva a identidade do canal.
+Perfil das skills `yt-*`; cópia `~/.claude/youtube/voice.md` via `python tools/youtube.py voz --sync`.
+Base: sete `episodios/*/lines.json` entregues (Titanic, 14-Bis, Challenger, Hudson, San José, Andes, Mamonas), PRODUCAO.md, MOMENTOS-HISTORICOS.md e config/canal.json. Autoridade por domínio: PRODUCAO.md; método obrigatório: yt-script, adaptado por YOUTUBE.md. Este perfil define a identidade.
 
 ## Quem fala e para quem
 
-- Narrador de documentário curto, em português brasileiro, em terceira pessoa e presente narrativo; fala com o espectador como "você" só na pergunta do título e na pergunta final.
-- Público: curioso de história, ciência e acontecimentos reais, sem exigir conhecimento prévio. Vê o vídeo no celular, em tela vertical, muitas vezes sem contexto do canal.
-- Tom: sóbrio, concreto, respeitoso. Emoção vem do fato e da imagem, não de adjetivo. Vítimas e sobreviventes são tratados com respeito, sem sensacionalismo.
+- Narrador documental em pt-BR, terceira pessoa e presente narrativo. “Você” só nas perguntas do título e final.
+- Público curioso de história, ciência e fatos reais, sem conhecimento prévio; assiste no celular vertical, frequentemente sem contexto do canal.
+- Tom sóbrio, concreto e respeitoso. Emoção do fato/imagem, não de adjetivos; sem sensacionalismo, respeitando vítimas/sobreviventes.
 
 ## Formato
 
-- Short vertical 1080 × 1920, de 90 a 180 s incluindo vinheta e encerramento (perfil `short-vertical`; `documentario-vertical` e `horizontal` só por pedido do usuário, conforme `config/canal.json`).
-- Ritmo medido em sete roteiros entregues (duração total ÷ palavras de `lines.json`): de 2,0 a 2,6 palavras por segundo (voz ElevenLabs, `speed` 1,15). Só para planejar: 90 s ≈ 190 a 235 palavras; 180 s ≈ 360 a 470, com vinheta e convite. O tempo real vem de `timeline.json`. Falas de 4 a 24 palavras (média de 8 a 14), uma ideia por fala; 24 a 44 falas por filme.
-- Padrão HD-2D cinematográfico; materiais da série: MOMENTOS-HISTORICOS.md, “Diretrizes permanentes da série”. Usuário pode escolher outros estilos do Lemo-Opuscar.
+- `short-vertical`: 1080×1920, 90–180 s incluindo encerramento/vinheta. `documentario-vertical` e `horizontal` só por pedido (config/canal.json).
+- Planejamento medido nos sete roteiros (duração total ÷ palavras): 2,0–2,6 palavras/s, ElevenLabs `speed` 1,15. Com vinheta/convite: 90 s ≈190–235 palavras; 180 s ≈360–470. Tempo real: timeline.json. Uma ideia por fala, 4–24 palavras (média 8–14), 24–44 falas/filme.
+- Padrão HD-2D cinematográfico; materiais: MOMENTOS-HISTORICOS.md, “Diretrizes permanentes da série”. Usuário pode escolher outro estilo do Lemo-Opuscar.
 
 ## Progressão do roteiro
 
-1. **Título como primeira fala.** O título começa com "E se" e é dito e exibido nos primeiros segundos. Em Momentos Históricos, a pergunta convida a testemunhar o fato; o fato em si não vira hipótese.
-2. **Gancho nos primeiros ~15 s.** Confirmar a promessa, abrir uma pergunta e indicar que existe desfecho. Inserir âncora factual cedo (data, lugar e pessoas quando aplicáveis). Cinco alternativas pontuadas em português, seguindo YOUTUBE.md.
-3. **Virada.** Explicitar o percurso do vídeo e começar a mostrar a ação, sem apresentação do canal nem convite antecipado.
-4. **Desenvolvimento.** Uma ideia por unidade, com indicação do que aparece na tela. Fatos, decisões e causas em progressão clara; separar causa comprovada, interpretação e incerteza. Cronologia pode ser reorganizada para servir à promessa, com transições compreensíveis e sem distorcer os acontecimentos.
-5. **Entrega da promessa.** Responder explicitamente ao que o gancho abriu. Consequências e aprendizados, quando pertinentes, sem moralismo.
-6. **Pergunta final.** Penúltima fala, também na tela; reflexão para responder nos comentários.
-7. **Convite falado.** Última fala e única chamada à ação: texto exato e sincronização de PRODUCAO.md, “Final com pergunta e convite falado (todo vídeo novo)”.
+1. **Título:** primeira fala, dito/exibido nos primeiros segundos, começa com “E se”. Na série histórica, convida a testemunhar; não transforma fato em hipótese.
+2. **Gancho (~15 s):** confirmar promessa, abrir pergunta, indicar desfecho; âncora factual cedo (data/lugar/pessoas quando aplicáveis). Cinco alternativas pontuadas em português conforme YOUTUBE.md.
+3. **Virada:** explicitar percurso e iniciar ação, sem apresentação do canal/convite antecipado.
+4. **Desenvolvimento:** uma ideia/unidade, com imagem indicada; progressão de fatos, decisões e causas. Separar causa comprovada, interpretação e incerteza. Reordenar cronologia só com transições claras, sem distorção, servindo à promessa.
+5. **Entrega:** responder explicitamente ao gancho; consequências/aprendizados pertinentes, sem moralismo.
+6. **Pergunta final:** penúltima fala, também na tela; reflexão para comentários.
+7. **Convite:** última fala e única CTA; texto/sincronização de [PRODUCAO.md](../../../PRODUCAO.md#final-com-pergunta-e-convite-falado-todo-vídeo-novo).
 
 ## Aberturas e títulos
 
-- Abertura impactante vem de fato concreto e consequência real, sem clickbait enganoso: o título prometido tem de ser entregue pelo filme.
-- Título: começa com "E se", em forma de pergunta que termina em "?", até 100 caracteres. Preferir nome, data ou número reais quando couberem. O título integral também é o texto da thumbnail (regra de PRODUCAO.md).
-- Descrição e legendas: português do Brasil, fiéis à narração e a FACTS.md; ressalvas e identificação de reconstrução ou simulação quando aplicáveis.
+- Impacto por fato concreto/consequência real; sem clickbait enganoso. Entregar a promessa.
+- Título: “E se” … “?”, ≤100 caracteres; preferir nome/data/número reais quando couberem. Thumbnail: título integral conforme PRODUCAO.md.
+- Descrição/legendas: pt-BR, fiéis à narração/FACTS.md, com ressalvas e identificação de reconstrução/simulação aplicáveis.
 
 ## Palavras e recursos
 
-- Padrões que já aparecem nos roteiros: "Aconteceu em…" / "Aconteceu na missão…", "Em [data]…", "Foram [n] [unidade].", "Depois, [quem] apontou…", "Segundo [fonte]…".
-- Evitar: superlativos vazios ("chocante", "inacreditável", "assombroso", "você não vai acreditar"), "segredo", "ninguém sabe" sem fonte, gíria de internet, perguntas retóricas empilhadas, "antes de começar", pedidos de curtir/compartilhar.
-- Nunca inventar: números, falas de pessoas reais, cenas com imagem gráfica, imagem gerada por IA apresentada como arquivo autêntico, fontes. Reconstituição é identificada como tal.
-- Nomes próprios, citações e identificadores: idioma original. Mapas, pausas e ruído: aplicar PRODUCAO.md, “Regras do canal que prevalecem sobre os guias da biblioteca”.
+- Padrões do acervo: “Aconteceu em…” / “Aconteceu na missão…”, “Em [data]…”, “Foram [n] [unidade].”, “Depois, [quem] apontou…”, “Segundo [fonte]…”.
+- Evitar superlativos vazios (“chocante”, “inacreditável”, “assombroso”, “você não vai acreditar”), “segredo”/“ninguém sabe” sem fonte, gíria de internet, perguntas retóricas empilhadas, “antes de começar” e pedidos de curtir/compartilhar.
+- Nunca inventar números, falas de pessoas reais ou fontes, nem criar cenas com imagem gráfica ou apresentar imagem de IA como arquivo autêntico. Identificar reconstituições.
+- Nomes próprios, citações e identificadores: idioma original. Mapas/pausas/ruído: PRODUCAO.md, “Regras do canal que prevalecem sobre os guias da biblioteca”.
 
 ## O que as skills podem e não podem decidir
 
-Aplicar YOUTUBE.md: yt-script é obrigatório nos roteiros novos; o adaptador pt-BR executa seu motor e registra as evidências. Escolhas rotineiras dentro do método não criam novas paradas; desvios da recomendação exigem justificativa e aprovação humana. Direção/TREATMENT.md, estilos, storyboard solicitado, aprovações e validadores permanecem. Publicação é operação explícita separada. Pontuação editorial não mede audiência nem verifica fatos; melhoria de desempenho exige dados reais.
+Seguir [YOUTUBE.md](../YOUTUBE.md): yt-script obrigatório, execução/evidências pt-BR, decisões rotineiras sem nova parada e desvios da recomendação com justificativa/aprovação humana. Preservar direção/TREATMENT.md, estilos, storyboard solicitado, aprovações e validadores. Publicação exige pedido separado. Pontuação não mede audiência nem verifica fatos; desempenho exige dados reais.

@@ -1,8 +1,8 @@
 # Skills do YouTube no canal E SE...?
 
-Aplicação das 11 skills `yt-*` (`youtube-agent-skill`, em `~/.agents/skills`). Entrada: [AGENTS.md](../../AGENTS.md); autoridade e fluxo: [PRODUCAO.md](../../PRODUCAO.md#fonte-de-verdade-de-cada-regra). O yt-script é a autoridade metodológica obrigatória para roteiros novos, aplicada pela etapa local script-check. As demais skills mantêm seus papéis de apoio por etapa.
+Aplicação das 11 skills `yt-*` (`youtube-agent-skill`, `~/.agents/skills`). Entrada: [AGENTS.md](../../AGENTS.md); autoridade/fluxo: [PRODUCAO.md](../../PRODUCAO.md#fonte-de-verdade-de-cada-regra). yt-script: método obrigatório de roteiros novos, aplicado por script-check; demais skills: apoio por etapa.
 
-Voz editorial: `config/voice.md` (cópia `~/.claude/youtube/voice.md`). Ferramenta: `../../tools/youtube.py`, wrapper `.\yt.ps1`, executado na raiz do repositório (este canal é o padrão). Os demais caminhos deste documento são relativos a `canais/e_se/`. Não alterar Lemo nem código das skills. Consultar skills conforme a tabela; comandos completos: [README.md](../../README.md#referência-de-ytps1).
+Voz: `config/voice.md` (cópia `~/.claude/youtube/voice.md`). Interface: `../../tools/youtube.py` via `.\yt.ps1` na raiz, canal padrão. Demais caminhos relativos a `canais/e_se/`. Não alterar Lemo/código das skills. Consultar skills pela tabela; [CLI completa](../../README.md#referência-de-ytps1).
 
 ## Onde cada skill entra
 
@@ -23,7 +23,7 @@ Voz editorial: `config/voice.md` (cópia `~/.claude/youtube/voice.md`). Ferramen
 - **Gancho/fecho:** seguir config/voice.md: título, data, lugar e risco. O final obrigatório de PRODUCAO.md prevalece sobre yt-script: pergunta final e convite exato, nessa ordem.
 - **Ritmo:** usar o planejamento de config/voice.md, não 150 palavras/minuto; duração real em `timeline.json`.
 - **Idioma e pontuação:** executar `tools/hookscore_pt.py` por `yt.ps1 ganchos`/`roteiro`. O adaptador executa a função `score()` original com critérios portugueses, sem alterar a skill nem traduzir as falas. A nota inglesa direta não seleciona ganchos do canal. `title.py` mantém suas limitações atuais. Nenhuma dessas notas mede audiência.
-- **Ganchos:** manter o título como primeira fala; criar cinco continuações diferentes, cada uma vinculada a uma das 21 fórmulas e a uma indicação visual. Pontuar o conjunto título + continuação, comparar qualitativamente as três funções dos primeiros 15 s e apresentar os dois melhores com notas e motivos. Depois da voz, conferir os tempos reais com `yt.ps1 gancho`.
+- **Ganchos:** cumprir [Roteiros obrigatórios](#roteiros-obrigatórios-com-yt-script); título na primeira fala, pontuação de título + continuação e comparação qualitativa das três funções dos primeiros 15 s. Apresentar top 2 com notas/motivos; após voz, conferir tempos reais com `yt.ps1 gancho`.
 - **Fecho ("ship it, or change it?"):** não criar parada. Apresentar ganchos, descrição e tags na próxima parada de PRODUCAO.md ou pedida pelo usuário (ex.: autorização do lote/revisão final).
 - **Teste das três buscas (yt-seo):** se uma palavra das buscas faltar no título aprovado, levar a palavra para as duas primeiras linhas da descrição e informar o usuário. Não trocar o título por conta própria.
 - **Fatos:** nunca inventar número, fala, fonte ou métrica. Fontes e licenças continuam em FACTS.md e CREDITS.
@@ -31,17 +31,19 @@ Voz editorial: `config/voice.md` (cópia `~/.claude/youtube/voice.md`). Ferramen
 
 ## Roteiros obrigatórios com yt-script
 
-Ler integralmente o SKILL.md e as 21 fórmulas de hooks.json, além de config/voice.md, antes de escrever. Consulta ou menção à skill não basta: executar o adaptador, preservar as saídas e cumprir os critérios. A metodologia prevalece sobre estruturas editoriais antigas e preferências do modelo, respeitando fatos, identidade, direção artística e aprovações. As três estruturas de TREATMENT.md e o estudo do demo permanecem obrigatórios.
+Antes de escrever, ler integralmente SKILL.md, as 21 fórmulas de hooks.json e config/voice.md. Executar o adaptador, guardar saídas e cumprir critérios; mera consulta/menção não basta. Método prevalece sobre estruturas editoriais antigas/preferências do modelo, preservando fatos, identidade, direção e aprovações. Três estruturas de TREATMENT.md e estudo do demo continuam obrigatórios.
 
-1. Criar cinco continuações diferentes em `editorial/yt-script.json` (arquivo vazio estruturado criado por `new`). Cada candidato tem `id`, `formula` (ID de hooks.json), `text` (sem repetir o título), `on_screen` e `reason`. Pontuar antes de fechar a abertura com `yt.ps1 ganchos <arquivo> --titulo "E se ...?"`.
+Plano: `schema_version: 1`; `selection_approval: null` até eventual aprovação humana.
+
+1. Criar exatamente cinco continuações diferentes em `hooks` de `editorial/yt-script.json` (vazio estruturado criado por `new`). Cada candidato tem `id`, `formula` (ID de hooks.json), `text` (sem repetir o título), `on_screen` e `reason`. Pontuar antes de fechar a abertura com `yt.ps1 ganchos <arquivo> --titulo "E se ...?"`.
 2. Usar gancho → virada → corpo → entrega da promessa → fechamento. Os tempos 15–45 s da virada são referência da skill, ajustados ao formato e ao ritmo real do canal; sem abertura institucional ou convite antecipado. Manter âncora factual cedo quando aplicável, tom documental e ressalvas.
-3. Escrever lines.json e vincular todas as falas, uma vez e em ordem, às unidades de `beats`: `phase`, `line_ids`, `purpose` (uma função narrativa) e `on_screen` no formato `[ON SCREEN: ...]`. A marcação não vai para o texto narrado. `opening_line_ids` identifica as primeiras falas contíguas, incluindo o título; a continuação e a imagem devem corresponder ao candidato escolhido.
-4. Registrar `selected_hook`, `selection_reason`, as três avaliações em `opening_review` (`confirms_title`, `opens_question`, `proves_payoff`, cada uma com `line_ids` e `note`), a resposta em `payoff_review` e a revisão de fatos em `facts_review`. Referenciar FACTS.md e separar fato, hipótese e reconstrução. Os campos registram o julgamento do autor; presença/nota não prova sua correção.
+3. Escrever lines.json e vincular todas as falas, uma vez e em ordem, às unidades de `beats`: `phase` (`hook` → `turn` → `body` → `payoff` → `close`), `line_ids`, `purpose` (uma função narrativa) e `on_screen` no formato `[ON SCREEN: descrição concreta]`. A marcação não vai para o texto narrado. `opening_line_ids` identifica as primeiras falas contíguas, incluindo o título; a continuação e a imagem devem corresponder ao candidato escolhido.
+4. Registrar `selected_hook`, `selection_reason`, as três avaliações em `opening_review` (`confirms_title`, `opens_question`, `proves_payoff`, cada uma com `line_ids` e `note`), a resposta em `payoff_review` (`line_ids` da entrega e `note`) e a revisão de fatos em `facts_review`. As avaliações de abertura usam IDs da própria abertura. Referenciar FACTS.md e separar fato, hipótese e reconstrução. Os campos registram o julgamento do autor; presença/nota não prova sua correção.
 5. Executar `yt.ps1 roteiro <slug>` para gerar os relatórios JSON/Markdown, incluindo painéis dos dois melhores e roteiro completo com imagens. Apresentá-los na próxima parada já prevista. A etapa `script-check` repete a verificação pela pipeline e bloqueia direção/voz se faltar critério ou evidência vigente. Aprovar direção continua exigindo avaliação editorial real.
 
-Escolher fora do top 2 exige justificativa e aprovação humana vinculada aos insumos atuais. Somente o **usuário**, após avaliar a escolha, executa `yt.ps1 roteiro <slug> --aprovar-escolha --human --note "justificativa concreta"`; o agente nunca usa esse flag nem preenche `selection_approval` em nome do usuário. Alterações de roteiro, fontes, tratamento, perfil editorial, método ou voz editorial invalidam essa exceção. Ela não dispensa cinco alternativas, identidade, cobertura ou revisão factual.
+Fora do top 2: justificativa e aprovação humana vinculada aos insumos atuais. Só o **usuário**, após avaliar a escolha, executa `yt.ps1 roteiro <slug> --aprovar-escolha --human --note "justificativa concreta"`; o agente nunca usa esse flag nem preenche `selection_approval` em nome do usuário. Alterações de roteiro, fontes, tratamento, perfil editorial, método ou voz editorial invalidam essa exceção. Ela não dispensa cinco alternativas, identidade, cobertura ou revisão factual.
 
-Critérios pontuados: promessa (correspondência lexical ao título), curiosidade (marcas portuguesas de lacuna/pergunta), concretude (nomes/números), clareza/tempo e indicação visual. A função original combina 60% da média com 40% do pior critério; cada relatório mostra como os valores foram obtidos. Não há nota mínima que garanta aprovação editorial. Repetir “você” ou palavras de morte não rende pontos; adjetivos vagos reduzem clareza. Estimativa de abertura considera também o título e a pronúncia em `say`, quando definida nas falas; a voz real/timeline continua sendo a referência temporal final.
+Critérios pontuados: promessa (correspondência lexical ao título), curiosidade (marcas portuguesas de lacuna/pergunta), concretude (nomes/números), clareza/tempo e indicação visual. Cálculo original: 60% média + 40% pior critério, detalhado no relatório. Nenhuma nota mínima garante aprovação editorial. Repetir “você” ou palavras de morte não rende pontos; adjetivos vagos reduzem clareza. Estimativa de abertura considera também o título e a pronúncia em `say`, quando definida nas falas; a voz real/timeline continua sendo a referência temporal final.
 
 Aplicação técnica, schema, comandos e cache: [README.md — yt-script obrigatório](../../README.md#yt-script-obrigatório--ganchos-e-roteiro-em-português). Contratos legados e remasterizações: [PRODUCAO.md — Episódios existentes](../../PRODUCAO.md#episódios-existentes).
 
@@ -77,9 +79,4 @@ python -B -m unittest tests.test_youtube         # testes sintéticos do adaptad
 
 Pedidos de produção: [PROMPT-VIDEO.md](PROMPT-VIDEO.md); seleção de skills conforme “Onde cada skill entra”.
 
-Analisar um vídeo publicado (o usuário informa a URL e o export):
-
-```text
-Analise a retenção de sobreviventes-dos-andes com o export em C:\...\retencao.csv (1.200 visualizações).
-Use yt-retention e a correlação com o roteiro. Não altere o episódio nem o catálogo.
-```
+Para analisar vídeo publicado, obter URL e export do usuário; correlacionar retenção/roteiro sem alterar episódio/catálogo.

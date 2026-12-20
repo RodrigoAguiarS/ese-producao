@@ -1,6 +1,6 @@
 # Perfil de entrada para a skill yt-script — financas_explicador
 
-Este documento configura um novo canal. Não contém um roteiro de teste.
+Contrato do perfil, sem roteiro de teste.
 
 ## Insumos
 
@@ -35,20 +35,16 @@ episódio lê em `timeline.json` (`scenes[].visual`). Quando existe, é validado
 }
 ~~~
 
-O exemplo acima documenta o contrato, não um roteiro pronto. Tipos aceitos:
-`animated_text`, `bar_chart`, `line_chart`, `comparison` e `simple_diagram`;
+Tipos aceitos: `animated_text`, `bar_chart`, `line_chart`, `comparison` e `simple_diagram`;
 a aparência é a do estilo do Lemo, desenhada pela página do episódio.
 Usar até seis elementos, títulos e rótulos curtos e unidades explícitas.
 Gráficos numéricos exigem `illustrative` booleano; dados reais exigem `source`.
 Texto e diagramas usam `data` com objetos `label`, sem inventar valores.
-O `on_screen` deve corresponder ao que a página realmente desenha. Inspecionar a
-animação real antes de aprovar.
+Fazer `on_screen` corresponder ao desenho da página; inspecionar a animação real antes de aprovar.
 
 ## Página do episódio
 
-Como no E SE...?, o visual é código do episódio: `index.html` e `src/`, no estilo
-escolhido (STYLE.md, DEMO.md, DIRECTOR.md e TECHNIQUE.md do Lemo). A etapa
-`film-data` grava `film-data.json` (título, estilo, timeline com cenas e blocos de
+Visual em `index.html` e `src/` do episódio, conforme estilo escolhido e STYLE.md, DEMO.md, DIRECTOR.md e TECHNIQUE.md do Lemo. `film-data` grava `film-data.json` (título, estilo, timeline com cenas e blocos de
 legenda, regras visuais e cores das legendas) e `src/legendas.mjs`. A página:
 
 - carrega `film-data.json` e usa `import { drawSubtitles, subtitleState } from './src/legendas.mjs'`;
@@ -61,14 +57,8 @@ legenda, regras visuais e cores das legendas) e `src/legendas.mjs`. A página:
 - com `?capa=1` na URL (etapa publicacao), não desenha legendas; se compuser o título da capa, declarar
   `publicacao.capa.titulo_pela_pagina: true` no episode.json (README, Master e entrega).
 
-Planejar 60 s e aceitar 45–65 s medidos após a voz. Não compensar excesso de
-texto acelerando a voz. O texto do CTA vem de `closing_invite` no JSON do canal.
-Não inserir saudação, logo, apresentação institucional ou vinheta na abertura.
+Duração/abertura: seguir [voz editorial](../config/voice.md). Não acelerar voz para compensar texto excessivo. CTA: `closing_invite` no JSON do canal.
 
 ## Evidências e limites
 
-Usar fontes verificáveis para afirmações e números financeiros. Declarar data,
-unidades e premissas de exemplos. Não inventar rentabilidade nem prometer ganho.
-A skill instalada orienta um agente: o módulo Python local valida arquivos já
-preenchidos e não é uma API autônoma de geração. Se o pedido exigir um serviço
-gerador externo, sua identificação e conexão precisam preceder o roteiro.
+Fontes verificáveis para afirmações/números financeiros; declarar data, unidades e premissas dos exemplos. Não inventar rentabilidade nem prometer ganho. A skill orienta o agente; o Python local valida arquivos preenchidos, sem gerar texto autonomamente. Serviço gerador externo solicitado exige identificação/conexão antes do roteiro.

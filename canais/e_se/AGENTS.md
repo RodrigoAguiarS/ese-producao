@@ -1,6 +1,6 @@
 # Canal E SE...?
 
-Raiz deste canal: esta pasta. Motor compartilhado em `../../tools/`; comandos rodam na raiz do repositório, sem `--canal` (ou `--canal e_se`). Antes de agir, seguir o [mapa de leitura](../../AGENTS.md#mapa-de-leitura) e o [manual de produção](../../PRODUCAO.md).
+Canal: esta pasta; motor: `../../tools/`. Comandos na raiz do repositório, sem `--canal` ou com `--canal e_se`. Antes de agir, seguir [mapa de leitura](../../AGENTS.md#mapa-de-leitura) e [PRODUCAO.md](../../PRODUCAO.md).
 
 - [Catálogo Momentos Históricos](MOMENTOS-HISTORICOS.md)
 - [Skills e voz do YouTube](YOUTUBE.md), [config/voice.md](config/voice.md)

@@ -1,8 +1,8 @@
 # Produção do canal E SE...?
 
-Fluxo oficial e autoridade das regras. Entrada e mapa de leitura: [AGENTS.md](AGENTS.md). Exemplos de pedido: [PROMPT-VIDEO.md](canais/e_se/PROMPT-VIDEO.md). Leituras obrigatórias abaixo permanecem integrais.
+Protocolo e autoridade das regras. Entrada: [AGENTS.md](AGENTS.md); exemplos: [PROMPT-VIDEO.md](canais/e_se/PROMPT-VIDEO.md). Preservar leituras integrais exigidas.
 
-Este manual vale para o canal E SE...? (`canais/e_se/`). `config/`, `episodios/` e demais caminhos de acervo são relativos a essa pasta; `tools/` fica na raiz do repositório, onde os comandos são executados (sem `--canal`, valem para este canal). O canal de finanças segue o [próprio README](canais/financas_explicador/README.md).
+Canal: E SE...? (`canais/e_se/`), padrão sem `--canal`. Caminhos de acervo são relativos ao canal; `tools/` e execução de comandos, à raiz do repositório. Finanças: [README próprio](canais/financas_explicador/README.md).
 
 ## Regras essenciais
 
@@ -15,9 +15,9 @@ Este manual vale para o canal E SE...? (`canais/e_se/`). `config/`, `episodios/`
 
 ## Entrada e escopo
 
-Um pedido de produção precisa apenas do tema ou ID. Por padrão: produzir o vídeo completo do canal E SE...?, criar o roteiro a partir do tema e usar o perfil `short-vertical`. Em Momentos Históricos, aplicar as diretrizes e o estilo padrão de MOMENTOS-HISTORICOS.md; fora da série, a escolha automática de estilo segue o fluxo abaixo. Pedidos explícitos de roteiro próprio, materiais, formato, estilo ou storyboard prevalecem sobre os padrões aplicáveis.
+Pedido mínimo: tema ou ID. Padrão: vídeo completo, roteiro criado do tema, perfil `short-vertical`. Momentos Históricos segue diretrizes/estilo de MOMENTOS-HISTORICOS.md; fora da série, selecionar estilo pelo fluxo abaixo. Roteiro próprio, materiais, formato, estilo ou storyboard explícitos prevalecem sobre os padrões aplicáveis.
 
-Produção cobre criar, revisar e entregar arquivos locais. Upload, publicação em plataformas, agendamento e operações de comentários são pedidos separados, com seus fluxos em PROMPT-ENVIO.md e PROMPT-COMENTARIOS.md. A etapa `publicacao` apenas prepara materiais locais.
+Produção cria, revisa e entrega arquivos locais; `publicacao` só prepara materiais. Upload/publicação/agendamento e comentários exigem pedidos separados: PROMPT-ENVIO.md e PROMPT-COMENTARIOS.md.
 
 ## Fluxo de trabalho
 
@@ -30,11 +30,11 @@ Produção cobre criar, revisar e entregar arquivos locais. Upload, publicação
 
 ## Consumo do agente
 
-Preferir `status`, `contexto`, `folha`, `approve` e `audio-check` a comandos inline repetidos. Usar folhas reduzidas; ampliar detalhes necessários, sem reabrir imagens inalteradas. Resumir resultados/erros; logs completos em disco. Diagnosticar antes de repetir.
+Preferir `status`, `contexto`, `folha`, `approve` e `audio-check` a comandos inline repetidos. Usar folhas reduzidas, ampliando detalhes necessários; não reabrir imagens inalteradas. Resumir resultados/erros, guardar logs completos em disco e diagnosticar antes de repetir.
 
 ## Fonte de verdade de cada regra
 
-Seguir os donos abaixo; exceções explícitas deste manual prevalecem sobre guias da biblioteca. Valores de configuração são definidos nos JSON; tabelas deste manual descrevem os perfis.
+Seguir os donos abaixo. Exceções explícitas deste manual prevalecem sobre guias da biblioteca. Valores: JSON; tabelas aqui descrevem os perfis.
 
 | Regra | Dono | Quem aplica |
 |---|---|---|
@@ -52,17 +52,17 @@ Seguir os donos abaixo; exceções explícitas deste manual prevalecem sobre gui
 | Diretrizes editoriais, acervo, pautas e acompanhamento de Momentos Históricos | MOMENTOS-HISTORICOS.md | direção; tools/catalogo.py; `ese.ps1 momentos` |
 | Aplicação e exceções das skills do YouTube | YOUTUBE.md; parâmetros pt-BR em config/yt-script.json | yt-script obrigatório para roteiros; demais skills conforme sua etapa |
 
-Preservar verificadores do Lemo. Validar pelo perfil/FPS do estilo, sem número fixo de cenas. Zonas do Shorts só quando aplicáveis; demais falhas reprovam.
+Preservar verificadores do Lemo; validar por perfil/FPS do estilo, sem quantidade fixa de cenas. Zonas do Shorts só quando aplicáveis; demais falhas reprovam.
 
 ## Regras do canal que prevalecem sobre os guias da biblioteca
 
-Aplicar estas regras e as substituições explícitas indicadas nos entregáveis, como o convite falado.
+Aplicar também as substituições explícitas dos entregáveis (ex.: convite falado).
 
-- **Voz:** no ElevenLabs, o padrão é `voice_settings.speed` 1,15 (canal.json), mesmo que o estilo sugira narração lenta. Edge usa `rate` próprio, sem conversão automática. Um pedido do usuário para o episódio prevalece.
+- **Voz:** ElevenLabs: `voice_settings.speed` 1,15 (canal.json), inclusive em estilos lentos. Edge: `rate` próprio, sem conversão automática. Pedido do usuário prevalece.
 - **Pausas/ruído:** não deixar pausas mudas. Silêncio dirigido: respiro de ~1 s com ambiência ou base grave audível. Sem chiado granular, vento largo ou whoosh de ruído; preferir ambiência reconhecível ou grave.
-- **Acontecimentos reais:** documentários sobre fatos, pessoas e lugares reais são permitidos, com fontes em FACTS.md. A restrição de direitos do DIRECTOR.md §12 continua valendo para os materiais usados (fotos, filmagens, áudios, marcas e obras).
+- **Acontecimentos reais:** documentários sobre fatos/pessoas/lugares reais são permitidos com fontes em FACTS.md; materiais (fotos, filmagens, áudios, marcas, obras) seguem direitos do DIRECTOR.md §12.
 - **Mapas:** desenhar sem fronteiras. Quando o tema exigir fronteiras, usar a referência oficial brasileira (IBGE) e creditá-la em CREDITS. Isso substitui as regras de fronteiras e nomenclatura territorial do DIRECTOR.md §13.
-- **Vinheta no horizontal:** manter a vinheta oficial. Ela foi desenhada para 9:16: em todo episódio horizontal, conferir o enquadramento nas provas e mostrar ao usuário o que precisar de ajuste.
+- **Vinheta no horizontal:** manter a oficial (desenhada para 9:16), conferir enquadramento nas provas de todo episódio horizontal e mostrar ajustes necessários ao usuário.
 
 ## Perfis de formato
 
@@ -72,7 +72,7 @@ Aplicar estas regras e as substituições explícitas indicadas nos entregáveis
 | `documentario-vertical` | 1080×1920 | 240–300 s |
 | `horizontal` | 1920×1080 | 90–360 s |
 
-Escolher um perfil existente não exige exceção. Pedidos fora dos limites configurados exigem `exceptions` documentadas; formato do registro e citação de FPS estão na referência técnica.
+Perfil existente dispensa exceção. Fora dos limites: documentar `exceptions`; registro e citação de FPS na referência técnica.
 
 ## Ordem de produção
 
@@ -87,11 +87,11 @@ render + audio + audio-review → master → final-asr
 final-asr + publicacao-check → validate → deliver
 ```
 
-Render gera vídeo sem áudio, exige medições sonoras/revisão visual; audição humana bloqueia master. Runner sequencial.
+Render silencioso exige medições sonoras/revisão visual; audição humana bloqueia master. Runner sequencial.
 
 ## Direção (o que o TREATMENT.md precisa conter)
 
-TREATMENT.md exige (sem quantidade fixa de cenas/planos):
+TREATMENT.md exige, sem quantidade fixa de cenas/planos:
 
 1. **Três estruturas:** seções separadas `## Estrutura A`, `## Estrutura B` e `## Estrutura C`, com a escolha justificada.
 2. **Estudo do demo** (`## Estudo do demo`): evolução temporal realmente observada, registrada brevemente com ≥1 instante representativo `m:ss`; comparar planos/escala equivalentes e declarar limites de observação/audição. `estudo-demo` gera o arquivo obrigatório da pipeline.
@@ -100,9 +100,9 @@ TREATMENT.md exige (sem quantidade fixa de cenas/planos):
 5. **Som e música** (`## Som e música`): decidir relação voz/música deste filme (sem herdar valor fixo), onde música lidera, respiros com ambiência e timbres justificados.
 6. FACTS.md, exceções e referências pertinentes em `previous_episodes`; lista vazia é permitida.
 
-Formato/som: decisões concretas, sem tamanho mínimo. Validador confere presença/intervalos; revisão avalia adequação, rigor e qualidade.
+Formato/som: decisões concretas, sem tamanho mínimo. Validador: presença/intervalos; revisão: adequação, rigor e qualidade.
 
-`approve direction` exige `--read` de DIRECTOR.md, TECHNIQUE.md, STYLE.md, DEMO.md e, no contrato novo, yt-script/SKILL.md e config/voice.md; roda os checks do tratamento e confere o relatório editorial vigente. Pontuação não comprova qualidade narrativa ou precisão factual: a revisão de direção deve avaliar os motivos, a promessa e sua entrega.
+`approve direction` exige `--read` de DIRECTOR.md, TECHNIQUE.md, STYLE.md, DEMO.md e, no contrato novo, yt-script/SKILL.md e config/voice.md; roda os checks do tratamento e confere o relatório editorial vigente. Na revisão de direção, avaliar motivos, promessa e entrega; pontuação não comprova qualidade narrativa/precisão factual.
 
 ## Aprovações e revisão final
 
@@ -112,10 +112,10 @@ Formato/som: decisões concretas, sem tamanho mínimo. Validador confere presen�
 | Visual e artística | `visual-review` | uma inspeção e um relatório: quadros, tiras, composição, atuação, câmera, ritmo, luz e comparação com a direção/demo; declarar cada tira inspecionada ou não inspecionada | agente |
 | Sonora | `audio-review` | medições mais audição em celular e fone | **usuário** (`--human`); o agente só registra medições e deixa pendente |
 
-Revisar conforme DIRECTOR.md §11, TECHNIQUE.md §8 e invariantes do estilo. Conferir coerência visual dos elementos presentes, legibilidade e continuidade das ações e transições. Ampliar detalhes quando necessário. Código e medições não substituem a inspeção do resultado.
+Revisar conforme DIRECTOR.md §11, TECHNIQUE.md §8 e invariantes do estilo: coerência visual, legibilidade e continuidade de ações/transições. Ampliar detalhes necessários. Código/medições não substituem inspeção.
 
 - Relatórios exigem `## Evidências inspecionadas` e `## Não inspecionado`. Sem `--inspected`, `approve` lê arquivos citados nas evidências (caminho relativo/nome único); não criar script para montar comando. Arquivos devem existir; classificar cada item de `coverage`. Folha inspecionada de `validation/folhas/` cobre suas imagens enquanto folha/imagens mantiverem hashes; refazer folhas sem hashes das imagens. Estado guarda hash de cada arquivo declarado.
-- Registrar só inspeções reais: gerar/medir não comprova qualidade percebida.
+- Registrar só inspeções reais; gerar/medir não comprova qualidade percebida.
 - Som: agente mede, nunca usa `--human`; usuário ouve em celular/fone e aprova. Até lá, `pending-human`; ASR/RMS/LUFS não são escuta.
 - Mudar o relatório ou qualquer insumo depois da aprovação a invalida (SHA-256).
 - Avisos de balanço (RMS, LUFS) pedem decisão contextual na revisão sonora.
@@ -134,13 +134,13 @@ Usar `CONCLUÍDA` só após verificar MP4 em reprodução contínua, transiçõe
 
 Todo episódio novo entrega MP4, legendas, poster.jpg, thumbnail.jpg, youtube.md, áudios, fontes/código, TREATMENT.md, FACTS.md, DECISOES.md, CREDITS, REBUILD.md e relatórios de validação/revisão. `publicacao` gera capa e textos; `publicacao-check` os confere, sem publicar em plataformas. Inspecionar também capa, recortes e textos na revisão final.
 
-O contrato novo inclui `editorial/yt-script.json`, `validation/yt-script.json` e `validation/yt-script.md`, com alternativas, pontuações e roteiro vinculado às falas. Esses arquivos documentam a aplicação da skill; não substituem FACTS.md nem aprovam o filme.
+Contrato novo: `editorial/yt-script.json`, `validation/yt-script.json` e `validation/yt-script.md` documentam alternativas, pontuações e roteiro vinculado às falas. Não substituem FACTS.md nem aprovam o filme.
 
-Na resposta final: slug, pasta, caminhos do MP4, SRT, thumbnail.jpg e youtube.md, estado real das revisões/entrega e pendências. Encerrar o escopo de produção aí; o resumo permite retomar o envio em outra conversa com PROMPT-ENVIO.md.
+Resposta final: slug, pasta, caminhos do MP4, SRT, thumbnail.jpg e youtube.md, estado real das revisões/entrega e pendências. Produção termina aí; envio retoma com PROMPT-ENVIO.md, inclusive em outra conversa.
 
 ### Thumbnail (todo episódio novo)
 
-Compor `thumbnail.jpg` com código/recursos do episódio e seu estilo. Não só extrair quadro nem inventar acontecimentos. Capa em episódio entregue só sob pedido.
+Compor `thumbnail.jpg` com código/recursos e estilo do episódio; não apenas extrair quadro nem inventar acontecimentos. Alterar capa de episódio entregue só sob pedido.
 
 - **Resolução:** calcular com `regras.thumbnail_size`. Vertical acompanha o vídeo; horizontal usa `thumbnail_horizontal_width` de canal.json e altura proporcional (1280×720 no perfil 16:9).
 - **Texto:** usar `title` integral; prefixar “E SE” se não começar com “E se”. Destacar “E SE”, permitir caixa alta conforme o estilo e conferir leitura a 270 px.
@@ -150,11 +150,11 @@ Compor `thumbnail.jpg` com código/recursos do episódio e seu estilo. Não só 
 
 ### Abertura com o título "E se...?" (todo vídeo)
 
-Exibir o título nos primeiros segundos da cena 1, junto com gancho, voz e primeira imagem, sem cartela que os atrase. Usar o texto definido no item Texto da thumbnail, com tipografia e escrita do estilo, zonas seguras e readcheck. Descrevê-lo no plano de planos da cena 1 em TREATMENT.md.
+Exibir título junto com gancho, voz e primeira imagem nos primeiros segundos da cena 1, sem cartela que os atrase. Usar texto da thumbnail, tipografia/escrita do estilo, zonas seguras e readcheck; descrevê-lo no plano de planos da cena 1 em TREATMENT.md.
 
 ### Final com pergunta e convite falado (todo vídeo novo)
 
-Pedido do usuário: a narração termina com duas falas em `lines.json`. A penúltima é a pergunta final do episódio, também exibida na tela por `outro.json`. A última é o convite definido em `config/yt-script.json` (`closing_invite`), atualmente: "Inscreva-se no canal e descubra mais cenários incríveis!". Ele substitui o texto "Inscreva-se no E SE...?" dos guias do Lemo. O convite termina até 0,25 s depois do início da vinheta, conforme `core/branding/ese-outro/README.md` do Lemo.
+Por pedido do usuário, a narração termina com duas falas distintas em `lines.json`: penúltima = pergunta final (também na tela via `outro.json`); última = convite de `config/yt-script.json` (`closing_invite`), atualmente: "Inscreva-se no canal e descubra mais cenários incríveis!". Substitui "Inscreva-se no E SE...?" dos guias do Lemo e termina até 0,25 s após início da vinheta, conforme `core/branding/ese-outro/README.md` do Lemo.
 
 Pergunta na tela desde o início da fala, discreta durante o convite, sem tocar a legenda. `outro.json`: `question.lead` = segundos do `t0` do cue da pergunta até início da vinheta; `question.highlight: "last"` põe última palavra em amarelo. Verificador detecta amarelo antes da vinheta; inspeção confirma palavra/composição nas provas.
 
@@ -179,7 +179,7 @@ Gerar `youtube.md` na etapa publicacao. Cada campo abaixo tem seu próprio títu
 | TikTok — Legenda | Gancho, resumo curto, ressalvas, pergunta final e atribuições necessárias; 3–6 hashtags com #ESE. Não copiar automaticamente #Shorts, tags ou capítulos do YouTube. |
 | TikTok — Ao publicar | Arquivo de vídeo, referência de capa, legendas e decisão sobre divulgação de conteúdo sintético. Registrar adaptações necessárias sem declarar versões inexistentes. |
 
-Em `youtube.md`, incluir capítulos apenas no horizontal quando a estrutura permitir pelo menos três, cada um com no mínimo dez segundos, derivados de `scenes` em timeline.json. Caso contrário, omitir; não criar cenas para cumprir essa condição. O `master` grava capítulos internos no MP4 em todos os formatos. Não usar clickbait que contradiga fatos ou ressalvas.
+Capítulos em `youtube.md`: só no horizontal, se `scenes` de timeline.json permitir ≥3 de ≥10 s cada; senão, omitir. Não criar cenas para isso. `master` grava capítulos internos no MP4 em todos os formatos. Proibido clickbait que contradiga fatos/ressalvas.
 
 ## Referência técnica
 
@@ -207,7 +207,7 @@ python tools/catalogo.py [--check]                  # regenera/confere o catálo
 
 ### Ferramentas compartilhadas e adaptadores autorais
 
-Reutilizar tools/voz.py e tools/tecnico.py para voz, ASR por tomada/cache, legendas, readcheck, master com cópia de vídeo, ASR final e validação. Não reescrever por episódio nem criar perfis de verificação próprios: usar canal.json/`exceptions`.
+Reutilizar tools/voz.py e tools/tecnico.py: voz, ASR por tomada/cache, legendas, readcheck, master com cópia de vídeo, ASR final e validação. Não reescrever por episódio nem criar perfis próprios de verificação; usar canal.json/`exceptions`.
 
 | Ferramenta | Contrato |
 |---|---|
@@ -224,7 +224,7 @@ Reutilizar tools/voz.py e tools/tecnico.py para voz, ASR por tomada/cache, legen
 | tecnico.py validate | Verificadores oficiais sem alteração, com relatório gerado na própria execução, reavaliação por perfil e FPS, depois tools/validate_extra.py do episódio; technical-checks.json |
 | tools/validate_extra.py (autoral) | Stems, cues, determinismo, strips, requisitos do estilo e do canal; poster.jpg, VALIDATION.md, validation/extra-checks.json `{"mp4_sha256","checks":[{name,ok,evidence}]}`. Nunca inventar checks aprovados |
 
-Entregáveis adicionais (CREDITS, REBUILD.md, provas de movimento) continuam obrigatórios. Template organiza, sem comprovar ciência, originalidade ou qualidade sonora.
+CREDITS, REBUILD.md e provas de movimento continuam obrigatórios. Template não comprova ciência, originalidade ou qualidade sonora.
 
 ### Manifesto e parâmetros
 
@@ -246,7 +246,7 @@ Entregáveis adicionais (CREDITS, REBUILD.md, provas de movimento) continuam obr
 
 ### Etapas de publicação
 
-Preparar `tools/make_publicacao.py` antes de executar; reutilizar renderizadores/verificadores e declarar recursos/helpers em `episode.json`.
+Antes de executar, preparar `tools/make_publicacao.py`; reutilizar renderizadores/verificadores e declarar recursos/helpers em `episode.json`.
 
 - `publicacao`, após render: o script gera `thumbnail.jpg`, `youtube.md` e `validation/thumbnail-layout.json` usando código e recursos do episódio. Não publica em plataformas.
 - `publicacao-check`: usa os verificadores compartilhados e gera `validation/thumbnail-checks.json` e `validation/youtube-checks.json`. Bloqueia validate se faltar ou reprovar algum material.
@@ -255,7 +255,7 @@ Preparar `tools/make_publicacao.py` antes de executar; reutilizar renderizadores
 
 ### Cache e retomada
 
-`run episodio etapa` retoma sem --Resume: executa dependências, reutiliza insumos/saídas idênticos e para no primeiro erro/revisão pendente. `--dry-run`/`status` não escrevem estado. `running` interrompido não conclui; término do processo libera locks.
+`run episodio etapa` retoma sem --Resume: executa dependências, reutiliza insumos/saídas idênticos e para no primeiro erro/revisão pendente. `--dry-run`/`status` não escrevem estado; `running` interrompido não conclui. Término do processo libera locks.
 
 Cache de etapa é **local ao episódio**, verificado por SHA-256. `cache/voice`, próprio de cada canal, guarda tomadas técnicas por texto falado, voz, rate, pitch, gerador e versão FFmpeg. Falas aprovadas são copiadas para o episódio; remover o cache não remove entregas.
 
@@ -274,7 +274,7 @@ Exemplo de escopo visual:
 }
 ```
 
-Pastas/configurações completas invalidam com qualquer alteração no conjunto; restringir inputs só com cobertura completa. Versões não são monitoradas continuamente: mudança externa do ambiente exige diagnóstico e renovação das etapas afetadas.
+Pastas/configurações completas invalidam com qualquer alteração; restringir inputs só com cobertura completa. Versões não são monitoradas continuamente; mudanças externas do ambiente exigem diagnóstico/renovação das etapas afetadas.
 
 #### Dependências e invalidação
 
@@ -291,11 +291,11 @@ Pastas/configurações completas invalidam com qualquer alteração no conjunto;
 
 Protótipo retirado do template/instruções atuais. Não reescrever manifestos antigos; `prototype-check` só reconstrói os que já o declaram. Catálogo anterior em `historico/`, fora dos comandos ativos; filmes/registros intactos.
 
-Template só para novos episódios. Não migrar manifestos/estados/etapas/escopos/aprovações antigos nem acrescentar etapas/pendências humanas retroativas. Sem `cache`, todos os parâmetros/ambiente/Python compartilhados permanecem na identidade. Preservar `tools/profile_checks.py` próprio dos antigos; novos usam canal.json/`exceptions`.
+Template só para novos episódios. Não migrar manifestos/estados/etapas/escopos/aprovações antigos nem acrescentar etapas/pendências humanas retroativas. Sem `cache`, parâmetros/ambiente/Python compartilhados integram a identidade. Preservar `tools/profile_checks.py` dos antigos; novos usam canal.json/`exceptions`.
 
 A revisão 9 inclui o bloqueio `script-check`. Roteiro novo/remasterização de um legado deve usar novo episódio com o template atual e referência ao original em `previous_episodes`, preservando a entrega e os registros antigos. Retomada sem reescrita mantém o contrato original. Não iniciar remasterização apenas para adotar a regra.
 
-Preservar registros históricos não garante checkpoints atuais: mudanças no motor podem invalidá-los. Não renovar aprovações automaticamente. Atualizar escopos antigos apenas após conferir insumos e renovar as revisões afetadas.
+Mudanças no motor podem invalidar checkpoints históricos. Não renovar aprovações automaticamente; atualizar escopos antigos só após conferir insumos e renovar revisões afetadas.
 
 #### ASR e operação
 
@@ -309,4 +309,4 @@ Regressões usam checkpoints e arquivos sintéticos temporários, sem renderizar
 
 Produção termina na entrega revisada. `backup`: só sob pedido explícito (README.md); preservar cópias existentes. Config/REBUILD registram dependências externas de reconstrução.
 
-O motor é Python padrão; o wrapper é compatível com Windows PowerShell 5.1. Configuração de caminhos fica fora dos episódios; fontes e comandos podem ser usados por Codex e Claude Code. Não instalar dependências automaticamente. Não promete portabilidade do render entre GPUs/fontes/versões sem nova validação.
+Motor: Python padrão; wrapper: Windows PowerShell 5.1. Caminhos configurados fora dos episódios; fontes/comandos servem a Codex e Claude Code. Não instalar dependências automaticamente. Render entre GPUs/fontes/versões exige nova validação.
