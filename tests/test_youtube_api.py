@@ -428,13 +428,20 @@ class YoutubeAPITests(unittest.TestCase):
         client.channel = lambda: {'id': 'channel', 'title': 'Test channel'}
         client.get = lambda *a, **kw: {'items': [{'id': '27', 'snippet': {'assignable': True}}]}
         args = ['--root', str(self.root), 'upload', 'teste', '--video', 'teste.mp4', '--category', '27', '--made-for-kids', 'no', '--synthetic-media', 'yes']
-        with patch.object(yt, 'Pipeline', return_value=p), patch.object(yt, 'validate_video'), patch.object(yt, 'asset_plan', return_value={}), patch.object(yt, 'sync_assets'), patch.object(yt, 'Client', return_value=client), contextlib.redirect_stdout(io.StringIO()):
+        registered = []
+
+        def during_assets(*_):
+            manifest = yt.read_json(self.root / 'episode.json')
+            registered.append(manifest.get('youtube', {}).get('publication', {}).get('video_id'))
+
+        with patch.object(yt, 'Pipeline', return_value=p), patch.object(yt, 'validate_video'), patch.object(yt, 'asset_plan', return_value={}), patch.object(yt, 'sync_assets', side_effect=during_assets), patch.object(yt, 'Client', return_value=client), contextlib.redirect_stdout(io.StringIO()):
             denied_args = list(args)
             denied_args[denied_args.index('--category') + 1] = 'Sem fins lucrativos e ativismo'
             with self.assertRaisesRegex(ValueError, 'Categoria inválida'):
                 yt.main(denied_args)
             self.assertEqual(client.calls, [])
             self.assertEqual(yt.main(args), 0)
+            self.assertEqual(registered, ['abcdefghijk'])  # já registrado enquanto a capa espera
             # Simula queda entre gravação do journal e manifesto: repara sem POST.
             yt.atomic_json(self.root / 'episode.json', p.manifest)
             self.assertEqual(yt.main(args), 0)
@@ -527,10 +534,33 @@ class YoutubeAPITests(unittest.TestCase):
         self.record['assets'] = {'captions': {**assets['captions'], 'state': 'sent'}}
         client = FakeClient([])
         client.get = lambda *a, **kw: {'items': [{'processingDetails': {'processingStatus': 'processing'}}]}
-        with contextlib.redirect_stdout(io.StringIO()), self.assertRaisesRegex(ValueError, 'processar'):
+        with patch.object(yt.time, 'sleep') as sleep, contextlib.redirect_stdout(io.StringIO()), \
+                self.assertRaisesRegex(ValueError, 'processando'):
             yt.sync_assets(client, p, self.record, assets, self.save)
+        self.assertEqual(sleep.call_count, yt.PROCESSING_LIMIT // yt.PROCESSING_POLL)
         self.assertEqual(client.calls, [])
         self.assertEqual(self.record['assets']['captions']['state'], 'sent')
+
+    def test_thumbnail_is_sent_when_processing_finishes(self):
+        p, assets = self.assets_fixture()
+        self.record['assets'] = {'captions': {**assets['captions'], 'state': 'sent'}}
+        client = FakeClient([Response(200, {'items': [{}]})])
+        states = iter(['processing', 'processing', 'succeeded'])
+        client.get = lambda *a, **kw: {'items': [{'processingDetails': {'processingStatus': next(states)}}]}
+        with patch.object(yt.time, 'sleep') as sleep, contextlib.redirect_stdout(io.StringIO()):
+            yt.sync_assets(client, p, self.record, assets, self.save)
+        self.assertEqual(sleep.call_count, 2)
+        self.assertEqual(self.record['assets']['thumbnail']['state'], 'sent')
+
+    def test_failed_video_processing_stops_without_waiting(self):
+        p, assets = self.assets_fixture()
+        self.record['assets'] = {'captions': {**assets['captions'], 'state': 'sent'}}
+        client = FakeClient([])
+        client.get = lambda *a, **kw: {'items': [{'processingDetails': {'processingStatus': 'failed'}}]}
+        with patch.object(yt.time, 'sleep') as sleep, self.assertRaisesRegex(ValueError, 'não concluiu'):
+            yt.sync_assets(client, p, self.record, assets, self.save)
+        sleep.assert_not_called()
+        self.assertEqual(client.calls, [])
 
     def test_thumbnail_failure_keeps_caption_success(self):
         p, assets = self.assets_fixture()
@@ -556,6 +586,23 @@ class YoutubeAPITests(unittest.TestCase):
             self.assertEqual(yt.assets_command(self.root, args), 0)
         vault.assert_not_called()
         client.assert_not_called()
+
+    def test_assets_retry_accepts_only_files_approved_at_upload(self):
+        p, assets = self.assets_fixture()
+        video = self.root / (self.root.name + '.mp4')
+        video.write_bytes(b'video')
+        inputs = {a['file']: a['sha256'] for a in assets.values()}
+        p.manifest = {'youtube': {'publication': {'video_id': 'abcdefghijk', 'mp4_sha256': yt.digest_file(video),
+                                                  'inputs': inputs}}}
+        args = argparse.Namespace(episode='teste', dry_run=True)
+        stale = patch.object(yt, 'validate_video', side_effect=yt.UserError('pendente: validate'))
+        with patch.object(yt, 'Pipeline', return_value=p), stale, patch.object(yt, 'Vault') as vault, \
+                contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(yt.assets_command(self.root, args), 0)
+            (self.root / 'thumbnail.jpg').write_bytes(b'\xff\xd8\xffoutra\xff\xd9')
+            with self.assertRaisesRegex(ValueError, 'pendente: validate'):
+                yt.assets_command(self.root, args)
+        vault.assert_not_called()
 
     def test_assets_command_rejects_unmatched_channel_journal(self):
         p, assets = self.assets_fixture()

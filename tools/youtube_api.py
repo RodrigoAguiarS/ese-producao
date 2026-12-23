@@ -32,6 +32,7 @@ API = 'https://www.googleapis.com/youtube/v3/'
 UPLOAD = 'https://www.googleapis.com/upload/youtube/v3/videos'
 SCOPES = ['https://www.googleapis.com/auth/youtube.force-ssl']
 CHUNK = 8 * 1024 * 1024  # múltiplo de 256 KiB
+PROCESSING_POLL, PROCESSING_LIMIT = 20, 30 * 60  # segundos; espera do processamento antes da capa
 # Rótulos do Studio pt-BR. A disponibilidade continua sendo conferida na API.
 CATEGORIES = {
     'Animais': '15', 'Automóveis': '2', 'Ciência e tecnologia': '28',
@@ -359,7 +360,7 @@ def transfer(client, record, save, video, sleep=time.sleep):
             probe = offset == size
 
 
-def persist_result(p, record):
+def persist_result(p, record, show=True):
     manifest = read_json(p.episode / 'episode.json')
     result = record['result']
     manifest.setdefault('youtube', {})['publication'] = {
@@ -376,12 +377,14 @@ def persist_result(p, record):
             requested_paid_product_placement_details=record['plan']['body'].get('paidProductPlacementDetails'),
             remote_paid_product_placement_details=result.get('paidProductPlacementDetails'))
     atomic_json(p.episode / 'episode.json', manifest)
-    print(json.dumps(manifest['youtube']['publication'], ensure_ascii=False, indent=2))
+    if show:
+        print(json.dumps(manifest['youtube']['publication'], ensure_ascii=False, indent=2))
 
 
-def asset_plan(p):
+def asset_plan(p, validated=None):
     """Somente arquivos que passaram pela validação existente; sem regenerar mídia."""
-    validated = p.files(p.by_id['validate']['inputs'])
+    if validated is None:
+        validated = p.files(p.by_id['validate']['inputs'])
     result = {}
     for kind, name, limit in (('captions', p.episode.name + '.srt', 20 * 1024 * 1024),
                               ('thumbnail', 'thumbnail.jpg', 50 * 1024 * 1024)):
@@ -402,6 +405,39 @@ def asset_plan(p):
             raise UserError('Thumbnail deve ser JPEG válido, já aprovado pela pipeline.')
         result[kind] = {'file': name, 'sha256': sha, 'size': len(raw)}
     return result
+
+
+def approved_at_upload(p, video, publication, blocked):
+    """Retomada de SRT/capa quando a validação deixou de valer (o próprio registro do envio grava episode.json).
+
+    Só aceita MP4, SRT e capa byte a byte iguais aos aprovados no envio; nada é reaprovado.
+    """
+    if not inside(video, p.episode) or not video.is_file() or digest_file(video) != publication.get('mp4_sha256'):
+        raise blocked
+    approved = {str((p.episode / name).resolve()): sha for name, sha in (publication.get('inputs') or {}).items()}
+    try:
+        return asset_plan(p, approved)
+    except UserError:
+        raise blocked from None
+
+
+def wait_processing(client, video_id, sleep=None):
+    """A capa só é aceita depois que o YouTube termina de processar o vídeo."""
+    waited = 0
+    while True:
+        videos = client.get('videos', part='processingDetails,status', id=video_id).get('items', [])
+        state = videos[0].get('processingDetails', {}).get('processingStatus') if videos else None
+        if state == 'succeeded':
+            return
+        if (not videos or state in ('failed', 'terminated')
+                or videos[0].get('status', {}).get('uploadStatus') in ('failed', 'rejected', 'deleted')):
+            raise UserError('O YouTube não concluiu o processamento do vídeo. Capa pendente; confira no Studio.')
+        if waited >= PROCESSING_LIMIT:
+            raise UserError(f'O YouTube ainda está processando o vídeo após {PROCESSING_LIMIT // 60} minutos. '
+                            'Capa pendente; repita youtube assets mais tarde.')
+        print(f'thumbnail: aguardando o YouTube processar o vídeo ({waited // 60} min)...', flush=True)
+        (sleep or time.sleep)(PROCESSING_POLL)
+        waited += PROCESSING_POLL
 
 
 def sync_assets(client, p, record, assets, save):
@@ -461,9 +497,7 @@ def sync_assets(client, p, record, assets, save):
                 save()
                 raise UserError('YouTube recusou o processamento da legenda; confira a faixa no Studio.')
         else:
-            videos = client.get('videos', part='processingDetails,status', id=video_id).get('items', [])
-            if not videos or videos[0].get('processingDetails', {}).get('processingStatus') != 'succeeded':
-                raise UserError('Vídeo ainda não terminou de processar (ou foi recusado). Thumbnail pendente; repita youtube assets após conferir status --remote.')
+            wait_processing(client, video_id)
             state[kind] = {**spec, 'state': 'sending'}
             save()
             response = client.request('POST', 'https://www.googleapis.com/upload/youtube/v3/thumbnails/set',
@@ -489,8 +523,14 @@ def assets_command(root, args):
         for name, sha in publication.get('inputs', {}).items():
             if name.lower().endswith('.mp4') and sha == publication.get('mp4_sha256'):
                 video = p.episode / name
-        validate_video(p, video)
-        assets = asset_plan(p)
+        blocked = None
+        try:
+            validate_video(p, video)
+            assets = asset_plan(p)
+        except UserError as exc:
+            blocked = exc
+            assets = approved_at_upload(p, video, publication, blocked)
+            print('Validação mudou depois do envio; conferidos os mesmos arquivos aprovados no envio.', file=sys.stderr)
         print(json.dumps({'video_id': publication['video_id'], 'assets': assets}, ensure_ascii=False, indent=2))
         if args.dry_run:
             return 0
@@ -503,6 +543,9 @@ def assets_command(root, args):
             record = journal.get(key)
             if not record or record['slug'] != p.episode_id or record.get('result', {}).get('id') != publication['video_id']:
                 raise UserError('Canal, manifesto e journal não correspondem; nenhum material enviado.')
+            sent = record.get('plan', {}).get('assets', {})
+            if blocked and any(sent.get(kind, {}).get('sha256') != spec['sha256'] for kind, spec in assets.items()):
+                raise blocked
             try:
                 sync_assets(client, p, record, assets, lambda: vault.write('uploads', journal))
             finally:
@@ -695,6 +738,7 @@ def main(argv=None):
             save = lambda: vault.write('uploads', journal)
             save()
             transfer(client, record, save, video)
+            persist_result(p, record, show=False)  # o ID fica registrado mesmo se a espera pela capa for interrompida
             try:
                 sync_assets(client, p, record, assets, save)
             finally:

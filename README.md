@@ -293,11 +293,11 @@ Adicionar a um vídeo **já enviado** ou retomar só esses materiais:
 .\ese.ps1 youtube status fungo-mudasse-medicina-penicilina --remote
 ```
 
-`assets`: mesmo ID do manifesto; confere canal/journal/aprovações, sem reenviar MP4 nem mudar privacidade/agendamento. `youtube.publication.assets`: arquivo, SHA-256, estado, data e ID/estado remoto da legenda. Declarar arquivos/ferramenta no manifesto. Preserva estados parciais; na retomada ignora hashes já confirmados.
+`assets`: mesmo ID do manifesto; confere canal/journal/aprovações, sem reenviar MP4 nem mudar privacidade/agendamento. Se a validação deixou de valer depois do envio (o registro da publicação muda `episode.json`), a retomada aceita só MP4, SRT e capa byte a byte iguais aos aprovados no envio e registrados no journal. `youtube.publication.assets`: arquivo, SHA-256, estado, data e ID/estado remoto da legenda. Declarar arquivos/ferramenta no manifesto. Preserva estados parciais; na retomada ignora hashes já confirmados.
 
 SRT via `captions.insert`, tempos preservados, sem sincronização automática. Hash no nome da faixa permite reconciliar resposta perdida via `captions.list`; inserção incerta sem faixa encontrada não é repetida automaticamente. Material já tentado com conteúdo alterado bloqueia substituição silenciosa para revisão.
 
-Capa via `thumbnails.set` só com `processingDetails.processingStatus=succeeded`, inclusive Shorts; processando: pendência/erro — aguardar e repetir `youtube assets <slug>`, preservando MP4/SRT recebidos. Legenda pode processar depois: `status --remote` e botão CC no player. 403 de capa pode exigir habilitar miniaturas personalizadas. Referências: [captions.insert](https://developers.google.com/youtube/data/reference/rest/v3/captions/insert) e [thumbnails.set](https://developers.google.com/youtube/data/reference/rest/v3/thumbnails/set).
+Capa via `thumbnails.set` só com `processingDetails.processingStatus=succeeded`, inclusive Shorts; o comando espera o processamento (consulta a cada 20 s, até 30 min) e então envia; falha ou tempo esgotado deixa a capa pendente para `youtube assets <slug>`, preservando MP4/SRT recebidos. Legenda pode processar depois: `status --remote` e botão CC no player. 403 de capa pode exigir habilitar miniaturas personalizadas. Referências: [captions.insert](https://developers.google.com/youtube/data/reference/rest/v3/captions/insert) e [thumbnails.set](https://developers.google.com/youtube/data/reference/rest/v3/thumbnails/set).
 
 Limites locais: SRT UTF-8 ≤20 MiB; JPEG ≤50 MiB. YouTube aplica limites adicionais por categoria/conta; recebimento não garante exibição imediata em todas as superfícies.
 

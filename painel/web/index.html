@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="token" content="{{TOKEN}}">
+  <title>Painel de envios</title>
+  <link rel="stylesheet" href="/estilo.css">
+</head>
+<body>
+  <aside class="lateral">
+    <div class="marca">Painel de envios</div>
+    <label class="campo">Canal
+      <select id="canal"></select>
+    </label>
+    <nav id="menu">
+      <a href="#visao">Visão geral</a>
+      <a href="#envios">Fila de envio</a>
+      <a href="#calendario">Calendário</a>
+      <a href="#videos">No YouTube</a>
+      <a href="#producao">Em produção</a>
+      <a href="#pautas">Pautas</a>
+      <a href="#comentarios">Comentários</a>
+      <a href="#desempenho">Desempenho</a>
+    </nav>
+    <button id="atualizar" class="botao primario">Atualizar do YouTube</button>
+    <p id="ultima" class="discreto"></p>
+  </aside>
+
+  <main id="conteudo" tabindex="-1"><p class="discreto">Carregando…</p></main>
+
+  <dialog id="ficha"></dialog>
+
+  <details id="tarefas" hidden>
+    <summary>Tarefas <span id="tarefas-resumo"></span></summary>
+    <ul id="tarefas-lista"></ul>
+  </details>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -63,7 +63,7 @@ Regras:
 | MH-010 | E se uma montanha explodisse diante dos seus olhos? | Monte Santa Helena (1980) | — | PRODUZIDO | episodios/montanha-explodisse-santa-helena/episode.json | episodios/montanha-explodisse-santa-helena/montanha-explodisse-santa-helena.mp4 | — | pipeline:5ee2f8c67863ca0dd1ec85aa5299356bc61ec60db41a279e5c2694cfbb4ea29a |
 | MH-011 | E se você estivesse em Pompeia no dia da erupção? | Vesúvio (79 d.C.) | — | A CONFIRMAR | — | — | — | — |
 | MH-012 | E se o oceano recuasse repentinamente? | Tsunami do Índico (2004) | — | PRODUZIDO | episodios/oceano-recuasse-tsunami-indico/episode.json | episodios/oceano-recuasse-tsunami-indico/oceano-recuasse-tsunami-indico.mp4 | — | pipeline:13b2356ff93f597abee890c2aa24f548c611e884efca525178e5896a6da13b38 |
-| MH-013 | E se um tsunami atingisse uma usina nuclear? | Fukushima (2011) | — | A CONFIRMAR | — | — | — | — |
+| MH-013 | E se um tsunami atingisse uma usina nuclear? | Fukushima (2011) | — | PRODUZIDO | episodios/tsunami-atingisse-usina-fukushima/episode.json | episodios/tsunami-atingisse-usina-fukushima/tsunami-atingisse-usina-fukushima.mp4 | — | pipeline:5ae18df15643f25f7e6efd0b87ec6e7f5deb2d12308960628ba36db509c88971 |
 | MH-014 | E se você testemunhasse o início da era nuclear? | Hiroshima (1945) | episodios/hiroshima-inicio-era-nuclear/FACTS.md | PUBLICADO | episodios/hiroshima-inicio-era-nuclear/episode.json | episodios/hiroshima-inicio-era-nuclear/hiroshima-inicio-era-nuclear.mp4 | https://www.youtube.com/watch?v=4QRn0SfGyWc | recebido-legado:b51c58886bbdd5d4065934dd0bbd93c5a14352c232394fe0086e0e83accd964d |
 | MH-015 | E se você testemunhasse o nascimento da aviação? | Irmãos Wright (1903) | — | A CONFIRMAR | — | — | — | — |
 | MH-016 | E se você estivesse em Paris quando Santos Dumont fez história? | 14-Bis (1906) | episodios/santos-dumont-14-bis/FACTS.md | PUBLICADO | episodios/santos-dumont-14-bis/episode.json | episodios/santos-dumont-14-bis/santos-dumont-14-bis.mp4 | https://www.youtube.com/watch?v=nk_tMwhQXHI | histórico:6ddaa3885ed2b8bb75439e0eaa91a7a4c0893deaec13e85c3ecca7b219f9cf2e |
@@ -71,7 +71,7 @@ Regras:
 | MH-018 | E se um computador ocupasse uma sala inteira? | ENIAC (1946) | — | A CONFIRMAR | — | — | — | — |
 | MH-019 | E se você acessasse o primeiro site da história? | Nascimento da Web | — | A CONFIRMAR | — | — | — | — |
 | MH-020 | E se uma explosão misteriosa devastasse uma floresta inteira? | Tunguska (1908) | — | A CONFIRMAR | — | — | — | — |
-| MH-021 | E se recebêssemos um sinal inexplicável do espaço? | Sinal Wow! (1977) | — | A CONFIRMAR | — | — | — | — |
+| MH-021 | E se recebêssemos um sinal inexplicável do espaço? | Sinal Wow! (1977) | — | PRODUZIDO | episodios/sinal-inexplicavel-wow/episode.json | episodios/sinal-inexplicavel-wow/sinal-inexplicavel-wow.mp4 | — | pipeline:76920318d27d43a390a36cbe3a50e5110b04a8224018b89a79542fdc21fb0e56 |
 | MH-022 | E se a maior tempestade solar registrada acontecesse hoje? | Evento Carrington (1859) | — | A CONFIRMAR | — | — | — | — |
 | MH-023 | E se um fungo mudasse para sempre a medicina? | Penicilina | — | PUBLICADO | episodios/fungo-mudasse-medicina-penicilina/episode.json | episodios/fungo-mudasse-medicina-penicilina/fungo-mudasse-medicina-penicilina.mp4 | https://www.youtube.com/watch?v=XZBqzQP6xJY | pipeline:d3ffe146271ea3b1bab184ff1d1bc4904930f14fff2591e684ab1a80fa8e2395 |
 | MH-024 | E se a decisão de um homem ajudasse a evitar uma guerra nuclear? | Vasili Arkhipov (1962) | — | A CONFIRMAR | — | — | — | — |
@@ -104,7 +104,7 @@ Regras:
 | MH-051 | E se você testemunhasse a primeira reação nuclear em cadeia controlada? | Chicago Pile-1 (1942) | — | A CONFIRMAR | — | — | — | — |
 | MH-052 | E se um computador derrotasse um campeão mundial de xadrez? | Deep Blue e Kasparov (1997) | — | A CONFIRMAR | — | — | — | — |
 | MH-053 | E se você encontrasse uma tumba intacta após milhares de anos? | Tutancâmon (1922) | — | PUBLICADO | episodios/tumba-intacta-tutancamon/episode.json | episodios/tumba-intacta-tutancamon/tumba-intacta-tutancamon.mp4 | https://www.youtube.com/watch?v=tPvDWeOG0cg | pipeline:081fb8e35bb861d5dfac10c3e7152ad036c95405f5f783aa650478bf919eb159 |
-| MH-054 | E se uma pedra revelasse uma língua esquecida? | Pedra de Roseta | — | A CONFIRMAR | — | — | — | — |
+| MH-054 | E se uma pedra revelasse uma língua esquecida? | Pedra de Roseta | — | PRODUZIDO | episodios/pedra-roseta-lingua-esquecida/episode.json | episodios/pedra-roseta-lingua-esquecida/pedra-roseta-lingua-esquecida.mp4 | — | pipeline:5375c14b400fd2b19eb12f6d615f2e891c8a9bc574b81f42f6fe311b6c76a2f9 |
 | MH-055 | E se um muro dividisse sua cidade durante décadas? | Muro de Berlim (1961–1989) | — | A CONFIRMAR | — | — | — | — |
 | MH-056 | E se um navio ficasse preso no gelo da Antártida? | Expedição Endurance (1914–1916) | — | A CONFIRMAR | — | — | — | — |
 | MH-057 | E se você testemunhasse a primeira chegada ao Polo Sul? | Expedição Amundsen (1911) | — | A CONFIRMAR | — | — | — | — |
