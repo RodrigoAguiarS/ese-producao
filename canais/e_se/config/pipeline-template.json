@@ -202,7 +202,8 @@
           "asr_prompt"
         ],
         "env": [
-          "python"
+          "python",
+          "asr_device"
         ],
         "manifest": []
       }
@@ -396,7 +397,8 @@
         ],
         "env": [
           "python",
-          "ffmpeg"
+          "ffmpeg",
+          "asr_device"
         ],
         "manifest": []
       }
@@ -683,9 +685,48 @@
       }
     },
     {
+      "id": "varredura",
+      "deps": [
+        "render"
+      ],
+      "inputs": [
+        "video-silent.mp4",
+        "timeline.json",
+        "{root}/tools/varredura.py",
+        "{root}/tools/cache.py"
+      ],
+      "outputs": [
+        "validation/varredura.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{root}/tools/varredura.py",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "timeout_seconds": 1800,
+      "cache": {
+        "params": [
+          "width",
+          "height",
+          "fps",
+          "varredura_conferidos"
+        ],
+        "env": [
+          "python",
+          "ffmpeg"
+        ],
+        "manifest": []
+      }
+    },
+    {
       "id": "master",
       "deps": [
         "render",
+        "varredura",
         "audio",
         "audio-review"
       ],
@@ -760,7 +801,8 @@
           "asr_prompt"
         ],
         "env": [
-          "python"
+          "python",
+          "asr_device"
         ],
         "manifest": []
       }

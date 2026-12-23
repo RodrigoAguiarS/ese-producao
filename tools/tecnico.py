@@ -50,8 +50,13 @@ def transcribe(p, files):
     options = {'language': 'pt', 'beam_size': 5, 'word_timestamps': True,
                'initial_prompt': params.get('asr_prompt', 'Português brasileiro. Canal E SE.')}
     model_name = params.get('asr_model', 'small')
+    device = p.env.get('asr_device', 'cpu')
+    if device not in ('cpu', 'cuda'):
+        raise ValueError('asr_device deve ser cpu ou cuda em config/ambiente.local.json.')
+    compute_type = 'float16' if device == 'cuda' else 'int8'
     settings = {'model': model_name, 'options': options,
-                'faster_whisper': importlib.metadata.version('faster-whisper'), 'compute_type': 'int8',
+                'faster_whisper': importlib.metadata.version('faster-whisper'),
+                'device': device, 'compute_type': compute_type,
                 'ctranslate2': importlib.metadata.version('ctranslate2'),
                 'adapter': digest_file(Path(__file__))}
     # Custom model folders must be declared as inputs; fingerprint their content too.
@@ -74,7 +79,7 @@ def transcribe(p, files):
                 pass
         if cached is None:
             if model is None:
-                model = WhisperModel(model_name, device='cpu', compute_type='int8')
+                model = WhisperModel(model_name, device=device, compute_type=compute_type)
             segments, _ = model.transcribe(str(source), **options)
             segments = list(segments)
             cached = {'text': ' '.join(s.text.strip() for s in segments),

@@ -346,10 +346,22 @@ Execução efetiva: `episodios/<slug>/episode.json`; template só inicia episód
 - **Lemo-Opuscar:** biblioteca externa de estilos, demos, renderização por navegador, TTS Edge, vinheta e validadores. O runner fornece `LEMO_OPUSCAR_HOME` aos subprocessos. Consulte o [repositório da biblioteca](https://github.com/lemomo-ai/lemo-opuscar).
 - **ElevenLabs:** geração online por fala, modelo padrão `eleven_multilingual_v2`, planejamento de caracteres, cache MP3 e conversão WAV. Novas gerações exigem autorização do lote conforme PRODUCAO.md. O adaptador usa `urllib`, sem SDK próprio.
 - **Edge TTS:** alternativa online para manifestos com `voice_provider: "edge"`; episódios sem provedor declarado preservam esse comportamento legado.
-- **Whisper:** `faster-whisper` em CPU, `int8`, idioma `pt`, modelo padrão `small`; o primeiro uso pode baixar o modelo. Não substitui audição.
+- **Whisper:** `faster-whisper`, idioma `pt`, modelo padrão `small`; CPU/int8 por padrão, CUDA/float16 com `asr_device: "cuda"` em `config/ambiente.local.json` do canal. O primeiro uso pode baixar o modelo. Não substitui audição.
 - **FFmpeg/ffprobe:** conversão, análise, loudness, quadros e mux. Master copia vídeo H.264 e codifica áudio AAC a 48 kHz/192 kbit/s, com capítulos internos.
 - **Node.js/Playwright:** renderização e verificações da página. As dependências Node pertencem à biblioteca preparada, sem instalação automática pelo produtor.
 - **YouTube:** OAuth 2.0 Desktop App e YouTube Data API v3 oficial em `tools/youtube_api.py`: envio retomável, privacidade, agendamento e consulta de estado. Integração opcional, separada da produção. **TikTok:** materiais locais. Dados editoriais: arquivos fornecidos, coleta pública de pautas ou Analytics somente leitura, conforme as seções próprias.
+
+### Transcrição com NVIDIA CUDA no Windows
+
+Criar um ambiente próprio do produtor e instalar os wheels oficiais NVIDIA:
+
+```powershell
+python -m venv .venv-asr
+.\.venv-asr\Scripts\python.exe -m pip install -r requirements/asr-cuda.txt -r requirements/edge.txt
+.\.venv-asr\Scripts\python.exe tools/asr_cuda.py
+```
+
+No `config/ambiente.local.json` do canal, definir `python` com o caminho absoluto de `.venv-asr/Scripts/python.exe` e `asr_device` como `"cuda"`. O registro carrega as DLLs de cuBLAS/cuDNN automaticamente em novos processos desse venv, sem alterar o PATH global. `"cpu"` usa int8; CUDA usa float16 e falha explicitamente se a GPU/bibliotecas não estiverem disponíveis. O cache ASR distingue dispositivo e precisão. Templates novos incluem `asr_device` no escopo de cache; manifestos e aprovações antigos não são migrados. Alterar Python/ambiente pode invalidar checkpoints existentes.
 
 <a id="estrutura"></a>
 ## Estrutura de diretórios
@@ -442,7 +454,7 @@ Antes de executar, cumprir [pesquisa e direção](PRODUCAO.md#fluxo-de-trabalho)
 
 Grafo obrigatório: [PRODUCAO.md — Ordem de produção](PRODUCAO.md#ordem-de-produção); implementação: [config/pipeline-template.json](canais/e_se/config/pipeline-template.json). Cada canal tem o próprio template; o desta seção é o do E SE...?.
 
-O template atual (revisão 9) tem **23 etapas**, com quatro revisões: `direction`, `audio-review`, `visual-review`, `deliver`. O motor percorre dependências sequencialmente e para na primeira falha/revisão. O manifesto do episódio é a fonte da execução efetiva.
+O template atual (revisão 9) tem **24 etapas**, com quatro revisões: `direction`, `audio-review`, `visual-review`, `deliver`. O motor percorre dependências sequencialmente e para na primeira falha/revisão. O manifesto do episódio é a fonte da execução efetiva.
 
 | Etapa | Resultado principal e pré-condição específica |
 |---|---|
@@ -463,6 +475,7 @@ O template atual (revisão 9) tem **23 etapas**, com quatro revisões: `directio
 | `determinism` | `validation/determinism.json`, `stills/determinismo/{a,b}/*.jpg`; um quadro por plano em duas ordens, diferença ≤ 4/255 |
 | `visual-review` | `validation/visual-review.md`; inspeção real, cobertura das tiras e determinismo aprovado |
 | `render` | `video-silent.mp4`; medições de áudio e revisão visual válidas |
+| `varredura` | `validation/varredura.json`; todos os quadros do render, em miniatura, à procura de mancha preta ou clara e de quadro solto que duram um quadro só. Suspeita reprova e gera `validation/folhas/varredura.jpg`; movimento ou efeito legítimo, depois de visto, entra em `params.varredura_conferidos` (`[{"t": s, "motivo": "..."}]`). Bloqueia `master` ([tools/varredura.py](tools/varredura.py)) |
 | `master` | `<slug>.mp4`, `audio/mix-final-aac.wav`, capítulos e loudnorm; áudio aprovado pelo usuário |
 | `final-asr` | `validation/full-transcriptions.json`; narração e mix pós-AAC |
 | `publicacao` | `thumbnail.jpg`, `youtube.md`, `validation/thumbnail-layout.json`; adaptador autoral após render |
@@ -957,7 +970,7 @@ $pythonEse = (Get-Content -Raw .\config\ambiente.local.json | ConvertFrom-Json).
 & $pythonEse -B .\tools\catalogo.py --check
 ```
 
-Suítes [test_pipeline.py](tests/test_pipeline.py), [test_regras.py](tests/test_regras.py), [test_youtube.py](tests/test_youtube.py), [test_canais.py](tests/test_canais.py) e [test_conferencias.py](tests/test_conferencias.py) usam fixtures temporárias/sintéticas. Integrações editoriais podem ser ignoradas sem scripts das skills. Não renderizam filmes nem aprovam episódios reais. Testes/diagnóstico não comprovam rede TTS, GPU/render ou carregamento ASR.
+Suítes [test_pipeline.py](tests/test_pipeline.py), [test_regras.py](tests/test_regras.py), [test_youtube.py](tests/test_youtube.py), [test_canais.py](tests/test_canais.py), [test_conferencias.py](tests/test_conferencias.py) e [test_varredura.py](tests/test_varredura.py) usam fixtures temporárias/sintéticas. Integrações editoriais podem ser ignoradas sem scripts das skills. Não renderizam filmes nem aprovam episódios reais. Testes/diagnóstico não comprovam rede TTS, GPU/render ou carregamento ASR.
 
 <a id="lacunas"></a>
 ## Divergências e lacunas conhecidas
@@ -992,6 +1005,6 @@ Guias externos sob lemo_root: AGENTS.md, DIRECTOR.md, TECHNIQUE.md, core/README.
 
 ### Alcance da validação documental
 
-Interfaces: 13 comandos de ese.ps1 (três operações Momentos), dez de yt.ps1, 23 etapas e auxiliares/legados acima. Validar parsers, sintaxe PowerShell, links/âncoras e grafo conforme código/template. Não executar exemplos que escrevam produção para conferir documentação.
+Interfaces: 13 comandos de ese.ps1 (três operações Momentos), dez de yt.ps1, 24 etapas e auxiliares/legados acima. Validar parsers, sintaxe PowerShell, links/âncoras e grafo conforme código/template. Não executar exemplos que escrevam produção para conferir documentação.
 
 Exemplos que dependem de conteúdo autoral não constituem testes de produção.

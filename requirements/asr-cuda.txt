@@ -1,0 +1,6 @@
+# Opcional: transcrição CUDA no Windows, em ambiente próprio do produtor.
+-r base.txt
+faster-whisper==1.2.1
+ctranslate2==4.8.5
+nvidia-cublas-cu12==12.9.2.10
+nvidia-cudnn-cu12==9.29.0.40

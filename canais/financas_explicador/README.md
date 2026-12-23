@@ -81,7 +81,7 @@ ASR usa a ferramenta compartilhada. Se a transcrição escreve números como dí
 .\ese.ps1 run meu-video proof --canal financas_explicador
 ~~~
 
-A página (`index.html` e `src/`) é escrita para cada episódio, no estilo escolhido, como no E SE...?; contrato em prompts/yt-script.md. film-data só grava `film-data.json` e `src/legendas.mjs` (legendas do canal). Inspecionar contact-sheet.jpg, comparacao.jpg (com o demo do estilo), os quadros e readcheck; preencher validation/visual-review.md com evidências e limites reais; registrar a revisão visual e executar preview-check. A prévia não depende da audição humana, mas exige medições de áudio e revisão visual, como o render.
+A página (`index.html` e `src/`) é escrita para cada episódio, no estilo escolhido, como no E SE...?; contrato em prompts/yt-script.md. film-data só grava `film-data.json` e `src/legendas.mjs` (legendas do canal). Inspecionar contact-sheet.jpg, comparacao.jpg (com o demo do estilo), os quadros e readcheck; preencher validation/visual-review.md com evidências e limites reais; registrar a revisão visual e executar preview-check. A prévia não depende da audição humana, mas exige medições de áudio e revisão visual, como o render, e a etapa `varredura` do motor aprovada (defeitos de um quadro; [PRODUCAO.md](../../PRODUCAO.md#ferramentas-compartilhadas-e-adaptadores-autorais)).
 
 ~~~powershell
 .\ese.ps1 run meu-video preview-check --canal financas_explicador

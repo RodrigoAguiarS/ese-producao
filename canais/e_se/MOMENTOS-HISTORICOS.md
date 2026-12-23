@@ -98,7 +98,7 @@ Regras:
 | MH-045 | E se você testemunhasse o nascimento do transistor? | Bell Labs (1947) | — | A CONFIRMAR | — | — | — | — |
 | MH-046 | E se uma máquina decifrasse mensagens secretas de guerra? | Bletchley Park e a Enigma | — | PUBLICADO | episodios/maquina-decifrar-enigma/episode.json | episodios/maquina-decifrar-enigma/maquina-decifrar-enigma.mp4 | https://www.youtube.com/watch?v=mt2wqGAok_Y | pipeline:f69e7b82639c00262eaaf31eb83542d62079df961c7ed7b5b54724a6d87fd126 |
 | MH-047 | E se você testemunhasse a primeira ligação por celular portátil? | Martin Cooper (1973) | — | A CONFIRMAR | — | — | — | — |
-| MH-048 | E se fosse possível ler o código da vida? | Projeto Genoma Humano | — | A CONFIRMAR | — | — | — | — |
+| MH-048 | E se fosse possível ler o código da vida? | Projeto Genoma Humano | — | PRODUZIDO | episodios/ler-codigo-vida-genoma/episode.json | episodios/ler-codigo-vida-genoma/ler-codigo-vida-genoma.mp4 | — | pipeline:53befc898cdcb944371ece5e7b8f4f550598a057e4d00c94f1121eb1128bc2e9 |
 | MH-049 | E se um coração humano pudesse ser transplantado? | Primeiro transplante cardíaco humano (1967) | — | A CONFIRMAR | — | — | — | — |
 | MH-050 | E se uma vacina ajudasse a eliminar uma doença do planeta? | Erradicação da varíola (1980) | — | PUBLICADO | episodios/vacina-erradicacao-variola/episode.json | episodios/vacina-erradicacao-variola/vacina-erradicacao-variola.mp4 | https://www.youtube.com/watch?v=m-GU3RvGBEI | pipeline:8119e332905ed9ca2c0a58e69e64ffa496da92d45c753b5f34a22f79e974f81a |
 | MH-051 | E se você testemunhasse a primeira reação nuclear em cadeia controlada? | Chicago Pile-1 (1942) | — | A CONFIRMAR | — | — | — | — |

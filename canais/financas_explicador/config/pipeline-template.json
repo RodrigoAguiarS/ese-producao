@@ -309,7 +309,8 @@
           "ffmpeg",
           "browser",
           "lemo_root",
-          "shared_root"
+          "shared_root",
+          "asr_device"
         ],
         "manifest": [
           "channel_id",
@@ -805,9 +806,49 @@
       }
     },
     {
+      "id": "varredura",
+      "deps": [
+        "render"
+      ],
+      "inputs": [
+        "video-silent.mp4",
+        "timeline.json",
+        "{shared_root}/tools/varredura.py",
+        "{shared_root}/tools/cache.py"
+      ],
+      "outputs": [
+        "validation/varredura.json"
+      ],
+      "command": [
+        "{python}",
+        "-B",
+        "{shared_root}/tools/varredura.py",
+        "--root",
+        "{root}",
+        "--episode",
+        "{episode}"
+      ],
+      "timeout_seconds": 1800,
+      "cache": {
+        "params": [
+          "width",
+          "height",
+          "fps",
+          "varredura_conferidos"
+        ],
+        "env": [
+          "python",
+          "ffmpeg",
+          "shared_root"
+        ],
+        "manifest": []
+      }
+    },
+    {
       "id": "preview",
       "deps": [
         "render",
+        "varredura",
         "audio"
       ],
       "inputs": [
@@ -1008,6 +1049,7 @@
       "id": "master",
       "deps": [
         "render",
+        "varredura",
         "audio",
         "audio-review"
       ],
@@ -1107,7 +1149,8 @@
           "ffmpeg",
           "browser",
           "lemo_root",
-          "shared_root"
+          "shared_root",
+          "asr_device"
         ],
         "manifest": [
           "channel_id",

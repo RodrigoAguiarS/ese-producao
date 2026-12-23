@@ -249,7 +249,7 @@ class ChannelTests(Fixture):
 
     def test_all_stage_commands_inputs_and_outputs_validate(self):
         p = pipeline.Pipeline(self.root, 'teste')
-        self.assertEqual(len(p.order(['deliver'])), 21)
+        self.assertEqual(len(p.order(['deliver'])), 22)
         for step in p.steps:
             self.assertTrue(step['inputs'])
             self.assertTrue(step['outputs'])

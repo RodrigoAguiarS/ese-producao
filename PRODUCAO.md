@@ -82,8 +82,9 @@ timeline ──→ events ──→ audio → audio-check → audio-asr → audi
 timeline ──→ subtitles
 events + subtitles → readcheck → proof + determinism → visual-review
 audio-check + visual-review → render
+render → varredura
 render → publicacao → publicacao-check
-render + audio + audio-review → master → final-asr
+varredura + audio + audio-review → master → final-asr
 final-asr + publicacao-check → validate → deliver
 ```
 
@@ -219,6 +220,7 @@ Reutilizar tools/voz.py e tools/tecnico.py: voz, ASR por tomada/cache, legendas,
 | tecnico.py audio-check | tools/audio_check.py: cenas contíguas, duração no perfil, contrato da vinheta na timeline, duração dos cinco WAVs, amostras finitas, clipping, RMS relativo em t0/speech_end e loudness/true peak da mix. Não executa ASR nem audição |
 | conferencias.py audio-asr | Antes da audição humana: ASR da narração e da mix pela cadeia de áudio do master, com os limites do final-asr, e sincronia oficial das legendas (voz audível ≤ 0,08 s do t0); validation/audio-asr.json. Reprovação se corrige antes de pedir a audição |
 | conferencias.py determinism | Antes da revisão visual: um quadro por plano renderizado em ordem crescente e decrescente, diferença ≤ 4/255 (`params.determinism_times`/`determinism_tolerance` opcionais); validation/determinism.json. O validate_extra.py repete o teste no MP4 |
+| varredura.py | Logo após o render, **antes de mostrar o vídeo ao usuário**: compara cada quadro com os vizinhos e reprova mancha preta/clara ou quadro solto de um quadro só; validation/varredura.json e validation/folhas/varredura.jpg. Abrir a folha: defeito se corrige e renderiza de novo; só movimento ou efeito legítimo já visto entra em `params.varredura_conferidos`, com motivo. Mudança brusca e quadro quase preto são avisos. Não vê defeito pequeno, de vários quadros ou oculto no escuro; não substitui a reprodução contínua. Não copiar por episódio |
 | tecnico.py subtitles / readcheck / master / final-asr | SRT sem cues inválidos ou menores que 1,8 s; readcheck oficial; duas passagens de loudnorm sem recodificar o vídeo; transcrição de voz e mix pós-AAC |
 | proof.py (autoral) | quadros-estilo reais, dois por cena, comparação com demo e referências pertinentes, **strips/*.jpg** com quadros a cada 0,1–0,2 s, cobrindo gestos críticos e transições |
 | tecnico.py validate | Verificadores oficiais sem alteração, com relatório gerado na própria execução, reavaliação por perfil e FPS, depois tools/validate_extra.py do episódio; technical-checks.json |
@@ -299,7 +301,7 @@ Mudanças no motor podem invalidar checkpoints históricos. Não renovar aprova�
 
 #### ASR e operação
 
-ASR: `cache/asr` por hash áudio/opções/versão faster-whisper/checksum resultado. Padrão `small`, ajustável em `params.asr_model`; vocabulário científico em `params.asr_prompt`. Primeira produção pode baixar modelo ausente; doctor/testes não baixam. Offline exige modelo local existente nos inputs. ASR não substitui audição.
+ASR: `cache/asr` por hash áudio/opções/versão faster-whisper/dispositivo/precisão/checksum resultado. Padrão `small`, ajustável em `params.asr_model`; vocabulário científico em `params.asr_prompt`. `asr_device` no ambiente local do canal seleciona `cpu`/int8 (padrão) ou `cuda`/float16; instalação e configuração no README, seção “Transcrição com NVIDIA CUDA no Windows”. Primeira produção pode baixar modelo ausente; doctor/testes não baixam. Offline exige modelo local existente nos inputs. ASR não substitui audição.
 
 Logs completos: `logs/<etapa>-<id>.log`; métricas: `logs/history.jsonl`. `production-state.json` é substituído atomicamente a cada etapa. Falhas exibem até 12 linhas/2400 caracteres finais do log; diagnosticar antes de repetir. Em timeout/interrupção, o runner encerra seu grupo de subprocessos, sem encerrar outras produções.
 

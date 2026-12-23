@@ -5,6 +5,7 @@ client_secrets*.json*
 .env*
 .youtube/
 .venv-youtube/
+.venv-asr/
 # Relatórios privados da YouTube Analytics API; código/testes seguem versionados.
 **/desempenho/**/analytics-*.json
 **/desempenho/**/analytics-*.csv
