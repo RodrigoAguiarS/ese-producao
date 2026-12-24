@@ -13,6 +13,9 @@
     <label class="campo">Canal
       <select id="canal"></select>
     </label>
+    <label class="campo navegacao-mobile">Seção
+      <select id="secao"></select>
+    </label>
     <nav id="menu">
       <a href="#visao">Visão geral</a>
       <a href="#envios">Fila de envio</a>
@@ -22,9 +25,12 @@
       <a href="#pautas">Pautas</a>
       <a href="#comentarios">Comentários</a>
       <a href="#desempenho">Desempenho</a>
+      <a href="#conexoes" class="nav-conexoes">Conexões</a>
     </nav>
-    <button id="atualizar" class="botao primario">Atualizar do YouTube</button>
-    <p id="ultima" class="discreto"></p>
+    <div class="lateral-rodape">
+      <button id="atualizar" class="botao">Atualizar do YouTube</button>
+      <p id="ultima" class="discreto" role="status"></p>
+    </div>
   </aside>
 
   <main id="conteudo" tabindex="-1"><p class="discreto">Carregando…</p></main>

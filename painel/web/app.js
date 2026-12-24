@@ -4,6 +4,8 @@
 const TOKEN = document.querySelector('meta[name=token]').content;
 const FUSO = 'America/Fortaleza';
 const $ = sel => document.querySelector(sel);
+// Guardado uma vez: na Visão geral o botão fica dentro de #conteudo, que é esvaziado ao trocar de canal.
+const botaoAtualizar = $('#atualizar');
 const SITUACOES = {
   pronto: ['Sem registro de envio', 'serie', '●'], incompleto: ['Faltam materiais', 'serio', '▲'],
   agendado: ['Agendado', 'serie', '◷'], publicado: ['Publicado', 'bom', '✓'],
@@ -14,6 +16,7 @@ const SITUACOES = {
 const NO_YOUTUBE = ['agendado', 'publicado', 'previsto', 'privado', 'nao_listado', 'desconhecido'];
 
 const estado = { canal: null, categorias: [], dados: null, filtros: {}, mes: null, comentarios: null, conciliacao: null };
+const mensagensConexao = new Map();
 
 function h(tag, attrs, ...filhos) {
   const el = tag.startsWith('svg:') ? document.createElementNS('http://www.w3.org/2000/svg', tag.slice(4))
@@ -132,86 +135,225 @@ function comBusca(chave, placeholder, opcoes, desenhar) {
 }
 const bate = (texto, ...campos) => !texto || campos.join(' ').toLocaleLowerCase('pt-BR').includes(texto);
 
+function estadoFila(e) {
+  if (e.ignorado) return ['Oculto da fila', ''];
+  if (e.retomada) return [e.retomada.ativa ? 'Envio em andamento' : 'Envio pendente', 'texto-atencao'];
+  if (e.parecidos?.length) return ['Possível duplicata', 'texto-atencao'];
+  if (e.situacao === 'incompleto') return ['Faltam materiais', 'texto-atencao'];
+  return ['Pronto para revisão', ''];
+}
+
+function linhaFila(e, completa = false) {
+  const [rotulo, classe] = estadoFila(e);
+  const canal = estado.canal;
+  const ocultar = valor => comEspera(valor ? 'Ocultar' : 'Devolver à fila', async () => {
+    await api('/api/ignorar', { canal, slug: e.slug, ignorar: valor });
+    if (estado.canal === canal) await recarregar();
+  }, 'pequeno secundario');
+  const acao = e.retomada ? e.retomada.ativa ? 'Ver envio' : 'Revisar retomada'
+    : e.situacao === 'incompleto' ? 'Ver materiais' : e.parecidos?.length ? 'Conferir vídeo' : 'Revisar envio';
+  return h('li', { class: 'linha-fila' + (completa ? ' linha-completa' : '') },
+    h('div', { class: 'video-fila' },
+      e.arquivos?.capa ? h('img', { class: 'capa-fila', src: midia(e.slug, 'capa'), alt: '', loading: 'lazy' }) : null,
+      h('div', {}, titulo(e), h('div', { class: 'discreto' },
+        [e.catalogo_id, e.duracao ? duracao(e.duracao) : null].filter(Boolean).join(' · ')))),
+    completa ? h('time', { class: 'data-fila discreto', datetime: e.producao?.entregue_em }, data(e.producao?.entregue_em, false)) : null,
+    h('div', { class: 'estado-fila' }, h('span', { class: classe }, rotulo),
+      e.retomada ? h('p', { class: 'discreto' }, detalhesRetomada(e.retomada)) : null,
+      e.avisos?.length ? h('p', { class: 'discreto' }, e.avisos.join(' ')) : null),
+    h('div', { class: 'acoes acoes-fila' }, e.ignorado ? ocultar(false) : [
+      botao(acao, () => abrirFicha(e.slug), e.situacao === 'pronto' && !e.parecidos?.length ? 'pequeno primario' : 'pequeno'),
+      completa ? ocultar(true) : null,
+    ]));
+}
+
+function listaFila(itens, vazioTexto, completa = false) {
+  if (!itens.length) return h('p', { class: 'estado-vazio' }, vazioTexto);
+  return [h('div', { class: 'linha-fila cabecalho-fila' + (completa ? ' linha-completa' : ''), 'aria-hidden': 'true' },
+    h('span', {}, 'Vídeo'), completa ? h('span', {}, 'Entregue') : null, h('span', {}, 'Situação'), h('span', {}, 'Ação')),
+  h('ul', { class: 'lista-fila', role: 'list' }, itens.map(e => linhaFila(e, completa)))];
+}
+
+const fmtDia = new Intl.DateTimeFormat('pt-BR', { timeZone: FUSO, day: '2-digit', month: 'short' });
+const fmtSemana = new Intl.DateTimeFormat('pt-BR', { timeZone: FUSO, weekday: 'short' });
+const fmtHora = new Intl.DateTimeFormat('pt-BR', { timeZone: FUSO, hour: '2-digit', minute: '2-digit' });
+
+const diaAgenda = valor => fmtDia.formatToParts(new Date(valor))
+  .filter(p => p.type !== 'literal').map(p => p.value.replace('.', '')).join(' ');
+
+function agenda(itens) {
+  return itens.length ? h('ul', { class: 'agenda-lista', role: 'list' }, itens.map(e => h('li', {},
+    h('time', { datetime: e.data }, h('strong', {}, diaAgenda(e.data)),
+      h('span', { class: 'discreto' }, fmtSemana.format(new Date(e.data)))),
+    h('div', {}, h('span', { class: 'agenda-hora discreto' }, fmtHora.format(new Date(e.data))), titulo(e)))))
+    : h('p', { class: 'estado-vazio' }, 'Nenhuma publicação agendada.');
+}
+
+// Rótulo do calendário: quase todo título começa com "E se", o que deixava os dias iguais.
+function rotuloCurto(e) {
+  const acontecimento = estado.dados.catalogo.find(p => p.id === e.catalogo_id)?.acontecimento;
+  if (acontecimento && acontecimento !== '—') return acontecimento;
+  // Os verbos da lista não identificam o vídeo e, por longos, partiam no meio na célula estreita.
+  const curto = e.titulo.replace(/^[^\p{L}\p{N}]+/u, '').replace(/^e se(?!\p{L})[\s.…?]*(você\s+)?/iu, '')
+    .replace(/^(explorássemos|explorasse|conseguíssemos|pudéssemos|pudesse)\s+/iu, '')
+    .replace(/[^\p{L}\p{N}?!.)]+$/u, '');
+  return curto ? curto[0].toLocaleUpperCase('pt-BR') + curto.slice(1) : e.titulo;
+}
+
+function irParaFila(filtro) {
+  return () => { estado.filtros.envios = { texto: '', opcao: filtro }; };
+}
+
+const retomas = () => estado.dados.episodios.filter(e => e.retomada && !e.ignorado && e.origem !== 'catálogo');
+const prontosParaRevisar = () => fila().filter(e => !e.retomada);
+const comMaterialFaltando = () => fila('incompleto').filter(e => !e.retomada);
+
+function linhaConexao(tipo, nome, usos) {
+  const canal = estado.canal;
+  const chave = `${canal}:${tipo}`;
+  const info = estado.dados.conexoes[tipo];
+  const ultima = info.ultima_verificacao;
+  const mensagem = mensagensConexao.get(chave);
+  const acao = (rotulo, autorizar, classe) => botao(rotulo, async () => {
+    mensagensConexao.set(chave, { ocupada: true, texto: autorizar
+      ? 'Aguardando autorização. Conclua na janela do Google quando ela abrir.' : 'Verificando acesso…' });
+    desenharPagina();
+    try {
+      await executar(autorizar ? 'conectar' : 'verificar_conexao', { tipo }, canal);
+      mensagensConexao.delete(chave);
+      if (estado.canal === canal) await recarregar(location.hash === '#conexoes');
+    } catch (erro) {
+      mensagensConexao.set(chave, { erro: true, texto: erro.message });
+      if (estado.canal === canal && location.hash === '#conexoes') desenharPagina();
+    }
+  }, classe);
+  return h('section', { class: 'linha-conexao' },
+    h('div', {}, h('h2', {}, nome), h('p', { class: 'discreto' }, usos)),
+    h('div', {}, h('strong', {}, info.salva ? ultima ? ultima.canal.title : 'Credencial salva' : 'Desconectado'),
+      info.salva && ultima ? h('p', { class: 'discreto' }, 'Última verificação: ', data(ultima.verificado_em)) : null),
+    h('div', { class: 'acoes' }, mensagem?.ocupada ? null : [
+      info.salva ? acao('Verificar conexão', false) : null,
+      acao(info.salva ? 'Reconectar' : 'Conectar', true, info.salva ? '' : 'primario'),
+    ]),
+    h('p', { class: 'mensagem-conexao' + (mensagem?.erro ? ' texto-erro' : ''), role: 'status' }, mensagem?.texto));
+}
+
 const PAGINAS = {
+  conexoes() {
+    if (!estado.dados.conexoes) return [h('h1', {}, 'Conexões'), vazio('Reinicie esta instância do painel para abrir Conexões.')];
+    return [h('h1', {}, 'Conexões'),
+      linhaConexao('youtube', 'YouTube', 'Envios, inventário, agendamentos e comentários'),
+      linhaConexao('analytics', 'Analytics', 'Leitura de métricas e retenção')];
+  },
   visao() {
     const d = estado.dados;
-    const conta = (...s) => todos().filter(e => s.includes(e.situacao)).length;
     const agendados = todos().filter(e => e.situacao === 'agendado').sort(porData);
-    const bloco = (n, rotulo, destino, filtro) => h('a', { class: 'bloco', href: destino,
-      onclick: () => { estado.filtros.envios = { texto: '', opcao: filtro || '' }; } }, h('b', {}, n), rotulo);
+    const prontos = prontosParaRevisar();
+    const incompletos = comMaterialFaltando();
+    const pendentes = retomas();
+    const resumo = (n, rotulo, href, onclick) => h('a', { href, onclick }, h('strong', {}, n), ' ', rotulo);
     const avisos = [];
-    if (!d.autenticado) avisos.push('Este canal não está autenticado. Rode .\\ese.ps1 youtube auth no terminal.');
+    if (!d.autenticado) avisos.push(['YouTube desconectado. ', h('a', { href: '#conexoes' }, 'Conectar YouTube')]);
     if (d.erro_catalogo) avisos.push('Catálogo: ' + d.erro_catalogo);
-    if (!d.inventario) avisos.push('Clique em "Atualizar do YouTube": sem isso, vídeos enviados fora do registro aparecem na fila.');
-    else if (d.inventario.partial) avisos.push('A última leitura do YouTube ficou incompleta.');
-    if (!agendados.length) avisos.push('Nenhum vídeo agendado.');
+    if (d.erro_envios) avisos.push(d.erro_envios);
+    if (!d.inventario && d.autenticado) avisos.push('Atualize o YouTube para identificar vídeos enviados pelo Studio.');
+    else if (d.inventario?.partial) avisos.push('A última leitura do YouTube ficou incompleta.');
     const comAviso = d.episodios.filter(e => e.avisos.length && !e.ignorado && e.situacao !== 'incompleto');
-    const conferir = d.episodios.filter(e => ['previsto', 'privado'].includes(e.situacao)).length;
-    const duplicaveis = fila().filter(e => e.parecidos?.length).length;
-    if (duplicaveis) avisos.push(`${duplicaveis} vídeo(s) da fila podem já estar no YouTube com outro título; confira antes de enviar.`);
     return [
-      h('h1', {}, 'Visão geral'),
-      h('div', { class: 'blocos' },
-        bloco(fila().length, 'prontos para envio', '#envios'),
-        fila('incompleto').length ? bloco(fila('incompleto').length, 'sem envio, faltando material', '#envios', 'incompleto') : null,
-        bloco(agendados.length, agendados.length ? 'agendados, até ' + data(agendados.at(-1).data, false) : 'agendados', '#calendario'),
-        bloco(conta('publicado'), 'publicados', '#videos'),
-        bloco(conta('producao'), 'em produção', '#producao'),
-        conferir ? bloco(conferir, 'a conferir no YouTube', '#videos') : null),
-      avisos.map(a => h('div', { class: 'aviso' }, a)),
-      h('div', { class: 'colunas' },
-        h('section', {}, h('h2', {}, 'Próximas publicações'), h('div', { class: 'cartao' }, agendados.length
-          ? h('ul', { class: 'lista' }, agendados.slice(0, 8).map(e => h('li', {}, titulo(e), h('span', { class: 'discreto' }, data(e.data)))))
-          : vazio('Sem agendamentos.'))),
-        h('section', {}, h('h2', {}, 'Entregues há pouco, sem envio'), h('div', { class: 'cartao' }, fila().length
-          ? h('ul', { class: 'lista' }, fila().slice(0, 8).map(e => h('li', {}, titulo(e), h('span', { class: 'discreto' }, data(e.producao.entregue_em, false)))))
-          : vazio('Fila vazia.')))),
-      comAviso.length ? [h('h2', {}, 'Pendências por vídeo'), h('div', { class: 'cartao' }, h('ul', { class: 'lista' },
-        comAviso.map(e => h('li', {}, titulo(e), h('span', { class: 'discreto' }, e.avisos.join(' '))))))] : null,
+      h('header', { class: 'cabecalho-painel' }, h('h1', {}, 'Visão geral'),
+        h('div', { id: 'acao-visao' })),
+      h('div', { class: 'resumo-operacional' },
+        resumo(prontos.length, 'para revisar', '#envios', irParaFila('pronto')),
+        pendentes.length ? resumo(pendentes.length, 'com envio pendente', '#envios', irParaFila('retoma')) : null,
+        resumo(agendados.length, agendados.length ? 'agendados, até ' + data(agendados.at(-1).data, false).slice(0, 5) : 'agendados',
+          '#calendario'),
+        resumo(todos().filter(e => e.situacao === 'publicado').length, 'publicados', '#videos'),
+        resumo(d.episodios.filter(e => e.situacao === 'producao').length, 'em produção', '#producao')),
+      avisos.map(a => h('p', { class: 'mensagem-painel' }, a)),
+      h('div', { class: 'visao-grade' },
+        h('div', {},
+          comAviso.length ? h('section', { class: 'aviso pendencias' }, h('h2', {}, 'Precisa de atenção'),
+            h('ul', { class: 'lista-pendencias' },
+              comAviso.map(e => h('li', {}, titulo(e), h('p', { class: 'discreto' }, e.avisos.join(' ')))))) : null,
+          h('section', {}, h('div', { class: 'secao-titulo' }, h('h2', {}, 'Para revisar'),
+            pendentes.length + prontos.length > 5 ? h('a', { href: '#envios', onclick: irParaFila(pendentes.length ? 'retoma' : 'pronto') }, 'Ver fila') : null),
+          listaFila([...pendentes, ...prontos].slice(0, 5), 'Nenhum vídeo pronto para revisão.')),
+          incompletos.length ? h('p', { class: 'linha-resumo' },
+            incompletos.length === 1 ? '1 vídeo com material faltando. ' : `${incompletos.length} vídeos com material faltando. `,
+            h('a', { href: '#envios', onclick: irParaFila('incompleto') }, 'Ver lista')) : null),
+        h('section', { class: 'visao-agenda' }, h('div', { class: 'secao-titulo' }, h('h2', {}, 'Próximas publicações'),
+          h('a', { href: '#calendario' }, 'Calendário')), agenda(agendados.slice(0, 8)),
+          agendados.length ? h('p', { class: 'discreto' }, 'Horário de Fortaleza') : null)),
     ];
   },
 
   envios() {
-    const ocultos = estado.dados.episodios.filter(e => e.ignorado);
-    const ocultar = (e, valor) => comEspera(valor ? 'Ocultar' : 'Devolver à fila', async () => {
-      await api('/api/ignorar', { canal: estado.canal, slug: e.slug, ignorar: valor }); await recarregar();
-    }, 'pequeno');
+    const filtro = estado.filtros.envios ||= { texto: '', opcao: 'pronto' };
+    const grupos = { pronto: prontosParaRevisar(), retoma: retomas(), incompleto: comMaterialFaltando(),
+      oculto: estado.dados.episodios.filter(e => e.ignorado) };
+    const abas = { pronto: 'Prontos', retoma: 'Envios pendentes', incompleto: 'Faltando material', oculto: 'Ocultos' };
+    const vazios = { pronto: 'Nenhum vídeo pronto para revisão.', retoma: 'Nenhum envio pendente.',
+      incompleto: 'Nenhum vídeo com materiais faltando.', oculto: 'Nenhum vídeo oculto.' };
+    const itens = h('div', {});
+    const redesenhar = () => {
+      const texto = filtro.texto.toLocaleLowerCase('pt-BR').trim();
+      const encontrados = grupos[filtro.opcao].filter(e => bate(texto, e.titulo, e.slug, e.catalogo_id));
+      itens.replaceChildren(...[listaFila(encontrados, texto ? 'Nenhum vídeo corresponde à busca.' : vazios[filtro.opcao], true)].flat());
+    };
+    const filtros = h('div', { class: 'filtros-fila', role: 'group', 'aria-label': 'Situação na fila' });
+    for (const [chave, rotulo] of Object.entries(abas)) {
+      filtros.append(h('button', { type: 'button', 'data-filtro': chave, 'aria-pressed': String(filtro.opcao === chave),
+        onclick: () => {
+          filtro.opcao = chave;
+          for (const b of filtros.children) b.setAttribute('aria-pressed', String(b.dataset.filtro === chave));
+          redesenhar();
+        } }, rotulo, ' ', h('span', {}, grupos[chave].length)));
+    }
+    redesenhar();
     return [
-      h('h1', {}, 'Fila de envio'),
-      vazio('Vídeos entregues sem registro de envio nem URL no catálogo. Alguns podem já estar no YouTube: atualize antes de enviar.'),
-      comBusca('envios', 'Buscar na fila', [['', 'Prontos para envio'], ['incompleto', 'Faltando material']], (texto, opcao) => tabela(['', 'Título', 'Entregue', 'Duração', 'Situação', ''],
-        fila(opcao || 'pronto').filter(e => bate(texto, e.titulo, e.slug)).map(e => [capa(e), td(titulo(e), h('div', { class: 'discreto' }, e.slug, e.catalogo_id ? ' · ' + e.catalogo_id : ''), alertaDuplicado(e)),
-          num(data(e.producao.entregue_em, false)), num(duracao(e.duracao)), td(selo(e.situacao), h('div', { class: 'discreto' }, e.avisos.join(' '))),
-          td(botao('Abrir', () => abrirFicha(e.slug), 'pequeno primario'), ' ', ocultar(e, true))]), 'Fila vazia.')),
-      ocultos.length ? h('details', {}, h('summary', {}, `Ocultos da fila (${ocultos.length})`),
-        h('ul', { class: 'lista' }, ocultos.map(e => h('li', {}, titulo(e), ocultar(e, false))))) : null,
+      h('header', { class: 'cabecalho-painel' }, h('h1', {}, 'Fila de envio')),
+      estado.dados.erro_envios ? h('p', { class: 'mensagem-painel texto-erro' }, estado.dados.erro_envios) : null,
+      h('input', { class: 'busca-fila', type: 'search', placeholder: 'Buscar por título, slug ou ID',
+        'aria-label': 'Buscar na fila', value: filtro.texto,
+        oninput: ev => { filtro.texto = ev.target.value; redesenhar(); } }),
+      filtros, itens,
     ];
   },
 
   calendario() {
+    const semana = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
     const hoje = diaISO(Date.now());
     const [ano, mes] = (estado.mes ||= hoje.slice(0, 7)).split('-').map(Number);
     const mudar = delta => { estado.mes = new Date(Date.UTC(ano, mes - 1 + delta, 1)).toISOString().slice(0, 7); desenharPagina(); };
     const porDia = {};
     for (const e of todos().filter(e => e.data && NO_YOUTUBE.includes(e.situacao)).sort(porData)) (porDia[diaISO(e.data)] ||= []).push(e);
     const inicio = new Date(Date.UTC(ano, mes - 1, 1));
-    inicio.setUTCDate(1 - inicio.getUTCDay());
-    const celulas = [...Array(42)].map((_, i) => {
+    const recuo = inicio.getUTCDay();
+    const semanas = Math.ceil((recuo + new Date(Date.UTC(ano, mes, 0)).getUTCDate()) / 7);
+    inicio.setUTCDate(1 - recuo);
+    const doMes = Object.entries(porDia).filter(([dia]) => dia.startsWith(estado.mes)).flatMap(([, itens]) => itens);
+    const legenda = [...new Set(doMes.map(e => e.situacao))].map(s => `${SITUACOES[s][2]} ${SITUACOES[s][0].toLocaleLowerCase('pt-BR')}`);
+    const celulas = [...Array(semanas * 7)].map((_, i) => {
       const dia = new Date(inicio.getTime() + i * 86400000).toISOString().slice(0, 10);
-      return h('div', { class: 'dia' + (dia.slice(0, 7) !== estado.mes ? ' fora' : '') + (dia === hoje ? ' hoje' : '') },
-        h('div', { class: 'discreto' }, Number(dia.slice(8))),
-        (porDia[dia] || []).map(e => h('button', { type: 'button', class: 'selo ' + SITUACOES[e.situacao][1],
-          title: `${e.titulo} — ${SITUACOES[e.situacao][0]}, ${data(e.data)}`,
-          onclick: () => e.externo ? window.open(e.url, '_blank', 'noopener') : abrirFicha(e.slug) },
-          h('i', { 'aria-hidden': 'true' }, SITUACOES[e.situacao][2]), h('span', {}, e.titulo))));
+      const itens = porDia[dia] || [];
+      return h('div', { class: 'dia' + (dia.slice(0, 7) !== estado.mes ? ' fora' : '') + (dia === hoje ? ' hoje' : '') +
+          (itens.length ? '' : ' sem-video') },
+        h('div', { class: 'discreto' }, Number(dia.slice(8)), h('span', { class: 'dia-semana' }, ' · ' + semana[i % 7])),
+        itens.map(e => {
+          const descricao = `${e.titulo} — ${SITUACOES[e.situacao][0]}, ${data(e.data)}`;
+          return h('button', { type: 'button', class: `selo ${SITUACOES[e.situacao][1]} ${e.situacao}`,
+            title: descricao, 'aria-label': descricao,
+            onclick: () => e.externo ? window.open(e.url, '_blank', 'noopener') : abrirFicha(e.slug) },
+            h('span', {}, h('i', { 'aria-hidden': 'true' }, SITUACOES[e.situacao][2]), ' ', rotuloCurto(e)));
+        }));
     });
     const nome = new Intl.DateTimeFormat('pt-BR', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(ano, mes - 1, 1)));
     return [
       h('h1', {}, 'Calendário'),
       h('div', { class: 'barra' }, botao('‹ Anterior', () => mudar(-1)), h('strong', {}, nome), botao('Próximo ›', () => mudar(1)),
         botao('Hoje', () => { estado.mes = null; desenharPagina(); }),
-        h('span', { class: 'discreto' }, '✓ publicado · ◷ agendado · ? previsto · horários de Fortaleza')),
-      h('div', { class: 'mes' }, ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'].map(n => h('div', { class: 'nome' }, n)), celulas),
+        h('span', { class: 'discreto' }, [...(legenda.length ? legenda : ['nenhum vídeo neste mês']), 'horários de Fortaleza'].join(' · '))),
+      h('div', { class: 'mes' }, semana.map(n => h('div', { class: 'nome' }, n)), celulas),
     ];
   },
 
@@ -410,25 +552,80 @@ function revisaoEnvio(e, r, canal, atualizar, categoria) {
   const linha = (k, v) => [h('dt', {}, k), h('dd', {}, v)];
   return h('div', { class: 'cartao' }, h('h3', {}, 'Confira antes de executar'),
     r.efeito ? h('div', { class: 'aviso erro' }, r.efeito) : null, h('dl', {},
-    linha('Canal', r.destino.title), linha('Operação', atualizar ? 'alterar o vídeo já enviado' : 'novo envio'), linha('Título', sn.title),
-    linha('Privacidade', st.publishAt ? 'privado até a data agendada' : st.privacyStatus === 'public' ? 'público agora' : 'privado'),
-    linha('Agendado para', r.quando ? data(r.quando) + ' (Fortaleza)' : '—'), linha('Categoria', `${categoria} (${sn.categoryId})`),
+    linha('Canal', r.destino.title), linha('Operação', atualizar ? 'alterar o vídeo já enviado' : r.retomada ? 'retomar o envio original' : 'novo envio'), linha('Título', sn.title),
+    linha('Privacidade', st.publishAt ? 'privado até a data agendada' : { public: 'público agora', private: 'privado', unlisted: 'não listado' }[st.privacyStatus]),
+    linha('Agendado para', r.quando ? data(r.quando) + ' (Fortaleza)' : '—'), linha('Categoria', categoria ? `${categoria} (${sn.categoryId})` : sn.categoryId),
     linha('Para crianças', sim(st.selfDeclaredMadeForKids)), linha('Sintético (IA)', sim(st.containsSyntheticMedia)),
     linha('Promoção paga', sim(corpo.paidProductPlacementDetails?.hasPaidProductPlacement)),
     linha('Tamanho', (r.plano.size / 1048576).toFixed(0) + ' MB'), linha('Arquivos', arquivos)),
     atualizar ? null : vazio('A capa só sobe depois que o YouTube processa o vídeo; o envio espera isso (até 30 min). Deixe o painel aberto.'),
     h('p', {}, 'Para autorizar, digite ', h('strong', {}, r.frase)), frase, ' ',
-    comEspera(atualizar ? 'Aplicar alteração' : 'Enviar', async () => {
+    comEspera(atualizar ? 'Aplicar alteração' : r.retomada ? 'Retomar envio' : 'Enviar', async () => {
       try { await executar('enviar', { plano_id: r.plano_id, confirmacao: frase.value.trim() }, canal); }
       catch (erro) {
         await recarregar(); // o vídeo pode ter sido enviado mesmo com capa ou legenda pendente
-        if (!atualizar && estado.dados.episodios.find(x => x.slug === e.slug)?.envio) {
+        if (!atualizar && estado.canal === canal && estado.dados.episodios.find(x => x.slug === e.slug)?.envio) {
           await reabrirFicha(e.slug, canal, 'O vídeo foi enviado. Pendente: ' + erro.message);
         }
         throw erro;
       }
       await recarregar(); await reabrirFicha(e.slug, canal, 'Concluído no YouTube.');
     }, 'primario'));
+}
+
+function detalhesRetomada(upload) {
+  if (upload.bloqueio) return upload.bloqueio;
+  const fase = { initiating: 'Iniciando', uploading: 'Transferência', uploaded: 'Transferência concluída' }[upload.fase] || 'Plano registrado';
+  const progresso = upload.tamanho ? ` · ${numero(upload.bytes / 1048576)} de ${numero(upload.tamanho / 1048576)} MiB` : '';
+  return fase + progresso;
+}
+
+function revisarRetomada(e, canal) {
+  const upload = e.retomada;
+  const resultado = h('div', { 'aria-live': 'polite' });
+  return h('section', {}, h('h2', {}, 'Envio pendente'), h('p', {}, detalhesRetomada(upload)),
+    upload.agendado_para ? vazio('Agendamento original: ' + data(upload.agendado_para) + ' (Fortaleza)') : null,
+    upload.ativa ? vazio('Acompanhe o andamento em Tarefas.') : upload.bloqueio ? null :
+      comEspera('Revisar retomada', async () => {
+        resultado.replaceChildren();
+        const r = await executar('planejar_retomada', { slug: e.slug }, canal);
+        resultado.replaceChildren(revisaoEnvio(e, r, canal, false));
+      }, 'primario'), resultado);
+}
+
+function painelVinculo(e, canal) {
+  const saida = h('div', { 'aria-live': 'polite' });
+  const referencia = h('input', { type: 'text', name: 'referencia', required: true, autocomplete: 'off',
+    maxlength: 500, placeholder: 'https://www.youtube.com/watch?v=…', oninput: () => saida.replaceChildren() });
+  const simular = h('button', { type: 'submit', class: 'botao' }, 'Simular vínculo');
+  return h('details', { class: 'vinculo', open: Boolean(e.parecidos?.length) }, h('summary', {}, 'Vincular vídeo existente'),
+    h('form', { class: 'form-vinculo', onsubmit: async ev => {
+      ev.preventDefault();
+      const escolha = referencia.value.trim();
+      simular.disabled = true;
+      saida.replaceChildren(vazio('Conferindo o vídeo e a entrega local…'));
+      try {
+        const r = await executar('simular_vinculo', { slug: e.slug, referencia: escolha }, canal);
+        if (escolha !== referencia.value.trim()) return;
+        const entrada = r.entrada;
+        const frase = h('input', { 'aria-label': 'Frase para confirmar o vínculo', autocomplete: 'off', placeholder: r.frase });
+        const confirmar = r.vinculo_id ? [
+          h('p', {}, 'O vínculo será registrado no catálogo deste canal. Digite ', h('strong', {}, r.frase), '.'),
+          h('div', { class: 'acoes' }, frase, comEspera('Gravar vínculo', async () => {
+            await executar('aplicar_vinculo', { vinculo_id: r.vinculo_id, confirmacao: frase.value.trim() }, canal);
+            if (estado.canal === canal) { await recarregar(); await reabrirFicha(e.slug, canal, 'Vínculo registrado no catálogo.'); }
+          }, 'primario')),
+        ] : [];
+        saida.replaceChildren(h('p', {}, h('strong', {}, `${entrada.id} · ${r.canal.title}`),
+          entrada.remote_title ? ' · ' + entrada.remote_title : '', entrada.video_id ? ' · ' + entrada.video_id : ''),
+        h('p', { class: r.vinculo_id ? '' : 'texto-atencao' }, entrada.reason), ...confirmar);
+      } catch (erro) {
+        if (escolha === referencia.value.trim()) saida.replaceChildren(h('p', { class: 'texto-erro' }, erro.message));
+      } finally { simular.disabled = false; }
+    } }, h('label', { class: 'campo' }, 'ID ou URL do vídeo', referencia), simular),
+    e.parecidos?.length ? h('div', { class: 'acoes candidatos-vinculo' }, e.parecidos.map(p =>
+      botao('Usar ' + p.titulo, () => { referencia.value = p.url; saida.replaceChildren(); referencia.focus(); }, 'pequeno'))) : null,
+    saida);
 }
 
 // Depois de uma espera longa o usuário pode estar em outro vídeo: só atualiza a ficha se ainda for a mesma.
@@ -449,6 +646,7 @@ async function abrirFicha(slug, mensagem) {
     await navigator.clipboard.writeText(valor); ev.target.textContent = 'Copiado';
   }, 'pequeno')), h('pre', { class: 'texto' }, valor)] : null;
   const enviavel = e.situacao === 'pronto' || (e.envio && NO_YOUTUBE.includes(e.situacao));
+  const vinculavel = e.catalogo_id && !e.retomada?.ativa && !e.envio && e.origem !== 'catálogo';
   ficha.replaceChildren(
     h('div', { class: 'topo' }, h('div', {}, h('h2', {}, e.titulo), selo(e.situacao), ' ',
       h('span', { class: 'discreto' }, [e.slug, e.estilo, duracao(e.duracao), e.data ? data(e.data) : null].filter(Boolean).join(' · ')),
@@ -487,7 +685,8 @@ async function abrirFicha(slug, mensagem) {
             await executar('retencao', { slug, sobrescrever: existe }, canal); await recarregar(); ficha.close(); location.hash = '#desempenho';
           }) : null),
         conferencia,
-        enviavel ? formularioEnvio(e, canal)
+        vinculavel ? painelVinculo(e, canal) : null,
+        e.retomada ? revisarRetomada(e, canal) : enviavel ? formularioEnvio(e, canal)
           : e.video_id ? vazio('Sem registro de envio deste projeto: alterações neste vídeo são feitas no YouTube Studio.') : null,
         copiavel('Título', textos['título']), copiavel('Descrição', textos['descrição']), copiavel('Tags', textos.tags),
         copiavel('Ao publicar', textos['ao publicar']), copiavel('TikTok — legenda', textos['tiktok — legenda']),
@@ -502,10 +701,14 @@ $('#ficha').addEventListener('close', () => $('#ficha').replaceChildren()); // p
 // ---- início ---------------------------------------------------------------------------------------------------------
 function desenharPagina() {
   if (!estado.dados) return;
-  const nome = location.hash.slice(1) in PAGINAS ? location.hash.slice(1) : 'visao';
+  const nome = Object.hasOwn(PAGINAS, location.hash.slice(1)) ? location.hash.slice(1) : 'visao';
+  $('#secao').value = '#' + nome;
   document.querySelectorAll('#menu a').forEach(a => a.getAttribute('href') === '#' + nome
     ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   $('#conteudo').replaceChildren(...PAGINAS[nome]().flat(Infinity).filter(Boolean));
+  botaoAtualizar.classList.toggle('primario', nome === 'visao');
+  if (nome === 'visao') $('#acao-visao').append(botaoAtualizar);
+  else $('.lateral-rodape').prepend(botaoAtualizar);
 }
 
 async function iniciar() {
@@ -516,6 +719,10 @@ async function iniciar() {
   const salvo = localStorage.getItem('canal');
   estado.canal = canais.some(c => c.id === salvo) ? salvo : canais[0].id;
   select.value = estado.canal;
+  const secao = $('#secao');
+  secao.replaceChildren(...[...document.querySelectorAll('#menu a')].map(a =>
+    h('option', { value: a.getAttribute('href') }, a.textContent)));
+  secao.addEventListener('change', () => { location.hash = secao.value; });
   select.addEventListener('change', async () => {
     estado.canal = select.value;
     localStorage.setItem('canal', estado.canal);

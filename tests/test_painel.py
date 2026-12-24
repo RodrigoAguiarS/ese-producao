@@ -15,6 +15,7 @@ ENGINE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ENGINE / 'painel'))
 
 import dados  # noqa: E402
+import operacoes  # noqa: E402
 import servidor  # noqa: E402
 
 AGORA = dt.datetime(2026, 12, 22, 12, tzinfo=dt.timezone.utc)
@@ -155,6 +156,53 @@ class Envio(Base):
         self.assertEqual(self.concluir(self.executar(plano, 'PUBLICAR pronto'))['estado'], 'falhou')
         self.assertEqual(self.envios_reais(), [])
 
+    def test_vinculo_feito_depois_do_plano_bloqueia_upload_duplicado(self):
+        plano = self.planejar()
+        linha = ('| MH-001 | E se algo? | Algo | — | PUBLICADO | episodios/pronto/episode.json | — | '
+                 'https://www.youtube.com/watch?v=abcdefghijk | — |\n')
+        gravar(self.root / 'MOMENTOS-HISTORICOS.md', linha)
+        tarefa = self.concluir(self.executar(plano, plano['frase']))
+        self.assertEqual(tarefa['estado'], 'falhou')
+        self.assertIn('já tem um vídeo vinculado', tarefa['erro'])
+        self.assertEqual(self.envios_reais(), [])
+
+    def test_retomada_recupera_opcoes_e_exige_confirmacao(self):
+        self.plano = {'slug': 'pronto', 'operation': 'upload', 'size': 100, 'inputs': {'original.mp4': 'hash'},
+                      'body': {'snippet': {'categoryId': '27'}, 'status': {'privacyStatus': 'public',
+                               'selfDeclaredMadeForKids': False, 'containsSyntheticMedia': True}}}
+        registro = {'plan': {**self.plano, 'channel': {'id': 'c', 'title': 'Canal'}},
+                    'phase': 'uploading', 'bytes_sent': 25, 'session': 'URL secreta'}
+        with mock.patch.object(operacoes, 'envios_pendentes', return_value={'pronto': [registro]}):
+            dados_painel = self.painel.dados('e_se')
+            self.assertEqual(dados_painel['episodios'][0]['retomada']['bytes'], 25)
+            self.assertNotIn('URL secreta', json.dumps(dados_painel))
+            self.assertEqual(self.concluir(self.painel.acao('e_se', {'acao': 'planejar', **self.pedido}))['estado'], 'falhou')
+            tarefa = self.painel.acao('e_se', {'acao': 'planejar_retomada', 'slug': 'pronto'})
+            r = self.concluir(tarefa)['resultado']
+            self.assertTrue(r['retomada'])
+            self.assertEqual(r['frase'], 'PUBLICAR pronto')
+            with self.assertRaises(ValueError):
+                self.executar(r, 'ENVIAR pronto')
+            self.assertEqual(self.envios_reais(), [])
+            self.assertEqual(self.concluir(self.executar(r, r['frase']))['estado'], 'concluída')
+            args = self.envios_reais()[0]
+            self.assertIn('--video=original.mp4', args)
+            self.assertEqual(args[args.index('--category') + 1], '27')
+            self.assertNotIn('--paid-promotion', args)
+
+    def test_vinculo_exige_simulacao_e_frase_do_id_revisado(self):
+        with mock.patch.object(dados, 'carregar', return_value={'episodios': [{'slug': 'pronto', 'catalogo_id': 'MH-001'}]}), \
+                mock.patch.object(operacoes, 'vinculo', return_value={'entrada': {'state': 'ready'}, 'prova': 'hash'}) as vinculo:
+            pedido = {'acao': 'simular_vinculo', 'slug': 'pronto', 'referencia': 'abcdefghijk'}
+            r = self.concluir(self.painel.acao('e_se', pedido))['resultado']
+            pedido = {'acao': 'aplicar_vinculo', 'vinculo_id': r['vinculo_id'], 'confirmacao': 'VINCULAR MH-002'}
+            with self.assertRaises(ValueError):
+                self.painel.acao('e_se', pedido)
+            self.assertEqual(vinculo.call_count, 1)
+            pedido['confirmacao'] = r['frase']
+            self.assertEqual(self.concluir(self.painel.acao('e_se', pedido))['estado'], 'concluída')
+            vinculo.assert_called_with(self.root, 'MH-001', 'abcdefghijk', 'hash')
+
     def test_privado_nao_registra_aprovacao_publica(self):
         self.pedido['modo'] = 'privado'
         self.concluir(self.executar(self.planejar(), 'ENVIAR pronto'))
@@ -209,6 +257,38 @@ class Http(Base):
         self.assertEqual(self.pedir(midia, headers={'Range': 'bytes=2-4'}), (206, b'234'))
         self.assertEqual(self.pedir('/midia?canal=e_se&slug=..&tipo=video')[0], 400)
         self.assertEqual(self.pedir('/../dados.py')[0], 404)
+
+
+class Operacoes(Base):
+    def test_reconexao_de_outro_canal_preserva_credencial(self):
+        dados.salvar_inventario(self.root, {'channel': {'id': 'esperado'}})
+        token = self.root / '.youtube' / 'token.dpapi'
+        gravar(token, 'credencial anterior')
+        cliente = mock.Mock(token_name='token')
+        cliente.return_value.channel.return_value = {'id': 'outro', 'title': 'Canal diferente'}
+        with mock.patch.dict(operacoes.CONEXOES, youtube=cliente):
+            gravar(self.root / 'client_secrets.json', {})
+            with self.assertRaisesRegex(ValueError, 'diferente do canal deste projeto'):
+                operacoes.conexao(self.root, 'youtube', True)
+        self.assertEqual(token.read_text(), 'credencial anterior')
+        self.assertFalse(operacoes.estado_conexoes(self.root)['analytics']['salva'])
+
+    def test_vinculo_grava_so_a_linha_revisada_e_bloqueia_mudanca(self):
+        canal = {'id': 'canal', 'title': 'E SE...?'}
+        entradas = [{'id': 'MH-001', 'state': 'ready', 'video_id': 'abcdefghijk'},
+                    {'id': 'MH-002', 'state': 'ready', 'video_id': 'lmnopqrstuv'}]
+        plano = {'channel': canal, 'catalog_sha256': 'hash', 'applied': []}
+        with mock.patch.object(operacoes, 'Client'), mock.patch.object(operacoes, 'inventory', return_value={'channel': canal}), \
+                mock.patch.object(operacoes, 'catalog_plan', side_effect=lambda *a: {**plano, 'entries': entradas[:]}), \
+                mock.patch.object(operacoes, 'revalidate_public') as verificar, mock.patch.object(operacoes, 'apply_catalog') as aplicar:
+            prev = operacoes.vinculo(self.root, 'MH-001', 'abcdefghijk')
+            aplicar.assert_not_called()
+            with self.assertRaisesRegex(ValueError, 'mudou desde a revisão'):
+                operacoes.vinculo(self.root, 'MH-001', 'abcdefghijk', 'prova desatualizada')
+            verificar.assert_not_called()
+            operacoes.vinculo(self.root, 'MH-001', 'abcdefghijk', prev['prova'])
+            self.assertEqual(verificar.call_args.args[1]['entries'], entradas[:1])
+            self.assertEqual(aplicar.call_args.args[1]['entries'], entradas[:1])
 
 
 if __name__ == '__main__':

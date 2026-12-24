@@ -1,6 +1,6 @@
-"""Painel local de envios: servidor HTTP em 127.0.0.1 que chama os comandos já existentes do projeto.
+"""Painel local de envios: servidor HTTP em 127.0.0.1 que reaproveita o motor do projeto.
 
-Não reimplementa a API do YouTube nem lê credenciais: cada ação é um subprocesso de tools/ com lista de argumentos.
+Os comandos do motor são subprocessos. Autorizações usam os clientes e o cofre do motor.
 Envios exigem plano (dry-run) revisado e a frase digitada pelo usuário na tela.
 """
 import argparse
@@ -21,6 +21,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 import dados
+import operacoes
 from dados import ENGINE
 
 import ambiente  # noqa: E402  (tools/ entra no caminho em dados.py)
@@ -91,11 +92,16 @@ class Tarefas:
     def __init__(self):
         self.itens, self.filas, self.trava = {}, {}, threading.Lock()
 
-    def nova(self, fila, nome, funcao):
+    def nova(self, fila, nome, funcao, chave=None):
         ident = uuid.uuid4().hex
         item = {'id': ident, 'nome': nome, 'estado': 'na fila', 'log': [], 'resultado': None, 'erro': None,
                 'criada': dt.datetime.now(FORTALEZA).isoformat(timespec='seconds')}
         with self.trava:
+            if chave:
+                for anterior in self.itens.values():
+                    if anterior.get('chave') == chave and anterior['estado'] in ('na fila', 'executando'):
+                        return anterior['id']
+                item['chave'] = chave
             self.itens[ident] = item
             if fila not in self.filas:
                 self.filas[fila] = queue.Queue()
@@ -125,10 +131,25 @@ class Tarefas:
 class Painel:
     def __init__(self, engine=ENGINE, rodar=executar):
         self.engine, self.rodar = Path(engine), rodar
-        self.tarefas, self.planos, self.rascunhos = Tarefas(), {}, {}
+        self.tarefas, self.planos, self.rascunhos, self.vinculos = Tarefas(), {}, {}, {}
 
     def raiz(self, canal):
         return dados.raiz(canal, self.engine)
+
+    def dados(self, canal):
+        root = self.raiz(canal)
+        resposta = dados.carregar(root)
+        try:
+            pendentes = operacoes.envios_pendentes(root)
+            ativos = {tuple(t['chave'][1:]) for t in self.tarefas.itens.copy().values()
+                      if t.get('chave', (None,))[0] == 'envio' and t['estado'] in ('na fila', 'executando')}
+            for e in resposta['episodios']:
+                if e.get('envio') or e.get('origem') == 'catálogo' or not (registros := pendentes.get(e['slug'])):
+                    continue
+                e['retomada'] = {**operacoes.resumo_envio(registros), 'ativa': (canal, e['slug']) in ativos}
+        except (OSError, ValueError, TypeError, KeyError):
+            resposta['erro_envios'] = 'Não foi possível ler o histórico de uploads deste canal.'
+        return {**resposta, 'conexoes': operacoes.estado_conexoes(root)}
 
     def chamar(self, root, log, script, *args, json_=True):
         codigo, saida, erros = self.rodar(comando(root, script, *args), log)
@@ -136,6 +157,13 @@ class Painel:
             linhas = [x for x in (erros or saida).strip().splitlines() if x.strip()]
             raise Falha(linhas[-1] if linhas else f'Comando terminou com código {codigo}.')
         return primeiro_json(saida) if json_ else saida
+
+    @staticmethod
+    def vinculo_atual(root, slug):
+        linhas, _ = dados.catalogo_do_canal(root)
+        manifesto = dados.pasta_episodio(root, slug) / 'episode.json'
+        return any(r['Publicação'] != '—' and (root / r['Manifesto']).resolve() == manifesto
+                   for r in linhas if r['Manifesto'] != '—')
 
     # ---- planejamento e envio -------------------------------------------------------------------------------------
     def argumentos_envio(self, root, pedido):
@@ -171,29 +199,48 @@ class Painel:
             args.append('--update-existing')
         return slug, args, modo != 'privado', quando
 
-    def planejar(self, canal, pedido):
+    def planejar(self, canal, pedido, retomada=False):
         root = self.raiz(canal)
-        slug, args, publico, quando = self.argumentos_envio(root, pedido)
-        atual = next((e['situacao'] for e in dados.carregar(root)['episodios'] if e['slug'] == slug), None)
-        if pedido.get('atualizar') and pedido['modo'] == 'agendar' and atual == 'publicado':
+        slug = pedido.get('slug')
+        atualizar = not retomada and bool(pedido.get('atualizar'))
+        dados.pasta_episodio(root, slug)
+        episodio = next((e for e in dados.carregar(root)['episodios'] if e['slug'] == slug), {})
+        atual = episodio.get('situacao')
+        anterior = None
+        if retomada:
+            if episodio.get('envio') or episodio.get('origem') == 'catálogo':
+                raise ValueError('Este episódio já tem um vídeo vinculado.')
+            anterior = operacoes.plano_pendente(root, slug)
+            args, publico, quando = operacoes.argumentos_retomada(anterior)
+        else:
+            slug, args, publico, quando = self.argumentos_envio(root, pedido)
+        if atualizar and pedido['modo'] == 'agendar' and atual == 'publicado':
             raise ValueError('Um vídeo já publicado não pode ser agendado.')
 
         def fazer(log):
+            if not atualizar and self.vinculo_atual(root, slug):
+                raise Falha('Este episódio já tem um vídeo vinculado no catálogo.')
+            if not retomada and not atualizar and slug in operacoes.envios_pendentes(root):
+                raise Falha('Já existe uma tentativa para este episódio. Use Revisar retomada na fila.')
             plano = self.chamar(root, log, 'youtube_api.py', *args, '--dry-run')
-            destino = self.chamar(root, log, 'youtube_api.py', 'status', slug, '--remote').get('channel')
+            destino = self.chamar(root, lambda _: None, 'youtube_api.py', 'status', slug, '--remote').get('channel')
             if not destino:
-                raise Falha('Não foi possível confirmar o canal de destino; rode "youtube auth".')
+                raise Falha('Não foi possível confirmar o canal de destino. Confira em Conexões.')
+            registradas = dados.ler(dados.pasta_painel(root) / 'conexoes.json', {})
+            operacoes.conferir_canal(root, destino, registradas)
+            if retomada and (destino != anterior.get('channel') or {**plano, 'channel': destino} != anterior):
+                raise Falha('O canal, os arquivos ou as opções diferem da sessão original. Confira a tentativa antes de retomar.')
             ident = uuid.uuid4().hex
             efeito = None
             frase = ('PUBLICAR ' if publico else 'ENVIAR ') + slug
-            if pedido.get('atualizar'):
+            if atualizar:
                 efeito = EFEITOS.get((atual, pedido['modo']))
                 if pedido['modo'] == 'privado':
                     frase = 'TORNAR PRIVADO ' + slug
             self.planos[ident] = {'canal': canal, 'slug': slug, 'args': args, 'plano': plano, 'frase': frase,
-                                  'publico': publico, 'destino': destino}
+                                  'publico': publico, 'destino': destino, 'anterior': anterior}
             return {'plano_id': ident, 'plano': plano, 'destino': destino, 'frase': frase, 'quando': quando,
-                    'efeito': efeito}
+                    'efeito': efeito, 'retomada': retomada}
 
         return self.tarefas.nova('youtube', 'Plano de envio: ' + slug, fazer)
 
@@ -208,9 +255,16 @@ class Painel:
         args, slug = guardado['args'], guardado['slug']
 
         def fazer(log):
+            if '--update-existing' not in args and self.vinculo_atual(root, slug):
+                raise Falha('Este episódio já tem um vídeo vinculado no catálogo.')
             atual = self.chamar(root, log, 'youtube_api.py', *args, '--dry-run')
             if atual != guardado['plano']:
                 raise Falha('Arquivos ou opções mudaram desde a revisão. Gere o plano novamente; nada foi enviado.')
+            destino = self.chamar(root, lambda _: None, 'youtube_api.py', 'status', slug, '--remote').get('channel')
+            if not destino or destino['id'] != guardado['destino']['id']:
+                raise Falha('O canal de destino mudou desde a revisão. Gere o plano novamente.')
+            if guardado['anterior'] and operacoes.plano_pendente(root, slug) != guardado['anterior']:
+                raise Falha('A sessão de upload mudou desde a revisão. Confira a fila.')
             extra = []
             if guardado['publico']:
                 agora = dt.datetime.now(FORTALEZA).strftime('%d/%m/%Y %H:%M')
@@ -224,20 +278,73 @@ class Painel:
                 dados.esquecer_video(root, ((manifest.get('youtube') or {}).get('publication') or {}).get('video_id'))
             return {'enviado': slug}
 
-        return self.tarefas.nova('youtube', 'Envio: ' + slug, fazer)
+        rotulo = 'Retomar envio: ' if guardado['anterior'] else 'Envio: '
+        return self.tarefas.nova('youtube', rotulo + slug, fazer, chave=('envio', canal, slug))
+
+    def vincular(self, canal, pedido, aplicar):
+        root = self.raiz(canal)
+        if aplicar:
+            ident = pedido.get('vinculo_id')
+            guardado = self.vinculos.get(ident) if isinstance(ident, str) else None
+            if not guardado or guardado['canal'] != canal:
+                raise ValueError('Simulação expirada. Faça outra simulação.')
+            if pedido.get('confirmacao') != guardado['frase']:
+                raise ValueError('Digite exatamente: ' + guardado['frase'])
+            del self.vinculos[ident]
+            pauta, referencia = guardado['pauta'], guardado['referencia']
+        else:
+            slug = pedido.get('slug')
+            dados.pasta_episodio(root, slug)
+            episodio = next((e for e in dados.carregar(root)['episodios'] if e['slug'] == slug), {})
+            pauta = episodio.get('catalogo_id')
+            if not pauta or episodio.get('envio'):
+                raise ValueError('O vínculo manual exige uma pauta no catálogo sem registro de envio do projeto.')
+            referencia = str(pedido.get('referencia') or '').strip()
+            if not referencia or len(referencia) > 500:
+                raise ValueError('Informe o ID ou a URL do vídeo no YouTube.')
+
+        def fazer(log):
+            resultado = operacoes.vinculo(root, pauta, referencia, guardado['prova'] if aplicar else None)
+            if not aplicar and resultado['entrada']['state'] == 'ready':
+                ident = uuid.uuid4().hex
+                frase = 'VINCULAR ' + pauta
+                self.vinculos[ident] = {'canal': canal, 'pauta': pauta, 'referencia': referencia,
+                                        'prova': resultado['prova'], 'frase': frase}
+                resultado.update(vinculo_id=ident, frase=frase)
+            return {k: v for k, v in resultado.items() if k != 'prova'}
+
+        return self.tarefas.nova('youtube', ('Gravar vínculo: ' if aplicar else 'Simular vínculo: ') + pauta, fazer)
 
     # ---- demais ações ---------------------------------------------------------------------------------------------
     def acao(self, canal, pedido):
         nome = pedido.get('acao')
-        if nome == 'planejar':
-            return self.planejar(canal, pedido)
+        if nome in ('planejar', 'planejar_retomada'):
+            return self.planejar(canal, pedido, nome == 'planejar_retomada')
         if nome == 'enviar':
             return self.enviar(canal, pedido)
+        if nome in ('simular_vinculo', 'aplicar_vinculo'):
+            return self.vincular(canal, pedido, nome == 'aplicar_vinculo')
         root = self.raiz(canal)
         tarefa = self.tarefas.nova
+        if nome in ('conectar', 'verificar_conexao'):
+            tipo = pedido.get('tipo')
+            if not isinstance(tipo, str) or tipo not in operacoes.CONEXOES:
+                raise ValueError('Escolha YouTube ou Analytics.')
+            autorizar = nome == 'conectar'
+            servico = 'YouTube' if tipo == 'youtube' else 'Analytics'
+
+            def fazer(log):
+                if autorizar:
+                    log('Conclua a autorização na janela do Google.')
+                return operacoes.conexao(root, tipo, autorizar)
+
+            return tarefa('youtube', ('Conectar ' if autorizar else 'Verificar ') + servico, fazer,
+                          chave=(canal, tipo, nome))
         if nome == 'atualizar':
             def fazer(log):
                 inv = self.chamar(root, lambda _: None, 'youtube_api.py', 'videos', 'list', '--all')
+                registradas = dados.ler(dados.pasta_painel(root) / 'conexoes.json', {})
+                operacoes.conferir_canal(root, inv['channel'], registradas)
                 dados.salvar_inventario(root, inv)
                 log(f'{len(inv.get("videos", []))} vídeos lidos do canal {inv.get("channel", {}).get("title")}.')
                 return {'videos': len(inv.get('videos', []))}
@@ -385,7 +492,7 @@ class Manipulador(http.server.BaseHTTPRequestHandler):
                 return self.responder(200, {'canais': dados.lista_canais(painel.engine),
                                             'categorias': list(CATEGORIES)})
             if url.path == '/api/dados':
-                return self.responder(200, dados.carregar(painel.raiz(q.get('canal'))))
+                return self.responder(200, painel.dados(q.get('canal')))
             if url.path == '/api/textos':
                 return self.responder(200, dados.textos(painel.raiz(q.get('canal')), q.get('slug')))
             if url.path == '/api/tarefa':
