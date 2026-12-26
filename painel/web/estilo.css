@@ -127,6 +127,8 @@ textarea { width: 100%; min-height: 76px; resize: vertical; }
 .linha-conexao h2 { margin-bottom: 3px; }
 .linha-conexao .mensagem-conexao { grid-column: 1 / -1; margin-top: 8px; }
 .linha-conexao .mensagem-conexao:empty { margin: 0; }
+.linha-conexao .progresso { width: 100%; margin-bottom: 6px; }
+.limite-plano { margin: 8px 0; }
 .vinculo { margin: 12px 0; padding: 10px 0; border-block: 1px solid var(--linha); }
 .vinculo summary { font-weight: 600; cursor: pointer; }
 .form-vinculo { display: flex; flex-wrap: wrap; align-items: end; gap: 6px 10px; margin-top: 9px; }
@@ -255,7 +257,7 @@ dd { margin: 0; overflow-wrap: anywhere; }
 .vivo-numeros strong { display: block; font-size: 20px; }
 .vivo-colunas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 12px;
   margin-bottom: 12px; align-items: start; }
-#aovivo .cartao h2 { margin-top: 0; }
+#aovivo-numeros .cartao h2 { margin-top: 0; }
 .vivo-linhas { list-style: none; margin: 0; padding: 0; }
 .vivo-linhas li { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; border-bottom: 1px solid var(--linha); }
 .vivo-linhas li:last-child { border-bottom: 0; }
@@ -268,6 +270,7 @@ dd { margin: 0; overflow-wrap: anywhere; }
 .form-novo select, .form-novo input { width: 100%; min-width: 0; }
 .form-novo .conferi { display: flex; gap: 8px; align-items: center; cursor: pointer; }
 .form-novo .conferi input { width: auto; }
+.form-novo .saldo-voz { margin: 4px 0 0 26px; }
 .decisao { margin: 12px 0; max-width: 980px; }
 /* Produção ao vivo e Novo vídeo: uma coluna no meio da tela. */
 #conteudo[data-pagina="aovivo"] > * { max-width: 980px; margin-inline: auto; }

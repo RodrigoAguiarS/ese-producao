@@ -418,15 +418,39 @@ function mostrarEscolha() {
   const assinatura = JSON.stringify([episodios, episodio?.slug]);
   if (assinatura === aoVivo.opcoes) return;
   aoVivo.opcoes = assinatura;
-  alvo.replaceChildren(...(episodio ? [h('label', { class: 'campo vivo-escolha' }, 'Episódio',
-    h('select', { onchange: ev => { aoVivo.slug = ev.target.value; comCarregando('Carregando o episódio', buscarAoVivo); } },
-      episodios.map(e => h('option', { value: e.slug, selected: e.slug === episodio.slug }, e.titulo))))] : []));
+  alvo.replaceChildren(...(episodios.length ? [h('label', { class: 'campo vivo-escolha' }, 'Episódio',
+    h('select', { onchange: ev => irParaVideo(ev.target.value) },
+      episodio ? null : h('option', { disabled: true, selected: true }, 'Produção do painel, ainda sem vídeo'),
+      episodios.map(e => h('option', { value: e.slug, selected: e.slug === episodio?.slug }, e.titulo))))] : []));
+}
+
+function irParaVideo(slug) {
+  aoVivo.slug = slug;
+  comCarregando('Carregando o episódio', buscarAoVivo);
+}
+
+// A sessão do painel trata de um vídeo. Cartão, botões e conversa dela só aparecem na tela dele.
+function daSessao() {
+  const d = aoVivo.dados;
+  return !d?.episodio || d.painel?.slug === d.episodio.slug;
+}
+
+function avisoOutroVideo(p) {
+  const painel = aoVivo.dados.painel;
+  // Fechada e já entregue, ou velha e sem vídeo: nada dela interessa na tela de outro episódio.
+  if (!painel || !(p.ativa || (painel.slug ? !painel.entregue : painel.abre))) return null;
+  const espera = p.pedidos.length > 0 || p.mensagens.some(m => m.aprovacoes?.some(a => a.pendente));
+  return h('div', { class: 'aviso vivo-faixa' + (espera ? '' : ' neutro') },
+    h('strong', {}, espera ? 'Outro vídeo está esperando você' : p.ativa ? 'Há outro vídeo em produção'
+      : 'Há uma produção parada em outro vídeo'),
+    h('p', {}, p.tema),
+    botao('Ir para esse vídeo', () => irParaVideo(painel.slug), espera ? 'primario' : ''));
 }
 
 function mostrarAoVivo() {
   mostrarEscolha();
   mostrarMaterial();
-  const alvo = $('#aovivo');
+  const alvo = $('#aovivo-numeros');
   if (!alvo) return;
   // Só redesenha quando algo muda, para não fechar a lista de episódios nem perder a posição de leitura.
   const assinatura = JSON.stringify([{ ...aoVivo.dados, agora: null }, aoVivo.erro, sessaoPainel.dados?.ativa,
@@ -465,7 +489,7 @@ function faixaAoVivo(episodio, sessao) {
       `Nada novo desde ${desde}. A sessão pode ter sido fechada ou estar esperando uma permissão.`);
   }
   return faixa(episodio.entregue ? 'ok' : 'neutro', episodio.entregue ? 'Vídeo entregue' : 'Sessão parada',
-    `Último turno em ${desde}.`);
+    s.desde && `Último turno em ${desde}.`);
 }
 
 function arquivosAoVivo(episodio) {
@@ -524,7 +548,7 @@ function pecaDe(canal, slug, item) {
 function podeDecidir() {
   const p = sessaoPainel.dados, d = aoVivo.dados;
   return Boolean(p && sessaoPainel.caixa && p.canal === estado.canal && d?.episodio && !d.episodio.entregue
-    && d.sessao?.id === p.session_id && ['aguardando', 'parada'].includes(p.estado));
+    && daSessao() && ['aguardando', 'parada'].includes(p.estado));
 }
 
 function acoesMaterial(grupo, slug, itens, aprovadoEm) {
@@ -595,13 +619,17 @@ function desenharFaixa() {
   if (!aoVivo.dados) return [falha];
   const { episodio, sessao } = aoVivo.dados;
   const propria = sessaoPainel.dados;
-  const doPainel = Boolean(sessao && propria?.canal === estado.canal && sessao.id === propria.session_id);
+  const daPropria = Boolean(sessao && propria?.canal === estado.canal && sessao.id === propria.session_id);
+  const doPainel = daPropria && daSessao();
+  // A sessão do painel pode ter passado por este vídeo: o estado dela fala de outro e não entra aqui.
+  const alheia = daPropria && !doPainel;
   const rodando = episodio?.rodando;
   const quadros = rodando?.quadros;
   return [
     falha,
     !episodio && !sessao ? vazio(propria?.ativa ? 'A sessão está começando.' : 'Nenhum episódio neste canal.')
-      : doPainel ? null : faixaAoVivo(episodio || { entregue: false }, sessao),
+      : doPainel || (alheia && !episodio.entregue) ? null
+        : faixaAoVivo(episodio || { entregue: false }, alheia ? { situacao: { tipo: 'encerrada' } } : sessao),
     rodando ? h('div', { class: 'cartao vivo-rodando' },
       h('strong', {}, `Etapa em andamento: ${NOMES_ETAPAS[rodando.id] || rodando.id}`),
       h('p', { class: 'discreto' }, `Começou ${quando(rodando.inicio)}.`),
@@ -731,7 +759,7 @@ function cartaoAtual(p) {
     .filter(x => x.achado.pendente);
   if (aprovacoes.length) return { tipo: 'aprovacao', aprovacoes };
   if (p.estado === 'segundo_plano') return { tipo: 'trabalhando' };
-  if (aoVivo.dados?.episodio?.entregue && aoVivo.dados.sessao?.id === p.session_id) return { tipo: 'entregue' };
+  if (aoVivo.dados?.painel?.entregue) return { tipo: 'entregue' };
   return { tipo: ['erro', 'parada'].includes(p.estado) ? p.estado : 'fim' };
 }
 
@@ -1044,10 +1072,26 @@ function mostrarSessao() {
       'Há uma produção aberta em outro canal. Troque o canal para acompanhar e responder.') : null);
     return;
   }
-  if (sessaoPainel.caixa?.chave !== p.session_id) sessaoPainel.caixa = montarCaixa(p.session_id);
-  const caixa = sessaoPainel.caixa;
-  if (!alvo.contains(caixa.contexto)) {
+  if (sessaoPainel.caixa?.chave !== p.session_id) {
+    sessaoPainel.caixa = montarCaixa(p.session_id);
     sessaoPainel.vistos = {};
+  }
+  const caixa = sessaoPainel.caixa;
+  if (!daSessao()) {
+    // A caixa fica guardada fora da tela, com o que já foi digitado.
+    $('#aovivo-decisao').classList.remove('ativa', 'espera', 'botoes-antes');
+    preencher(acoes);
+    preencher(rodape);
+    const aviso = avisoOutroVideo(p);
+    if (alvo.dataset.aviso !== (aviso?.textContent || '') || alvo.contains(caixa.contexto)) {
+      alvo.dataset.aviso = aviso?.textContent || '';
+      preencher(alvo, aviso);
+    }
+    mostrarMaterial();
+    return;
+  }
+  delete alvo.dataset.aviso;
+  if (!alvo.contains(caixa.contexto)) {
     preencher(alvo, caixa.contexto);
     preencher(acoes, caixa.base);
     preencher(rodape, caixa.rodape);
@@ -1060,18 +1104,16 @@ function mostrarSessao() {
   $('#aovivo-decisao').classList.toggle('botoes-antes', ['pergunta', 'permissao', 'trabalhando'].includes(cartao.tipo));
   trecho('meta', p.session_id, () => preencher(caixa.meta, [p.tema, ' · ', p.modelo === 'opus' ? 'Opus' : 'Sonnet',
     ' · esforço ', ESFORCOS[p.esforco] || p.esforco, ' · permissões ',
-    p.permissoes === 'auto' ? 'automáticas' : 'perguntadas'].join('')));
-  // O material de outro episódio, escolhido no seletor, não pode parecer o que está em decisão.
-  const outro = Boolean(aoVivo.dados?.episodio && aoVivo.dados.sessao?.id !== p.session_id);
-  const contexto = desdeSuaResposta(p.mensagens);
-  const assinatura = [cartao.tipo, p.pedidos.map(x => x.id), p.ativa, outro,
+    p.permissoes === 'auto' ? 'automáticas' : 'perguntadas', p.voz === 'edge' ? ' · voz grátis (Edge)' : ''].join('')));
+  // Entregue, o aviso de sessão encerrada é só ruído ao lado do resultado.
+  const contexto = desdeSuaResposta(p.mensagens).filter(m => cartao.tipo !== 'entregue' || m.quem !== 'aviso');
+  const assinatura = [cartao.tipo, p.pedidos.map(x => x.id), p.ativa,
     contexto.map(m => [m.em, anexosNovos(m.anexos).map(a => a.nome)]),
     cartao.aprovacoes?.map(x => [x.mensagem.em, x.indice, x.achado.registrada_em])];
   trecho('cartao', assinatura, () => {
     caixa.erro.replaceChildren();
     const desenho = desenharDecisao(p, cartao, contexto);
-    preencher(caixa.contexto, desenho.contexto, outro ? h('p', { class: 'aviso' },
-      'O material abaixo é do episódio escolhido no seletor, não o desta sessão.') : null);
+    preencher(caixa.contexto, desenho.contexto);
     preencher(caixa.botoes, desenho.botoes);
     // Uma pergunta se responde pelo cartão dela; o texto digitado fica guardado.
     if (['pergunta', 'permissao'].includes(cartao.tipo)) caixa.campo.hidden = true;
@@ -1127,8 +1169,29 @@ async function montarNovo() {
     }
     if (novo.canal !== canal || !novo.forma) Object.assign(novo, { canal, forma: formularioNovo(opcoes) });
     alvo.replaceChildren(novo.forma);
+    mostrarSaldoVoz();
   } catch (erro) { alvo.replaceChildren(h('div', { class: 'aviso erro' }, erro.message)); }
 }
+
+// Saldo ao lado da caixa da voz paga. A consulta não gasta créditos.
+async function mostrarSaldoVoz() {
+  const forma = novo.forma, alvo = forma?.querySelector('.saldo-voz');
+  if (!alvo) return;
+  let d;
+  try { d = await api('/api/elevenlabs'); } catch (erro) { d = { erro: erro.message }; }
+  const caixa = forma.querySelector('input[name="elevenlabs"]');
+  const pintar = () => {
+    const pouco = d.restantes !== undefined && d.restantes < CUSTO_VIDEO_CURTO;
+    alvo.className = 'saldo-voz ' + (caixa.checked && pouco ? 'texto-atencao' : 'discreto');
+    alvo.textContent = !caixa.checked ? 'Narração grátis com o Edge TTS, voz Antonio.'
+      : d.restantes === undefined ? `Saldo da ElevenLabs indisponível. ${d.erro || 'Chave não configurada.'}`
+      : `Restam ${numero(d.restantes)} créditos; um vídeo curto usa cerca de ${numero(CUSTO_VIDEO_CURTO)}.`
+        + (pouco ? ' Pode não dar para este.' : '');
+  };
+  caixa.onchange = pintar;
+  pintar();
+}
+const CUSTO_VIDEO_CURTO = 2000;
 
 function formularioNovo(o) {
   const campo = (rotulo, controle) => h('label', { class: 'campo' }, rotulo, controle);
@@ -1146,6 +1209,9 @@ function formularioNovo(o) {
         + (faixa ? `, de ${faixa[0]} a ${faixa[1]} s` : '')]), o.perfil_padrao)),
       campo('Estilo (opcional)', h('input', { name: 'estilo', maxlength: 100, placeholder: 'Em branco, o Claude sugere' }))),
     campo('Observações (opcional)', h('textarea', { name: 'observacoes', maxlength: 4000 })),
+    o.escolhe_voz ? h('div', {}, h('label', { class: 'conferi' },
+      h('input', { type: 'checkbox', name: 'elevenlabs', checked: true }), ' Narrar com ElevenLabs (usa créditos)'),
+    h('p', { class: 'saldo-voz discreto', role: 'status' }, 'Consultando o saldo…')) : null,
     h('label', { class: 'conferi' }, h('input', { type: 'checkbox', name: 'storyboard' }),
       ' Quero aprovar o storyboard antes da voz e da animação'),
     h('div', { class: 'linha' },
@@ -1161,6 +1227,9 @@ function formularioNovo(o) {
     criar.disabled = true;
     erro.replaceChildren();
     const corpo = { canal: estado.canal, ...Object.fromEntries(new FormData(forma)) };
+    // Caixa desmarcada não vai no formulário: a escolha segue explícita.
+    if (o.escolhe_voz) corpo.voz = corpo.elevenlabs ? 'elevenlabs' : 'edge';
+    delete corpo.elevenlabs;
     try {
       await comCarregando('Conferindo o login e abrindo a sessão', () => api('/api/sessao/criar', corpo));
       novo.forma = null;
@@ -1187,11 +1256,32 @@ async function consultarClaude(rotulo, pedido) {
   pintarClaude();
 }
 
+// Limites do plano: a consulta não gasta nada, mas abre um processo, então não se repete a cada redesenho.
+async function consultarLimites() {
+  claude.lendo = true;
+  try { claude.limites = await api('/api/claude/limites'); }
+  catch (erro) { claude.limites = { erro: erro.message, em: new Date().toISOString() }; }
+  claude.lendo = false;
+  pintarClaude();
+}
+
+function blocoLimites() {
+  const l = claude.limites;
+  if (!l) return h('p', { class: 'discreto' }, 'Lendo os limites do plano…');
+  if (l.erro) return h('p', { class: 'texto-erro' }, l.erro);
+  return [l.limites.map(x => {
+    const texto = `${x.nome}: ${numero(x.usado)}% usado` + (x.reinicia ? ` · reinicia ${x.reinicia}` : '');
+    return h('div', { class: 'limite-plano' }, h('p', { class: x.usado >= 80 ? 'texto-atencao' : '' }, texto),
+      h('div', { class: 'progresso', role: 'img', 'aria-label': texto },
+        h('div', { style: `width:${Math.min(100, x.usado)}%` })));
+  }), h('p', { class: 'discreto' }, `Consultado ${quando(l.em)}. Consultar não gasta o plano.`)];
+}
+
 function pintarClaude() {
   const alvo = $('#claude-conexao');
   if (!alvo) return;
   const d = claude.dados;
-  const nomes = { opus: 'Opus', sonnet: 'Sonnet' };
+  const nomes = { opus: 'Opus', sonnet: 'Sonnet', haiku: 'Haiku' };
   const situacao = !d ? (claude.erro ? 'Não foi possível verificar' : 'Verificando…')
     : !d.instalado ? 'Claude Code não encontrado' : d.conectado ? `Conectado à assinatura${d.plano ? ' ' + d.plano : ''}`
       : 'Sem login na assinatura';
@@ -1205,10 +1295,13 @@ function pintarClaude() {
     h('div', {}, h('strong', {}, situacao), d?.versao ? h('p', { class: 'discreto' }, `Claude Code ${d.versao.split(' ')[0]}`) : null,
       d && !d.conectado && d.instalado ? h('p', { class: 'discreto' }, 'No terminal: claude auth login --claudeai') : null),
     h('div', { class: 'acoes' }, claude.ocupada ? null : [
-      botao('Verificar', () => consultarClaude('Verificando o Claude Code', () => api('/api/claude'))),
-      d?.conectado ? [testar('opus'), testar('sonnet')] : null]),
+      botao('Verificar', () => {
+        consultarClaude('Verificando o Claude Code', () => api('/api/claude'));
+        if (!claude.lendo) consultarLimites();
+      }),
+      d?.conectado ? [testar('opus'), testar('sonnet'), testar('haiku')] : null]),
     h('div', { class: 'mensagem-conexao', role: 'status' }, claude.erro ? h('p', { class: 'texto-erro' }, claude.erro) : null,
-      d?.erro ? h('p', { class: 'texto-erro' }, d.erro) : null, testes,
+      d?.erro ? h('p', { class: 'texto-erro' }, d.erro) : null, d && !d.conectado ? null : blocoLimites(), testes,
       d?.conectado ? h('p', { class: 'discreto' }, 'O teste faz uma pergunta curta ao modelo e usa um pouco do seu plano.') : null),
   ]);
 }
@@ -1217,8 +1310,55 @@ function linhaClaude() {
   queueMicrotask(() => {
     pintarClaude();
     if (!claude.dados && !claude.ocupada) consultarClaude('Verificando o Claude Code', () => api('/api/claude'));
+    if (!claude.lendo && !(Date.now() - Date.parse(claude.limites?.em) < 30000)) consultarLimites();
   });
   return h('section', { class: 'linha-conexao', id: 'claude-conexao' });
+}
+
+const eleven = { dados: null, ocupada: false, erro: '' };
+
+async function consultarEleven() {
+  eleven.ocupada = true;
+  eleven.erro = '';
+  pintarEleven();
+  try { eleven.dados = await comCarregando('Consultando a ElevenLabs', () => api('/api/elevenlabs')); }
+  catch (erro) { eleven.erro = erro.message; }
+  eleven.ocupada = false;
+  pintarEleven();
+}
+
+function pintarEleven() {
+  const alvo = $('#elevenlabs-conexao');
+  if (!alvo) return;
+  const d = eleven.dados;
+  const comUso = d?.limite !== undefined && !eleven.erro;
+  const falha = eleven.erro || d?.erro;
+  const situacao = comUso ? `Conectado${d.plano ? `, plano ${d.plano}` : ''}`
+    : d && !d.configurada ? 'Chave não configurada' : falha ? 'Não foi possível consultar' : 'Consultando…';
+  const uso = comUso ? `${numero(d.usados)} de ${numero(d.limite)} créditos usados`
+    + (d.porcentagem === null ? '' : ` (${numero(d.porcentagem)}%)`) : '';
+  alvo.replaceChildren(...[
+    h('div', {}, h('h2', {}, 'ElevenLabs'), h('p', { class: 'discreto' }, 'Voz das narrações, nos dois canais')),
+    h('div', {}, h('strong', {}, situacao), uso ? h('p', {}, uso) : null),
+    h('div', { class: 'acoes' }, eleven.ocupada ? null : botao('Atualizar', consultarEleven)),
+    h('div', { class: 'mensagem-conexao', role: 'status' },
+      falha ? h('p', { class: 'texto-erro' }, falha) : null,
+      comUso && d.porcentagem !== null ? h('div', { class: 'progresso', role: 'img', 'aria-label': uso },
+        h('div', { style: `width:${Math.min(100, d.porcentagem)}%` })) : null,
+      comUso ? h('p', { class: 'discreto' }, [`Restam ${numero(d.restantes)}`,
+        d.renova_em && `renova em ${data(d.renova_em, false)}`, `consultado ${quando(d.verificado_em)}`]
+        .filter(Boolean).join(' · ')) : null,
+      d && !d.configurada ? h('p', { class: 'discreto' }, 'Guarde a chave na variável de ambiente ELEVENLABS_API_KEY '
+        + 'do Windows e clique em Atualizar. Ela não é digitada nem mostrada no painel.') : null),
+  ]);
+}
+
+function linhaElevenLabs() {
+  queueMicrotask(() => {
+    pintarEleven();
+    if (!eleven.ocupada) consultarEleven();
+  });
+  return h('section', { class: 'linha-conexao', id: 'elevenlabs-conexao' });
 }
 
 const PAGINAS = {
@@ -1227,7 +1367,8 @@ const PAGINAS = {
     return [h('h1', {}, 'Conexões'),
       linhaConexao('youtube', 'YouTube', 'Envios, inventário, agendamentos e comentários'),
       linhaConexao('analytics', 'Analytics', 'Leitura de métricas e retenção'),
-      linhaClaude()];
+      linhaClaude(),
+      linhaElevenLabs()];
   },
   visao() {
     const d = estado.dados;
@@ -1378,7 +1519,7 @@ const PAGINAS = {
         const conversa = sessaoPainel.caixa?.conversa;
         if (conversa && ev.target.open) conversa.scrollTop = conversa.scrollHeight;
       } }, h('summary', {}, 'Detalhes: conversa, etapas do motor, arquivos e tokens'),
-      h('div', { id: 'aovivo-conversa' }), h('div', { id: 'aovivo' }, desenharAoVivo()))];
+      h('div', { id: 'aovivo-conversa' }), h('div', { id: 'aovivo-numeros' }, desenharAoVivo()))];
   },
 
   novovideo() {

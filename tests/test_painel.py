@@ -1,6 +1,8 @@
 """Painel local: leitura do acervo e travas de envio, sem rede, sem mídia real e sem executar comandos do motor."""
 import datetime as dt
+import io
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -17,6 +19,7 @@ sys.path.insert(0, str(ENGINE / 'painel'))
 
 import ao_vivo  # noqa: E402
 import aprovacao  # noqa: E402
+import creditos  # noqa: E402
 import dados  # noqa: E402
 import operacoes  # noqa: E402
 import respostas  # noqa: E402
@@ -233,6 +236,60 @@ class Envio(Base):
         self.assertEqual(self.chamadas, [])
 
 
+class LimitesDoClaude(unittest.TestCase):
+    USO = ('You are currently using your subscription\n\n'
+           'Current session: 30% used · 1h 30m of 5h · resets Dec 26, 4am (America/Fortaleza)\n'
+           'Current week (all models): 22.5% used · day 2 of 7 · resets Dec 31, 6:30pm (America/Fortaleza)\n'
+           'Current week (Opus): 0% used\n\nLast 24h · 510 requests\n  92%  Start fresh\n')
+
+    def test_le_5_horas_e_semana(self):
+        with mock.patch.object(sessao_claude, 'perguntar', return_value=self.USO) as perguntar:
+            resposta = sessao_claude.limites_do_plano(Path('.'))
+        self.assertEqual(perguntar.call_args.args[1], '/usage')
+        self.assertEqual([(x['nome'], x['usado'], x['reinicia']) for x in resposta['limites']], [
+            ('Limite de 5 horas', 30.0, '26/12 às 04:00'), ('Semana (todos os modelos)', 22.5, '31/12 às 18:30'),
+            ('Semana (Opus)', 0.0, None)])
+        self.assertEqual(sessao_claude.quando_reinicia('em breve'), 'em breve')
+
+    def test_resposta_sem_limites_vira_aviso(self):
+        with mock.patch.object(sessao_claude, 'perguntar', return_value='ok'):
+            self.assertIn('/usage', sessao_claude.limites_do_plano(Path('.'))['erro'])
+        with mock.patch.object(sessao_claude, 'perguntar', side_effect=ValueError('sem login')):
+            self.assertEqual(sessao_claude.limites_do_plano(Path('.'))['erro'], 'sem login')
+
+
+class CreditosElevenLabs(unittest.TestCase):
+    SEGREDO = 'chave-de-mentira'
+
+    def consultar(self, corpo=None, codigo=None, motivo=None):
+        def abrir(pedido, timeout):
+            self.assertEqual(pedido.get_header('Xi-api-key'), self.SEGREDO)
+            if codigo:
+                detalhe = io.BytesIO(json.dumps({'detail': {'status': motivo}}).encode())
+                raise urllib.error.HTTPError(pedido.full_url, codigo, self.SEGREDO, {}, detalhe)
+            return io.BytesIO(json.dumps(corpo).encode())
+        resposta = creditos.consultar(lambda: self.SEGREDO, abrir)
+        self.assertNotIn(self.SEGREDO, json.dumps(resposta), 'a chave não vai para o navegador')
+        return resposta
+
+    def test_uso_porcentagem_e_renovacao(self):
+        resposta = self.consultar({'character_count': 2500, 'character_limit': 10000, 'tier': 'starter',
+                                   'next_character_count_reset_unix': 1_800_000_000})
+        self.assertEqual([resposta[c] for c in ('usados', 'limite', 'restantes', 'porcentagem', 'plano')],
+                         [2500, 10000, 7500, 25.0, 'starter'])
+        self.assertTrue(resposta['renova_em'].startswith('2027-01-15'))
+
+    def test_falhas_viram_aviso_sem_expor_a_chave(self):
+        self.assertIn('User: Read', self.consultar(codigo=401, motivo='missing_permissions')['erro'])
+        self.assertIn('não aceitou', self.consultar(codigo=401, motivo='invalid_api_key')['erro'])
+        self.assertIn('HTTP 500', self.consultar(codigo=500)['erro'])
+        self.assertIn('Não foi possível', self.consultar({'outro': 1})['erro'])
+
+        def sem_chave():
+            raise ValueError('sem chave')
+        self.assertFalse(creditos.consultar(sem_chave, None)['configurada'])
+
+
 class AoVivo(Base):
     SLUG = 'episodio-inventado'
 
@@ -267,6 +324,28 @@ class AoVivo(Base):
 
     def ler(self, minuto):
         return ao_vivo.carregar(self.engine, self.root, self.SLUG, AGORA + dt.timedelta(minutes=minuto), self.sessoes)
+
+    def test_diz_de_qual_video_e_a_sessao_do_painel(self):
+        outro = episodio(self.root, 'outro', 'E se fosse outro?')
+        os.utime(outro / 'production-state.json' if (outro / 'production-state.json').is_file()
+                 else outro / 'episode.json', (1_000_000_000, 1_000_000_000))
+        self.escrever(self.claude(0, self.rodar(), stop='end_turn'))
+        # Outra sessão, mais nova, também passou pelo mesmo episódio.
+        (self.sessoes / 'b.jsonl').write_text(json.dumps(self.claude(1, self.rodar()), separators=(',', ':')) + '\n',
+                                              encoding='utf-8')
+
+        def ler(slug=None, ident='a', viva=True):
+            return ao_vivo.carregar(self.engine, self.root, slug, AGORA, self.sessoes, sessao_id=ident, viva=viva)
+
+        escolhido = ler('outro')
+        self.assertEqual((escolhido['episodio']['slug'], escolhido['painel']['slug']), ('outro', self.SLUG))
+        self.assertEqual(ler(self.SLUG, viva=False)['sessao']['id'], 'a')
+        self.assertEqual(ler(viva=False)['episodio']['slug'], self.SLUG)
+        # Sem episódio: viva, abre a tela sem vídeo; fechada e antiga, não toma o lugar do mais recente.
+        novo = ler(ident='nova')
+        self.assertEqual((novo['episodio'], novo['painel']['abre'], len(novo['episodios'])), (None, True, 2))
+        velho = ler(ident='nova', viva=False)
+        self.assertEqual((velho['episodio']['slug'], velho['painel']['abre']), (self.SLUG, False))
 
     def test_sem_sessao_mostra_so_o_motor(self):
         resposta = self.ler(0)
@@ -373,6 +452,18 @@ for linha in sys.stdin:
                 'subtype': 'can_use_tool', 'tool_name': 'Bash', 'input': {'command': 'echo oi'}}})
         elif '[estranho]' in t:
             diz({'type': 'control_request', 'request_id': 'h1', 'request': {'subtype': 'hook_callback'}})
+        elif t.startswith('/compact'):
+            diz({'type': 'system', 'subtype': 'compact_boundary', 'compact_metadata': {'post_tokens': 9000}})
+            if os.environ.get('RESUMO_LENTO'):
+                import time
+                time.sleep(1)
+            fim()
+        elif '[grande' in t:
+            diz({'type': 'assistant', 'message': {'usage': {'input_tokens': 2, 'cache_creation_input_tokens': 50000,
+                 'cache_read_input_tokens': 150000, 'output_tokens': 10}, 'content': []}})
+            if 'fundo]' in t:
+                diz({'type': 'system', 'subtype': 'background_tasks_changed', 'tasks': [{'description': 'render'}]})
+            fim()
         elif '[fundo]' in t:
             diz({'type': 'system', 'subtype': 'background_tasks_changed', 'tasks': [{'description': 'render'}]})
             fim()
@@ -549,6 +640,47 @@ class Criar(ComSessaoFalsa):
         self.producao.responder('[estranho]')
         self.esperar(lambda p: 'subtype": "error' in p['mensagens'][-1]['texto'])
 
+    def resumos(self, producao=None):
+        return [m for m in (producao or self.producao).mensagens if 'Conversa resumida' in m['texto']]
+
+    def test_conversa_grande_que_espera_o_usuario_e_resumida_uma_vez(self):
+        with mock.patch.object(sessao_claude, 'ESPERA_RESUMO', 0.3):
+            self.criar('[grande]')
+            self.esperar(lambda p: self.resumos() and p['estado'] == 'aguardando')
+            time.sleep(0.8)
+        self.assertEqual(len(self.resumos()), 1)
+        self.assertEqual(self.producao.contexto, 9000)
+        self.assertNotIn('/compact', json.dumps(self.producao.mensagens))
+        self.producao.responder('segue')
+        self.esperar(lambda p: p['estado'] == 'aguardando' and p['mensagens'][-1]['texto'] == 'recebi')
+
+    def test_nao_resume_conversa_pequena_com_tarefa_vencida_ou_ja_respondida(self):
+        with mock.patch.object(sessao_claude, 'ESPERA_RESUMO', 0.2):
+            self.criar('pequena')
+            self.esperar(lambda p: p['estado'] == 'aguardando')
+            self.assertIsNone(self.producao.espera)
+            self.producao.responder('[grande fundo]')
+            self.esperar(lambda p: p['estado'] == 'segundo_plano')
+            time.sleep(0.6)
+        self.assertEqual(self.resumos(), [])
+        self.producao.tarefas = []
+        self.producao.resumir(self.producao.espera - 1)  # relógio de um turno anterior
+        self.producao.espera = vencida = time.time() - sessao_claude.VALIDADE_CACHE - 5
+        self.producao.resumir(vencida)
+        self.producao.espera, self.producao.pendentes = time.time(), {'q': {'perguntas': []}}
+        self.producao.resumir(self.producao.espera)
+        self.producao.pendentes = {}
+        self.assertFalse(self.producao.resumindo)
+        self.assertEqual(self.resumos(), [])
+
+    def test_resposta_durante_o_resumo_nao_se_perde(self):
+        with mock.patch.dict('os.environ', {'RESUMO_LENTO': '1'}), mock.patch.object(sessao_claude, 'ESPERA_RESUMO', 0.2):
+            self.criar('[grande]')
+            self.esperar(lambda p: self.resumos())
+            self.producao.responder('segue')
+            atual = self.esperar(lambda p: p['estado'] == 'aguardando')
+        self.assertEqual(atual['mensagens'][-1]['texto'], 'recebi')
+
     @unittest.skipUnless(sys.platform == 'win32', 'Job Object é do Windows')
     def test_encerrar_leva_junto_o_que_a_sessao_iniciou(self):
         def rodando(pid):
@@ -652,6 +784,26 @@ class Material(ComSessaoFalsa):
         self.assertNotIn('anexos', atual['mensagens'][0])  # só o que o Claude escreveu
         self.producao.anotar('claude', texto)
         self.assertEqual(len(self.producao.instantaneo()['producao']['mensagens'][-1]['anexos']), 2)
+
+    def test_voz_gratis_so_quando_desmarcada_e_so_onde_ha_escolha(self):
+        gravar(self.root / 'config' / 'canal.json', json.dumps({**dados.ler(self.root / 'config' / 'canal.json', {}),
+                                                              'voice_provider': 'elevenlabs'}))
+        self.assertTrue(sessao_claude.opcoes(self.engine, 'e_se')['escolhe_voz'])
+
+        def pedir(**extra):
+            return sessao_claude.pedido_inicial(self.engine, {'canal': 'e_se', 'tema': 'E se?', **extra})
+        registro, texto = pedir()
+        self.assertEqual(registro['voz'], 'elevenlabs')
+        self.assertNotIn('Edge', texto)
+        registro, texto = pedir(voz='edge')
+        self.assertEqual(registro['voz'], 'edge')
+        self.assertIn('params.voice = "pt-BR-AntonioNeural"', texto)
+        self.assertIn('voz paga', texto)
+        with self.assertRaisesRegex(ValueError, 'voz'):
+            pedir(voz='outra')
+        gravar(self.root / 'config' / 'canal.json', '{}')
+        with self.assertRaisesRegex(ValueError, 'voz'):
+            pedir(voz='edge')
 
     def test_pedido_so_cita_storyboard_quando_marcado(self):
         pedir = lambda **extra: sessao_claude.pedido_inicial(self.engine, {'canal': 'e_se', 'tema': 'a', **extra})[1]
@@ -850,6 +1002,8 @@ else:
         self.assertEqual(self.producao.testar('opus')['testes']['opus']['id'], 'claude-opus')
         falhou = self.producao.testar('sonnet')['testes']['sonnet']
         self.assertEqual((falhou['ok'], falhou['erro']), (False, 'limite do plano'))
+        self.assertTrue(self.producao.testar('haiku')['testes']['haiku']['ok'])
+        self.assertNotIn('haiku', sessao_claude.MODELOS, 'vídeo não é produzido com o Haiku')
         with self.assertRaisesRegex(ValueError, 'Modelo'):
             self.producao.testar('outro')
 

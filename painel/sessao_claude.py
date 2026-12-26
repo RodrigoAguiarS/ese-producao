@@ -22,9 +22,16 @@ import dados
 from cache import atomic_json, read_json
 
 MODELOS = {'opus': 'Opus', 'sonnet': 'Sonnet'}
+# O Haiku só sugere respostas a comentários: dá para testar, mas não para produzir vídeo com ele.
+TESTAVEIS = {**MODELOS, 'haiku': 'Haiku'}
 ESFORCOS = {'low': 'Baixo', 'medium': 'Médio', 'high': 'Alto', 'xhigh': 'Muito alto', 'max': 'Máximo'}
 PERMISSOES = {'auto': 'Automático, como no aplicativo', 'manual': 'Perguntar antes de cada ação'}
 MAX_TEXTO, MAX_MENSAGENS = 4000, 60
+# O cache da conversa vale 1 hora: depois disso, a próxima resposta regrava o contexto inteiro, que é o que mais pesa no
+# plano. Perto do fim desse prazo, o painel pede o resumo; conversa pequena ou cache já vencido não compensam.
+ESPERA_RESUMO, VALIDADE_CACHE, CONTEXTO_MINIMO = 50 * 60, 58 * 60, 120_000
+PEDIDO_RESUMO = ('/compact Preserve o slug e a etapa do episódio, as decisões e aprovações do usuário, o que espera resposta '
+                 'dele (com o comando de aprovação inteiro, se houver), as falhas já diagnosticadas e os próximos passos.')
 # Cada botão aprova só o que está na tela: uma parada costuma pedir roteiro, downloads e voz de uma vez.
 APROVACOES_MATERIAL = {
     'pesquisa': 'Aprovo baixar os originais das imagens e vídeos de pesquisa mostrados no painel ({slug}): {nomes}. '
@@ -107,7 +114,7 @@ def situacao_claude(engine, comando=None):
 
 def testar_modelo(engine, modelo, comando=None, conferir=None):
     """Uma pergunta mínima ao modelo, para provar que ele responde. Consome um pouco do plano."""
-    if modelo not in MODELOS:
+    if modelo not in TESTAVEIS:
         raise ValueError('Modelo desconhecido.')
     comando = comando or executavel()
     (conferir or conferir_assinatura)(comando, engine)
@@ -158,6 +165,44 @@ def perguntar(engine, pedido, modelo, comando=None, conferir=None, tempo=300):
         motivo = str(fim.get('result') or saida.stderr.strip()[-300:] or 'sem resposta')
         raise ValueError('O Claude não respondeu: ' + motivo[:300])
     return fim['result']
+
+
+MESES = dict(zip('Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(), range(1, 13)))
+LINHA_LIMITE = re.compile(r'^Current (session|week)(?: \(([^)]+)\))?: (\d+(?:\.\d+)?)% used(.*)$', re.MULTILINE)
+
+
+def quando_reinicia(texto):
+    """"Dec 31, 6pm (America/Fortaleza)" vira "31/12 às 18:00"; formato desconhecido passa como veio."""
+    texto = re.sub(r'\s*\([^)]*\)\s*$', '', texto).strip()
+    achado = re.fullmatch(r'(?:([A-Z][a-z]{2}) (\d{1,2}),? (?:at )?)?(\d{1,2})(?::(\d\d))?\s*([ap]m)', texto)
+    if not achado or (achado[1] and achado[1] not in MESES):
+        return texto
+    mes, dia, hora, minuto, periodo = achado.groups()
+    relogio = f'{int(hora) % 12 + (12 if periodo == "pm" else 0):02d}:{minuto or "00"}'
+    return f'{int(dia):02d}/{MESES[mes]:02d} às {relogio}' if mes else f'às {relogio}'
+
+
+def ler_limites(texto):
+    """As linhas de limite da resposta de /usage, que o Claude Code escreve para ser lida por gente."""
+    achados = []
+    for janela, qual, usado, resto in LINHA_LIMITE.findall(texto):
+        reinicia = re.search(r'resets (.+)$', resto.strip())
+        nome = 'Limite de 5 horas' if janela == 'session' else (
+            'Semana (todos os modelos)' if qual in ('', 'all models') else f'Semana ({qual})')
+        achados.append({'nome': nome, 'usado': float(usado),
+                        'reinicia': quando_reinicia(reinicia[1]) if reinicia else None})
+    return achados
+
+
+def limites_do_plano(engine, comando=None, conferir=None):
+    """/usage é um comando do próprio Claude Code: não chama o modelo nem gasta o plano."""
+    try:
+        achados = ler_limites(perguntar(engine, '/usage', 'sonnet', comando, conferir, tempo=60))
+    except (ValueError, OSError, subprocess.TimeoutExpired) as exc:
+        return {'erro': str(exc)[:300], 'em': agora()}
+    if not achados:
+        return {'erro': 'O Claude Code não informou os limites nesta versão. Veja em /usage no terminal.', 'em': agora()}
+    return {'limites': achados, 'em': agora()}
 
 
 def lista_json(texto, erro):
@@ -257,10 +302,22 @@ def resposta_de(pergunta, escolha):
     return f'{rotulos}: {texto}' if rotulos and texto else rotulos or texto
 
 
+# Só o E SE...? escolhe a voz ao criar; o canal de finanças tem voz fixa.
+CANAL_COM_ESCOLHA_DE_VOZ = 'e_se'
+VOZES = ('elevenlabs', 'edge')
+VOZ_EDGE = 'pt-BR-AntonioNeural'
+PEDIDO_VOZ_EDGE = (
+    'Narração desta produção: Edge TTS, grátis, sem ElevenLabs (escolha minha na criação). Logo depois de criar o '
+    f'episódio, em episode.json: params.voice_provider = "edge", params.voice = "{VOZ_EDGE}" e a entrada '
+    '{lib}/core/tts/tts_zh.py de volta na etapa voice, como em config/pipeline-template.json. Registre a escolha '
+    'com decidir, credite o Edge TTS em CREDITS e não use voice_settings da ElevenLabs nas falas.')
+
+
 def opcoes(engine, canal):
     root = dados.raiz(canal, engine)
     perfis = dados.ler(root / 'config' / 'canal.json', {})
     return {'modelos': MODELOS, 'esforcos': ESFORCOS, 'permissoes': PERMISSOES,
+            'escolhe_voz': canal == CANAL_COM_ESCOLHA_DE_VOZ and perfis.get('voice_provider') == 'elevenlabs',
             'perfil_padrao': perfis.get('perfil_padrao'),
             'perfis': {nome: perfil.get('duration_range') for nome, perfil in perfis.get('perfis', {}).items()},
             'pautas': [{'id': r['ID'], 'titulo': r['Título'], 'status': r['Status']}
@@ -283,6 +340,9 @@ def pedido_inicial(engine, pedido):
             raise ValueError(f'Opção inválida em {campo}.')
     tema, estilo, observacoes = (curto(pedido.get(k), n) for k, n in
                                  (('tema', 300), ('estilo', 100), ('observacoes', MAX_TEXTO)))
+    voz = pedido.get('voz') or 'elevenlabs'
+    if voz not in VOZES or (voz == 'edge' and not disponiveis['escolhe_voz']):
+        raise ValueError('Opção inválida em voz.')
     pauta = curto(pedido.get('pauta'), 20)
     linha = next((p for p in disponiveis['pautas'] if p['id'] == pauta), None)
     if pauta and not linha:
@@ -302,13 +362,15 @@ def pedido_inicial(engine, pedido):
         linhas.append('Estilo: ' + estilo)
     if observacoes:
         linhas.append('Observações: ' + observacoes)
+    if voz == 'edge':
+        linhas.append(PEDIDO_VOZ_EDGE)
     if pedido.get('storyboard'):
         linhas.append('Quero storyboard: prepare-o em storyboard/ e aguarde a minha aprovação antes de voz, '
                       'animação ou render.')
     linhas.append('Só arquivos locais: sem upload, publicação, agendamento ou comentários. '
                   'Não gaste voz paga sem a minha aprovação.')
     registro = {'canal': canal, 'tema': tema or linha['titulo'], 'criado_em': agora(), 'session_id': str(uuid.uuid4()),
-                **escolhas}
+                'voz': voz, **escolhas}
     return registro, '\n'.join(linhas)
 
 
@@ -328,6 +390,7 @@ class Controlador:
 
     def limpar(self, estado):
         self.estado, self.pendentes, self.tarefas, self.atividade = estado, {}, [], None
+        self.contexto, self.espera, self.resumindo, self.na_fila = 0, None, False, False
 
     def vivo(self):
         return self.proc is not None and self.proc.poll() is None
@@ -402,6 +465,9 @@ class Controlador:
 
     def conexao(self):
         return {**situacao_claude(self.engine, self.comando), 'testes': self.testes}
+
+    def limites(self):
+        return limites_do_plano(self.engine, self.comando, self.conferir)
 
     def testar(self, modelo):
         self.testes[modelo] = testar_modelo(self.engine, modelo, self.comando, self.conferir)
@@ -524,8 +590,29 @@ class Controlador:
 
     def falar(self, texto):
         self.enviar({'type': 'user', 'message': {'role': 'user', 'content': texto}})
-        self.estado = 'trabalhando'
+        self.estado, self.espera, self.na_fila = 'trabalhando', None, self.resumindo
         self.anotar('voce', texto)
+
+    def agendar_resumo(self):
+        if self.contexto < CONTEXTO_MINIMO:
+            return
+        self.espera = time.time()
+        relogio = threading.Timer(ESPERA_RESUMO, self.resumir, (self.espera,))
+        relogio.daemon = True
+        relogio.start()
+
+    def resumir(self, espera):
+        """Resume a conversa que continua esperando o usuário. Com pergunta aberta o Claude Code não aceita o pedido."""
+        with self.trava:
+            if (espera != self.espera or not self.vivo() or self.estado != 'aguardando' or self.pendentes or self.tarefas
+                    or time.time() - espera > VALIDADE_CACHE):  # o computador pode ter dormido
+                return
+            self.espera = None
+            try:
+                self.enviar({'type': 'user', 'message': {'role': 'user', 'content': PEDIDO_RESUMO}})
+            except ValueError:
+                return
+            self.estado, self.resumindo, self.atividade = 'trabalhando', True, 'Resumindo a conversa para poupar o plano'
 
     def ler(self, proc, fechar_grupo):
         for linha in proc.stdout:
@@ -558,8 +645,15 @@ class Controlador:
             self.estado = 'trabalhando'
         elif tipo == 'system' and subtipo == 'background_tasks_changed':
             self.tarefas = [str(t.get('description') or 'tarefa')[:140] for t in evento.get('tasks') or []]
+        elif tipo == 'system' and subtipo == 'compact_boundary':
+            self.contexto = int((evento.get('compact_metadata') or {}).get('post_tokens') or 0)
+            if self.resumindo:
+                self.anotar('aviso', 'Conversa resumida enquanto esperava você, para poupar o plano. Pode responder normalmente.')
         elif tipo == 'assistant' and not evento.get('parent_tool_use_id'):
             self.estado = 'trabalhando'
+            uso = evento['message'].get('usage') or {}
+            self.contexto = sum(int(uso.get(k) or 0) for k in (
+                'input_tokens', 'cache_creation_input_tokens', 'cache_read_input_tokens', 'output_tokens')) or self.contexto
             for bloco in evento['message'].get('content') or []:
                 if bloco.get('type') == 'text' and bloco.get('text', '').strip():
                     self.anotar('claude', bloco['text'].strip())
@@ -571,7 +665,10 @@ class Controlador:
             self.pendentes.pop(evento.get('request_id'), None)
         elif tipo == 'result':
             self.pendentes, self.atividade = {}, None
-            self.estado = 'aguardando'
+            resumo, na_fila, self.resumindo, self.na_fila = self.resumindo, self.na_fila, False, False
+            self.estado = 'trabalhando' if na_fila else 'aguardando'  # a resposta dada durante o resumo vem em seguida
+            if not resumo:
+                self.agendar_resumo()
             if subtipo == 'error_during_execution':
                 self.anotar('aviso', 'Turno interrompido.')
             elif evento.get('is_error'):

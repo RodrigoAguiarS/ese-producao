@@ -474,8 +474,12 @@ def situacao(sessao, episodio, agora):
     return caso('sem_atividade' if idade(sessao.ultima) > 600 else 'trabalhando', sessao.ultima.isoformat())
 
 
-def carregar(engine, root, slug=None, agora=None, sessoes=None, sessao_id=None):
-    """sessao_id: a sessão aberta pelo painel, que vale mesmo antes de existir episódio."""
+def carregar(engine, root, slug=None, agora=None, sessoes=None, sessao_id=None, viva=True):
+    """sessao_id: a sessão aberta pelo painel, que vale mesmo antes de existir episódio.
+
+    "painel" na resposta diz de qual vídeo ela é, para a tela não pôr o cartão dela sobre outro.
+    Fechada (viva=False), ela deixa de decidir qual vídeo a tela abre.
+    """
     root = Path(root)
     agora = agora or dt.datetime.now(dt.timezone.utc)
     pastas = {}
@@ -487,8 +491,12 @@ def carregar(engine, root, slug=None, agora=None, sessoes=None, sessao_id=None):
     if slug and slug not in pastas:
         raise ValueError('Episódio desconhecido: ' + str(slug))
     pasta_registros = sessoes or pasta_sessoes(engine)
-    propria = None
-    if sessao_id and not slug:
+    def listar(escolhido):
+        return [{'slug': s, 'titulo': dados.ler(pastas[s][1] / 'episode.json', {}).get('title') or s}
+                for s in dict.fromkeys(recentes[:10] + ([escolhido] if escolhido else []))]
+
+    propria, painel = None, None
+    if sessao_id:
         caminho = pasta_registros / f'{sessao_id}.jsonl'
         with _trava:
             propria = _sessoes.get(caminho) or _sessoes.setdefault(caminho, Sessao(caminho))
@@ -496,16 +504,21 @@ def carregar(engine, root, slug=None, agora=None, sessoes=None, sessao_id=None):
                 propria.atualizar()
             except OSError:
                 pass  # o registro ainda não foi criado
-        slug = next((s for s, (_, p) in pastas.items() if p.name == propria.ultimo_episodio), None)
-        if not slug:  # pesquisa ainda sem episódio: não mostrar o vídeo anterior
+        do_painel = next((s for s, (_, p) in pastas.items() if p.name == propria.ultimo_episodio), None)
+        # Sem episódio, só abre a tela se ainda está viva ou se é o trabalho mais recente.
+        abre = not do_painel and bool(viva or (propria.ultima and (
+            not recentes or propria.ultima.timestamp() > pastas[recentes[0]][0])))
+        painel = {'slug': do_painel, 'abre': abre,
+                  'entregue': bool(do_painel) and motor(pastas[do_painel][1], agora)['entregue']}
+        if not slug and abre:  # pesquisa ainda sem episódio: não mostrar o vídeo anterior
             vazio = {'rodando': None, 'entregue': False}
-            return {'agora': agora.isoformat(), 'episodios': [], 'episodio': None,
+            return {'agora': agora.isoformat(), 'episodios': listar(None), 'episodio': None, 'painel': painel,
                     'sessao': resumir(propria, vazio, agora) if propria.inicio else None}
+        if not slug and viva:
+            slug = do_painel
     escolhido = slug or (recentes[0] if recentes else None)
-    lista = [{'slug': s, 'titulo': dados.ler(pastas[s][1] / 'episode.json', {}).get('title') or s}
-             for s in dict.fromkeys(recentes[:10] + ([escolhido] if escolhido else []))]
     if not escolhido:
-        return {'agora': agora.isoformat(), 'episodios': [], 'episodio': None, 'sessao': None}
+        return {'agora': agora.isoformat(), 'episodios': [], 'episodio': None, 'painel': painel, 'sessao': None}
     pasta = pastas[escolhido][1]
     episodio = motor(pasta, agora)
     rows, _ = dados.catalogo_do_canal(root)
@@ -515,6 +528,8 @@ def carregar(engine, root, slug=None, agora=None, sessoes=None, sessao_id=None):
     episodio['catalogo_id'] = next((r['ID'] for r in rows if r['Manifesto'] != '—'
                                     and (root / r['Manifesto']).resolve().parent == pasta.resolve()), None)
     with _trava:
-        sessao = propria or sessao_do_episodio(pasta_registros, pasta.name)
+        sessao = (propria if painel and painel['slug'] == escolhido
+                  else sessao_do_episodio(pasta_registros, pasta.name))
         resumo = resumir(sessao, episodio, agora) if sessao else None
-    return {'agora': agora.isoformat(), 'episodios': lista, 'episodio': episodio, 'sessao': resumo}
+    return {'agora': agora.isoformat(), 'episodios': listar(escolhido), 'episodio': episodio, 'painel': painel,
+            'sessao': resumo}

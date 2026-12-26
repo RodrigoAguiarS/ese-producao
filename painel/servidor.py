@@ -22,6 +22,7 @@ from urllib.parse import parse_qs, urlparse
 
 import ao_vivo
 import aprovacao
+import creditos
 import dados
 import operacoes
 import respostas
@@ -591,10 +592,15 @@ class Manipulador(http.server.BaseHTTPRequestHandler):
             if url.path == '/api/dados':
                 return self.responder(200, painel.dados(q.get('canal')))
             if url.path == '/api/ao-vivo':
-                registro = painel.producao.registro if painel.producao.vivo() else None
+                registro = painel.producao.registro
                 propria = registro['session_id'] if registro and registro['canal'] == q.get('canal') else None
+                viva = painel.producao.vivo() or painel.producao.estado == 'erro'
                 return self.responder(200, ao_vivo.carregar(painel.engine, painel.raiz(q.get('canal')), q.get('slug'),
-                                                            sessao_id=propria))
+                                                            sessao_id=propria, viva=viva))
+            if url.path == '/api/elevenlabs':
+                return self.responder(200, creditos.consultar())
+            if url.path == '/api/claude/limites':
+                return self.responder(200, painel.producao.limites())
             if url.path == '/api/claude':
                 return self.responder(200, painel.producao.conexao())
             if url.path == '/api/sessao':
