@@ -243,3 +243,145 @@ dd { margin: 0; overflow-wrap: anywhere; }
   .visao-grade { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .visao-agenda { border-left: 0; padding-left: 0; }
 }
+
+/* Produção ao vivo */
+.vivo-escolha { max-width: 560px; }
+.vivo-faixa { margin: 12px 0; padding: 10px 14px; }
+.vivo-faixa p { margin: 2px 0 0; }
+.aviso.neutro { border-color: var(--tinta2); }
+.vivo-rodando { margin-bottom: 12px; }
+.vivo-rodando .progresso { width: 100%; margin-top: 6px; }
+.vivo-numeros { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin-bottom: 12px; }
+.vivo-numeros strong { display: block; font-size: 20px; }
+.vivo-colunas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 12px;
+  margin-bottom: 12px; align-items: start; }
+#aovivo .cartao h2 { margin-top: 0; }
+.vivo-linhas { list-style: none; margin: 0; padding: 0; }
+.vivo-linhas li { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; border-bottom: 1px solid var(--linha); }
+.vivo-linhas li:last-child { border-bottom: 0; }
+.vivo-linhas li > span:last-child { flex: none; }
+.marca-estado.bom { color: var(--bom); } .marca-estado.atencao { color: var(--atencao); } .marca-estado.critico { color: var(--critico); }
+
+/* Novo vídeo e sessão do painel */
+.form-novo { display: flex; flex-direction: column; gap: 14px; max-width: 720px; }
+.form-novo .linha { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 12px; }
+.form-novo select, .form-novo input { width: 100%; min-width: 0; }
+.form-novo .conferi { display: flex; gap: 8px; align-items: center; cursor: pointer; }
+.form-novo .conferi input { width: auto; }
+.decisao { margin: 12px 0; max-width: 980px; }
+/* Produção ao vivo e Novo vídeo: uma coluna no meio da tela. */
+#conteudo[data-pagina="aovivo"] > * { max-width: 980px; margin-inline: auto; }
+#conteudo[data-pagina="novovideo"] > * { max-width: 720px; margin-inline: auto; }
+.decisao.ativa { background: var(--superficie); border: 1px solid var(--borda); border-radius: 10px; padding: 14px 16px; }
+.decisao.espera { border-top: 3px solid var(--acento); }
+.decisao h2 { margin: 0 0 8px; font-size: 17px; }
+.decisao.botoes-antes { display: flex; flex-direction: column; }
+.decisao.botoes-antes #aovivo-material { order: 1; margin: 12px 0 0; }
+.decisao .peca.video video { height: 300px; }
+.decisao-contexto .msg { margin-bottom: 10px; }
+.decisao-contexto .msg.aviso { border: 0; padding: 0; color: var(--tinta2); }
+.decisao-contexto .texto { white-space: pre-wrap; overflow-wrap: anywhere; }
+.pergunta { border: 0; border-top: 1px solid var(--linha); margin: 12px 0 0; padding: 10px 0 0; min-width: 0; }
+.pergunta legend { float: left; width: 100%; padding: 0; margin-bottom: 8px; font-weight: 600; font-size: 14px;
+  color: var(--tinta); }
+.pergunta legend + * { clear: both; }
+.pergunta textarea { margin-top: 8px; }
+.opcoes { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.opcoes > .botao { align-self: stretch; }
+.botao.opcao { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left;
+  max-width: 320px; }
+.botao.opcao[aria-pressed="true"] { border-color: var(--acento); box-shadow: inset 0 0 0 1px var(--acento);
+  background: var(--selecao); }
+.decisao-botoes .rodape { border-top: 1px solid var(--linha); margin-top: 12px; padding-top: 12px; }
+.decisao-botoes summary { cursor: pointer; margin-top: 8px; font-size: 12.5px; color: var(--tinta2); }
+.campo-resposta { margin-top: 10px; }
+.vivo-detalhes > summary { cursor: pointer; margin: 14px 0; color: var(--tinta2); }
+.vivo-conversa { margin-bottom: 12px; }
+.vivo-conversa h2 { margin-top: 0; }
+.conversa { display: flex; flex-direction: column; gap: 10px; max-height: 70vh; overflow: auto; margin: 10px 0; }
+.conversa:empty { display: none; }
+.msg > span { display: block; margin-bottom: 2px; }
+.msg.voce { margin-left: clamp(0px, 6vw, 64px); }
+.pedido .texto { max-height: 180px; overflow: auto; margin-top: 6px; }
+.acoes-sessao { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.vivo-arquivos { margin-bottom: 12px; }
+.vivo-arquivos summary { cursor: pointer; }
+.vivo-arquivos ul { max-height: 280px; overflow: auto; margin-top: 8px; }
+.vivo-arquivos li a { overflow-wrap: anywhere; }
+
+/* Carregando e paginação */
+#carregando { border: 1px solid var(--borda); border-radius: 12px; background: var(--superficie); color: var(--tinta);
+  padding: 22px 28px; width: min(360px, 90vw); text-align: center; }
+#carregando[open] { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+#carregando::backdrop { background: rgba(8, 8, 11, .55); }
+#carregando p { margin: 0; overflow-wrap: anywhere; }
+#carregando [hidden], #carregando-detalhe:empty { display: none; }
+#carregando-detalhe { max-height: 3em; overflow: hidden; font-size: 12px; }
+.girador { width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--linha); border-top-color: var(--acento);
+  animation: girar .8s linear infinite; }
+@keyframes girar { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .girador { animation-duration: 3s; } }
+.paginacao { display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: flex-end; margin-top: 12px; }
+.paginacao > span:first-child { margin-right: auto; }
+
+/* Resposta longa: caixa esticável e leitura em tela grande */
+.msg > .texto, .vivo-faixa .texto { max-height: none; } /* curta aparece inteira; a longa vira caixa */
+.longo { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.longo .texto-longo { width: 100%; height: 240px; min-height: 120px; max-height: none; resize: vertical; line-height: 1.5; }
+#leitura[open] { display: flex; flex-direction: column; gap: 10px; padding: 16px; width: min(900px, 94vw); height: 88vh; }
+#leitura .topo { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+#leitura .texto-longo { flex: 1; min-height: 0; max-height: none; font-size: 15px; line-height: 1.5; }
+
+/* Markdown: o espaçamento vem dos elementos, não das quebras do texto. */
+.texto.md, .decisao-contexto .texto.md { white-space: normal; }
+.md > * { margin: 0 0 8px; }
+.md > :last-child { margin-bottom: 0; }
+.md h3 { font-size: 15px; margin-top: 12px; }
+.md h4 { font-size: 14px; margin-top: 10px; }
+.md > :first-child { margin-top: 0; }
+.md ul, .md ol { padding-left: 22px; }
+.md li { margin: 2px 0; }
+.md li > ul, .md li > ol { margin: 2px 0 0; }
+.md code { font-family: ui-monospace, Consolas, monospace; font-size: .92em; background: var(--selecao);
+  border-radius: 4px; padding: 1px 4px; overflow-wrap: anywhere; }
+.md pre { background: var(--selecao); border-radius: 6px; padding: 8px 10px; overflow: auto; white-space: pre-wrap; }
+.md pre code { background: none; padding: 0; }
+.md blockquote { border-left: 3px solid var(--borda); padding-left: 10px; color: var(--tinta2); }
+.md hr { border: 0; border-top: 1px solid var(--linha); }
+
+/* Material do vídeo na tela ao vivo e anexos das mensagens */
+#aovivo-material { display: flex; flex-direction: column; gap: 12px; margin-bottom: 12px; }
+#aovivo-material:empty { display: none; }
+.material { border-top: 1px solid var(--linha); padding: 8px 0; }
+.material summary { cursor: pointer; font-weight: 600; }
+.material .grade { margin-top: 8px; }
+.grade { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; }
+.material .grade { max-height: 640px; overflow: auto; }
+.material .acoes-sessao { margin-top: 10px; align-items: center; }
+.material .acoes-sessao:empty { display: none; }
+.peca { margin: 0; display: flex; flex-direction: column; gap: 4px; max-width: 100%; }
+.peca img, .peca video { display: block; height: 180px; width: auto; max-width: 100%; object-fit: contain;
+  border-radius: 7px; border: 1px solid var(--borda); }
+.peca.video video { height: 340px; min-width: 190px; }
+.peca.imagem img { min-width: 100px; }
+.peca.audio { min-width: min(320px, 100%); } /* sem isto o controle de áudio fica sem largura */
+.peca audio { width: 100%; }
+.peca figcaption { font-size: 12px; width: 0; min-width: 100%; overflow-wrap: anywhere; }
+.ampliar { border: 0; padding: 0; background: none; cursor: zoom-in; max-width: 100%; }
+.peca-texto { align-self: center; }
+.anexos { margin-top: 6px; }
+#leitura img.grande { flex: 1; min-height: 0; width: 100%; object-fit: contain; } /* cabe inteira na janela */
+
+/* Aprovação rodada na própria conversa */
+.aprovacao { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.aprovacao p { margin: 0; }
+.aprovacao .texto { font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; overflow-wrap: anywhere; }
+.aprovacao textarea { min-height: 52px; }
+.aprovacao .comando { margin-top: 8px; }
+
+/* temas novos */
+.tema { margin: 10px 0; }
+.tema .lista li { flex-wrap: wrap; }
+.botoes-tema { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 0; }
+.busca-tema { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.busca-tema input { flex: 1 1 260px; }

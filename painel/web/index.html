@@ -21,6 +21,8 @@
       <a href="#envios">Fila de envio</a>
       <a href="#calendario">Calendário</a>
       <a href="#videos">No YouTube</a>
+      <a href="#novovideo">Novo vídeo</a>
+      <a href="#aovivo">Produção ao vivo</a>
       <a href="#producao">Em produção</a>
       <a href="#pautas">Pautas</a>
       <a href="#comentarios">Comentários</a>
@@ -36,6 +38,15 @@
   <main id="conteudo" tabindex="-1"><p class="discreto">Carregando…</p></main>
 
   <dialog id="ficha"></dialog>
+
+  <dialog id="leitura"></dialog>
+
+  <dialog id="carregando" aria-labelledby="carregando-texto">
+    <span class="girador" aria-hidden="true"></span>
+    <p id="carregando-texto" role="status"></p>
+    <p id="carregando-detalhe" class="discreto"></p>
+    <button type="button" id="carregando-fundo" class="botao pequeno" hidden>Continuar em segundo plano</button>
+  </dialog>
 
   <details id="tarefas" hidden>
     <summary>Tarefas <span id="tarefas-resumo"></span></summary>

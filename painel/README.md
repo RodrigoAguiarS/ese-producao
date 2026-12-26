@@ -16,11 +16,13 @@ Abre `http://127.0.0.1:8765/`. Opções: `--porta 9000`, `--sem-navegador`. `Ctr
 | Fila de envio | Busca, filtros por situação, capa, prévia, textos, revisão do envio, retomada e vínculo manual |
 | Calendário | Publicados e agendados por dia (horário de Fortaleza) |
 | No YouTube | Todos os vídeos do canal, situação, legenda e capa |
+| Novo vídeo | Formulário que abre uma sessão do Claude Code para produzir um episódio |
+| Produção ao vivo | Um cartão com a decisão da vez, em botões, e o material dela; conversa, etapas do motor, arquivos e tokens ficam em "Detalhes" |
 | Em produção | Etapas registradas de cada episódio não entregue |
-| Pautas | Catálogo, recomendações (`yt.ps1 recomendar`) e conciliação (`sync-momentos`) |
-| Comentários | Sem resposta, rascunho e publicação |
+| Pautas | Catálogo, recomendações (`yt.ps1 recomendar`), temas novos do nicho e conciliação (`sync-momentos`) |
+| Comentários | Sem resposta, sugestão com o Haiku, rascunho e publicação |
 | Desempenho | Relatórios de retenção; a busca de um vídeo novo fica na ficha dele |
-| Conexões | Autorizar, verificar e reconectar YouTube e Analytics por canal |
+| Conexões | Autorizar, verificar e reconectar YouTube e Analytics por canal; conferir o Claude Code |
 
 ## Como funciona
 
@@ -36,8 +38,19 @@ O painel reaproveita os comandos e clientes do motor. As regras de [envio](../RE
 - **Atualizar do YouTube:** lê a lista de vídeos e guarda em `desempenho/painel/inventario.json` (ignorado pelo Git). Associa por ID ou título idêntico. Título apenas parecido gera o alerta "Pode já estar no YouTube", sem associar.
 - **Sem registro de envio** não significa "não está no YouTube": vídeos enviados pelo Studio com outro título continuam na fila até serem ocultados ou vinculados.
 - O estado de produção mostrado é o último registrado; "Conferir aprovações" valida os arquivos.
+- **Produção ao vivo:** relê a cada 5 s os arquivos do episódio e o registro `.jsonl` da sessão que rodou o motor para ele. Os números e etapas são só leitura: não conferem os arquivos. O registro é um formato interno do Claude Code; se mudar, a parte da sessão pode sumir e a do motor continua. Os tokens incluem leituras de cache.
+- **Novo vídeo:** abre `claude -p` neste computador, com o login da assinatura (recusa chave de API). Instale o Claude Code e rode `claude auth login --claudeai` antes. A sessão é acompanhada e respondida em Produção ao vivo.
+- **Cartão de decisão:** a tela mostra um por vez. Perguntas do Claude viram botões (um clique responde quando há uma só; "Aprovar tudo" aparece quando todas começam por uma aprovação e lista o que cobre); "Outra resposta…" abre o campo de texto. Pedidos de permissão seguem o mesmo formato. Se o turno terminar sem pergunta, há "Continuar", que não aprova nada.
+- **Aprovação humana:** quando o Claude da sessão do painel escreve um `ese.ps1 approve … --human`, o cartão mostra o botão que declara o que foi conferido (na audição, "Assisti, ouvi no celular e no fone, e aprovo"), com a nota editável e o comando recolhidos. Um clique registra e o Claude continua. O painel aceita apenas episódio e etapa de revisão humana, sem shell. A audição nunca entra em "Aprovar tudo". **Só o usuário clica, nunca um agente.**
+- **Material na tela ao vivo:** mostra, dentro do cartão, o vídeo, a prévia, o storyboard, as imagens pesquisadas (`pesquisa/`, com legendas em `pesquisa/legendas.json`) e os originais baixados; abre o grupo que mudou por último. Mídia ou texto que o Claude cita pelo caminho completo também aparece. **Aprovar storyboard** e **Aprovar o download destas peças** enviam uma mensagem que cita só aquele material. O formulário tem a opção de pedir storyboard.
+- **Claude em Conexões:** `Verificar` olha a instalação e o login (sem e-mail e sem gastar o plano). `Testar Opus` e `Testar Sonnet` fazem uma pergunta curta ao modelo e usam um pouco do plano.
+- **Permissões:** "Automático" é o modo do aplicativo: o Claude roda comandos e altera arquivos sem perguntar, salvo o que o Claude Code barrar ou perguntar. "Perguntar antes de cada ação" mostra cada pedido na tela. O painel nunca usa o modo sem travas.
+- **Temas novos:** quando nenhuma pauta do catálogo passa no filtro de `recomendar`, o painel pede cerca de 30 acontecimentos ao Claude (uma chamada sem ferramentas, que usa um pouco do plano) e mede cada um no YouTube com o mesmo método. "Buscar temas novos" faz o mesmo quando você quiser, com um assunto opcional. **Só "Adicionar ao catálogo" grava** uma linha `A CONFIRMAR`, sem fontes; "Descartar" esconde a sugestão. Sinal em um canal só aparece à parte, como fraco. Vale para o catálogo com status `A CONFIRMAR` (E SE...?), não para o de finanças. Resultados e descartes ficam em `desempenho/temas-novos/` do canal.
+- **Sugestão de respostas:** depois de buscar os comentários, "Sugerir respostas com o Haiku" preenche os campos vazios (até 30 por clique, numa chamada só, que usa um pouco do plano). Vão para o modelo o texto dos comentários (sem o nome do autor), o `config/voice.md`, os vídeos que o último "Atualizar do YouTube" viu como públicos e o `FACTS.md` dos vídeos comentados. Ele roda sem ferramentas, e link fora dessa lista é retirado. Cada campo diz se é para revisar, conferir os fatos ou não responder. **Nada é salvo nem publicado:** seguem "Salvar rascunho" e `RESPONDER`.
+- **Texto formatado:** as respostas do Claude aparecem com títulos, listas, tabelas e código. Pedidos de permissão ficam como texto puro, para o comando ser lido como será executado.
+- **Uma produção por vez.** "Interromper" para o turno; "Encerrar sessão" fecha o processo e o que ele iniciou, como um render. Fechar o painel também encerra; uma resposta depois retoma a mesma conversa. O estado fica em `desempenho/painel/producao.json`.
 
-O servidor só aceita conexões desta máquina, exige um código de sessão nas ações e entrega somente capa, MP4 e SRT dos episódios.
+O servidor só aceita conexões desta máquina, exige um código de sessão nas ações e entrega somente capa, MP4, SRT e os arquivos de revisão dos episódios (textos, áudio, vídeo e imagens).
 
 ## Testes
 

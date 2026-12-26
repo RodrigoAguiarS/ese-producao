@@ -20,6 +20,7 @@ import episodios  # noqa: E402
 from cache import atomic_json, read_json  # noqa: E402
 from catalogo import catalog_spec, momentos_read  # noqa: E402
 from check_youtube import blocks  # noqa: E402
+import temas  # noqa: E402
 
 MIDIA = {'video': ('{nome}.mp4', 'video/mp4'), 'srt': ('{nome}.srt', 'text/plain; charset=utf-8'),
          'capa': ('thumbnail.jpg', 'image/jpeg'), 'poster': ('poster.jpg', 'image/jpeg')}
@@ -262,7 +263,8 @@ def recomendacoes(root):
     dados = ler(arquivos[-1], None) if arquivos else None
     if not isinstance(dados, dict):
         return None
-    return {'coletado_em': dados.get('coletado_em'),
+    return {'coletado_em': dados.get('coletado_em'), 'pesquisados': dados.get('temas_pesquisados'),
+            'sem_dados': len(dados.get('sem_dados') or []), 'sem_sinal': len(dados.get('sinais_limitados') or []),
             'itens': [{'id': r.get('id'), 'titulo': r.get('titulo'), 'acontecimento': r.get('acontecimento'),
                        'multiplo': r.get('multiplo_mediano'), 'canais': r.get('canais')}
                       for r in dados.get('recomendacoes', [])]}
@@ -306,6 +308,7 @@ def carregar(root, agora=None):
                           'slug': Path(r['Manifesto']).parent.relative_to('episodios').as_posix()
                           if r['Manifesto'] != '—' else None} for r in rows],
             'erro_catalogo': erro_catalogo, 'desempenho': desempenho(root), 'recomendacoes': recomendacoes(root),
+            'temas': temas.sugestoes(root),
             'autenticado': (root / '.youtube' / 'token.dpapi').is_file()}
 
 

@@ -72,6 +72,8 @@ Aplicar também as substituições explícitas dos entregáveis (ex.: convite fa
 | `documentario-vertical` | 1080×1920 | 240–300 s |
 | `horizontal` | 1920×1080 | 90–360 s |
 
+Qualquer duração dentro da faixa do perfil vale: não mirar um número nem cortar conteúdo para chegar a ele. O `params.preferred_duration` que o episódio novo recebe é só o valor inicial do manifesto, não alvo do roteiro; ajustá-lo à duração planejada antes de `direction`.
+
 Perfil existente dispensa exceção. Fora dos limites: documentar `exceptions`; registro e citação de FPS na referência técnica.
 
 ## Ordem de produção

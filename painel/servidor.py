@@ -20,8 +20,13 @@ import webbrowser
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
+import ao_vivo
+import aprovacao
 import dados
 import operacoes
+import respostas
+import sessao_claude
+import temas
 from dados import ENGINE
 
 import ambiente  # noqa: E402  (tools/ entra no caminho em dados.py)
@@ -132,9 +137,30 @@ class Painel:
     def __init__(self, engine=ENGINE, rodar=executar):
         self.engine, self.rodar = Path(engine), rodar
         self.tarefas, self.planos, self.rascunhos, self.vinculos = Tarefas(), {}, {}, {}
+        self.producao = sessao_claude.Controlador(engine)
+        self.propor, self.sugerir = temas.propor, respostas.sugerir
+        self.comentarios, self.sugestoes = {}, {}  # por canal: o que foi lido nesta execução e o que já tem sugestão
 
     def raiz(self, canal):
         return dados.raiz(canal, self.engine)
+
+    def aprovar(self, pedido):
+        """Roda o approve --human que o usuário confirmou na conversa."""
+        if pedido.get('confirmado') is not True:
+            raise ValueError('Marque a confirmação de que você conferiu o material.')
+        indice = pedido.get('indice')
+        achado = self.producao.aprovacao_pedida(pedido.get('mensagem'), indice if isinstance(indice, int) else -1)
+        argumentos = aprovacao.argumentos(achado, pedido.get('nota'))
+        root = self.raiz(achado['canal'])
+        linhas = []
+        codigo, saida, erros = self.rodar(comando(root, 'pipeline.py', *argumentos), linhas.append)
+        texto = '\n'.join(x for x in (saida.strip(), erros.strip()) if x)[-2000:]
+        if codigo:
+            ultima = texto.splitlines()[-1] if texto else f'Comando terminou com código {codigo}.'
+            raise ValueError(ultima)
+        with self.producao.trava:
+            self.producao.anotar('aviso', f'Você registrou a aprovação de {achado["etapa"]} em {achado["slug"]}. {texto}')
+        return texto
 
     def dados(self, canal):
         root = self.raiz(canal)
@@ -374,17 +400,87 @@ class Painel:
                 raise ValueError('Digite APLICAR para gravar no catálogo.')
             return tarefa('youtube', 'Conciliar catálogo (gravar)', lambda log: self.chamar(
                 root, lambda _: None, 'youtube_api.py', 'videos', 'sync-momentos', '--apply'))
-        if nome == 'recomendar':
-            return tarefa('local', 'Recomendar pautas', lambda log: self.chamar(
-                root, log, 'youtube.py', 'recomendar', '--json'))
+        if nome in ('recomendar', 'temas_novos'):
+            # Uma pesquisa por vez em cada canal, numa fila própria para não segurar as outras tarefas locais.
+            if nome == 'recomendar':
+                return tarefa('pesquisa', 'Recomendar pautas', lambda log: self.recomendar(root, log),
+                              chave=(canal, 'pesquisa'))
+            assunto = ' '.join(str(pedido.get('assunto') or '').split())
+            if len(assunto) > 120:
+                raise ValueError('Descreva o assunto em até 120 caracteres.')
+            if not temas.disponivel(root):
+                raise ValueError('Este canal não recebe temas novos pelo painel.')
+            return tarefa('pesquisa', 'Buscar temas novos', lambda log: self.buscar_temas(root, assunto, log),
+                          chave=(canal, 'pesquisa'))
+        if nome in ('adicionar_tema', 'descartar_tema'):
+            ident = pedido.get('id')
+            temas.sugerido(root, ident)
+            if nome == 'adicionar_tema':
+                return tarefa('local', 'Adicionar ao catálogo', lambda log: temas.adicionar(root, ident))
+            return tarefa('local', 'Descartar sugestão', lambda log: temas.descartar(root, ident))
         if nome == 'comentarios':
-            return tarefa('youtube', 'Comentários sem resposta', lambda log: self.chamar(
-                root, lambda _: None, 'youtube_api.py', 'comments', 'list', '--unanswered', '--all'))
+            def fazer(log):
+                lidos = self.chamar(root, lambda _: None, 'youtube_api.py', 'comments', 'list', '--unanswered', '--all')
+                self.comentarios[canal], self.sugestoes[canal] = lidos.get('comments') or [], {}
+                return lidos
+            return tarefa('youtube', 'Comentários sem resposta', fazer)
+        if nome == 'sugerir_respostas':
+            # O texto vem da consulta guardada no painel, nunca do navegador; nada é salvo nem publicado aqui.
+            lidos = self.comentarios.get(canal)
+            if not lidos:
+                raise ValueError('Busque os comentários primeiro.')
+            return tarefa('sugestao', 'Sugerir respostas', lambda log: self.sugerir_respostas(canal, root, lidos, log),
+                          chave=(canal, 'sugestao'))
         if nome == 'rascunho':
             return self.rascunho(canal, root, pedido)
         if nome == 'responder':
             return self.responder(canal, root, pedido)
         raise ValueError('Ação desconhecida.')
+
+    def pesquisa(self, argv, log):
+        """Roda uma pesquisa que responde em JSON; o motivo do erro vale mais que o código de saída."""
+        codigo, saida, erros = self.rodar(argv, log)
+        try:
+            resposta = primeiro_json(saida)
+        except ValueError:
+            linhas = [x for x in (erros or saida).strip().splitlines() if x.strip()]
+            raise Falha(linhas[-1] if linhas else f'Comando terminou com código {codigo}.') from None
+        if not isinstance(resposta, dict) or resposta.get('erro'):
+            raise Falha(str(resposta.get('erro') if isinstance(resposta, dict) else 'Resposta não reconhecida.'))
+        return resposta
+
+    def recomendar(self, root, log):
+        relatorio = self.pesquisa(comando(root, 'youtube.py', 'recomendar', '--json'), log)
+        falhas, pesquisados = relatorio.get('erros_busca') or {}, relatorio.get('temas_pesquisados') or 0
+        if pesquisados and len(falhas) >= pesquisados:
+            raise Falha('Nenhuma busca no YouTube funcionou: ' + str(next(iter(falhas.values()))))
+        total = len(relatorio.get('recomendacoes') or [])
+        if total or not temas.disponivel(root):
+            return {'recomendadas': total}
+        log('Suas pautas não tiveram retorno. Buscando temas novos do nicho.')
+        try:
+            return {'recomendadas': 0, **self.buscar_temas(root, '', log)}
+        except (Falha, ValueError, OSError) as exc:
+            raise Falha(f'Suas pautas não tiveram retorno, e a busca de temas novos falhou: {exc}') from None
+
+    def buscar_temas(self, root, assunto, log):
+        log('Pedindo temas ao Claude.')
+        propostas = self.propor(self.engine, root, assunto, self.producao.comando, self.producao.conferir)
+        log(f'Medindo {len(propostas)} temas no YouTube. Leva alguns minutos.')
+        with tempfile.TemporaryDirectory() as pasta:
+            entrada = Path(pasta) / 'temas.json'
+            entrada.write_text(json.dumps({'assunto': assunto, 'temas': propostas}, ensure_ascii=False),
+                               encoding='utf-8')
+            return self.pesquisa([python_de(root), '-B', temas.__file__, str(entrada), '--raiz', str(root)], log)
+
+    def sugerir_respostas(self, canal, root, lidos, log):
+        feitas = self.sugestoes.setdefault(canal, {})
+        faltam = [c for c in lidos if c['comment_id'] not in feitas]
+        if faltam:
+            lote = faltam[:respostas.LOTE]
+            log(f'Pedindo ao Haiku {len(lote)} sugestão(ões).')
+            feitas.update(self.sugerir(self.engine, root, lote, self.producao.comando, self.producao.conferir))
+        return {'sugestoes': dict(feitas), 'restantes': sum(c['comment_id'] not in feitas for c in lidos)}
 
     def rascunho(self, canal, root, pedido):
         video, comentario = str(pedido.get('video_id')), str(pedido.get('comment_id'))
@@ -458,6 +554,7 @@ class Manipulador(http.server.BaseHTTPRequestHandler):
         self.send_response(codigo)
         self.send_header('Content-Type', tipo)
         self.send_header('Accept-Ranges', 'bytes')
+        self.send_header('X-Content-Type-Options', 'nosniff')
         self.send_header('Content-Length', str(fim - inicio + 1))
         if codigo == 206:
             self.send_header('Content-Range', f'bytes {inicio}-{fim}/{tamanho}')
@@ -493,6 +590,19 @@ class Manipulador(http.server.BaseHTTPRequestHandler):
                                             'categorias': list(CATEGORIES)})
             if url.path == '/api/dados':
                 return self.responder(200, painel.dados(q.get('canal')))
+            if url.path == '/api/ao-vivo':
+                registro = painel.producao.registro if painel.producao.vivo() else None
+                propria = registro['session_id'] if registro and registro['canal'] == q.get('canal') else None
+                return self.responder(200, ao_vivo.carregar(painel.engine, painel.raiz(q.get('canal')), q.get('slug'),
+                                                            sessao_id=propria))
+            if url.path == '/api/claude':
+                return self.responder(200, painel.producao.conexao())
+            if url.path == '/api/sessao':
+                return self.responder(200, painel.producao.instantaneo())
+            if url.path == '/api/novo':
+                return self.responder(200, sessao_claude.opcoes(painel.engine, q.get('canal')))
+            if url.path == '/arquivo':
+                return self.midia(*ao_vivo.arquivo_revisao(painel.raiz(q.get('canal')), q.get('slug'), q.get('nome')))
             if url.path == '/api/textos':
                 return self.responder(200, dados.textos(painel.raiz(q.get('canal')), q.get('slug')))
             if url.path == '/api/tarefa':
@@ -521,6 +631,30 @@ class Manipulador(http.server.BaseHTTPRequestHandler):
             canal = pedido.get('canal')
             if self.path == '/api/acao':
                 return self.responder(200, {'tarefa': self.painel.acao(canal, pedido)})
+            if self.path == '/api/claude/testar':
+                return self.responder(200, self.painel.producao.testar(str(pedido.get('modelo'))))
+            if self.path.startswith('/api/sessao/'):
+                producao, acao = self.painel.producao, self.path.rsplit('/', 1)[1]
+                if acao == 'criar':
+                    producao.criar(pedido)
+                elif acao == 'responder':
+                    producao.responder(pedido.get('texto'))
+                elif acao == 'permissao':
+                    producao.permitir(str(pedido.get('id')), pedido.get('permitir') is True, pedido.get('motivo'))
+                elif acao == 'decidir':
+                    producao.decidir(str(pedido.get('id')), pedido.get('respostas'))
+                elif acao == 'interromper':
+                    producao.interromper()
+                elif acao == 'encerrar':
+                    producao.encerrar()
+                elif acao == 'aprovar-material':
+                    producao.aprovar_material(canal, str(pedido.get('slug')), str(pedido.get('grupo')))
+                elif acao == 'aprovar':
+                    saida = self.painel.aprovar(pedido)
+                    return self.responder(200, {**producao.instantaneo(), 'saida': saida})
+                else:
+                    return self.responder(404, {'erro': 'Não encontrado.'})
+                return self.responder(200, producao.instantaneo())
             if self.path == '/api/ignorar':
                 root = self.painel.raiz(canal)
                 dados.pasta_episodio(root, pedido.get('slug'))
@@ -561,6 +695,7 @@ def main():
     except KeyboardInterrupt:
         pass
     finally:
+        servidor.RequestHandlerClass.painel.producao.encerrar()
         servidor.server_close()
 
 
