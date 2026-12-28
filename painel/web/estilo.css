@@ -118,6 +118,8 @@ a.botao { display: flex; align-items: center; justify-content: center; min-heigh
 .troca-conexao > p { margin-top: 8px; }
 .form-conexao { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 10px; max-width: 560px; }
 .form-conexao .campo { width: 100%; }
+.form-conexao ol { margin: 0; padding-left: 20px; }
+.form-conexao li { margin: 4px 0; }
 #claude-conexao .acoes { max-width: 380px; justify-content: flex-end; }
 .limite-plano { margin: 8px 0; }
 .vinculo { margin: 12px 0; padding: 10px 0; border-block: 1px solid var(--linha); }

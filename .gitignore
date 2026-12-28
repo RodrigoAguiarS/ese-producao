@@ -4,6 +4,7 @@ client_secrets*.json*
 **/client_secret*.json*
 .env*
 .youtube/
+.instagram/
 .conexoes/
 .venv-youtube/
 .venv-asr/

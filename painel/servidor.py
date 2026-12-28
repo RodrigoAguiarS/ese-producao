@@ -40,6 +40,8 @@ ESTATICOS = {'/': ('index.html', 'text/html'), '/estilo.css': ('estilo.css', 'te
 FORTALEZA = dt.timezone(dt.timedelta(hours=-3))
 ID_YOUTUBE = re.compile(r'[A-Za-z0-9_-]{11}')
 ID_COMENTARIO = re.compile(r'[A-Za-z0-9_.-]{10,80}')
+ID_INSTAGRAM = re.compile(r'\d{5,30}')
+REDES = {'youtube': 'youtube_api.py', 'instagram': 'instagram_api.py'}  # onde o painel responde comentários
 MAX_CORPO = 64 * 1024
 EFEITOS = {('publicado', 'privado'): 'O vídeo sai do ar.',
            ('agendado', 'privado'): 'O agendamento é cancelado; o vídeo não será publicado.',
@@ -57,7 +59,7 @@ def python_de(root, youtube=False):
 def comando(root, script, *args):
     """argv de um script do motor para o canal de `root` (mesmo Python que os atalhos .ps1 usam)."""
     canal = [] if Path(root) == ENGINE else ['--canal', Path(root).name]
-    return [python_de(root, script == 'youtube_api.py'), '-B', str(ENGINE / 'tools' / script), *args, *canal]
+    return [python_de(root, script in REDES.values()), '-B', str(ENGINE / 'tools' / script), *args, *canal]
 
 
 def executar(argv, log):
@@ -142,7 +144,7 @@ class Painel:
         self.producao = sessao_claude.Controlador(engine)
         self.login = login_claude.Login(engine)
         self.propor, self.sugerir = temas.propor, respostas.sugerir
-        self.comentarios, self.sugestoes = {}, {}  # por canal: o que foi lido nesta execução e o que já tem sugestão
+        self.comentarios, self.sugestoes = {}, {}  # por (canal, rede): o que foi lido e o que já tem sugestão
 
     def raiz(self, canal):
         return dados.raiz(canal, self.engine)
@@ -357,6 +359,14 @@ class Painel:
         tarefa = self.tarefas.nova
         if nome in ('conectar', 'verificar_conexao'):
             tipo = pedido.get('tipo')
+            if tipo == 'instagram':
+                chave = str(pedido.get('chave') or '').strip() if nome == 'conectar' else None
+                if chave == '':
+                    raise ValueError('Cole a chave de acesso gerada no painel da Meta.')
+                trocar = pedido.get('trocar') is True
+                # A chave fica só na memória desta tarefa: não passa por argumento de processo nem pelo registro.
+                return tarefa('instagram', ('Verificar' if chave is None else 'Conectar') + ' Instagram',
+                              lambda log: operacoes.conexao_instagram(root, chave, trocar))
             if not isinstance(tipo, str) or tipo not in operacoes.CONEXOES:
                 raise ValueError('Escolha YouTube ou Analytics.')
             autorizar = nome == 'conectar'
@@ -424,23 +434,27 @@ class Painel:
             if nome == 'adicionar_tema':
                 return tarefa('local', 'Adicionar ao catálogo', lambda log: temas.adicionar(root, ident))
             return tarefa('local', 'Descartar sugestão', lambda log: temas.descartar(root, ident))
+        rede = pedido.get('rede', 'youtube')
+        if not isinstance(rede, str) or rede not in REDES:
+            raise ValueError('Escolha YouTube ou Instagram.')
+        lugar = (canal, rede)
         if nome == 'comentarios':
             def fazer(log):
-                lidos = self.chamar(root, lambda _: None, 'youtube_api.py', 'comments', 'list', '--unanswered', '--all')
-                self.comentarios[canal], self.sugestoes[canal] = lidos.get('comments') or [], {}
+                lidos = self.chamar(root, lambda _: None, REDES[rede], 'comments', 'list', '--unanswered', '--all')
+                self.comentarios[lugar], self.sugestoes[lugar] = lidos.get('comments') or [], {}
                 return lidos
-            return tarefa('youtube', 'Comentários sem resposta', fazer)
+            return tarefa(rede, 'Comentários sem resposta', fazer)
         if nome == 'sugerir_respostas':
             # O texto vem da consulta guardada no painel, nunca do navegador; nada é salvo nem publicado aqui.
-            lidos = self.comentarios.get(canal)
+            lidos = self.comentarios.get(lugar)
             if not lidos:
                 raise ValueError('Busque os comentários primeiro.')
-            return tarefa('sugestao', 'Sugerir respostas', lambda log: self.sugerir_respostas(canal, root, lidos, log),
-                          chave=(canal, 'sugestao'))
+            return tarefa('sugestao', 'Sugerir respostas', lambda log: self.sugerir_respostas(lugar, root, lidos, log),
+                          chave=(*lugar, 'sugestao'))
         if nome == 'rascunho':
-            return self.rascunho(canal, root, pedido)
+            return self.rascunho(lugar, root, pedido)
         if nome == 'responder':
-            return self.responder(canal, root, pedido)
+            return self.responder(lugar, root, pedido)
         raise ValueError('Ação desconhecida.')
 
     def pesquisa(self, argv, log):
@@ -479,8 +493,8 @@ class Painel:
                                encoding='utf-8')
             return self.pesquisa([python_de(root), '-B', temas.__file__, str(entrada), '--raiz', str(root)], log)
 
-    def sugerir_respostas(self, canal, root, lidos, log):
-        feitas = self.sugestoes.setdefault(canal, {})
+    def sugerir_respostas(self, lugar, root, lidos, log):
+        feitas = self.sugestoes.setdefault(lugar, {})
         faltam = [c for c in lidos if c['comment_id'] not in feitas]
         if faltam:
             lote = faltam[:respostas.LOTE]
@@ -488,37 +502,43 @@ class Painel:
             feitas.update(self.sugerir(self.engine, root, lote, self.producao.comando, self.producao.conferir))
         return {'sugestoes': dict(feitas), 'restantes': sum(c['comment_id'] not in feitas for c in lidos)}
 
-    def rascunho(self, canal, root, pedido):
-        video, comentario = str(pedido.get('video_id')), str(pedido.get('comment_id'))
+    def rascunho(self, lugar, root, pedido):
+        rede, comentario = lugar[1], str(pedido.get('comment_id'))
         texto = str(pedido.get('texto') or '').strip()
-        if not ID_YOUTUBE.fullmatch(video) or not ID_COMENTARIO.fullmatch(comentario) or comentario.startswith('-') \
-                or video.startswith('-'):
-            raise ValueError('Identificador de vídeo ou comentário inválido.')
-        if not 0 < len(texto) <= 10000:
-            raise ValueError('Escreva a resposta (até 10000 caracteres).')
+        if rede == 'instagram':
+            alvo, limite = str(pedido.get('media_id')), 2200
+            valido = ID_INSTAGRAM.fullmatch(alvo) and ID_INSTAGRAM.fullmatch(comentario)
+        else:
+            alvo, limite = str(pedido.get('video_id')), 10000
+            valido = ID_YOUTUBE.fullmatch(alvo) and ID_COMENTARIO.fullmatch(comentario) \
+                and not alvo.startswith('-') and not comentario.startswith('-')
+        if not valido:
+            raise ValueError('Identificador de publicação ou comentário inválido.')
+        if not 0 < len(texto) <= limite:
+            raise ValueError(f'Escreva a resposta (até {limite} caracteres).')
 
         def fazer(log):
             with tempfile.TemporaryDirectory() as pasta:
                 arquivo = Path(pasta) / 'resposta.txt'
                 arquivo.write_text(texto, encoding='utf-8')
-                draft = self.chamar(root, lambda _: None, 'youtube_api.py', 'comments', 'draft', video,
+                draft = self.chamar(root, lambda _: None, REDES[rede], 'comments', 'draft', alvo,
                                     '--comment', comentario, '--text-file', str(arquivo))
-            self.rascunhos[draft['draft_id']] = canal
+            self.rascunhos[draft['draft_id']] = lugar
             return draft
 
-        return self.tarefas.nova('youtube', 'Salvar rascunho', fazer)
+        return self.tarefas.nova(rede, 'Salvar rascunho', fazer)
 
-    def responder(self, canal, root, pedido):
+    def responder(self, lugar, root, pedido):
         ident = pedido.get('draft_id')
-        if self.rascunhos.get(ident) != canal:
+        if self.rascunhos.get(ident) != lugar:
             raise ValueError('Rascunho desconhecido nesta sessão; salve novamente para revisar.')
         if pedido.get('confirmacao') != 'RESPONDER':
             raise ValueError('Digite RESPONDER para publicar.')
         del self.rascunhos[ident]
         agora = dt.datetime.now(FORTALEZA).strftime('%d/%m/%Y %H:%M')
         nota = f'Usuário digitou "RESPONDER" no painel local em {agora} (Fortaleza) após revisar o texto e o alvo.'
-        return self.tarefas.nova('youtube', 'Publicar resposta', lambda log: self.chamar(
-            root, log, 'youtube_api.py', 'comments', 'publish', ident, '--approval-note', nota, json_=False) and {})
+        return self.tarefas.nova(lugar[1], 'Publicar resposta', lambda log: self.chamar(
+            root, log, REDES[lugar[1]], 'comments', 'publish', ident, '--approval-note', nota, json_=False) and {})
 
 
 class Manipulador(http.server.BaseHTTPRequestHandler):

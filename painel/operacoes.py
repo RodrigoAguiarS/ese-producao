@@ -5,6 +5,7 @@ import tempfile
 from pathlib import Path
 
 import dados
+import instagram_api
 from cache import atomic_json, digest
 from youtube_analytics import AnalyticsClient, period
 from youtube_api import Client, UserError, Vault, lock, now
@@ -48,7 +49,27 @@ def estado_conexoes(root):
                       'ultima_verificacao': registradas.get(tipo)}
                for tipo, cliente in CONEXOES.items()},
             'cliente_google': {'guardado': (root / '.youtube' / 'client.dpapi').is_file(),
-                               'arquivo': arquivo.name if arquivo else None}}
+                               'arquivo': arquivo.name if arquivo else None},
+            'instagram': {'salva': (root / '.instagram' / 'token.dpapi').is_file(),
+                          'ultima_verificacao': dados.ler(arquivo_instagram(root), None)}}
+
+
+def arquivo_instagram(root):
+    # À parte de conexoes.json: conferir_canal compara tudo o que está lá com o canal do YouTube.
+    return dados.pasta_painel(root) / 'conexao-instagram.json'
+
+
+def conexao_instagram(root, chave=None, trocar=False):
+    """Com `chave`, valida e guarda a que o usuário colou; sem ela, verifica a que está no cofre."""
+    if chave is not None:
+        instagram_api.conectar(root, chave, trocar)
+    elif not (root / '.instagram' / 'token.dpapi').is_file():
+        raise UserError('Conecte o Instagram primeiro.')
+    conferida = instagram_api.conferir_conexao(root)
+    resultado = {'canal': {'id': conferida['conta']['id'], 'title': '@' + conferida['conta']['username']},
+                 'verificado_em': now(), 'vence_em': conferida['vence_em']}
+    atomic_json(arquivo_instagram(root), resultado)
+    return resultado
 
 
 def conferir_canal(root, canal, registradas):

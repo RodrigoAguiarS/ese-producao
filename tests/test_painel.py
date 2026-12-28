@@ -1390,5 +1390,100 @@ class Respostas(Base):
         self.assertEqual(len(chamadas), 1)  # só a consulta: sugerir não salva rascunho nem publica
 
 
+class Instagram(Base):
+    """Comentários do Instagram no painel: rede separada, chave fora dos comandos e publicação com a palavra certa."""
+
+    POST = '18000000000000001'
+
+    def setUp(self):
+        super().setUp()
+        self.chamadas = []
+        falso = mock.patch.object(servidor, 'python_de', lambda *a, **k: 'python')
+        falso.start()
+        self.addCleanup(falso.stop)
+
+        def rodar(argv, log):
+            self.chamadas.append(argv)
+            if 'draft' in argv:
+                return 0, json.dumps({'draft_id': 'resp'}), ''
+            return 0, json.dumps({'comments': [], 'scanned': 0}), ''
+        self.painel = servidor.Painel(self.engine, rodar)
+
+    def concluir(self, acao, **extra):
+        ident = self.painel.acao('e_se', {'acao': acao, 'rede': 'instagram', **extra})
+        for _ in range(200):
+            item = self.painel.tarefas.itens[ident]
+            if item['estado'] in ('concluída', 'falhou'):
+                return item
+            time.sleep(0.01)
+        self.fail('tarefa não terminou')
+
+    def test_cada_rede_usa_o_seu_comando(self):
+        self.concluir('comentarios')
+        self.concluir('comentarios', rede='youtube')
+        self.assertEqual([Path(c[2]).name for c in self.chamadas], ['instagram_api.py', 'youtube_api.py'])
+        with self.assertRaises(ValueError):
+            self.painel.acao('e_se', {'acao': 'comentarios', 'rede': 'outra'})
+
+    def test_resposta_so_sai_com_a_palavra_e_pela_mesma_rede(self):
+        self.concluir('rascunho', media_id=self.POST, comment_id='10001', texto='Oi')
+        self.assertEqual(self.chamadas[-1][3:8], ['comments', 'draft', self.POST, '--comment', '10001'])
+        with self.assertRaisesRegex(ValueError, 'RESPONDER'):
+            self.painel.acao('e_se', {'acao': 'responder', 'rede': 'instagram', 'draft_id': 'resp', 'confirmacao': 'sim'})
+        with self.assertRaisesRegex(ValueError, 'desconhecido'):  # rascunho de uma rede não publica pela outra
+            self.painel.acao('e_se', {'acao': 'responder', 'draft_id': 'resp', 'confirmacao': 'RESPONDER'})
+        self.assertEqual(self.concluir('responder', draft_id='resp', confirmacao='RESPONDER')['estado'], 'concluída')
+        self.assertIn('RESPONDER', self.chamadas[-1][self.chamadas[-1].index('--approval-note') + 1])
+        antes = len(self.chamadas)
+        for ruim in ({'media_id': '--x'}, {'comment_id': '--text'}, {'comment_id': None}, {'texto': 'x' * 2201}):
+            with self.subTest(ruim), self.assertRaises(ValueError):
+                self.painel.acao('e_se', {'acao': 'rascunho', 'rede': 'instagram', 'media_id': self.POST,
+                                          'comment_id': '10001', 'texto': 'Oi', **ruim})
+        self.assertEqual(len(self.chamadas), antes)
+
+    def test_sugestoes_de_cada_rede_ficam_separadas(self):
+        lidos = {'youtube': [{'comment_id': 'Ugx1', 'video_id': 'abc', 'text': 'a'}],
+                 'instagram': [{'comment_id': '10001', 'media_id': self.POST, 'text': 'b'}]}
+        self.painel.comentarios = {('e_se', rede): itens for rede, itens in lidos.items()}
+        self.painel.sugerir = lambda engine, root, lote, *a: {
+            c['comment_id']: {'acao': 'responder', 'resposta': c['text'], 'motivo': ''} for c in lote}
+        for rede, itens in lidos.items():
+            feitas = self.concluir('sugerir_respostas', rede=rede)['resultado']['sugestoes']
+            self.assertEqual(list(feitas), [itens[0]['comment_id']])
+
+    def test_chave_nao_passa_por_comando_nem_fica_na_tarefa(self):
+        conta = {'id': '1', 'app_id': '2', 'username': 'canal.ese'}
+        # Uma conexão do Instagram não pode ser confundida com o canal do YouTube já registrado.
+        gravar(dados.pasta_painel(self.root) / 'conexoes.json', {'youtube': {'canal': {'id': 'UC1', 'title': 'Canal'}}})
+        with mock.patch.object(operacoes.instagram_api, 'conectar') as conectar, \
+                mock.patch.object(operacoes.instagram_api, 'conferir_conexao', return_value={'conta': conta, 'vence_em': None}):
+            item = self.concluir('conectar', tipo='instagram', chave=' segredo ')
+        conectar.assert_called_once_with(self.root, 'segredo', False)
+        self.assertEqual(item['resultado']['canal']['title'], '@canal.ese')
+        self.assertNotIn('segredo', json.dumps(self.painel.tarefas.itens, ensure_ascii=False))
+        self.assertEqual(self.chamadas, [])
+        self.assertEqual(operacoes.estado_conexoes(self.root)['instagram']['ultima_verificacao']['canal']['title'], '@canal.ese')
+        operacoes.conferir_canal(self.root, {'id': 'UC1', 'title': 'Canal'},
+                                 dados.ler(dados.pasta_painel(self.root) / 'conexoes.json', {}))
+        with self.assertRaises(ValueError):
+            self.painel.acao('e_se', {'acao': 'conectar', 'tipo': 'instagram', 'chave': ' '})
+
+    def test_sugestao_usa_fatos_pelo_titulo_e_tira_qualquer_link(self):
+        pasta = episodio(self.root, 'dirigivel', 'E se você voasse no Hindenburg?')
+        gravar(pasta / 'FACTS.md', 'FATO-DO-HINDENBURG')
+        publico = 'https://www.youtube.com/watch?v=publico0001'
+        gravar(dados.pasta_painel(self.root) / 'inventario.json', {'videos': [
+            {'video_id': 'publico0001', 'title': 'Titanic', 'url': publico, 'privacy': 'public'}]})
+        lidos = [{'comment_id': '10001', 'media_id': self.POST, 'media_title': 'E se você voasse no Hindenburg? #historia',
+                  'author': 'fulano', 'text': 'E o Titanic?'}]
+        texto = respostas.pedido(self.root, lidos)
+        self.assertIn('FATO-DO-HINDENBURG', texto)
+        self.assertIn('- Titanic', texto)
+        self.assertNotIn(publico, texto)
+        boas = respostas.conferidas(self.root, lidos, [{'id': 'c1', 'acao': 'responder', 'resposta': 'Veja ' + publico}])
+        self.assertEqual((boas['10001']['acao'], boas['10001']['resposta']), ('conferir', 'Veja'))
+
+
+
 if __name__ == '__main__':
     unittest.main()

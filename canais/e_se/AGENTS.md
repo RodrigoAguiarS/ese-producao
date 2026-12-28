@@ -11,4 +11,4 @@ Canal: esta pasta; motor: `../../tools/`. Comandos na raiz do repositório, sem 
 | `config/` | canal.json, pipeline-template.json, voice.md, yt-script.json, catalogo-estilos.json e ambiente.local.json (local) |
 | `episodios/` | Acervo local, fora do Git |
 | `assets/`, `cache/`, `desempenho/`, `historico/`, `backups/`, `logs/` | Recursos e registros do canal |
-| `.youtube/`, `client_secrets.json` | Credenciais do canal, fora do Git |
+| `.youtube/`, `.instagram/`, `client_secrets.json` | Credenciais do canal, fora do Git |

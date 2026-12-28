@@ -1,5 +1,5 @@
 'use strict';
-// Todo texto vindo de arquivos ou do YouTube (inclusive comentários de terceiros) entra por textContent, nunca como HTML.
+// Todo texto vindo de arquivos ou do YouTube e do Instagram (inclusive comentários de terceiros) entra por textContent, nunca como HTML.
 
 const TOKEN = document.querySelector('meta[name=token]').content;
 const FUSO = 'America/Fortaleza';
@@ -15,8 +15,9 @@ const SITUACOES = {
 };
 const NO_YOUTUBE = ['agendado', 'publicado', 'previsto', 'privado', 'nao_listado', 'desconhecido'];
 
-const estado = { canal: null, categorias: [], dados: null, filtros: {}, mes: null, comentarios: null, conciliacao: null, respostas: {}, sugestoes: {}, cartoes: {} };
+const estado = { canal: null, categorias: [], dados: null, filtros: {}, mes: null, rede: 'youtube', comentarios: {}, conciliacao: null, respostas: {}, sugestoes: {}, cartoes: {} };
 const mensagensConexao = new Map();
+const REDES = { youtube: 'YouTube', instagram: 'Instagram' };
 
 function h(tag, attrs, ...filhos) {
   const el = tag.startsWith('svg:') ? document.createElementNS('http://www.w3.org/2000/svg', tag.slice(4))
@@ -418,6 +419,54 @@ function linhaConexao(tipo, nome, usos) {
     ]),
     h('p', { class: 'mensagem-conexao' + (mensagem?.erro ? ' texto-erro' : ''), role: 'status' }, mensagem?.texto),
     tipo === 'youtube' ? arquivoDoGoogle() : null);
+}
+
+// A chave vai do campo para o cofre local; não fica guardada na tela nem volta do servidor.
+function linhaInstagram() {
+  const canal = estado.canal;
+  const chaveMensagem = `${canal}:instagram`;
+  const info = estado.dados.conexoes.instagram;
+  if (!info) return null;
+  const ultima = info.ultima_verificacao;
+  const mensagem = mensagensConexao.get(chaveMensagem);
+  const rodar = async (acao, extra, texto) => {
+    mensagensConexao.set(chaveMensagem, { ocupada: true, texto });
+    desenharPagina();
+    try {
+      await executar(acao, { tipo: 'instagram', ...extra }, canal);
+      mensagensConexao.delete(chaveMensagem);
+      if (estado.canal === canal) await recarregar(location.hash === '#conexoes');
+    } catch (erro) {
+      mensagensConexao.set(chaveMensagem, { erro: true, texto: erro.message });
+      if (estado.canal === canal && location.hash === '#conexoes') desenharPagina();
+    }
+  };
+  const chave = h('input', { type: 'password', autocomplete: 'off', required: true });
+  const trocar = h('input', { type: 'checkbox' });
+  const formulario = h('form', { class: 'form-conexao', onsubmit: ev => {
+    ev.preventDefault();
+    const valor = chave.value;
+    chave.value = '';
+    rodar('conectar', { chave: valor, trocar: trocar.checked }, 'Conferindo a chave no Instagram…');
+  } },
+    h('ol', {},
+      h('li', {}, 'Na ', link('https://developers.facebook.com/apps/', 'Meta, em Meus apps'),
+        ', abra o seu app e vá em "Configuração da API com login unificado".'),
+      h('li', {}, 'Em "Gerar tokens de acesso", clique em "Gerar token" no perfil deste canal. O perfil precisa ser profissional.'),
+      h('li', {}, 'Cole o token aqui. A Meta o mostra uma vez só; se ele parar de funcionar, gere outro.')),
+    h('label', { class: 'campo' }, 'Token do Instagram', chave),
+    info.salva ? h('label', {}, trocar, ' É outro perfil: trocar o que está conectado') : null,
+    h('button', { type: 'submit', class: 'botao primario' }, 'Conferir e guardar'));
+  return h('section', { class: 'linha-conexao' },
+    h('div', {}, h('h2', {}, 'Instagram'), h('p', { class: 'discreto' }, 'Ler e responder comentários')),
+    h('div', {}, h('strong', {}, info.salva ? ultima ? ultima.canal.title : 'Chave salva' : 'Desconectado'),
+      info.salva && ultima ? h('p', { class: 'discreto' }, 'Última verificação: ', data(ultima.verificado_em)) : null,
+      info.salva && ultima?.vence_em ? h('p', { class: 'discreto' }, 'Chave válida até ', data(ultima.vence_em, false)) : null),
+    h('div', { class: 'acoes' }, info.salva && !mensagem?.ocupada
+      ? botao('Verificar conexão', () => rodar('verificar_conexao', {}, 'Verificando acesso…')) : null),
+    h('p', { class: 'mensagem-conexao' + (mensagem?.erro ? ' texto-erro' : ''), role: 'status' }, mensagem?.texto),
+    mensagem?.ocupada ? null : h('details', { class: 'troca-conexao', open: !info.salva || Boolean(mensagem?.erro) },
+      h('summary', {}, info.salva ? 'Trocar a chave' : 'Informar a chave'), formulario));
 }
 
 // Produção ao vivo: relê o servidor a cada 5 s enquanto a página está aberta.
@@ -1659,6 +1708,7 @@ const PAGINAS = {
     return [h('h1', {}, 'Conexões'),
       linhaConexao('youtube', 'YouTube', 'Envios, inventário, agendamentos e comentários'),
       linhaConexao('analytics', 'Analytics', 'Leitura de métricas e retenção'),
+      linhaInstagram(),
       linhaClaude(),
       linhaElevenLabs()];
   },
@@ -1874,17 +1924,37 @@ const PAGINAS = {
   },
 
   comentarios() {
-    const c = estado.comentarios;
+    const { canal, rede } = estado;
+    const instagram = rede === 'instagram';
+    const c = estado.comentarios[rede];
+    const abas = h('div', { class: 'abas', role: 'group', 'aria-label': 'Rede' }, Object.entries(REDES).map(([chave, nome]) => {
+      const aba = botao(nome, () => { estado.rede = chave; desenharPagina(); });
+      aba.setAttribute('aria-pressed', String(rede === chave));
+      return aba;
+    }));
+    if (instagram && !estado.dados.conexoes?.instagram?.salva) {
+      return [h('h1', {}, 'Comentários'), abas, estado.dados.conexoes?.instagram
+        ? vazio(['O Instagram deste canal não está conectado. ', h('a', { href: '#conexoes' }, 'Conectar em Conexões')])
+        : vazio('Reinicie esta instância do painel para usar o Instagram.')];
+    }
     return [
-      h('h1', {}, 'Comentários'),
+      h('h1', {}, 'Comentários'), abas,
       h('p', {}, comEspera('Buscar comentários sem resposta', async () => {
-        estado.comentarios = await executar('comentarios');
-        Object.assign(estado, { respostas: {}, sugestoes: {} });
-        desenharPagina();
+        const lidos = await executar('comentarios', { rede }, canal);
+        if (canal !== estado.canal) return;
+        // Só os desta rede recomeçam: o que foi escrito na outra aba continua lá.
+        for (const antigo of c?.comments || []) {
+          for (const mapa of [estado.respostas, estado.sugestoes, estado.cartoes]) delete mapa[antigo.comment_id];
+        }
+        estado.comentarios[rede] = lidos;
+        if (location.hash === '#comentarios') desenharPagina();
       }, 'primario')),
-      c ? [vazio(`${c.comments.length} sem resposta entre ${c.scanned} conversas lidas em ${data(c.fetched_at)}.` + (c.partial ? ' Consulta incompleta.' : '')),
-        c.comments.length ? botaoSugerir() : null,
-        c.comments.map(cartaoComentario)] : vazio('A consulta usa a cota da API do YouTube; só roda quando você pedir.'),
+      c ? [vazio(`${c.comments.length} sem resposta entre ${c.scanned} ${instagram ? 'comentários lidos' : 'conversas lidas'} em ${data(c.fetched_at)}.` + (c.partial ? ' Consulta incompleta.' : '')),
+        (instagram && c.warnings || []).map(aviso => h('p', { class: 'aviso' }, aviso)),
+        c.comments.length ? botaoSugerir(rede) : null,
+        c.comments.map(cartaoComentario)]
+        : vazio(instagram ? 'Lê todas as publicações do perfil; só roda quando você pedir.'
+          : 'A consulta usa a cota da API do YouTube; só roda quando você pedir.'),
     ];
   },
 
@@ -1920,14 +1990,14 @@ function conciliacao() {
 }
 
 // As sugestões entram nos campos já na tela, sem redesenhar: um rascunho em revisão continua aberto.
-function botaoSugerir() {
+function botaoSugerir(rede) {
   const situacao = h('p', { class: 'discreto', role: 'status' },
     'Preenche os campos vazios para você revisar. Usa um pouco do plano do Claude; nada é publicado.');
   return h('div', {}, h('p', {}, comEspera('Sugerir respostas com o Haiku', async () => {
     const canal = estado.canal;
-    const r = await executar('sugerir_respostas', {}, canal);
+    const r = await executar('sugerir_respostas', { rede }, canal);
     if (canal !== estado.canal) return;
-    estado.sugestoes = r.sugestoes;
+    Object.assign(estado.sugestoes, r.sugestoes);
     for (const [id, s] of Object.entries(r.sugestoes)) {
       if (!(estado.respostas[id] || '').trim() && s.resposta) estado.respostas[id] = s.resposta;
       const cartao = estado.cartoes[id];
@@ -1951,7 +2021,10 @@ function anotarSugestao(nota, s, noCampo = '') {
 }
 
 function cartaoComentario(c) {
-  const texto = h('textarea', { placeholder: 'Sua resposta', 'aria-label': 'Sua resposta',
+  const instagram = Boolean(c.media_id);
+  const rede = instagram ? 'instagram' : 'youtube';
+  const destino = instagram ? { media_id: c.media_id } : { video_id: c.video_id };
+  const texto = h('textarea', { placeholder: 'Sua resposta', 'aria-label': 'Sua resposta', maxlength: instagram ? 2200 : 10000,
     oninput: ev => { estado.respostas[c.comment_id] = ev.target.value; } });
   texto.value = estado.respostas[c.comment_id] || '';
   const nota = h('p', { role: 'status' });
@@ -1959,16 +2032,22 @@ function cartaoComentario(c) {
   estado.cartoes[c.comment_id] = { texto, nota };
   const revisao = h('div', {});
   return h('div', { class: 'cartao', style: 'margin-bottom:10px' },
-    h('div', { class: 'discreto' }, `${c.author} · ${data(c.published_at)} · ${c.video_title} · `, h('a', { href: c.url, target: '_blank', rel: 'noopener' }, 'ver no YouTube')),
+    h('div', { class: 'discreto' }, `${instagram ? '@' : ''}${c.author} · ${data(c.published_at)} · ${c.video_title || c.media_title} · `,
+      h('a', { href: c.url, target: '_blank', rel: 'noopener' }, instagram ? 'ver no Instagram' : 'ver no YouTube')),
     h('p', {}, c.text), texto, nota,
     h('p', {}, comEspera('Salvar rascunho para revisar', async () => {
       const canal = estado.canal;
-      const rascunho = await executar('rascunho', { video_id: c.video_id, comment_id: c.comment_id, texto: texto.value }, canal);
+      const rascunho = await executar('rascunho', { rede, ...destino, comment_id: c.comment_id, texto: texto.value }, canal);
+      const { plan } = rascunho;
       const frase = h('input', { placeholder: 'Digite RESPONDER', 'aria-label': 'Digite RESPONDER' });
-      revisao.replaceChildren(h('h3', {}, 'Texto que será publicado em ' + rascunho.plan.channel.title), h('pre', { class: 'texto' }, rascunho.plan.reply_text),
+      revisao.replaceChildren(h('h3', {}, 'Texto que será publicado ' + (instagram ? `como @${plan.account.username}` : 'em ' + plan.channel.title)),
+        h('pre', { class: 'texto' }, instagram ? plan.text : plan.reply_text),
         h('p', {}, frase, ' ', comEspera('Publicar resposta', async () => {
-          await executar('responder', { draft_id: rascunho.draft_id, confirmacao: frase.value.trim() }, canal);
+          await executar('responder', { rede, draft_id: rascunho.draft_id, confirmacao: frase.value.trim() }, canal);
           revisao.replaceChildren(h('div', { class: 'aviso ok' }, 'Resposta publicada.'));
+          // Ao trocar de aba e voltar, o que já foi respondido não aparece de novo como pendente.
+          const lista = canal === estado.canal && estado.comentarios[rede];
+          if (lista) lista.comments = lista.comments.filter(outro => outro.comment_id !== c.comment_id);
         }, 'primario')));
     })), revisao);
 }
@@ -2271,7 +2350,7 @@ async function iniciar() {
   select.addEventListener('change', async () => {
     estado.canal = select.value;
     localStorage.setItem('canal', estado.canal);
-    Object.assign(estado, { dados: null, comentarios: null, conciliacao: null, respostas: {}, sugestoes: {}, cartoes: {}, filtros: {}, mes: null, diaLivre: null });
+    Object.assign(estado, { dados: null, comentarios: {}, conciliacao: null, respostas: {}, sugestoes: {}, cartoes: {}, filtros: {}, mes: null, diaLivre: null });
     $('.lateral-rodape').prepend(leituraYoutube);
     $('#conteudo').replaceChildren(vazio('Carregando…'));
     await recarregar();

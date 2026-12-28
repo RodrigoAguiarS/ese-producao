@@ -20,9 +20,9 @@ Abre `http://127.0.0.1:8765/`. Opções: `--porta 9000`, `--sem-navegador`. `Ctr
 | Produção ao vivo | Etapas do vídeo, a peça mais nova em destaque e um cartão com a decisão da vez; material em abas; conversa e detalhes técnicos ficam recolhidos |
 | Todas as produções | Etapas registradas de cada episódio não entregue |
 | Pautas | Catálogo, recomendações (`yt.ps1 recomendar`), temas novos do nicho e conciliação (`sync-momentos`) |
-| Comentários | Sem resposta, sugestão com o Haiku, rascunho e publicação |
+| Comentários | YouTube e Instagram, em abas: sem resposta, sugestão com o Haiku, rascunho e publicação |
 | Desempenho | Relatórios de retenção; a busca de um vídeo novo fica na ficha dele |
-| Conexões | Enviar o arquivo do Google, autorizar, verificar e reconectar YouTube e Analytics por canal; entrar no Claude, testá-lo e ver os limites do plano; informar a chave da ElevenLabs e ver os créditos |
+| Conexões | Enviar o arquivo do Google, autorizar, verificar e reconectar YouTube e Analytics por canal; colar e verificar a chave do Instagram do canal; entrar no Claude, testá-lo e ver os limites do plano; informar a chave da ElevenLabs e ver os créditos |
 
 No menu, o número amarelo mostra o que espera você: decisões na Produção ao vivo e vídeos na Fila de envio.
 
@@ -50,9 +50,10 @@ O painel reaproveita os comandos e clientes do motor. As regras de [envio](../RE
 - **Material na tela ao vivo:** mostra, dentro do cartão, o vídeo, a prévia, o storyboard, as imagens pesquisadas (`pesquisa/`, com legendas em `pesquisa/legendas.json`) e os originais baixados; abre o grupo que mudou por último. Mídia ou texto que o Claude cita pelo caminho completo também aparece. **Aprovar storyboard** e **Aprovar o download destas peças** enviam uma mensagem que cita só aquele material. O formulário tem a opção de pedir storyboard.
 - **Claude em Conexões:** `Entrar` e `Trocar conta` abrem o login oficial (`claude auth login --claudeai`) no navegador; se o site mostrar um código, cole-o no campo. Quem guarda o login é o Claude Code, para o computador inteiro; o painel não o vê. Não abre com uma produção em andamento. `Verificar` olha a instalação e o login (sem e-mail e sem gastar o plano). A linha mostra também o uso do limite de 5 horas e do semanal, com a hora de reinício, lidos do comando `/usage` do Claude Code, que não chama o modelo; o texto desse comando é feito para leitura e pode mudar de formato em outra versão. `Testar Opus`, `Testar Sonnet` e `Testar Haiku` (o das sugestões de comentários) fazem uma pergunta curta ao modelo e usam um pouco do plano.
 - **ElevenLabs em Conexões:** mostra os créditos usados, o limite, a porcentagem e a data de renovação do plano, consultando a assinatura ao abrir a tela e em **Atualizar**; a consulta não gasta créditos. A chave é colada na tela, conferida e guardada criptografada em `.conexoes/elevenlabs.dpapi` (só o usuário atual do Windows a abre), e nunca volta para a tela. Vale para os dois canais, nas sessões abertas pelo painel, que a recebem como `ELEVENLABS_API_KEY`. Produção fora do painel usa a variável do Windows; ela também vale no painel quando não há chave guardada. Chave restrita precisa de Text to Speech e, para o saldo, da leitura do usuário.
+- **Instagram em Conexões:** o token gerado na Meta é colado na tela, conferido no perfil e guardado criptografado em `.instagram/token.dpapi` do canal; não volta para a tela nem passa por linha de comando. O painel só lê e responde comentários. Requisitos e limites em [Comentários do Instagram](../README.md#instagram).
 - **Permissões:** "Automático" é o modo do aplicativo: o Claude roda comandos e altera arquivos sem perguntar, salvo o que o Claude Code barrar ou perguntar. "Perguntar antes de cada ação" mostra cada pedido na tela. O painel nunca usa o modo sem travas.
 - **Temas novos:** quando nenhuma pauta do catálogo passa no filtro de `recomendar`, o painel pede cerca de 30 acontecimentos ao Claude (uma chamada sem ferramentas, que usa um pouco do plano) e mede cada um no YouTube com o mesmo método. "Buscar temas novos" faz o mesmo quando você quiser, com um assunto opcional. **Só "Adicionar ao catálogo" grava** uma linha `A CONFIRMAR`, sem fontes; "Descartar" esconde a sugestão. Sinal em um canal só aparece à parte, como fraco. Vale para o catálogo com status `A CONFIRMAR` (E SE...?), não para o de finanças. Resultados e descartes ficam em `desempenho/temas-novos/` do canal.
-- **Sugestão de respostas:** depois de buscar os comentários, "Sugerir respostas com o Haiku" preenche os campos vazios (até 30 por clique, numa chamada só, que usa um pouco do plano). Vão para o modelo o texto dos comentários (sem o nome do autor), o `config/voice.md`, os vídeos que o último "Atualizar do YouTube" viu como públicos e o `FACTS.md` dos vídeos comentados. Ele roda sem ferramentas, e link fora dessa lista é retirado. Cada campo diz se é para revisar, conferir os fatos ou não responder. **Nada é salvo nem publicado:** seguem "Salvar rascunho" e `RESPONDER`.
+- **Sugestão de respostas:** depois de buscar os comentários, "Sugerir respostas com o Haiku" preenche os campos vazios (até 30 por clique, numa chamada só, que usa um pouco do plano). Vão para o modelo o texto dos comentários (sem o nome do autor), o `config/voice.md`, os vídeos que o último "Atualizar do YouTube" viu como públicos e o `FACTS.md` dos vídeos comentados. Ele roda sem ferramentas, e link fora dessa lista é retirado (no Instagram, todo link; o `FACTS.md` é achado pelo título do episódio na primeira linha da legenda). Cada campo diz se é para revisar, conferir os fatos ou não responder. **Nada é salvo nem publicado:** seguem "Salvar rascunho" e `RESPONDER`.
 - **Texto formatado:** as respostas do Claude aparecem com títulos, listas, tabelas e código. Pedidos de permissão ficam como texto puro, para o comando ser lido como será executado.
 - **Uma produção por vez.** "Interromper" para o turno; "Encerrar sessão" fecha o processo e o que ele iniciou, como um render. Fechar o painel também encerra; uma resposta depois retoma a mesma conversa. O estado fica em `desempenho/painel/producao.json`.
 
@@ -61,7 +62,7 @@ O servidor só aceita conexões desta máquina, exige um código de sessão nas 
 ## Testes
 
 ```powershell
-.\.venv-youtube\Scripts\python.exe -B -m unittest tests.test_painel
+.\.venv-youtube\Scripts\python.exe -B -m unittest tests.test_painel tests.test_instagram
 ```
 
 Sem rede, mídia real ou envio.

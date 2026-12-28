@@ -114,7 +114,7 @@ Regras:
 | MH-061 | E se o voo de volta para casa nunca chegasse? | Acidente aéreo dos Mamonas Assassinas (1996) | — | PUBLICADO | episodios/mamonas-ultimo-voo/episode.json | episodios/mamonas-ultimo-voo/mamonas-ultimo-voo.mp4 | https://www.youtube.com/watch?v=5tpZ__jel20 | pipeline:8183194061321dfd2ca94f4d86cfd262e55528952dcc406313a22188c63a63c3 |
 | MH-062 | E se você revivesse a noite da Boate Kiss? | Incêndio da Boate Kiss (2013) | — | PRODUZIDO | episodios/boate-kiss-o-que-falhou/episode.json | episodios/boate-kiss-o-que-falhou/boate-kiss-o-que-falhou.mp4 | — | pipeline:baca6c270c5acb82f42a83f2e88812a2ac6839b51f6b72937629a4f9451bfc26 |
 | MH-063 | E se você estivesse em uma barcaça rumo à Normandia no Dia D? | Desembarque do Dia D (1944) | — | PRODUZIDO | episodios/barcaca-normandia-dia-d/episode.json | episodios/barcaca-normandia-dia-d/barcaca-normandia-dia-d.mp4 | — | pipeline:237ceb7208836ffca8f8263a85fe2d8cf89bbf6e3bad6ef8e0547f09ea3b8855 |
-| MH-064 | E se você estivesse no voo que desapareceu? | Voo MH370 (2014) | — | A CONFIRMAR | — | — | — | — |
+| MH-064 | E se você estivesse no voo que desapareceu? | Voo MH370 (2014) | — | PRODUZIDO | episodios/voo-desapareceu-mh370/episode.json | episodios/voo-desapareceu-mh370/voo-desapareceu-mh370.mp4 | — | pipeline:57a7c543dd4405a47e0ebbca1533f630f42f0eac5cc612196d70349424151f89 |
 
 ## Prompt reutilizável
 
