@@ -36,7 +36,7 @@ def consultar(chave=voz.elevenlabs_api_key, abrir=urllib.request.urlopen):
         renova = corpo.get('next_character_count_reset_unix')
         renova = dt.datetime.fromtimestamp(renova, dt.timezone.utc).isoformat() if renova else None
     except urllib.error.HTTPError as erro:
-        return {**base, 'erro': recusa(erro) if erro.code in (401, 403)
+        return {**base, 'erro': recusa(erro) if erro.code in (400, 401, 403)
                 else f'A ElevenLabs respondeu HTTP {erro.code}.'}
     except (OSError, ValueError, KeyError, TypeError, OverflowError):
         return {**base, 'erro': 'Não foi possível consultar a ElevenLabs. Confira a internet e tente de novo.'}

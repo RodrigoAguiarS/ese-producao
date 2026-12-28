@@ -1,5 +1,6 @@
 """Operações do painel que reaproveitam a autorização e a conciliação do motor."""
 
+import json
 import tempfile
 from pathlib import Path
 
@@ -11,13 +12,43 @@ from youtube_videos import apply_catalog, catalog_plan, explicit_links, inventor
 
 
 CONEXOES = {'youtube': Client, 'analytics': AnalyticsClient}
+ENDERECOS_GOOGLE = {'auth_uri': 'https://accounts.google.com/o/oauth2/auth',
+                    'token_uri': 'https://oauth2.googleapis.com/token'}
+
+
+def arquivo_google(root):
+    return next((a for a in (root / 'client_secrets.json', root / 'client_secrets.json.json') if a.is_file()), None)
+
+
+def guardar_cliente(root, conteudo):
+    """Guarda no cofre do canal o arquivo do Google enviado pela tela. O login atual não muda."""
+    try:
+        corpo = json.loads(conteudo.lstrip('\ufeff')) if isinstance(conteudo, str) else None
+    except ValueError:
+        corpo = None
+    if not isinstance(corpo, dict):
+        raise UserError('Este arquivo não é o JSON do Google. Baixe-o de novo no Google Cloud, em Clientes.')
+    cliente = corpo.get('installed')
+    if not isinstance(cliente, dict):
+        raise UserError('O cliente precisa ser do tipo “App para computador”. Crie um desse tipo no Google Cloud e '
+                        'envie o JSON dele.')
+    if (not all(isinstance(cliente.get(c), str) and cliente[c] for c in ('client_id', 'client_secret'))
+            or any(cliente.get(c) != v for c, v in ENDERECOS_GOOGLE.items())):
+        raise UserError('O arquivo está incompleto ou não é do Google. Baixe-o de novo no Google Cloud, em Clientes.')
+    vault = Vault(root)
+    with lock(vault.folder):
+        vault.write('client', {'installed': cliente})
+    return {'guardado': True}
 
 
 def estado_conexoes(root):
     registradas = dados.ler(dados.pasta_painel(root) / 'conexoes.json', {})
-    return {tipo: {'salva': (root / '.youtube' / f'{cliente.token_name}.dpapi').is_file(),
-                   'ultima_verificacao': registradas.get(tipo)}
-            for tipo, cliente in CONEXOES.items()}
+    arquivo = arquivo_google(root)
+    return {**{tipo: {'salva': (root / '.youtube' / f'{cliente.token_name}.dpapi').is_file(),
+                      'ultima_verificacao': registradas.get(tipo)}
+               for tipo, cliente in CONEXOES.items()},
+            'cliente_google': {'guardado': (root / '.youtube' / 'client.dpapi').is_file(),
+                               'arquivo': arquivo.name if arquivo else None}}
 
 
 def conferir_canal(root, canal, registradas):
@@ -46,11 +77,10 @@ def conexao(root, tipo, autorizar=False):
     classe = CONEXOES[tipo]
     if not autorizar and not (root / '.youtube' / f'{classe.token_name}.dpapi').is_file():
         raise UserError('Conecte este serviço primeiro.')
-    segredos = root / 'client_secrets.json'
-    if not segredos.is_file():
-        segredos = root / 'client_secrets.json.json'
-    if autorizar and not segredos.is_file():
-        raise UserError('Falta client_secrets.json com o cliente OAuth Desktop na pasta deste canal.')
+    segredos = arquivo_google(root)
+    guardado = (root / '.youtube' / 'client.dpapi').is_file()
+    if autorizar and not guardado and not segredos:
+        raise UserError('Falta o arquivo do Google deste canal. Envie-o em “Arquivo do Google”, na linha do YouTube.')
     vault = Vault(root)
     arquivo = dados.pasta_painel(root) / 'conexoes.json'
     with lock(vault.folder):
@@ -59,6 +89,9 @@ def conexao(root, tipo, autorizar=False):
             # Só substituir a credencial existente após verificar o canal e a API.
             with tempfile.TemporaryDirectory(prefix='oauth-', dir=vault.folder) as pasta:
                 provisoria = Vault(Path(pasta))
+                if guardado:  # o motor lê o cliente de um arquivo; este some com a pasta ao fim do login
+                    segredos = Path(pasta) / 'cliente.json'
+                    atomic_json(segredos, vault.read('client'))
                 try:
                     client = classe(provisoria, auth=True, secrets=segredos)
                 except UserError:

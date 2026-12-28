@@ -1,6 +1,6 @@
 """Criar um vídeo pelo painel: mantém um processo do Claude Code (claude -p) e conversa com ele.
 
-Usa o login da assinatura feito no terminal, nunca chave de API. Nada é liberado sem controle: o modo de permissão é o
+Usa o login da assinatura feito em Conexões ou no terminal, nunca chave de API. Nada é liberado sem controle: o modo de permissão é o
 escolhido no formulário (nunca bypassPermissions) e o que o Claude Code perguntar chega à tela para o usuário decidir.
 O protocolo por stdin/stdout é o do Agent SDK; uma atualização do Claude Code pode mudá-lo.
 """
@@ -18,6 +18,7 @@ from pathlib import Path
 
 import ao_vivo
 import aprovacao
+import chaves
 import dados
 from cache import atomic_json, read_json
 
@@ -89,8 +90,8 @@ def conferir_assinatura(comando, engine):
     except (OSError, ValueError, subprocess.TimeoutExpired) as exc:
         raise ValueError('Não foi possível conferir o login do Claude Code.') from exc
     if not estado.get('loggedIn') or estado.get('authMethod') != 'claude.ai':
-        raise ValueError('O Claude Code não está conectado à sua assinatura. No terminal, rode '
-                         '"claude auth login --claudeai".')
+        raise ValueError('O Claude Code não está conectado à sua assinatura. Em Conexões, '
+                         'clique em Entrar.')
 
 
 def situacao_claude(engine, comando=None):
@@ -565,6 +566,7 @@ class Controlador:
 
     def abrir(self, comando, retomar):
         r = self.registro
+        voz_paga = chaves.variaveis(self.engine)
         argumentos = ['-p', '--input-format', 'stream-json', '--output-format', 'stream-json', '--verbose',
                       '--model', r['modelo'], '--effort', r['esforco'], '--permission-mode', r['permissoes'],
                       '--permission-prompts', 'host', '--permission-prompt-tool', 'stdio', '--strict-mcp-config',
@@ -573,7 +575,8 @@ class Controlador:
         self.pasta.mkdir(parents=True, exist_ok=True)
         with (self.pasta / 'claude-stderr.log').open('ab') as erros:
             self.proc = subprocess.Popen(
-                comando + argumentos, cwd=self.engine, env=ambiente(), stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                comando + argumentos, cwd=self.engine, env={**ambiente(), **voz_paga}, stdin=subprocess.PIPE,
+                stdout=subprocess.PIPE,
                 stderr=erros, text=True, encoding='utf-8', errors='replace',
                 creationflags=getattr(subprocess, 'CREATE_NEW_PROCESS_GROUP', 0))  # Ctrl+C no painel não o atinge
         self.limpar('trabalhando')

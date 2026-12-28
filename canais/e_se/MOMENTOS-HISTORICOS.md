@@ -113,6 +113,8 @@ Regras:
 | MH-060 | E se você testemunhasse a abertura de uma passagem entre dois oceanos? | Canal do Panamá (1914) | The Canal Record, v. 7 (19/08/1914, 07/01/1914 e 15/10/1913): https://archive.org/details/canalrecord7152isth ; Autoridade do Canal do Panamá: https://pancanal.com/en/end-of-the-construction/ ; National Archives (RG 185): https://www.archives.gov/publications/prologue/1997/summer/panama-canal | PRODUZIDO | episodios/abertura-canal-do-panama/episode.json | episodios/abertura-canal-do-panama/abertura-canal-do-panama.mp4 | — | pipeline:8ec9028fcb6895d120eba7109e315e163601af9eca3c2b8ffa8645dfa9f560b5 |
 | MH-061 | E se o voo de volta para casa nunca chegasse? | Acidente aéreo dos Mamonas Assassinas (1996) | — | PUBLICADO | episodios/mamonas-ultimo-voo/episode.json | episodios/mamonas-ultimo-voo/mamonas-ultimo-voo.mp4 | https://www.youtube.com/watch?v=5tpZ__jel20 | pipeline:8183194061321dfd2ca94f4d86cfd262e55528952dcc406313a22188c63a63c3 |
 | MH-062 | E se você revivesse a noite da Boate Kiss? | Incêndio da Boate Kiss (2013) | — | PRODUZIDO | episodios/boate-kiss-o-que-falhou/episode.json | episodios/boate-kiss-o-que-falhou/boate-kiss-o-que-falhou.mp4 | — | pipeline:baca6c270c5acb82f42a83f2e88812a2ac6839b51f6b72937629a4f9451bfc26 |
+| MH-063 | E se você estivesse em uma barcaça rumo à Normandia no Dia D? | Desembarque do Dia D (1944) | — | PRODUZIDO | episodios/barcaca-normandia-dia-d/episode.json | episodios/barcaca-normandia-dia-d/barcaca-normandia-dia-d.mp4 | — | pipeline:237ceb7208836ffca8f8263a85fe2d8cf89bbf6e3bad6ef8e0547f09ea3b8855 |
+| MH-064 | E se você estivesse no voo que desapareceu? | Voo MH370 (2014) | — | A CONFIRMAR | — | — | — | — |
 
 ## Prompt reutilizável
 

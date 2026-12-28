@@ -4,8 +4,8 @@
 const TOKEN = document.querySelector('meta[name=token]').content;
 const FUSO = 'America/Fortaleza';
 const $ = sel => document.querySelector(sel);
-// Guardado uma vez: na Visão geral o botão fica dentro de #conteudo, que é esvaziado ao trocar de canal.
-const botaoAtualizar = $('#atualizar');
+// Guardado uma vez: na Visão geral a leitura do YouTube fica dentro de #conteudo, que é esvaziado ao trocar de canal.
+const leituraYoutube = $('#leitura-youtube'), textoLeitura = $('#ultima');
 const SITUACOES = {
   pronto: ['Sem registro de envio', 'serie', '●'], incompleto: ['Faltam materiais', 'serio', '▲'],
   agendado: ['Agendado', 'serie', '◷'], publicado: ['Publicado', 'bom', '✓'],
@@ -161,7 +161,7 @@ async function recarregar(desenhar = true) {
   if (canal !== estado.canal) return;
   estado.dados = dados;
   const inv = dados.inventario;
-  $('#ultima').textContent = inv ? `YouTube lido em ${data(inv.fetched_at)}` : 'YouTube ainda não consultado neste painel.';
+  textoLeitura.textContent = inv ? `YouTube lido em ${data(inv.fetched_at)}` : 'YouTube ainda não consultado neste painel.';
   if (desenhar) desenharPagina();
 }
 
@@ -259,50 +259,79 @@ function estadoFila(e) {
   return ['Pronto para revisão', ''];
 }
 
-function linhaFila(e, completa = false) {
+// O nome do arquivo não diz nada na tela.
+const avisoLegivel = aviso => aviso.replace('youtube.md', 'textos do YouTube');
+
+function linhaFila(e, principal) {
   const [rotulo, classe] = estadoFila(e);
   const canal = estado.canal;
   const ocultar = valor => comEspera(valor ? 'Ocultar' : 'Devolver à fila', async () => {
     await api('/api/ignorar', { canal, slug: e.slug, ignorar: valor });
     if (estado.canal === canal) await recarregar();
-  }, 'pequeno secundario');
+  }, valor ? 'secundario' : '');
   const acao = e.retomada ? e.retomada.ativa ? 'Ver envio' : 'Revisar retomada'
     : e.situacao === 'incompleto' ? 'Ver materiais' : e.parecidos?.length ? 'Conferir vídeo' : 'Revisar envio';
-  return h('li', { class: 'linha-fila' + (completa ? ' linha-completa' : '') },
-    h('div', { class: 'video-fila' },
-      e.arquivos?.capa ? h('img', { class: 'capa-fila', src: midia(e.slug, 'capa'), alt: '', loading: 'lazy' }) : null,
-      h('div', {}, titulo(e), h('div', { class: 'discreto' },
-        [e.catalogo_id, e.duracao ? duracao(e.duracao) : null].filter(Boolean).join(' · ')))),
-    completa ? h('time', { class: 'data-fila discreto', datetime: e.producao?.entregue_em }, data(e.producao?.entregue_em, false)) : null,
-    h('div', { class: 'estado-fila' }, h('span', { class: classe }, rotulo),
-      e.retomada ? h('p', { class: 'discreto' }, detalhesRetomada(e.retomada)) : null,
-      e.avisos?.length ? h('p', { class: 'discreto' }, e.avisos.join(' ')) : null),
-    h('div', { class: 'acoes acoes-fila' }, e.ignorado ? ocultar(false) : [
-      botao(acao, () => abrirFicha(e.slug), e.situacao === 'pronto' && !e.parecidos?.length ? 'pequeno primario' : 'pequeno'),
-      completa ? ocultar(true) : null,
-    ]));
+  // Só o que foge do normal ganha uma linha: "pronto" e "oculto" já são o nome da aba.
+  const situacao = e.retomada ? `${rotulo}. ${detalhesRetomada(e.retomada)}`
+    : e.avisos?.length ? e.avisos.map(avisoLegivel).join(' ') : classe ? rotulo : null;
+  return h('li', {},
+    e.arquivos?.capa ? h('img', { class: 'capa', src: midia(e.slug, 'capa'), alt: '', loading: 'lazy' }) : h('span', { class: 'capa' }),
+    h('div', {}, titulo(e), h('p', { class: 'discreto' }, [e.duracao ? duracao(e.duracao) : null,
+      e.producao?.entregue_em ? 'entregue em ' + data(e.producao.entregue_em, false) : null, e.catalogo_id].filter(Boolean).join(', ')),
+    situacao ? h('p', { class: classe }, situacao) : null),
+    h('div', { class: 'acoes' }, e.ignorado ? ocultar(false)
+      : [botao(acao, () => abrirFicha(e.slug), principal ? 'primario' : ''), ocultar(true)]));
 }
 
-function listaFila(itens, vazioTexto, completa = false) {
-  if (!itens.length) return h('p', { class: 'estado-vazio' }, vazioTexto);
-  return [h('div', { class: 'linha-fila cabecalho-fila' + (completa ? ' linha-completa' : ''), 'aria-hidden': 'true' },
-    h('span', {}, 'Vídeo'), completa ? h('span', {}, 'Entregue') : null, h('span', {}, 'Situação'), h('span', {}, 'Ação')),
-  h('ul', { class: 'lista-fila', role: 'list' }, itens.map(e => linhaFila(e, completa)))];
-}
+const listaFila = (itens, vazioTexto) => itens.length
+  ? h('ul', { class: 'lista-fila', role: 'list' }, itens.map((e, i) => linhaFila(e, !i && e.situacao === 'pronto' && !e.parecidos?.length)))
+  : h('p', { class: 'estado-vazio' }, vazioTexto);
 
 const fmtDia = new Intl.DateTimeFormat('pt-BR', { timeZone: FUSO, day: '2-digit', month: 'short' });
 const fmtSemana = new Intl.DateTimeFormat('pt-BR', { timeZone: FUSO, weekday: 'short' });
 const fmtHora = new Intl.DateTimeFormat('pt-BR', { timeZone: FUSO, hour: '2-digit', minute: '2-digit' });
 
-const diaAgenda = valor => fmtDia.formatToParts(new Date(valor))
-  .filter(p => p.type !== 'literal').map(p => p.value.replace('.', '')).join(' ');
+const DIAS_AGENDA = 10;
+const diaPorExtenso = dia => new Intl.DateTimeFormat('pt-BR', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' })
+  .format(new Date(dia + 'T12:00:00Z'));
+const proximoDia = (dia, passos = 1) => new Date(Date.parse(dia + 'T12:00:00Z') + passos * 86400000).toISOString().slice(0, 10);
 
-function agenda(itens) {
-  return itens.length ? h('ul', { class: 'agenda-lista', role: 'list' }, itens.map(e => h('li', {},
-    h('time', { datetime: e.data }, h('strong', {}, diaAgenda(e.data)),
-      h('span', { class: 'discreto' }, fmtSemana.format(new Date(e.data)))),
-    h('div', {}, h('span', { class: 'agenda-hora discreto' }, fmtHora.format(new Date(e.data))), titulo(e)))))
-    : h('p', { class: 'estado-vazio' }, 'Nenhuma publicação agendada.');
+// Os próximos dias em ordem, com a capa do que sai em cada um; dia sem vídeo leva à fila com a data já escolhida.
+function agenda(agendados) {
+  const porDia = Map.groupBy(agendados, e => diaISO(e.data));
+  const hoje = diaISO(Date.now());
+  const inicio = porDia.has(hoje) ? hoje : proximoDia(hoje);
+  const horas = new Set(agendados.map(e => fmtHora.format(new Date(e.data))));
+  const dias = [...Array(DIAS_AGENDA)].map((_, i) => proximoDia(inicio, i));
+  const depois = agendados.filter(e => diaISO(e.data) > dias.at(-1)).length;
+  const abrir = e => e.externo ? window.open(e.url, '_blank', 'noopener') : abrirFicha(e.slug);
+  const celula = dia => {
+    const instante = new Date(dia + 'T12:00:00Z');
+    const itens = porDia.get(dia) || [];
+    return h('li', {}, h('span', { class: 'trilho-dia' }, Number(dia.slice(8)), ' ',
+      h('span', {}, fmtSemana.format(instante).replace('.', ''))),
+    itens.length ? itens.map(e => h('button', { type: 'button', class: 'link', title: `${e.titulo} — ${data(e.data)}`,
+      onclick: () => abrir(e) },
+    e.arquivos?.capa ? h('img', { class: 'capa', src: midia(e.slug, 'capa'), alt: '', loading: 'lazy' }) : h('span', { class: 'capa' }),
+    h('span', {}, horas.size > 1 ? fmtHora.format(new Date(e.data)) + ' ' : '', rotuloCurto(e))))
+      : h('a', { class: 'vaga', href: '#envios', 'aria-label': `Livre: escolher um vídeo para ${diaPorExtenso(dia)}`,
+        onclick: () => { irParaFila('pronto')(); estado.diaLivre = dia; } }, 'Livre'));
+  };
+  return h('section', {}, h('div', { class: 'secao-titulo' }, h('h2', {}, 'Próximos dias'),
+    h('p', { class: 'discreto' }, horas.size === 1 ? `Todos saem às ${[...horas][0]}, horário de Fortaleza. ` : 'Horário de Fortaleza. ',
+      depois ? `Há mais ${depois} depois destes dias. ` : '', h('a', { href: '#calendario' }, 'Abrir calendário'))),
+  h('ol', { class: 'trilho', tabindex: '0', 'aria-label': `Agenda dos próximos ${DIAS_AGENDA} dias` }, dias.map(celula)));
+}
+
+function cartaoRevisao(e, principal) {
+  const [rotulo, classe] = estadoFila(e);
+  return h('li', {}, e.arquivos?.capa ? h('img', { class: 'capa', src: midia(e.slug, 'capa'), alt: '' }) : h('span', { class: 'capa' }),
+    h('div', {}, h('strong', {}, e.titulo),
+      h('span', { class: 'discreto' }, [e.duracao ? duracao(e.duracao) : null,
+        e.producao?.entregue_em ? 'entregue em ' + data(e.producao.entregue_em, false) : null].filter(Boolean).join(', ')),
+      rotulo !== 'Pronto para revisão' ? h('span', { class: classe }, rotulo) : null,
+      botao(e.retomada ? e.retomada.ativa ? 'Ver envio' : 'Revisar retomada' : e.parecidos?.length ? 'Conferir vídeo' : 'Revisar envio',
+        () => abrirFicha(e.slug), principal ? 'primario' : '')));
 }
 
 // Rótulo do calendário: quase todo título começa com "E se", o que deixava os dias iguais.
@@ -323,6 +352,42 @@ function irParaFila(filtro) {
 const retomas = () => estado.dados.episodios.filter(e => e.retomada && !e.ignorado && e.origem !== 'catálogo');
 const prontosParaRevisar = () => fila().filter(e => !e.retomada);
 const comMaterialFaltando = () => fila('incompleto').filter(e => !e.retomada);
+
+const link = (href, texto) => h('a', { href, target: '_blank', rel: 'noopener' }, texto);
+
+// O arquivo do Google identifica o aplicativo e serve ao YouTube e ao Analytics do canal; o login é outro passo.
+function arquivoDoGoogle() {
+  const canal = estado.canal;
+  const chave = `${canal}:google`;
+  const info = estado.dados.conexoes.cliente_google;
+  const mensagem = mensagensConexao.get(chave);
+  const temArquivo = info.guardado || info.arquivo;
+  const arquivo = h('input', { type: 'file', accept: '.json,application/json', required: true });
+  const formulario = h('form', { class: 'form-conexao', onsubmit: async ev => {
+    ev.preventDefault();
+    const escolhido = arquivo.files[0];
+    try {
+      if (escolhido.size > 20000) throw new Error('Este arquivo é grande demais para ser o JSON do Google.');
+      await executar('cliente_google', { conteudo: await escolhido.text() }, canal);
+      mensagensConexao.set(chave, { texto: 'Arquivo guardado. Ele será usado na próxima vez que você conectar.' });
+      if (estado.canal === canal) await recarregar(location.hash === '#conexoes');
+    } catch (erro) {
+      mensagensConexao.set(chave, { erro: true, texto: erro.message });
+      if (estado.canal === canal && location.hash === '#conexoes') desenharPagina();
+    }
+  } },
+    h('p', { class: 'discreto' }, 'No ', link('https://console.cloud.google.com/auth/clients', 'Google Cloud, em Clientes'),
+      ', crie um cliente do tipo "App para computador", baixe o JSON e envie aqui. Serve ao YouTube e ao Analytics deste canal.'),
+    h('label', { class: 'campo' }, 'Arquivo JSON do Google', arquivo),
+    h('button', { type: 'submit', class: 'botao' }, 'Guardar arquivo'));
+  return h('details', { class: 'troca-conexao', open: !temArquivo || Boolean(mensagem) },
+    h('summary', {}, info.guardado ? 'Arquivo do Google: guardado no painel'
+      : info.arquivo ? 'Arquivo do Google: lido da pasta do canal' : 'Arquivo do Google: falta enviar'),
+    mensagem ? h('p', { class: mensagem.erro ? 'texto-erro' : '', role: 'status' }, mensagem.texto) : null,
+    info.guardado && info.arquivo ? h('p', { class: 'discreto' }, `O painel não usa mais o ${info.arquivo} que está na pasta `
+      + 'do canal. Você pode apagá-lo, a não ser que ainda faça o login do YouTube pelo terminal.') : null,
+    formulario);
+}
 
 function linhaConexao(tipo, nome, usos) {
   const canal = estado.canal;
@@ -351,12 +416,13 @@ function linhaConexao(tipo, nome, usos) {
       info.salva ? acao('Verificar conexão', false) : null,
       acao(info.salva ? 'Reconectar' : 'Conectar', true, info.salva ? '' : 'primario'),
     ]),
-    h('p', { class: 'mensagem-conexao' + (mensagem?.erro ? ' texto-erro' : ''), role: 'status' }, mensagem?.texto));
+    h('p', { class: 'mensagem-conexao' + (mensagem?.erro ? ' texto-erro' : ''), role: 'status' }, mensagem?.texto),
+    tipo === 'youtube' ? arquivoDoGoogle() : null);
 }
 
 // Produção ao vivo: relê o servidor a cada 5 s enquanto a página está aberta.
 const aoVivo = { canal: null, slug: null, dados: null, erro: '', desenhado: '', opcoes: '', relogio: null, pedido: 0,
-  arquivosAbertos: null, detalhes: false };
+  arquivosAbertos: null, detalhes: false, conversa: false };
 const NOMES_ETAPAS = {
   'script-check': 'roteiro', direction: 'direção', preflight: 'conferência inicial', voice: 'voz',
   'voice-check': 'conferência da voz', timeline: 'linha do tempo', subtitles: 'legendas', events: 'eventos',
@@ -418,7 +484,7 @@ function mostrarEscolha() {
   const assinatura = JSON.stringify([episodios, episodio?.slug]);
   if (assinatura === aoVivo.opcoes) return;
   aoVivo.opcoes = assinatura;
-  alvo.replaceChildren(...(episodios.length ? [h('label', { class: 'campo vivo-escolha' }, 'Episódio',
+  alvo.replaceChildren(...(episodios.length ? [h('label', { class: 'campo' }, 'Trocar de vídeo',
     h('select', { onchange: ev => irParaVideo(ev.target.value) },
       episodio ? null : h('option', { disabled: true, selected: true }, 'Produção do painel, ainda sem vídeo'),
       episodios.map(e => h('option', { value: e.slug, selected: e.slug === episodio?.slug }, e.titulo))))] : []));
@@ -450,23 +516,71 @@ function avisoOutroVideo(p) {
 function mostrarAoVivo() {
   mostrarEscolha();
   mostrarMaterial();
+  mostrarContadores();
   const alvo = $('#aovivo-numeros');
   if (!alvo) return;
   // Só redesenha quando algo muda, para não fechar a lista de episódios nem perder a posição de leitura.
   const assinatura = JSON.stringify([{ ...aoVivo.dados, agora: null }, aoVivo.erro, sessaoPainel.dados?.ativa,
-    sessaoPainel.dados?.session_id]);
+    sessaoPainel.dados?.session_id, producaoEspera()]);
   if (assinatura === aoVivo.desenhado) return;
   aoVivo.desenhado = assinatura;
+  preencher($('#aovivo-titulo'), desenharTitulo());
+  preencher($('#aovivo-etapas'), desenharEtapas());
   preencher($('#aovivo-faixa'), desenharFaixa());
   preencher(alvo, desenharAoVivo());
 }
 
+function desenharTitulo() {
+  const { episodio, sessao } = aoVivo.dados || {};
+  const p = sessaoPainel.dados;
+  const conhecido = estado.dados.episodios.find(e => e.slug === episodio?.slug);
+  return [h('h1', {}, episodio?.titulo || (p?.canal === estado.canal && p.tema) || 'Produção ao vivo'),
+    h('p', { class: 'discreto' }, [conhecido?.duracao && duracao(conhecido.duracao),
+      sessao && 'produzido com ' + nomeModelo(sessao.modelo)].filter(Boolean).join(', '))];
+}
+
+// As etapas do motor em ordem. Amarelo só quando a vez é do usuário; azul enquanto algo roda.
+function desenharEtapas() {
+  const episodio = aoVivo.dados?.episodio;
+  if (!episodio?.grupos.length) return [];
+  const { grupos, entregue } = episodio;
+  const emCurso = grupos.findIndex(g => ['rodando', 'revisao', 'falhou'].includes(g.estado));
+  const atual = entregue ? -1 : emCurso >= 0 ? emCurso : grupos.findIndex(g => g.estado !== 'ok');
+  const espera = daSessao() && producaoEspera();
+  const classe = (g, i) => i === atual ? 'atual ' + (g.estado === 'falhou' ? 'falhou' : g.estado === 'rodando' ? 'rodando'
+    : g.estado === 'revisao' || espera ? 'espera' : '') : g.estado === 'ok' ? 'feita' : '';
+  const nomeEstado = g => (MARCAS[g.estado] || MARCAS.pendente)[2];
+  return [h('p', { class: 'etapa-curta' }, atual >= 0 ? `Etapa ${atual + 1} de ${grupos.length}: ${grupos[atual].nome}`
+    : `${grupos.length} etapas concluídas`),
+  h('ol', { class: 'etapas' }, grupos.map((g, i) => h('li', { class: classe(g, i), title: nomeEstado(g),
+    'aria-current': i === atual ? 'step' : null }, h('span', {}, g.nome, h('span', { class: 'so-leitor' }, `, ${nomeEstado(g)}`)))))];
+}
+
+const situacaoVivo = (classe, texto) => h('p', { class: 'situacao ' + classe }, texto);
+
+// Vídeo pronto: a próxima ação do usuário é o envio, que continua com a revisão e a confirmação da ficha.
+function proximoPassoEntregue(...outros) {
+  const e = estado.dados.episodios.find(x => x.slug === aoVivo.dados?.episodio?.slug);
+  const acoes = botoes => botoes.length ? h('div', { class: 'acoes-sessao' }, botoes) : null;
+  if (!e || e.ignorado) return acoes(outros);
+  if (e.situacao === 'pronto') {
+    return [h('p', {}, 'Os arquivos estão neste computador. Falta revisar o envio ao YouTube.'),
+      acoes([botao('Revisar envio', () => abrirFicha(e.slug), 'primario'), ...outros])];
+  }
+  return [NO_YOUTUBE.includes(e.situacao) ? h('p', {}, `No YouTube: ${SITUACOES[e.situacao][0].toLocaleLowerCase('pt-BR')}`
+    + (e.data ? `, ${data(e.data)}.` : '.')) : null, acoes(outros)];
+}
+
 function faixaAoVivo(episodio, sessao) {
-  const faixa = (classe, titulo, ...linhas) => h('div', { class: 'aviso vivo-faixa ' + classe },
-    h('strong', {}, titulo), linhas.filter(Boolean).map(l => typeof l === 'string' ? h('p', {}, l) : l));
+  const faixa = (classe, titulo, ...linhas) => h('div', { class: 'decisao ativa' },
+    situacaoVivo({ '': 'espera', ok: 'ok', neutro: 'neutro', erro: 'erro' }[classe], titulo),
+    linhas.flat().filter(Boolean).map(l => typeof l === 'string' ? h('p', {}, l) : l));
+  if (episodio.entregue && (!sessao || sessao.situacao.tipo === 'encerrada')) {
+    return faixa('ok', 'Vídeo entregue', proximoPassoEntregue());
+  }
   if (!sessao) {
-    return faixa('neutro', 'Nenhuma sessão do Claude encontrada para este episódio',
-      'Abaixo aparece só o que o motor registrou.');
+    return faixa('neutro', 'Nenhuma sessão do Claude encontrada para este vídeo',
+      'A tela mostra só o que o motor registrou.');
   }
   const s = sessao.situacao, desde = quando(s.desde);
   if (s.tipo === 'esperando') {
@@ -488,7 +602,7 @@ function faixaAoVivo(episodio, sessao) {
     return faixa('', 'Sem atividade recente', s.detalhe && `Sem resposta de: ${s.detalhe}.`,
       `Nada novo desde ${desde}. A sessão pode ter sido fechada ou estar esperando uma permissão.`);
   }
-  return faixa(episodio.entregue ? 'ok' : 'neutro', episodio.entregue ? 'Vídeo entregue' : 'Sessão parada',
+  return faixa('neutro', 'Sessão parada',
     s.desde && `Último turno em ${desde}.`);
 }
 
@@ -503,9 +617,10 @@ function arquivosAoVivo(episodio) {
 }
 
 // Material do vídeo: fica fora das áreas redesenhadas e cada peça é criada uma vez, para um vídeo tocando não parar.
-const material = { secoes: new Map(), nos: new Map() };
-const GRUPOS_MATERIAL = { final: 'Vídeo final', previa: 'Prévia', storyboard: 'Storyboard',
+const material = { secoes: new Map(), nos: new Map(), aba: null, chave: '', recente: 0, tudo: new Set() };
+const GRUPOS_MATERIAL = { final: 'Capa e textos', previa: 'Prévia', storyboard: 'Storyboard',
   pesquisa: 'Imagens pesquisadas', acervo: 'Originais baixados' };
+const PECAS_A_VISTA = 10;
 const AJUSTES = { previa: 'Ajuste na prévia: ', storyboard: 'Ajuste no storyboard: ', pesquisa: 'Ajuste nas imagens: ' };
 
 const enderecoArquivo = (canal, slug, item) => '/arquivo?' + new URLSearchParams({ canal, slug, nome: item.nome,
@@ -573,45 +688,101 @@ function acoesMaterial(grupo, slug, itens, aprovadoEm) {
   return acoes;
 }
 
-// Cada grupo pode ser recolhido; abre sozinho o que mudou por último, que é o que está em decisão.
+// O vídeo mais novo, entre o final e a prévia, fica grande ao lado da decisão.
+function pecaPrincipal(episodio) {
+  return ['final', 'previa'].flatMap(grupo => (episodio.material?.[grupo] || []).filter(i => i.tipo === 'video')
+    .map(item => ({ grupo, item }))).reduce((a, b) => !a || b.item.versao > a.item.versao ? b : a, null);
+}
+
+function mostrarPrincipal(canal, slug, principal, episodio) {
+  const alvo = $('#aovivo-principal'), duo = alvo.parentElement;
+  duo.classList.toggle('sem-peca', !principal);
+  if (!principal) { alvo.replaceChildren(); return; }
+  const { grupo, item } = principal;
+  const endereco = enderecoArquivo(canal, slug, item);
+  const chave = 'principal ' + endereco;
+  if (!material.nos.has(chave)) {
+    const capa = episodio.material.final?.find(i => i.nome === 'thumbnail.jpg');
+    const video = h('video', { src: endereco, controls: true, preload: 'metadata', playsinline: true,
+      poster: capa && enderecoArquivo(canal, slug, capa), 'aria-label': grupo === 'final' ? 'Vídeo final' : 'Prévia do vídeo' });
+    const deitar = () => video.closest('.duo')?.classList.toggle('deitado', video.videoWidth > video.videoHeight);
+    video.addEventListener('loadedmetadata', deitar);
+    material.nos.set(chave, h('div', { class: 'peca-principal' }, video, h('p', { class: 'discreto' })));
+  }
+  const no = material.nos.get(chave), video = no.querySelector('video');
+  no.querySelector('p').textContent = grupo === 'previa' ? 'Prévia: ' + item.nome.split('/').pop()
+    : episodio.entregue ? 'Vídeo final' : 'Vídeo renderizado, ainda não entregue';
+  duo.classList.toggle('deitado', video.videoWidth > video.videoHeight);
+  const acoes = material.secoes.get(`${canal}/${slug}/${grupo}`)?.soPrincipal;
+  sincronizar(alvo, [no, acoes].filter(Boolean));
+}
+
+// Um grupo por vez, em abas; o que mudou por último abre sozinho, que é o que está em decisão.
 function mostrarMaterial() {
   const alvo = $('#aovivo-material');
   if (!alvo) return;
   const episodio = aoVivo.dados?.episodio;
-  if (!episodio) { alvo.replaceChildren(); return; }
+  if (!episodio) {
+    alvo.hidden = true;
+    mostrarPrincipal(null, null, null);
+    return;
+  }
   const { slug } = episodio, canal = estado.canal;
-  const versaoDe = grupo => Math.max(0, ...(episodio.material?.[grupo] || []).map(i => i.versao));
-  const recente = Object.keys(GRUPOS_MATERIAL).reduce((a, b) => versaoDe(b) > versaoDe(a) ? b : a);
-  const secoes = Object.entries(GRUPOS_MATERIAL).map(([grupo, nome]) => {
+  const principal = pecaPrincipal(episodio);
+  const versaoDe = itens => Math.max(0, ...itens.map(i => i.versao));
+  const abas = [];
+  for (const [grupo, nome] of Object.entries(GRUPOS_MATERIAL)) {
     const itens = episodio.material?.[grupo] || [];
-    if (!itens.length) return null;
+    if (!itens.length) continue;
     const chave = `${canal}/${slug}/${grupo}`;
     let s = material.secoes.get(chave);
     if (!s) {
-      s = { titulo: h('summary'), grade: h('div', { class: 'grade' }), acoes: h('div', { class: 'acoes-sessao' }),
-        versao: 0 };
-      s.raiz = h('details', { class: 'material' }, s.titulo, s.grade, s.acoes);
+      s = { grade: h('div', { class: 'grade grade-' + grupo }), acoes: h('div', { class: 'acoes-sessao' }) };
+      s.mais = botao('', () => { material.tudo.add(chave); mostrarMaterial(); });
+      s.raiz = h('div', { class: 'material' }, s.grade, s.mais, s.acoes);
       material.secoes.set(chave, s);
     }
-    if (grupo === recente && versaoDe(grupo) > s.versao) s.raiz.open = true;
-    s.versao = versaoDe(grupo);
-    s.titulo.textContent = (grupo === 'final' && !episodio.entregue ? 'Vídeo renderizado, ainda não entregue' : nome)
-      + ` (${itens.length})`;
     const licencas = grupo === 'acervo' && episodio.arquivos.includes('sources/acervo-proposto.md')
-      ? { nome: 'sources/acervo-proposto.md', tipo: 'texto', versao: 0, legenda: 'ver a lista e as licenças' } : null;
-    sincronizar(s.grade, [...itens, ...(licencas ? [licencas] : [])].map(item => pecaDe(canal, slug, item)));
+      ? [{ nome: 'sources/acervo-proposto.md', tipo: 'texto', versao: 0, legenda: 'ver a lista e as licenças' }] : [];
+    const pecas = [...itens.filter(i => i !== principal?.item), ...licencas];
+    const visiveis = material.tudo.has(chave) ? pecas : pecas.slice(0, PECAS_A_VISTA);
+    sincronizar(s.grade, visiveis.map(item => pecaDe(canal, slug, item)));
+    s.mais.hidden = visiveis.length === pecas.length;
+    s.mais.textContent = `Mostrar todos (${pecas.length})`;
     const enviado = sessaoPainel.dados?.material_aprovado?.[`${slug}/${grupo}`];
     // Arquivo mais novo que a aprovação pede uma aprovação nova.
-    const aprovadoEm = enviado && Date.parse(enviado) >= s.versao ? enviado : null;
+    const aprovadoEm = enviado && Date.parse(enviado) >= versaoDe(itens) ? enviado : null;
     const assinatura = JSON.stringify([podeDecidir(), aprovadoEm, itens.length,
       sessaoPainel.dados?.mensagens.map(m => m.aprovacoes?.map(a => a.pendente))]);
     if (s.assinatura !== assinatura) {
       s.assinatura = assinatura;
       s.acoes.replaceChildren(...acoesMaterial(grupo, slug, itens, aprovadoEm));
     }
-    return s.raiz;
-  }).filter(Boolean);
-  sincronizar(alvo, secoes);
+    // Grupo que só tem o vídeo grande não vira aba: o que se decide sobre ele fica junto do vídeo.
+    s.soPrincipal = pecas.length ? null : s.acoes;
+    if (pecas.length) {
+      if (s.acoes.parentElement !== s.raiz) s.raiz.append(s.acoes);
+      abas.push({ grupo, nome, n: pecas.length, versao: versaoDe(pecas), raiz: s.raiz });
+    }
+  }
+  mostrarPrincipal(canal, slug, principal, episodio);
+  alvo.hidden = !abas.length;
+  if (!abas.length) return;
+  const nova = abas.reduce((a, b) => b.versao > a.versao ? b : a);
+  if (material.chave !== `${canal}/${slug}` || nova.versao > material.recente || !abas.some(a => a.grupo === material.aba)) {
+    material.aba = nova.grupo;
+  }
+  Object.assign(material, { chave: `${canal}/${slug}`, recente: nova.versao });
+  const [botoes, corpo] = alvo.querySelectorAll('.abas, .aba-corpo');
+  const desenho = JSON.stringify([material.aba, abas.map(a => [a.grupo, a.n])]);
+  if (botoes.dataset.desenho !== desenho) {
+    const comFoco = botoes.contains(document.activeElement);
+    botoes.dataset.desenho = desenho;
+    preencher(botoes, abas.map(a => h('button', { type: 'button', class: 'botao', 'aria-pressed': String(a.grupo === material.aba),
+      onclick: () => { material.aba = a.grupo; mostrarMaterial(); } }, `${a.nome} (${a.n})`)));
+    if (comFoco) botoes.querySelector('[aria-pressed=true]').focus();
+  }
+  sincronizar(corpo, [abas.find(a => a.grupo === material.aba).raiz]);
 }
 
 function desenharFaixa() {
@@ -631,7 +802,7 @@ function desenharFaixa() {
       : doPainel || (alheia && !episodio.entregue) ? null
         : faixaAoVivo(episodio || { entregue: false }, alheia ? { situacao: { tipo: 'encerrada' } } : sessao),
     rodando ? h('div', { class: 'cartao vivo-rodando' },
-      h('strong', {}, `Etapa em andamento: ${NOMES_ETAPAS[rodando.id] || rodando.id}`),
+      h('strong', {}, `Rodando agora: ${NOMES_ETAPAS[rodando.id] || rodando.id}`),
       h('p', { class: 'discreto' }, `Começou ${quando(rodando.inicio)}.`),
       quadros ? [h('div', { class: 'progresso', role: 'img', 'aria-label': `${quadros.feitos} de ${quadros.total} quadros` },
         h('div', { style: `width:${100 * quadros.feitos / quadros.total}%` })),
@@ -744,7 +915,7 @@ function montarCaixa(chave) {
     atividade: h('p', { class: 'discreto' }), erro: h('div', { role: 'status' }), nos: new Map(),
     conversa: h('div', { class: 'conversa', tabindex: '0', 'aria-label': 'Conversa com o Claude' }) };
   caixa.base = h('div', {}, caixa.botoes, campo, caixa.erro);
-  caixa.rodape = h('div', { class: 'cartao vivo-conversa' }, h('h2', {}, 'Conversa'), caixa.meta, caixa.conversa,
+  caixa.rodape = h('div', { class: 'vivo-conversa' }, caixa.meta, caixa.conversa,
     h('div', { class: 'acoes-sessao' }, encerrar));
   return caixa;
 }
@@ -883,8 +1054,17 @@ function botoesAprovacao({ mensagem, achado, indice }) {
   const etapa = NOMES_ETAPAS[achado.etapa] || achado.etapa;
   const nota = h('textarea', { rows: 2, maxlength: 600, 'aria-label': 'Nota da revisão' });
   nota.value = achado.nota;
-  const rodar = botao(achado.etapa === 'audio-review' ? 'Assisti, ouvi no celular e no fone, e aprovo'
-    : 'Conferi o material e aprovo', async () => {
+  // A audição só libera com as três declarações marcadas; o servidor recebe a mesma confirmação de antes.
+  const audicao = achado.etapa === 'audio-review';
+  const declaracoes = audicao ? ['Assisti do começo ao fim', 'Ouvi no celular', 'Ouvi no fone'].map(texto =>
+    h('input', { type: 'checkbox', 'aria-label': texto, onchange: () => conferir() })) : [];
+  const dica = h('p', { class: 'discreto', role: 'status' });
+  const conferir = () => {
+    rodar.disabled = declaracoes.some(d => !d.checked);
+    dica.textContent = rodar.disabled ? 'Marque os três itens para liberar a aprovação.'
+      : 'Aprovar não publica nada: o vídeo é finalizado neste computador.';
+  };
+  const rodar = botao(audicao ? 'Aprovar vídeo' : 'Conferi o material e aprovo', async () => {
     rodar.disabled = true;
     try {
       const resposta = await comCarregando(ROTULOS_SESSAO.aprovar, () => api('/api/sessao/aprovar',
@@ -901,39 +1081,65 @@ function botoesAprovacao({ mensagem, achado, indice }) {
     const restam = sessaoPainel.dados.mensagens.some(m => m.aprovacoes?.some(a => a.pendente));
     if (!restam) await acaoSessao('responder', { texto: `Rodei a aprovação de ${achado.etapa} pelo painel. Pode continuar.` });
   }, 'primario');
+  if (audicao) conferir();
   const detalhes = h('details', { open: achado.nota.length < 12 }, h('summary', {}, 'Nota que será registrada'),
     h('label', { class: 'campo' }, 'Com as suas palavras, de 12 a 600 caracteres', nota),
     h('div', { class: 'texto comando' }, achado.comando));
-  return h('div', { class: 'aprovacao' }, h('p', {}, h('strong', {}, `Sua aprovação: ${etapa}`), ' ',
-    h('span', { class: 'discreto' }, achado.slug)),
+  return h('div', { class: 'aprovacao' }, audicao
+    ? h('div', { class: 'declaracoes' }, declaracoes.map(d => h('label', {}, d, d.getAttribute('aria-label'))))
+    : h('p', {}, h('strong', {}, `Sua aprovação: ${etapa}`)),
     achado.registrada_em ? h('p', {}, `Há uma aprovação anterior (${quando(achado.registrada_em)}), de antes deste pedido.`)
       : null,
     h('div', { class: 'acoes-sessao' }, rodar, botaoResposta('Pedir ajuste', `Ajuste antes de aprovar (${etapa}): `)),
-    detalhes);
+    audicao ? dica : null, detalhes);
 }
 
-const TITULOS_CARTAO = { pergunta: 'O Claude precisa da sua decisão', permissao: 'Precisa da sua permissão',
-  trabalhando: 'Claude está trabalhando', aprovacao: 'Falta a sua aprovação', entregue: 'Vídeo entregue',
-  erro: 'O Claude Code terminou com erro', parada: 'Sessão fechada', fim: 'O Claude parou e espera você' };
+// Situação (com a cor dela) e título de cada cartão.
+const TITULOS_CARTAO = {
+  pergunta: ['espera', 'Esperando você', 'O Claude precisa da sua decisão'],
+  permissao: ['espera', 'Esperando você', 'Autorize ou negue este pedido'],
+  trabalhando: ['rodando', 'Claude está trabalhando', 'Você não precisa fazer nada agora'],
+  aprovacao: ['espera', 'Esperando você', 'Falta a sua aprovação'],
+  entregue: ['ok', 'Vídeo entregue', null],
+  erro: ['erro', 'Parado', 'O Claude Code terminou com erro'],
+  parada: ['neutro', 'Sessão fechada', 'Retome para continuar este vídeo'],
+  fim: ['espera', 'Esperando você', 'O Claude parou e espera você'],
+};
+
+// Relatório longo não empurra a decisão para baixo: fica o começo, e o resto abre em tela grande.
+function mensagemNoCartao(texto, inteira) {
+  if (inteira || texto.length <= 600) return textoLongo(texto, 'Mensagem do Claude');
+  const comeco = texto.split(/\n\s*\n/).map(p => p.trim()).find(p => p && !/^(#|\||```|[-*]\s|\d+[.)]\s)/.test(p)) || '';
+  const curto = comeco.length > 320 ? comeco.slice(0, 320).replace(/\s+\S*$/, '') + '…' : comeco;
+  return h('div', { class: 'longo' }, curto ? h('div', { class: 'texto md' }, markdown(curto)) : null,
+    botao('Ler a mensagem inteira', () => lerInteiro('Mensagem do Claude', texto)));
+}
+
+// O que falta na lista de tarefas do Claude, para saber o que vem depois.
+const proximosPassos = () => (aoVivo.dados?.sessao?.lista || []).filter(i => i.estado !== 'completed').slice(0, 5);
 
 function desenharDecisao(p, cartao, contexto) {
   const { tipo } = cartao;
+  const [classe, situacao, tituloCartao] = TITULOS_CARTAO[tipo];
+  const audicao = tipo === 'aprovacao' && cartao.aprovacoes.some(a => a.achado.etapa === 'audio-review');
   const interromper = botao('Interromper', () => acaoSessao('interromper', {}, interromper));
   const botoes = tipo === 'pergunta' ? formularioPergunta(cartao.pedido)
     : tipo === 'permissao' ? cartaoPermissoes(p)
     : tipo === 'aprovacao' ? cartao.aprovacoes.map(botoesAprovacao)
     : tipo === 'trabalhando' ? h('div', { class: 'acoes-sessao' }, p.ativa && interromper,
       botaoResposta('Mandar mensagem…'))
-    : tipo === 'entregue' ? h('div', { class: 'acoes-sessao' }, botaoResposta('Mandar mensagem…'))
+    : tipo === 'entregue' ? proximoPassoEntregue(botaoResposta('Mandar mensagem…'))
     : [h('div', { class: 'acoes-sessao' }, enviarContinuar(tipo === 'erro' ? 'Tentar de novo'
       : tipo === 'parada' ? 'Retomar' : 'Continuar'), botaoResposta('Responder…')),
     h('p', { class: 'discreto' }, 'Continuar não aprova roteiro, voz paga, download nem outra etapa.')];
-  const mensagens = tipo === 'trabalhando' ? [] : contexto;
+  const mensagens = ['trabalhando', 'entregue'].includes(tipo) ? [] : contexto;
   return {
-    contexto: [h('h2', {}, TITULOS_CARTAO[tipo]),
-      tipo === 'trabalhando' ? [sessaoPainel.caixa.atividade, h('p', { class: 'discreto' }, 'Nada para decidir agora.')]
-        : null,
-      mensagens.map(m => h('div', { class: 'msg ' + m.quem }, textoLongo(semComando(m.texto), 'Mensagem do Claude'),
+    contexto: [situacaoVivo(classe, situacao),
+      audicao ? h('h2', {}, 'Assista ao vídeo inteiro antes de aprovar') : tituloCartao && h('h2', {}, tituloCartao),
+      tipo === 'trabalhando' ? [sessaoPainel.caixa.atividade,
+        h('ul', { class: 'proximos-passos', role: 'list' }, proximosPassos().map(i => h('li', {}, h('span', {}, i.texto),
+          h('span', { class: 'discreto' }, i.estado === 'in_progress' ? 'Agora' : 'Depois'))))] : null,
+      mensagens.map(m => h('div', { class: 'msg ' + m.quem }, mensagemNoCartao(semComando(m.texto), tipo === 'fim'),
         gradeAnexos(anexosNovos(m.anexos)))),
       tipo === 'pergunta' ? gradeAnexos(anexosNovos(cartao.pedido.anexos)) : null],
     botoes,
@@ -1063,9 +1269,10 @@ function mostrarSessao() {
   const alvo = $('#aovivo-sessao'), acoes = $('#aovivo-acoes'), rodape = $('#aovivo-conversa');
   if (!alvo) return;
   const p = sessaoPainel.dados;
+  rodape.parentElement.hidden = !p || p.canal !== estado.canal || !daSessao();
   if (!p || p.canal !== estado.canal) {
     sessaoPainel.caixa = null;
-    $('#aovivo-decisao').classList.remove('ativa', 'espera', 'botoes-antes');
+    $('#aovivo-decisao').classList.remove('ativa');
     preencher(acoes);
     preencher(rodape);
     preencher(alvo, p?.ativa ? h('div', { class: 'aviso' },
@@ -1079,7 +1286,7 @@ function mostrarSessao() {
   const caixa = sessaoPainel.caixa;
   if (!daSessao()) {
     // A caixa fica guardada fora da tela, com o que já foi digitado.
-    $('#aovivo-decisao').classList.remove('ativa', 'espera', 'botoes-antes');
+    $('#aovivo-decisao').classList.remove('ativa');
     preencher(acoes);
     preencher(rodape);
     const aviso = avisoOutroVideo(p);
@@ -1097,17 +1304,14 @@ function mostrarSessao() {
     preencher(rodape, caixa.rodape);
   }
   const cartao = cartaoAtual(p);
-  const decide = ['pergunta', 'permissao', 'aprovacao', 'fim', 'erro'].includes(cartao.tipo);
   $('#aovivo-decisao').classList.add('ativa');
-  $('#aovivo-decisao').classList.toggle('espera', decide);
-  // Perguntas e permissões pedem os botões à vista; o material vem depois, sem sair do lugar no documento.
-  $('#aovivo-decisao').classList.toggle('botoes-antes', ['pergunta', 'permissao', 'trabalhando'].includes(cartao.tipo));
   trecho('meta', p.session_id, () => preencher(caixa.meta, [p.tema, ' · ', p.modelo === 'opus' ? 'Opus' : 'Sonnet',
     ' · esforço ', ESFORCOS[p.esforco] || p.esforco, ' · permissões ',
     p.permissoes === 'auto' ? 'automáticas' : 'perguntadas', p.voz === 'edge' ? ' · voz grátis (Edge)' : ''].join('')));
   // Entregue, o aviso de sessão encerrada é só ruído ao lado do resultado.
   const contexto = desdeSuaResposta(p.mensagens).filter(m => cartao.tipo !== 'entregue' || m.quem !== 'aviso');
-  const assinatura = [cartao.tipo, p.pedidos.map(x => x.id), p.ativa,
+  const assinatura = [cartao.tipo, cartao.tipo === 'trabalhando' && proximosPassos(),
+    cartao.tipo === 'entregue' && aoVivo.dados?.episodio?.slug, p.pedidos.map(x => x.id), p.ativa,
     contexto.map(m => [m.em, anexosNovos(m.anexos).map(a => a.nome)]),
     cartao.aprovacoes?.map(x => [x.mensagem.em, x.indice, x.achado.registrada_em])];
   trecho('cartao', assinatura, () => {
@@ -1244,16 +1448,64 @@ function formularioNovo(o) {
 }
 
 // Claude Code: vale para os dois canais. Instalação e login são locais; o teste pergunta algo ao modelo.
-const claude = { dados: null, erro: '', ocupada: false };
+const claude = { dados: null, erro: '', ocupada: false, login: null, acompanhando: false, codigo: null };
 
 async function consultarClaude(rotulo, pedido) {
   claude.ocupada = true;
   claude.erro = '';
   pintarClaude();
-  try { claude.dados = await comCarregando(rotulo, pedido); }
+  try {
+    claude.dados = await comCarregando(rotulo, pedido);
+    if (claude.dados.login) claude.login = claude.dados.login;
+  }
   catch (erro) { claude.erro = erro.message; }
   claude.ocupada = false;
   pintarClaude();
+  acompanharLogin();
+}
+
+// Login oficial: o Claude Code abre o navegador e o painel só acompanha até terminar.
+async function pedirLogin(caminho, corpo = {}) {
+  claude.erro = '';
+  try { claude.login = await api('/api/claude/' + caminho, corpo); }
+  catch (erro) { claude.erro = erro.message; }
+  pintarClaude();
+  acompanharLogin();
+}
+
+async function acompanharLogin() {
+  if (claude.acompanhando || claude.login?.estado !== 'aguardando') return;
+  claude.acompanhando = true;
+  while (claude.login.estado === 'aguardando') {
+    await new Promise(r => setTimeout(r, 1500));
+    const antes = JSON.stringify(claude.login);
+    try { claude.login = await api('/api/claude/login'); } catch { continue; }
+    if (JSON.stringify(claude.login) !== antes) pintarClaude();
+  }
+  claude.acompanhando = false;
+  claude.codigo = null;
+  if (claude.login.estado !== 'concluido') return;
+  consultarClaude('Verificando o Claude Code', () => api('/api/claude'));
+  if (!claude.lendo) consultarLimites();
+}
+
+function esperaLogin() {
+  const l = claude.login;
+  if (l?.estado === 'falhou') return h('p', { class: 'texto-erro' }, l.erro);
+  if (l?.estado === 'concluido') return h('p', {}, 'Login concluído.');
+  if (l?.estado !== 'aguardando') return null;
+  if (!claude.codigo) {  // guardado entre os redesenhos, para não apagar o que está sendo colado
+    const campo = h('input', { type: 'password', autocomplete: 'off', required: true });
+    claude.codigo = h('form', { class: 'form-conexao', onsubmit: ev => {
+      ev.preventDefault();
+      const codigo = campo.value;
+      campo.value = '';
+      pedirLogin('codigo', { codigo });
+    } }, h('label', { class: 'campo' }, 'Se o site mostrar um código, cole aqui', campo),
+      h('button', { type: 'submit', class: 'botao' }, 'Enviar código'));
+  }
+  return [h('p', {}, 'Conclua o login na página do Claude que abriu no navegador. ',
+    l.endereco ? ['Se ela não abriu, ', link(l.endereco, 'abra por aqui'), '.'] : null), claude.codigo];
 }
 
 // Limites do plano: a consulta não gasta nada, mas abre um processo, então não se repete a cada redesenho.
@@ -1292,15 +1544,21 @@ function pintarClaude() {
       : `✕ ${nomes[t.modelo]} não respondeu, ${quando(t.em)}: ${t.erro}`));
   alvo.replaceChildren(...[
     h('div', {}, h('h2', {}, 'Claude'), h('p', { class: 'discreto' }, 'Cria e conduz os vídeos pelo painel, nos dois canais')),
-    h('div', {}, h('strong', {}, situacao), d?.versao ? h('p', { class: 'discreto' }, `Claude Code ${d.versao.split(' ')[0]}`) : null,
-      d && !d.conectado && d.instalado ? h('p', { class: 'discreto' }, 'No terminal: claude auth login --claudeai') : null),
-    h('div', { class: 'acoes' }, claude.ocupada ? null : [
+    h('div', {}, h('strong', {}, situacao), d?.versao ? h('p', { class: 'discreto' }, `Claude Code ${d.versao.split(' ')[0]}`) : null),
+    h('div', { class: 'acoes' }, claude.ocupada ? null : claude.login?.estado === 'aguardando'
+      ? botao('Cancelar login', () => pedirLogin('cancelar')) : [
+      d?.instalado && !d.conectado ? botao('Entrar', () => pedirLogin('entrar'), 'primario') : null,
       botao('Verificar', () => {
         consultarClaude('Verificando o Claude Code', () => api('/api/claude'));
         if (!claude.lendo) consultarLimites();
       }),
-      d?.conectado ? [testar('opus'), testar('sonnet'), testar('haiku')] : null]),
+      d?.conectado ? [testar('opus'), testar('sonnet'), testar('haiku'), botao('Trocar conta', () => {
+        if (confirm('Entrar com outra conta troca o login do Claude Code em todo este computador, inclusive no terminal. Continuar?')) {
+          pedirLogin('entrar');
+        }
+      })] : null]),
     h('div', { class: 'mensagem-conexao', role: 'status' }, claude.erro ? h('p', { class: 'texto-erro' }, claude.erro) : null,
+      esperaLogin(),
       d?.erro ? h('p', { class: 'texto-erro' }, d.erro) : null, d && !d.conectado ? null : blocoLimites(), testes,
       d?.conectado ? h('p', { class: 'discreto' }, 'O teste faz uma pergunta curta ao modelo e usa um pouco do seu plano.') : null),
   ]);
@@ -1315,16 +1573,40 @@ function linhaClaude() {
   return h('section', { class: 'linha-conexao', id: 'claude-conexao' });
 }
 
-const eleven = { dados: null, ocupada: false, erro: '' };
+const eleven = { dados: null, ocupada: false, erro: '', recusa: '', aviso: '', formulario: null };
 
-async function consultarEleven() {
+async function pedirEleven(rotulo, pedido, aviso = '') {
   eleven.ocupada = true;
-  eleven.erro = '';
+  eleven.erro = eleven.recusa = eleven.aviso = '';
   pintarEleven();
-  try { eleven.dados = await comCarregando('Consultando a ElevenLabs', () => api('/api/elevenlabs')); }
-  catch (erro) { eleven.erro = erro.message; }
+  try {
+    eleven.dados = await comCarregando(rotulo, pedido);
+    eleven.aviso = aviso;
+  }
+  // Chave nova recusada não muda a que está em uso: o saldo dela continua na tela.
+  catch (erro) { eleven[aviso ? 'recusa' : 'erro'] = erro.message; }
   eleven.ocupada = false;
   pintarEleven();
+}
+
+const consultarEleven = () => pedirEleven('Consultando a ElevenLabs', () => api('/api/elevenlabs'));
+
+// Guardado entre os redesenhos, para não apagar a chave que está sendo colada.
+function formularioEleven() {
+  if (eleven.formulario) return eleven.formulario;
+  const campo = h('input', { type: 'password', autocomplete: 'off', required: true });
+  eleven.formulario = h('form', { class: 'form-conexao', onsubmit: ev => {
+    ev.preventDefault();
+    const chave = campo.value;
+    campo.value = '';
+    pedirEleven('Conferindo a chave na ElevenLabs', () => api('/api/elevenlabs/guardar', { chave }),
+      'Chave guardada. Vale para as sessões de produção que o painel abrir a partir de agora.');
+  } },
+    h('p', { class: 'discreto' }, 'Crie a chave em ', link('https://elevenlabs.io/app/settings/api-keys', 'ElevenLabs, em API Keys'),
+      ', com acesso a Text to Speech e a leitura do usuário (User: Read). Conferir a chave não gasta créditos.'),
+    h('label', { class: 'campo' }, 'Chave da ElevenLabs', campo),
+    h('button', { type: 'submit', class: 'botao primario' }, 'Conferir e guardar'));
+  return eleven.formulario;
 }
 
 function pintarEleven() {
@@ -1337,10 +1619,18 @@ function pintarEleven() {
     : d && !d.configurada ? 'Chave não configurada' : falha ? 'Não foi possível consultar' : 'Consultando…';
   const uso = comUso ? `${numero(d.usados)} de ${numero(d.limite)} créditos usados`
     + (d.porcentagem === null ? '' : ` (${numero(d.porcentagem)}%)`) : '';
+  const aberto = !eleven.aviso && alvo.querySelector('details')?.open;
   alvo.replaceChildren(...[
     h('div', {}, h('h2', {}, 'ElevenLabs'), h('p', { class: 'discreto' }, 'Voz das narrações, nos dois canais')),
-    h('div', {}, h('strong', {}, situacao), uso ? h('p', {}, uso) : null),
-    h('div', { class: 'acoes' }, eleven.ocupada ? null : botao('Atualizar', consultarEleven)),
+    h('div', {}, h('strong', {}, situacao), uso ? h('p', {}, uso) : null,
+      d?.origem ? h('p', { class: 'discreto' }, d.origem === 'painel' ? 'Chave guardada no painel'
+        : 'Chave da variável do Windows') : null),
+    h('div', { class: 'acoes' }, eleven.ocupada ? null : [botao('Atualizar', consultarEleven),
+      d?.origem === 'painel' ? botao('Remover chave', () => {
+        if (confirm('Remover a chave guardada no painel? Se houver uma na variável do Windows, ela volta a ser usada.')) {
+          pedirEleven('Removendo a chave', () => api('/api/elevenlabs/esquecer', {}), 'Chave removida do painel.');
+        }
+      }) : null]),
     h('div', { class: 'mensagem-conexao', role: 'status' },
       falha ? h('p', { class: 'texto-erro' }, falha) : null,
       comUso && d.porcentagem !== null ? h('div', { class: 'progresso', role: 'img', 'aria-label': uso },
@@ -1348,9 +1638,11 @@ function pintarEleven() {
       comUso ? h('p', { class: 'discreto' }, [`Restam ${numero(d.restantes)}`,
         d.renova_em && `renova em ${data(d.renova_em, false)}`, `consultado ${quando(d.verificado_em)}`]
         .filter(Boolean).join(' · ')) : null,
-      d && !d.configurada ? h('p', { class: 'discreto' }, 'Guarde a chave na variável de ambiente ELEVENLABS_API_KEY '
-        + 'do Windows e clique em Atualizar. Ela não é digitada nem mostrada no painel.') : null),
-  ]);
+      eleven.recusa ? h('p', { class: 'texto-erro' }, eleven.recusa) : null,
+      eleven.aviso ? h('p', {}, eleven.aviso) : null),
+    d ? h('details', { class: 'troca-conexao', open: !d.configurada || Boolean(eleven.recusa) || aberto },
+      h('summary', {}, d.configurada ? 'Trocar a chave' : 'Informar a chave'), formularioEleven()) : null,
+  ].filter(Boolean));
 }
 
 function linhaElevenLabs() {
@@ -1373,10 +1665,10 @@ const PAGINAS = {
   visao() {
     const d = estado.dados;
     const agendados = todos().filter(e => e.situacao === 'agendado').sort(porData);
-    const prontos = prontosParaRevisar();
-    const incompletos = comMaterialFaltando();
     const pendentes = retomas();
-    const resumo = (n, rotulo, href, onclick) => h('a', { href, onclick }, h('strong', {}, n), ' ', rotulo);
+    const revisar = [...pendentes, ...prontosParaRevisar()];
+    const incompletos = comMaterialFaltando().length;
+    const abertas = d.episodios.filter(e => e.situacao === 'producao').length;
     const avisos = [];
     if (!d.autenticado) avisos.push(['YouTube desconectado. ', h('a', { href: '#conexoes' }, 'Conectar YouTube')]);
     if (d.erro_catalogo) avisos.push('Catálogo: ' + d.erro_catalogo);
@@ -1384,31 +1676,30 @@ const PAGINAS = {
     if (!d.inventario && d.autenticado) avisos.push('Atualize o YouTube para identificar vídeos enviados pelo Studio.');
     else if (d.inventario?.partial) avisos.push('A última leitura do YouTube ficou incompleta.');
     const comAviso = d.episodios.filter(e => e.avisos.length && !e.ignorado && e.situacao !== 'incompleto');
+    const livre = proximoDiaLivre().slice(0, 10), amanha = proximoDia(diaISO(Date.now()));
+    const semPressa = (texto, href, acao, onclick) => h('li', {}, h('span', {}, texto), h('a', { href, onclick }, acao));
     return [
-      h('header', { class: 'cabecalho-painel' }, h('h1', {}, 'Visão geral'),
-        h('div', { id: 'acao-visao' })),
-      h('div', { class: 'resumo-operacional' },
-        resumo(prontos.length, 'para revisar', '#envios', irParaFila('pronto')),
-        pendentes.length ? resumo(pendentes.length, 'com envio pendente', '#envios', irParaFila('retoma')) : null,
-        resumo(agendados.length, agendados.length ? 'agendados, até ' + data(agendados.at(-1).data, false).slice(0, 5) : 'agendados',
-          '#calendario'),
-        resumo(todos().filter(e => e.situacao === 'publicado').length, 'publicados', '#videos'),
-        resumo(d.episodios.filter(e => e.situacao === 'producao').length, 'em produção', '#producao')),
-      avisos.map(a => h('p', { class: 'mensagem-painel' }, a)),
-      h('div', { class: 'visao-grade' },
-        h('div', {},
-          comAviso.length ? h('section', { class: 'aviso pendencias' }, h('h2', {}, 'Precisa de atenção'),
-            h('ul', { class: 'lista-pendencias' },
-              comAviso.map(e => h('li', {}, titulo(e), h('p', { class: 'discreto' }, e.avisos.join(' ')))))) : null,
-          h('section', {}, h('div', { class: 'secao-titulo' }, h('h2', {}, 'Para revisar'),
-            pendentes.length + prontos.length > 5 ? h('a', { href: '#envios', onclick: irParaFila(pendentes.length ? 'retoma' : 'pronto') }, 'Ver fila') : null),
-          listaFila([...pendentes, ...prontos].slice(0, 5), 'Nenhum vídeo pronto para revisão.')),
-          incompletos.length ? h('p', { class: 'linha-resumo' },
-            incompletos.length === 1 ? '1 vídeo com material faltando. ' : `${incompletos.length} vídeos com material faltando. `,
-            h('a', { href: '#envios', onclick: irParaFila('incompleto') }, 'Ver lista')) : null),
-        h('section', { class: 'visao-agenda' }, h('div', { class: 'secao-titulo' }, h('h2', {}, 'Próximas publicações'),
-          h('a', { href: '#calendario' }, 'Calendário')), agenda(agendados.slice(0, 8)),
-          agendados.length ? h('p', { class: 'discreto' }, 'Horário de Fortaleza') : null)),
+      h('header', { class: 'cabecalho-tela' }, h('div', {},
+        h('h1', {}, !revisar.length ? 'Nenhum vídeo espera a sua revisão'
+          : revisar.length === 1 ? '1 vídeo espera a sua revisão' : `${revisar.length} vídeos esperam a sua revisão`),
+        h('p', { class: 'discreto' }, livre === amanha ? `Amanhã, ${diaPorExtenso(amanha)}, ainda não tem vídeo agendado.`
+          : `A agenda está cheia até ${diaPorExtenso(proximoDia(livre, -1))}. O próximo dia livre é ${diaPorExtenso(livre)}.`)),
+      h('div', { id: 'acao-visao' })),
+      avisos.map(a => h('p', { class: 'aviso' }, a)),
+      comAviso.length ? h('section', { class: 'aviso pendencias' }, h('h2', {}, 'Precisa de atenção'),
+        h('ul', { class: 'lista-pendencias' },
+          comAviso.map(e => h('li', {}, titulo(e), h('p', { class: 'discreto' }, e.avisos.join(' ')))))) : null,
+      revisar.length ? h('section', { 'aria-label': 'Vídeos para revisar' },
+        h('ul', { class: 'revisoes', role: 'list' }, revisar.slice(0, 3).map((e, i) => cartaoRevisao(e, i === 0))),
+        revisar.length > 3 ? h('p', {}, h('a', { href: '#envios', onclick: irParaFila(pendentes.length ? 'retoma' : 'pronto') },
+          `Ver os ${revisar.length} na fila de envio`)) : null)
+        : h('p', {}, h('a', { href: '#novovideo' }, 'Começar um vídeo novo'), ' ou ', h('a', { href: '#pautas' }, 'escolher uma pauta'), '.'),
+      agenda(agendados),
+      h('section', {}, h('div', { class: 'secao-titulo' }, h('h2', {}, 'Sem pressa')), h('ul', { class: 'sem-pressa', role: 'list' },
+        incompletos ? semPressa(incompletos === 1 ? '1 vídeo com material faltando' : `${incompletos} vídeos com material faltando`,
+          '#envios', 'Ver lista', irParaFila('incompleto')) : null,
+        abertas ? semPressa(abertas === 1 ? '1 produção aberta' : `${abertas} produções abertas`, '#producao', 'Ver produções') : null,
+        semPressa('Comentários sem resposta, buscados só quando você pedir', '#comentarios', 'Buscar comentários'))),
     ];
   },
 
@@ -1423,25 +1714,30 @@ const PAGINAS = {
     const redesenhar = () => {
       const texto = filtro.texto.toLocaleLowerCase('pt-BR').trim();
       const encontrados = grupos[filtro.opcao].filter(e => bate(texto, e.titulo, e.slug, e.catalogo_id));
-      itens.replaceChildren(...[listaFila(encontrados, texto ? 'Nenhum vídeo corresponde à busca.' : vazios[filtro.opcao], true)].flat());
+      itens.replaceChildren(listaFila(encontrados, texto ? 'Nenhum vídeo desta aba corresponde à busca.' : vazios[filtro.opcao]));
     };
-    const filtros = h('div', { class: 'filtros-fila', role: 'group', 'aria-label': 'Situação na fila' });
+    const filtros = h('div', { class: 'abas', role: 'group', 'aria-label': 'Situação na fila' });
     for (const [chave, rotulo] of Object.entries(abas)) {
-      filtros.append(h('button', { type: 'button', 'data-filtro': chave, 'aria-pressed': String(filtro.opcao === chave),
-        onclick: () => {
-          filtro.opcao = chave;
-          for (const b of filtros.children) b.setAttribute('aria-pressed', String(b.dataset.filtro === chave));
-          redesenhar();
-        } }, rotulo, ' ', h('span', {}, grupos[chave].length)));
+      const aba = botao(`${rotulo} (${grupos[chave].length})`, () => {
+        filtro.opcao = chave;
+        for (const b of filtros.children) b.setAttribute('aria-pressed', String(b === aba));
+        redesenhar();
+      });
+      aba.setAttribute('aria-pressed', String(filtro.opcao === chave));
+      filtros.append(aba);
     }
     redesenhar();
+    const livre = proximoDiaLivre();
     return [
-      h('header', { class: 'cabecalho-painel' }, h('h1', {}, 'Fila de envio')),
-      estado.dados.erro_envios ? h('p', { class: 'mensagem-painel texto-erro' }, estado.dados.erro_envios) : null,
-      h('input', { class: 'busca-fila', type: 'search', placeholder: 'Buscar por título, slug ou ID',
-        'aria-label': 'Buscar na fila', value: filtro.texto,
-        oninput: ev => { filtro.texto = ev.target.value; redesenhar(); } }),
-      filtros, itens,
+      h('header', { class: 'cabecalho-tela' }, h('div', {}, h('h1', {}, 'Fila de envio'),
+        livre ? h('p', { class: 'discreto' }, `O próximo dia livre na agenda é ${diaPorExtenso(livre.slice(0, 10))}.`) : null),
+      h('input', { class: 'busca-fila', type: 'search', placeholder: 'Buscar vídeo', 'aria-label': 'Buscar na fila', value: filtro.texto,
+        oninput: ev => { filtro.texto = ev.target.value; redesenhar(); } })),
+      estado.diaLivre ? h('div', { class: 'dia-escolhido' },
+        h('p', {}, h('strong', {}, `Escolha o vídeo para ${diaPorExtenso(estado.diaLivre)}.`), ' A data já vai preenchida.'),
+        botao('Cancelar', ev => { estado.diaLivre = null; ev.target.parentElement.remove(); })) : null,
+      estado.dados.erro_envios ? h('p', { class: 'texto-erro' }, estado.dados.erro_envios) : null,
+      h('section', {}, filtros, itens),
     ];
   },
 
@@ -1510,16 +1806,23 @@ const PAGINAS = {
     });
     queueMicrotask(mostrarSessao);
     queueMicrotask(mostrarMaterial);
-    return [h('h1', {}, 'Produção ao vivo'), h('div', { id: 'aovivo-escolha' }),
-      h('div', { id: 'aovivo-faixa' }, desenharFaixa()),
-      h('div', { id: 'aovivo-decisao', class: 'decisao' }, h('div', { id: 'aovivo-sessao' }),
-        h('div', { id: 'aovivo-material' }), h('div', { id: 'aovivo-acoes' })),
-      h('details', { class: 'vivo-detalhes', open: aoVivo.detalhes, ontoggle: ev => {
-        aoVivo.detalhes = ev.target.open;
+    const recolhido = (chave, nome, ...corpo) => h('details', { class: 'vivo-detalhes', open: aoVivo[chave],
+      ontoggle: ev => {
+        aoVivo[chave] = ev.target.open;
         const conversa = sessaoPainel.caixa?.conversa;
         if (conversa && ev.target.open) conversa.scrollTop = conversa.scrollHeight;
-      } }, h('summary', {}, 'Detalhes: conversa, etapas do motor, arquivos e tokens'),
-      h('div', { id: 'aovivo-conversa' }), h('div', { id: 'aovivo-numeros' }, desenharAoVivo()))];
+      } }, h('summary', {}, nome), corpo);
+    return [
+      h('header', { class: 'cabecalho-tela' }, h('div', { id: 'aovivo-titulo' }, desenharTitulo()), h('div', { id: 'aovivo-escolha' })),
+      h('section', { id: 'aovivo-etapas', 'aria-label': 'Etapas do vídeo' }, desenharEtapas()),
+      h('div', { class: 'duo sem-peca' }, h('div', { id: 'aovivo-principal' }),
+        h('div', { class: 'vivo-agora' },
+          h('div', { id: 'aovivo-decisao', class: 'decisao' }, h('div', { id: 'aovivo-sessao' }), h('div', { id: 'aovivo-acoes' })),
+          h('div', { id: 'aovivo-faixa' }, desenharFaixa()))),
+      h('section', { id: 'aovivo-material', hidden: true }, h('h2', {}, 'Material do vídeo'), h('div', { class: 'abas' }),
+        h('div', { class: 'aba-corpo' })),
+      h('section', {}, recolhido('conversa', 'Conversa com o Claude', h('div', { id: 'aovivo-conversa' })),
+        recolhido('detalhes', 'Detalhes técnicos', h('div', { id: 'aovivo-numeros' }, desenharAoVivo())))];
   },
 
   novovideo() {
@@ -1529,7 +1832,7 @@ const PAGINAS = {
 
   producao() {
     return [
-      h('h1', {}, 'Em produção'),
+      h('h1', {}, 'Todas as produções'),
       vazio('Estado conforme o último registro de cada episódio; abra o vídeo e use "Conferir aprovações" para validar os arquivos.'),
       comBusca('producao', 'Buscar episódio', null, texto => tabela(['Título', 'Etapas', 'Próxima etapa', 'Estado'],
         estado.dados.episodios.filter(e => ['producao', 'erro', 'legado'].includes(e.situacao) && bate(texto, e.titulo, e.slug)).map(e => {
@@ -1717,13 +2020,16 @@ function formularioEnvio(e, canal) {
     [['yes', 'Sim'], ['no', 'Não']].map(([v, r]) => h('label', {}, h('input', { type: 'radio', name: nome, value: v,
       required: true, checked: typeof valor === 'boolean' && (v === 'yes') === valor }), ' ', r)));
   const quando = h('input', { type: 'datetime-local', name: 'quando' });
-  const linhaData = h('p', { hidden: true }, h('label', { class: 'campo' }, 'Data e hora (Fortaleza)', quando), ' ',
+  // Veio de um dia livre da agenda: a escolha já começa em Agendar, naquela data. Nada é enviado sem revisar o plano.
+  const naVaga = Boolean(estado.diaLivre) && e.situacao !== 'publicado';
+  if (naVaga) quando.value = estado.diaLivre + 'T08:00';
+  const linhaData = h('p', { hidden: !naVaga }, h('label', { class: 'campo' }, 'Data e hora (Fortaleza)', quando), ' ',
     botao('Usar próximo dia livre às 08:00', () => { quando.value = proximoDiaLivre(); resultado.replaceChildren(); }, 'pequeno'));
   const form = h('form', { onsubmit: ev => ev.preventDefault(),
     onchange: ev => { resultado.replaceChildren(); if (ev.target.name === 'modo') linhaData.hidden = ev.target.value !== 'agendar'; } },
     h('fieldset', {}, h('legend', {}, 'Como enviar'), [['privado', 'Privado'], ['agendar', 'Agendar'], ['publico', 'Publicar agora']]
       .filter(([v]) => !(v === 'agendar' && e.situacao === 'publicado')).map(([v, r]) =>
-      h('label', {}, h('input', { type: 'radio', name: 'modo', value: v, required: true }), ' ', r))),
+      h('label', {}, h('input', { type: 'radio', name: 'modo', value: v, required: true, checked: naVaga && v === 'agendar' }), ' ', r))),
     linhaData,
     h('p', {}, h('label', { class: 'campo' }, 'Categoria', h('select', { name: 'categoria', required: true },
       h('option', { value: '' }, 'Escolha…'), estado.categorias.map(c => h('option', { value: c }, c))))),
@@ -1899,17 +2205,53 @@ async function abrirFicha(slug, mensagem) {
 $('#ficha').addEventListener('close', () => $('#ficha').replaceChildren()); // para o vídeo
 
 // ---- início ---------------------------------------------------------------------------------------------------------
+// Números do menu: o que espera o usuário na fila e na produção aberta pelo painel.
+function producaoEspera() {
+  const p = sessaoPainel.dados;
+  if (!p || p.canal !== estado.canal) return false;
+  const entregue = aoVivo.dados?.painel?.entregue
+    || estado.dados?.episodios.some(e => e.titulo === p.tema && e.situacao !== 'producao');
+  return p.pedidos.length > 0 || p.mensagens.some(m => m.aprovacoes?.some(a => a.pendente))
+    || (!entregue && p.ativa && ['aguardando', 'erro'].includes(p.estado));
+}
+
+function mostrarContadores() {
+  if (!estado.dados) return;
+  const contagens = { '#envios': [prontosParaRevisar().length + retomas().length, 'para revisar'],
+    '#aovivo': [producaoEspera() ? 1 : 0, 'esperando você'] };
+  for (const [href, [n, rotulo]] of Object.entries(contagens)) {
+    const alvo = document.querySelector(`#menu a[href="${href}"]`);
+    if (alvo.querySelector('.contador')?.textContent === String(n)) continue;
+    alvo.querySelector('.contador')?.remove();
+    if (n) alvo.append(h('b', { class: 'contador', 'aria-label': `${n} ${rotulo}` }, n));
+  }
+  const total = Object.values(contagens).reduce((soma, [n]) => soma + n, 0);
+  preencher($('#abrir-menu'), 'Menu', total ? h('b', { class: 'contador', 'aria-label': `${total} esperando você` }, total) : null);
+}
+
+// Fora da Produção ao vivo ninguém mais consulta a sessão, e o aviso do menu ficaria parado.
+async function vigiarSessao() {
+  if (!document.hidden && location.hash !== '#aovivo') {
+    try {
+      sessaoPainel.dados = (await api('/api/sessao')).producao;
+      mostrarContadores();
+    } catch { /* o painel foi fechado: a próxima ação mostra o erro */ }
+  }
+  setTimeout(vigiarSessao, 20000);
+}
+
 function desenharPagina() {
   if (!estado.dados) return;
   const nome = Object.hasOwn(PAGINAS, location.hash.slice(1)) ? location.hash.slice(1) : 'visao';
-  $('#secao').value = '#' + nome;
   document.querySelectorAll('#menu a').forEach(a => a.getAttribute('href') === '#' + nome
     ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  if (nome !== 'envios') estado.diaLivre = null;
+  // Fora de #conteudo antes do redesenho, para o botão não se perder.
+  $('.lateral-rodape').prepend(leituraYoutube);
   $('#conteudo').dataset.pagina = nome;
   $('#conteudo').replaceChildren(...PAGINAS[nome]().flat(Infinity).filter(Boolean));
-  botaoAtualizar.classList.toggle('primario', nome === 'visao');
-  if (nome === 'visao') $('#acao-visao').append(botaoAtualizar);
-  else $('.lateral-rodape').prepend(botaoAtualizar);
+  if (nome === 'visao') $('#acao-visao').append(leituraYoutube);
+  mostrarContadores();
 }
 
 async function iniciar() {
@@ -1920,14 +2262,17 @@ async function iniciar() {
   const salvo = localStorage.getItem('canal');
   estado.canal = canais.some(c => c.id === salvo) ? salvo : canais[0].id;
   select.value = estado.canal;
-  const secao = $('#secao');
-  secao.replaceChildren(...[...document.querySelectorAll('#menu a')].map(a =>
-    h('option', { value: a.getAttribute('href') }, a.textContent)));
-  secao.addEventListener('change', () => { location.hash = secao.value; });
+  const abrirMenu = $('#abrir-menu');
+  const menuAberto = aberto => {
+    $('.lateral').classList.toggle('aberta', aberto);
+    abrirMenu.setAttribute('aria-expanded', String(aberto));
+  };
+  abrirMenu.addEventListener('click', () => menuAberto(!$('.lateral').classList.contains('aberta')));
   select.addEventListener('change', async () => {
     estado.canal = select.value;
     localStorage.setItem('canal', estado.canal);
-    Object.assign(estado, { dados: null, comentarios: null, conciliacao: null, respostas: {}, sugestoes: {}, cartoes: {}, filtros: {}, mes: null });
+    Object.assign(estado, { dados: null, comentarios: null, conciliacao: null, respostas: {}, sugestoes: {}, cartoes: {}, filtros: {}, mes: null, diaLivre: null });
+    $('.lateral-rodape').prepend(leituraYoutube);
     $('#conteudo').replaceChildren(vazio('Carregando…'));
     await recarregar();
   });
@@ -1935,15 +2280,16 @@ async function iniciar() {
     const el = ev.target;
     el.disabled = true;
     try { await executar('atualizar'); await recarregar(); }
-    catch (erro) { $('#ultima').textContent = erro.message; }
+    catch (erro) { textoLeitura.textContent = erro.message; }
     finally { el.disabled = false; }
   });
   $('#carregando-fundo').addEventListener('click', dispensar);
   // Esc: a ação continua e o carregamento não reaparece sozinho. ('cancel' só vem do usuário; 'close' chega atrasado
   // também quando o próprio painel fecha, e esconderia o carregamento da ação seguinte.)
   $('#carregando').addEventListener('cancel', dispensar);
-  window.addEventListener('hashchange', () => { desenharPagina(); window.scrollTo(0, 0); });
+  window.addEventListener('hashchange', () => { menuAberto(false); desenharPagina(); window.scrollTo(0, 0); });
   await recarregar();
+  vigiarSessao();
 }
 
 iniciar().catch(erro => $('#conteudo').replaceChildren(h('div', { class: 'aviso erro' }, erro.message)));

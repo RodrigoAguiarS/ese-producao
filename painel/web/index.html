@@ -9,29 +9,31 @@
 </head>
 <body>
   <aside class="lateral">
-    <div class="marca">Painel de envios</div>
-    <label class="campo">Canal
-      <select id="canal"></select>
-    </label>
-    <label class="campo navegacao-mobile">Seção
-      <select id="secao"></select>
-    </label>
-    <nav id="menu">
-      <a href="#visao">Visão geral</a>
-      <a href="#envios">Fila de envio</a>
-      <a href="#calendario">Calendário</a>
-      <a href="#videos">No YouTube</a>
-      <a href="#novovideo">Novo vídeo</a>
-      <a href="#aovivo">Produção ao vivo</a>
-      <a href="#producao">Em produção</a>
-      <a href="#pautas">Pautas</a>
-      <a href="#comentarios">Comentários</a>
-      <a href="#desempenho">Desempenho</a>
-      <a href="#conexoes" class="nav-conexoes">Conexões</a>
-    </nav>
-    <div class="lateral-rodape">
-      <button id="atualizar" class="botao">Atualizar do YouTube</button>
-      <p id="ultima" class="discreto" role="status"></p>
+    <button type="button" id="abrir-menu" class="botao" aria-expanded="false" aria-controls="menu">Menu</button>
+    <select id="canal" aria-label="Canal"></select>
+    <div id="menu">
+      <a href="#novovideo" class="botao primario">Novo vídeo</a>
+      <nav aria-label="Principal">
+        <a href="#visao">Visão geral</a>
+        <h2>Produzir</h2>
+        <a href="#pautas">Pautas</a>
+        <a href="#aovivo">Produção ao vivo</a>
+        <a href="#producao">Todas as produções</a>
+        <h2>Publicar</h2>
+        <a href="#envios">Fila de envio</a>
+        <a href="#calendario">Calendário</a>
+        <a href="#videos">No YouTube</a>
+        <h2>Público</h2>
+        <a href="#comentarios">Comentários</a>
+        <a href="#desempenho">Desempenho</a>
+      </nav>
+      <div class="lateral-rodape">
+        <div id="leitura-youtube">
+          <p id="ultima" class="discreto" role="status"></p>
+          <button type="button" id="atualizar" class="botao primario">Atualizar do YouTube</button>
+        </div>
+        <nav aria-label="Ajustes"><a href="#conexoes" class="botao">Conexões</a></nav>
+      </div>
     </div>
   </aside>
 

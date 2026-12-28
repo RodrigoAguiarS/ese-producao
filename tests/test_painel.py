@@ -19,8 +19,10 @@ sys.path.insert(0, str(ENGINE / 'painel'))
 
 import ao_vivo  # noqa: E402
 import aprovacao  # noqa: E402
+import chaves  # noqa: E402
 import creditos  # noqa: E402
 import dados  # noqa: E402
+import login_claude  # noqa: E402
 import operacoes  # noqa: E402
 import respostas  # noqa: E402
 import servidor  # noqa: E402
@@ -282,12 +284,110 @@ class CreditosElevenLabs(unittest.TestCase):
     def test_falhas_viram_aviso_sem_expor_a_chave(self):
         self.assertIn('User: Read', self.consultar(codigo=401, motivo='missing_permissions')['erro'])
         self.assertIn('não aceitou', self.consultar(codigo=401, motivo='invalid_api_key')['erro'])
+        self.assertIn('não aceitou', self.consultar(codigo=400)['erro'])
         self.assertIn('HTTP 500', self.consultar(codigo=500)['erro'])
         self.assertIn('Não foi possível', self.consultar({'outro': 1})['erro'])
 
         def sem_chave():
             raise ValueError('sem chave')
         self.assertFalse(creditos.consultar(sem_chave, None)['configurada'])
+
+
+@unittest.skipUnless(os.name == 'nt', 'cofre do Windows')
+class ChaveElevenLabs(Base):
+    CHAVE = 'sk_' + 'a1' * 24
+    SALDO = {'configurada': True, 'usados': 1, 'limite': 10, 'restantes': 9}
+
+    def guardar(self, chave=CHAVE, **resposta):
+        with mock.patch.object(chaves.creditos, 'consultar', return_value=resposta or self.SALDO) as consulta:
+            saida = chaves.guardar(self.engine, chave)
+        self.assertEqual(consulta.call_args.args[0](), chave.strip())
+        return saida
+
+    def test_guarda_criptografada_e_vale_no_lugar_da_variavel_do_windows(self):
+        self.assertEqual(chaves.variaveis(self.engine), {})
+        saida = self.guardar(f' {self.CHAVE}\n')
+        self.assertEqual(saida['origem'], 'painel')
+        self.assertNotIn(self.CHAVE, json.dumps(saida))
+        self.assertNotIn(self.CHAVE.encode(), chaves.arquivo(self.engine).read_bytes())
+        self.assertEqual([a.name for a in chaves.arquivo(self.engine).parent.iterdir()], ['elevenlabs.dpapi'])
+        self.assertEqual(chaves.variaveis(self.engine), {'ELEVENLABS_API_KEY': self.CHAVE})
+        with mock.patch.dict('os.environ', {'ELEVENLABS_API_KEY': 'chave-do-windows', **chaves.variaveis(self.engine)}):
+            self.assertEqual(chaves.voz.elevenlabs_api_key(), self.CHAVE, 'o motor de voz lê a chave do painel')
+        with mock.patch.object(chaves.creditos, 'consultar', return_value=self.SALDO) as consulta:
+            self.assertEqual(chaves.situacao(self.engine)['origem'], 'painel')
+            self.assertEqual(consulta.call_args.args[0](), self.CHAVE)
+            self.assertEqual(chaves.esquecer(self.engine)['origem'], 'windows')
+            self.assertIs(consulta.call_args.args[0], chaves.voz.elevenlabs_api_key)
+        self.assertEqual(chaves.variaveis(self.engine), {})
+
+    def test_chave_recusada_preserva_a_anterior(self):
+        self.guardar()
+        with self.assertRaisesRegex(ValueError, 'não aceitou.*Nada foi alterado'):
+            self.guardar('sk_' + 'b2' * 24, configurada=True, erro=chaves.creditos.RECUSA)
+        for invalida in (None, '', 'curta', self.CHAVE + '\nX: y'):
+            with self.assertRaisesRegex(ValueError, 'não parece'):
+                chaves.guardar(self.engine, invalida)
+        self.assertEqual(chaves.guardada(self.engine), self.CHAVE)
+
+    def test_chave_sem_leitura_da_conta_e_aceita_com_aviso(self):
+        self.assertIn('User: Read', self.guardar(configurada=True, erro=chaves.creditos.SEM_PERMISSAO)['erro'])
+        self.assertEqual(chaves.guardada(self.engine), self.CHAVE)
+
+    def test_cofre_de_outro_usuario_vira_aviso(self):
+        chaves.arquivo(self.engine).parent.mkdir()
+        chaves.arquivo(self.engine).write_bytes(b'ilegivel')
+        self.assertIn('cole a chave de novo', chaves.situacao(self.engine)['erro'])
+
+
+class LoginDoClaude(Base):
+    FALSO = r"""
+import os, sys
+assert sys.argv[1:] == ['auth', 'login', '--claudeai'], sys.argv
+assert 'ANTHROPIC_API_KEY' not in os.environ
+sys.stdout.write("Opening\nIf the browser didn't open, visit:\nhttps://claude.ai/oauth/authorize?x=1\nPaste code here if prompted > ")
+sys.stdout.flush()
+if sys.stdin.readline().strip() != 'certo#1':
+    sys.exit("Couldn't log in: That code wasn't accepted.")
+"""
+
+    def setUp(self):
+        super().setUp()
+        gravar(self.engine / 'login_falso.py', self.FALSO)
+        self.login = login_claude.Login(self.engine, [sys.executable, str(self.engine / 'login_falso.py')])
+        self.addCleanup(self.login.cancelar)
+        with mock.patch.dict('os.environ', ANTHROPIC_API_KEY='x'):
+            self.assertEqual(self.login.entrar()['estado'], 'aguardando')
+        self.esperar(lambda s: s['endereco'])
+
+    def esperar(self, condicao):
+        for _ in range(200):
+            if condicao(self.login.situacao()):
+                return self.login.situacao()
+            time.sleep(0.05)
+        self.fail(str(self.login.situacao()))
+
+    def test_mostra_o_endereco_e_conclui_com_o_codigo(self):
+        self.assertEqual(self.login.situacao()['endereco'], 'https://claude.ai/oauth/authorize?x=1')
+        proc = self.login.proc
+        self.login.entrar()
+        self.assertIs(self.login.proc, proc, 'dois cliques não abrem dois logins')
+        for invalido in (None, '', 'a b c d', 'certo#1\nmais'):
+            with self.assertRaisesRegex(ValueError, 'código inteiro'):
+                self.login.codigo(invalido)
+        self.login.codigo('certo#1')
+        self.assertIsNone(self.esperar(lambda s: s['estado'] == 'concluido')['erro'])
+        with self.assertRaisesRegex(ValueError, 'já terminou'):
+            self.login.codigo('certo#1')
+
+    def test_codigo_recusado(self):
+        self.login.codigo('errado')
+        self.assertIn('não foi aceito', self.esperar(lambda s: s['estado'] == 'falhou')['erro'])
+
+    def test_cancelar_encerra_o_processo(self):
+        proc = self.login.proc
+        self.assertEqual(self.login.cancelar(), {'estado': 'parado', 'endereco': None, 'erro': None})
+        proc.wait(timeout=10)
 
 
 class AoVivo(Base):
@@ -514,6 +614,15 @@ class ComSessaoFalsa(Base):
 
 
 class Criar(ComSessaoFalsa):
+    def test_sessao_recebe_a_chave_de_voz_guardada_no_painel(self):
+        abrir = subprocess.Popen
+        with mock.patch.object(sessao_claude.chaves, 'variaveis', return_value={'ELEVENLABS_API_KEY': 'do-painel'}), \
+                mock.patch.object(sessao_claude.subprocess, 'Popen', side_effect=abrir) as aberto:
+            self.criar()
+        env = aberto.call_args_list[0].kwargs['env']
+        self.assertEqual(env['ELEVENLABS_API_KEY'], 'do-painel')
+        self.assertNotIn('ANTHROPIC_API_KEY', env)
+
     def test_criar_abre_uma_sessao_sem_chave_de_api_e_so_uma(self):
         self.criar()
         atual = self.esperar(lambda p: p['estado'] == 'aguardando')
@@ -863,6 +972,22 @@ class Http(Base):
     def test_sessao_exige_o_codigo_do_painel(self):
         self.assertEqual(self.pedir('/api/sessao/criar', data=b'{"canal":"e_se","tema":"a"}')[0], 403)
         self.assertEqual(self.pedir('/api/sessao')[0], 200)
+        for caminho in ('elevenlabs/guardar', 'elevenlabs/esquecer', 'claude/entrar', 'claude/codigo', 'claude/cancelar'):
+            self.assertEqual(self.pedir('/api/' + caminho, data=b'{}')[0], 403, caminho)
+
+    def test_conexoes_pela_tela(self):
+        painel = self.servidor.RequestHandlerClass.painel
+        token = {'X-Painel-Token': self.servidor.RequestHandlerClass.token}
+        with mock.patch.object(servidor.chaves, 'guardar', return_value={'configurada': True}) as guardar:
+            self.assertEqual(self.pedir('/api/elevenlabs/guardar', data=b'{"chave":"abc"}', headers=token)[0], 200)
+        guardar.assert_called_once_with(painel.engine, 'abc')
+        with mock.patch.object(painel.login, 'entrar', return_value={'estado': 'aguardando'}) as entrar:
+            with mock.patch.object(painel.producao, 'vivo', return_value=True):
+                codigo, corpo = self.pedir('/api/claude/entrar', data=b'{}', headers=token)
+                self.assertEqual((codigo, 'produção aberta' in json.loads(corpo)['erro']), (400, True))
+            entrar.assert_not_called()
+            self.assertEqual(self.pedir('/api/claude/entrar', data=b'{}', headers=token)[0], 200)
+        self.assertEqual(json.loads(self.pedir('/api/claude/login')[1])['estado'], 'parado')
 
     def test_producao_ao_vivo_recusa_episodio_desconhecido(self):
         self.assertEqual(self.pedir('/api/ao-vivo?canal=e_se&slug=..%2F..%2Fx')[0], 400)
@@ -1021,6 +1146,35 @@ class Operacoes(Base):
                 operacoes.conexao(self.root, 'youtube', True)
         self.assertEqual(token.read_text(), 'credencial anterior')
         self.assertFalse(operacoes.estado_conexoes(self.root)['analytics']['salva'])
+
+    @unittest.skipUnless(os.name == 'nt', 'cofre do Windows')
+    def test_arquivo_do_google_enviado_pela_tela(self):
+        cliente = {'client_id': 'id-falso', 'client_secret': 'segredo-falso', **operacoes.ENDERECOS_GOOGLE}
+        self.assertEqual(operacoes.estado_conexoes(self.root)['cliente_google'], {'guardado': False, 'arquivo': None})
+        with self.assertRaisesRegex(ValueError, 'Falta o arquivo do Google'):
+            operacoes.conexao(self.root, 'youtube', True)
+        for conteudo, motivo in ((None, 'não é o JSON'), ('{', 'não é o JSON'), ('[]', 'não é o JSON'),
+                                 (json.dumps({'web': cliente}), 'App para computador'),
+                                 (json.dumps({'installed': {**cliente, 'token_uri': 'https://exemplo.test'}}), 'incompleto'),
+                                 (json.dumps({'installed': {**cliente, 'client_secret': ''}}), 'incompleto')):
+            with self.assertRaisesRegex(ValueError, motivo):
+                operacoes.guardar_cliente(self.root, conteudo)
+        gravar(self.root / 'client_secrets.json', {'installed': {'client_id': 'antigo'}})
+        operacoes.guardar_cliente(self.root, '\ufeff' + json.dumps({'installed': cliente}))
+        self.assertNotIn(b'segredo-falso', (self.root / '.youtube/client.dpapi').read_bytes())
+        self.assertEqual(operacoes.estado_conexoes(self.root)['cliente_google'],
+                         {'guardado': True, 'arquivo': 'client_secrets.json'})
+        lidos = []
+
+        def autorizar(vault, auth=False, secrets=None):
+            lidos.append((secrets, json.loads(Path(secrets).read_text(encoding='utf-8'))))
+            vault.write('token', {'t': 1})
+            return mock.Mock(**{'channel.return_value': {'id': 'c', 'title': 'Canal'}})
+        with mock.patch.dict(operacoes.CONEXOES, youtube=mock.Mock(token_name='token', side_effect=autorizar)):
+            operacoes.conexao(self.root, 'youtube', True)
+        self.assertEqual(lidos[0][1], {'installed': cliente}, 'o enviado pela tela vale no lugar do arquivo da pasta')
+        self.assertFalse(Path(lidos[0][0]).exists(), 'a cópia aberta some ao fim do login')
+        self.assertTrue(operacoes.estado_conexoes(self.root)['youtube']['salva'])
 
     def test_vinculo_grava_so_a_linha_revisada_e_bloqueia_mudanca(self):
         canal = {'id': 'canal', 'title': 'E SE...?'}

@@ -66,7 +66,7 @@ ese-producao/
 ### Preparação e credenciais
 
 1. Google Cloud: habilitar **YouTube Data API v3**, configurar consentimento e usuários de teste quando aplicável; criar cliente OAuth **Desktop app**.
-2. Salvar `canais\<id>\client_secrets.json` (fallback `client_secrets.json.json`), um por canal, ou usar `auth --client-secrets CAMINHO`. Exige seção `installed`; cliente Web recusado.
+2. Pelo painel: enviar o JSON em Conexões ([painel](painel/README.md)). Pelo terminal: salvar `canais\<id>\client_secrets.json` (fallback `client_secrets.json.json`), um por canal, ou usar `auth --client-secrets CAMINHO`. Exige seção `installed`; cliente Web recusado.
 3. Preparar ambiente **no produtor**, separado do Lemo; não instalar no Python/venv da biblioteca:
 
 ```powershell
@@ -104,7 +104,7 @@ O Markdown inclui o comando `yt.ps1 retencao` para correlacionar o CSV ao roteir
 
 Fontes: [autorização OAuth](https://developers.google.com/youtube/reporting/guides/authorization), [relatório de retenção](https://developers.google.com/youtube/analytics/channel_reports#video-audience-retention-reports), [reports.query](https://developers.google.com/youtube/analytics/reference/reports/query), [disponibilidade dos dados](https://support.google.com/youtube/answer/9314415?hl=pt-BR).
 
-`.gitignore`: `client_secret*.json*`, `.env*`, `.youtube/`, tokens/sessões e `.venv-youtube/`. Conferir `git ls-files` antes de compartilhar: exclusões não removem segredos já versionados. Nunca inserir tokens, URLs de sessão ou JSON OAuth nos episódios. Backup de episódio exclui cofre global. Credencial Desktop no arquivo local; cofre cifra tokens/registros de upload.
+`.gitignore`: `client_secret*.json*`, `.env*`, `.youtube/`, `.conexoes/`, tokens/sessões e `.venv-youtube/`. Conferir `git ls-files` antes de compartilhar: exclusões não removem segredos já versionados. Nunca inserir tokens, URLs de sessão ou JSON OAuth nos episódios. Backup de episódio exclui cofre global. Credencial Desktop no arquivo local; cofre cifra tokens/registros de upload.
 
 ### Validação, metadados e aprovação
 
@@ -438,7 +438,7 @@ Precedência (tools/ambiente.py e tools/ambiente.ps1): `lemo_root` do JSON, depo
 
 | Variável | Comportamento |
 |---|---|
-| `ELEVENLABS_API_KEY` | Segredo no ambiente do processo ou no ambiente do usuário Windows, lido pelo Registro. Não gravar no JSON, manifesto ou comandos versionados |
+| `ELEVENLABS_API_KEY` | Segredo no ambiente do processo ou no ambiente do usuário Windows, lido pelo Registro. Não gravar no JSON, manifesto ou comandos versionados. Sessões abertas pelo painel recebem a chave guardada em Conexões, se houver |
 | `LEMO_OPUSCAR_HOME` | Alternativa a `lemo_root` quando o JSON não o define; o runner a exporta (valor resolvido) aos subprocessos, junto com `ESE_PIPELINE=1`. `ESE_HISTORICO=1` libera, por decisão consciente, a execução direta das ferramentas históricas |
 | `PLAYWRIGHT_CHROME` | Definida pelo runner quando há `browser` configurado |
 | `PLAYWRIGHT_BROWSERS_PATH` | `doctor` usa para localizar navegador quando não há caminho explícito |

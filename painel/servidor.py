@@ -22,8 +22,9 @@ from urllib.parse import parse_qs, urlparse
 
 import ao_vivo
 import aprovacao
-import creditos
+import chaves
 import dados
+import login_claude
 import operacoes
 import respostas
 import sessao_claude
@@ -139,6 +140,7 @@ class Painel:
         self.engine, self.rodar = Path(engine), rodar
         self.tarefas, self.planos, self.rascunhos, self.vinculos = Tarefas(), {}, {}, {}
         self.producao = sessao_claude.Controlador(engine)
+        self.login = login_claude.Login(engine)
         self.propor, self.sugerir = temas.propor, respostas.sugerir
         self.comentarios, self.sugestoes = {}, {}  # por canal: o que foi lido nesta execução e o que já tem sugestão
 
@@ -367,6 +369,9 @@ class Painel:
 
             return tarefa('youtube', ('Conectar ' if autorizar else 'Verificar ') + servico, fazer,
                           chave=(canal, tipo, nome))
+        if nome == 'cliente_google':
+            conteudo = pedido.get('conteudo')
+            return tarefa('youtube', 'Guardar o arquivo do Google', lambda log: operacoes.guardar_cliente(root, conteudo))
         if nome == 'atualizar':
             def fazer(log):
                 inv = self.chamar(root, lambda _: None, 'youtube_api.py', 'videos', 'list', '--all')
@@ -598,11 +603,13 @@ class Manipulador(http.server.BaseHTTPRequestHandler):
                 return self.responder(200, ao_vivo.carregar(painel.engine, painel.raiz(q.get('canal')), q.get('slug'),
                                                             sessao_id=propria, viva=viva))
             if url.path == '/api/elevenlabs':
-                return self.responder(200, creditos.consultar())
+                return self.responder(200, chaves.situacao(painel.engine))
             if url.path == '/api/claude/limites':
                 return self.responder(200, painel.producao.limites())
             if url.path == '/api/claude':
-                return self.responder(200, painel.producao.conexao())
+                return self.responder(200, {**painel.producao.conexao(), 'login': painel.login.situacao()})
+            if url.path == '/api/claude/login':
+                return self.responder(200, painel.login.situacao())
             if url.path == '/api/sessao':
                 return self.responder(200, painel.producao.instantaneo())
             if url.path == '/api/novo':
@@ -639,6 +646,18 @@ class Manipulador(http.server.BaseHTTPRequestHandler):
                 return self.responder(200, {'tarefa': self.painel.acao(canal, pedido)})
             if self.path == '/api/claude/testar':
                 return self.responder(200, self.painel.producao.testar(str(pedido.get('modelo'))))
+            if self.path == '/api/claude/entrar':
+                if self.painel.producao.vivo():
+                    raise ValueError('Há uma produção aberta. Encerre-a antes de mudar o login do Claude.')
+                return self.responder(200, self.painel.login.entrar())
+            if self.path == '/api/claude/codigo':
+                return self.responder(200, self.painel.login.codigo(pedido.get('codigo')))
+            if self.path == '/api/claude/cancelar':
+                return self.responder(200, self.painel.login.cancelar())
+            if self.path == '/api/elevenlabs/guardar':
+                return self.responder(200, chaves.guardar(self.painel.engine, pedido.get('chave')))
+            if self.path == '/api/elevenlabs/esquecer':
+                return self.responder(200, chaves.esquecer(self.painel.engine))
             if self.path.startswith('/api/sessao/'):
                 producao, acao = self.painel.producao, self.path.rsplit('/', 1)[1]
                 if acao == 'criar':
@@ -702,6 +721,7 @@ def main():
         pass
     finally:
         servidor.RequestHandlerClass.painel.producao.encerrar()
+        servidor.RequestHandlerClass.painel.login.cancelar()
         servidor.server_close()
 
 
