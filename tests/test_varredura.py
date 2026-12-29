@@ -149,7 +149,7 @@ class Etapa(unittest.TestCase):
 
 class Modelos(unittest.TestCase):
     def test_etapa_entre_render_e_o_que_o_usuario_ve(self):
-        for canal, raiz, depois in (('e_se', '{root}', ('master',)), ('financas_explicador', '{shared_root}', ('preview', 'master'))):
+        for canal, raiz, depois in (('e_se', '{root}', ('master',)), ('ia', '{shared_root}', ('preview', 'master'))):
             with self.subTest(canal):
                 lista = read_json(RAIZ / f'canais/{canal}/config/pipeline-template.json')['steps']
                 ids = [s['id'] for s in lista]; steps = {s['id']: s for s in lista}

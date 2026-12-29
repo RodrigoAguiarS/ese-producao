@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "pipeline_revision": 9,
-  "channel_id": "financas_explicador",
+  "channel_id": "ia",
   "editorial_order": null,
   "production_ready": true,
   "steps": [
@@ -22,6 +22,7 @@
         "{yt_skills}/yt-script/hooks.json",
         "{yt_skills}/yt-script/hookscore.py",
         "{root}/tools/stages.py",
+        "{root}/tools/cta.py",
         "{shared_root}/tools/*.py",
         "{root}/config/ambiente.local.json"
       ],
@@ -74,6 +75,7 @@
         "{root}/config/yt-script.json",
         "{root}/config/voice.md",
         "{root}/tools/stages.py",
+        "{root}/tools/cta.py",
         "{shared_root}/tools/*.py",
         "{root}/config/ambiente.local.json",
         "{yt_skills}/yt-script/SKILL.md",
@@ -152,8 +154,10 @@
         "{yt_skills}/yt-script/hooks.json",
         "{yt_skills}/yt-script/hookscore.py",
         "{root}/tools/stages.py",
+        "{root}/tools/cta.py",
         "{shared_root}/tools/*.py",
         "{root}/config/ambiente.local.json",
+        "{root}/config/pronuncia.json",
         "{lib}/styles/{style}/STYLE.md",
         "{lib}/styles/{style}/DEMO.md",
         "{root}/config/catalogo-estilos.json",
@@ -225,8 +229,10 @@
         "{yt_skills}/yt-script/hooks.json",
         "{yt_skills}/yt-script/hookscore.py",
         "{root}/tools/stages.py",
+        "{root}/tools/cta.py",
         "{shared_root}/tools/*.py",
-        "{root}/config/ambiente.local.json"
+        "{root}/config/ambiente.local.json",
+        "{root}/config/pronuncia.json"
       ],
       "outputs": [
         "audio/voice/*.wav",
@@ -386,6 +392,7 @@
       ],
       "inputs": [
         "audio/narracao-raw.wav",
+        "timeline.json",
         "{root}/tools/stages.py",
         "{shared_root}/tools/*.py",
         "{root}/config/ambiente.local.json"

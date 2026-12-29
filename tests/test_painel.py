@@ -933,7 +933,7 @@ class Material(ComSessaoFalsa):
         registro = ao_vivo.pasta_sessoes(self.engine) / (atual['session_id'] + '.jsonl')
         gravar(registro, json.dumps(linha, separators=(',', ':')) + '\n')
         for canal, slug, grupo in (('e_se', 'antigo', 'pesquisa'), ('e_se', 'novo', 'previa'),
-                                   ('e_se', 'novo', 'final'), ('financas_explicador', 'novo', 'pesquisa')):
+                                   ('e_se', 'novo', 'final'), ('ia', 'novo', 'pesquisa')):
             with self.assertRaises(ValueError):
                 self.producao.aprovar_material(canal, slug, grupo)
         self.producao.aprovar_material('e_se', 'novo', 'pesquisa')
@@ -1252,6 +1252,38 @@ class Temas(Base):
         self.assertEqual(temas.sugestoes(self.root)['temas'], [])
         with self.assertRaises(ValueError):
             temas.adicionar(self.root, temas.chave('Kursk (2000)'))
+
+    def test_tela_separa_a_ultima_busca_das_anteriores(self):
+        self.relatorio(('Soyuz 11 (1971)', 3), ('Kursk (2000)', 2), ('Hindenburg (1937)', 3))
+        gravar(temas.pasta(self.root) / '20261226T000000Z-b' / 'temas.json',
+               {'coletado_em': AGORA.isoformat(), 'assunto': 'ciência', 'medidos': 1, 'sem_dados': 0,
+                'propostos': ['Laser (1960)'],
+                'temas': [{'id': temas.chave('Laser (1960)'), 'acontecimento': 'Laser (1960)', 'titulo': 'E se?',
+                           'canais': 1, 'multiplo': 2.0, 'forte': False, 'videos': []}]})
+        tela = temas.sugestoes(self.root)
+        self.assertEqual([t['acontecimento'] for t in tela['temas']], ['Laser (1960)'])
+        # Hindenburg já está no catálogo: sai das anteriores.
+        self.assertEqual([t['acontecimento'] for t in tela['anteriores']], ['Soyuz 11 (1971)', 'Kursk (2000)'])
+
+    def test_assunto_manda_no_pedido_ao_claude(self):
+        com, sem = temas.pedido_ao_claude(self.root, 'culinária'), temas.pedido_ao_claude(self.root, '')
+        self.assertIn('culinária', com)
+        for do_nicho in ('Momentos Históricos', 'Varie entre os assuntos', 'Soyuz 11'):
+            self.assertNotIn(do_nicho, com)
+            self.assertIn(do_nicho, sem)
+
+    @unittest.skipUnless((temas.youtube.skills_dir() / 'yt-viral/swipe.py').is_file(), 'yt-viral não instalada')
+    def test_busca_com_assunto_nao_leva_o_sufixo_do_catalogo(self):
+        consultas = []
+
+        class Cliente:
+            def search(self, consulta):
+                consultas.append(consulta)
+                return []
+
+        for assunto in ('ciência', ''):
+            temas.medir(self.root, [{'acontecimento': 'Kursk (2000)', 'titulo': 'E se?'}], assunto, cliente=Cliente())
+        self.assertEqual(consultas, ['Kursk (2000)', 'Kursk (2000)' + temas.catalog_spec(self.root)['busca_sufixo']])
 
     @unittest.skipUnless((temas.youtube.skills_dir() / 'yt-viral/swipe.py').is_file(), 'yt-viral não instalada')
     def test_medicao_usa_o_metodo_das_pautas_e_nao_toca_o_catalogo(self):

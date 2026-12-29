@@ -1,6 +1,6 @@
 # Pedir ou retomar um vídeo
 
-Exemplos do E SE...?: seguir [AGENTS.md](../../AGENTS.md) e [padrões locais](../../PRODUCAO.md#entrada-e-escopo); indicar só alterações desejadas. Finanças: [prompt próprio](../financas_explicador/FINANCAS_VIDEOS.md#prompt-reutilizável).
+Exemplos do E SE...?: seguir [AGENTS.md](../../AGENTS.md) e [padrões locais](../../PRODUCAO.md#entrada-e-escopo); indicar só alterações desejadas. IA: [prompt próprio](../ia/IA_VIDEOS.md#prompt-reutilizável).
 
 ## Novo vídeo
 

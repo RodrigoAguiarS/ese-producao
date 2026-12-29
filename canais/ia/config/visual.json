@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "name": "Regras visuais do canal (sem estilo próprio)",
-  "style_source": "O estilo vem do catálogo do Lemo-Opuscar, escolhido por episódio; o FPS é o do STYLE.md.",
+  "name": "Regras visuais do canal",
+  "style_source": "Style: living-screencast (Lemo Opuscar), fixo para todos os episódios do canal; o FPS é o do STYLE.md.",
   "logo": false,
   "opening_sting": false,
   "first_three_seconds": {

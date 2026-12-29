@@ -557,9 +557,10 @@ class VoiceTests(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix='ese-voice-limit-') as tmp:
             root = Path(tmp); (root / 'config').mkdir(); (root / 'library').mkdir()
             for name in ('config/canal.json', 'config/pipeline-template.json', 'tools/voz.py', 'tools/voz_lote.py',
-                         'tools/cache.py', 'tools/canais.py', 'tools/yt_script.py', 'tools/hookscore_pt.py'):
+                         'tools/cache.py', 'tools/canais.py', 'tools/yt_script.py', 'tools/hookscore_pt.py', 'tools/cta.py'):
                 (root / name).parent.mkdir(exist_ok=True)
-                shutil.copyfile(original / ('canais/e_se/' + name if name.startswith('config/') else name), root / name)
+                own = name.startswith('config/') or name == 'tools/cta.py'  # arquivos do canal
+                shutil.copyfile(original / ('canais/e_se/' + name if own else name), root / name)
             atomic_json(root / 'config/ambiente.local.json', {
                 'lemo_root': str(root / 'library'), 'python': sys.executable, 'node': sys.executable, 'ffmpeg': sys.executable})
             with contextlib.redirect_stdout(io.StringIO()):

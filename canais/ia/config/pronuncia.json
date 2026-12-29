@@ -1,0 +1,17 @@
+{
+  "nome": "canal-ia-pronuncia",
+  "regras": {
+    "LLM": "él-él-ême",
+    "LLMs": "él-él-êmes",
+    "token": "tôquen",
+    "tokens": "tôquens",
+    "Token": "Tôquen",
+    "Tokens": "Tôquens",
+    "GPT": "gê-pê-tê"
+  },
+  "elevenlabs": {
+    "pronunciation_dictionary_id": "Nd6pFQgLJn97CGInnIQY",
+    "version_id": "g4nD2XaFl8AWcecU65ht",
+    "regras_sha256": "c597a717efa76d42916f5021bf546b81257cc79cfb05e498434c5a82d81409b5"
+  }
+}

@@ -30,7 +30,7 @@ GRUPOS = [
     ('Finalização e entrega', ('master', 'final-asr', 'validate', 'deliver')),
 ]
 # Só conta como "esta sessão produz este episódio" quem rodou o motor para ele; abrir arquivos não basta.
-COMANDO = re.compile(r'(?:ese\.ps1|financas\.ps1|producao\.py)["\']?\s+(?:--channel\s+\S+\s+)?'
+COMANDO = re.compile(r'(?:ese\.ps1|ia\.ps1|producao\.py)["\']?\s+(?:--channel\s+\S+\s+)?'
                      r'(?:new|run|decidir|approve)\s+([a-z0-9][a-z0-9-]{3,})')
 PROGRESSO = re.compile(r'^(w\d+) (\d+)/(\d+)\s', re.M)
 MAX_SESSOES = 15

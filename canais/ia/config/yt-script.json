@@ -7,9 +7,8 @@
     2.0,
     2.5
   ],
-  "closing_invite": "Salve este vídeo e comente sua dúvida.",
+  "closing_invite": "Salva e comenta sua dúvida.",
   "title_first": false,
-  "require_final_question": false,
   "allow_second_person": true,
   "forbidden_opening": [
     "olá",

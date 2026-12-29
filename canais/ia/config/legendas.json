@@ -25,5 +25,5 @@
     "reject_missing_or_non_monotonic_alignment": true,
     "automatic_whisper_fallback": false
   },
-  "note": "Contrato implementado no adaptador financeiro; blocos globais de 3–4 palavras podem cruzar falas para evitar restos curtos. O minimo legado de 1,8 s nao se aplica a este perfil."
+  "note": "Contrato implementado no adaptador do canal de IA; blocos globais de 3–4 palavras podem cruzar falas para evitar restos curtos. O minimo legado de 1,8 s nao se aplica a este perfil."
 }

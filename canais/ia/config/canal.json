@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "channel_id": "financas_explicador",
+  "channel_id": "ia",
   "language": "pt-BR",
   "production_ready": true,
   "integration_status": "integrado; revisoes por episodio permanecem obrigatorias",
@@ -45,20 +45,22 @@
     "opening_sting": false
   },
   "plano_max_segundos": 8,
+  "estilo_fixo": "living-screencast",
   "visual_config": "config/visual.json",
   "subtitles_config": "config/legendas.json",
   "thumbnail_horizontal_width": 1280,
   "fps_policy": "O FPS é o do STYLE.md do estilo escolhido, citado em params.fps_evidence (mesma regra do E SE...?).",
-  "note": "Perfil isolado; estilo do Lemo por episódio, TTS com timestamps em tools/stages.py, motor e yt-script compartilhados. Teto de gasto por episodio inicia em zero.",
+  "note": "Perfil isolado; estilo do Lemo fixo (living-screencast), TTS com timestamps em tools/stages.py, motor e yt-script compartilhados. Teto de gasto por episodio inicia em zero.",
   "estudo_demo_min_instantes": 1,
   "catalogo": {
-    "arquivo": "FINANCAS_VIDEOS.md",
-    "rotulo": "Finanças",
-    "prefixo_id": "FIN",
+    "arquivo": "IA_VIDEOS.md",
+    "rotulo": "Inteligência Artificial",
+    "prefixo_id": "IA",
     "colunas": {
       "ID": "ID",
       "Cluster": "_Cluster",
       "Pauta": "Acontecimento",
+      "Título": "Título",
       "Gancho sugerido (0–3 s)": "_Gancho",
       "Fontes": "Fontes",
       "Status": "Status",
@@ -67,21 +69,23 @@
       "Publicação": "Publicação",
       "Evidência": "Evidência"
     },
-    "titulo": "Acontecimento",
+    "titulo": "Título",
     "prefixo_titulo": null,
     "status": [
+      "A CONFIRMAR",
       "PENDENTE",
       "EM PRODUÇÃO",
       "PRODUZIDO",
       "PUBLICADO"
     ],
     "sem_manifesto": [
-      "PENDENTE"
+      "PENDENTE",
+      "A CONFIRMAR"
     ],
-    "serie": "financas",
+    "serie": "ia",
     "diretrizes": "Diretrizes permanentes do canal",
-    "estilo_padrao": null,
-    "busca_sufixo": " finanças",
+    "estilo_padrao": "living-screencast",
+    "busca_sufixo": " inteligência artificial",
     "tema": "pauta"
   }
 }

@@ -100,19 +100,44 @@ def pedido_ao_claude(root, assunto):
     pautas, videos = acervo(root, linhas)
     ja_medidos = sorted({t['acontecimento'] for t in relatorios_temas(root).values()}
                         | {n for r in relatorios(root) for n in r.get('propostos', [])})
-    return '\n'.join([
-        f'Você sugere pautas para a série "{spec["rotulo"]}" de um canal do YouTube em português do Brasil chamado '
-        '"E se...?". São vídeos curtos, de 90 a 180 segundos, que colocam o espectador dentro de um acontecimento '
-        'real e documentado, com fontes.',
-        f'Proponha {PEDIDOS} acontecimentos reais que o público brasileiro costuma procurar no YouTube e que ainda '
-        'não estão nas listas abaixo, nem como variação de um deles.',
-        f'O usuário pediu que sejam sobre: {assunto}.' if assunto else
-        'Varie entre os assuntos do canal: espaço, ciência, engenharia, desastres, expedições, descobertas e história.',
-        'Responda somente com um array JSON, sem texto antes ou depois, neste formato:',
-        '[{"acontecimento": "Soyuz 11 (1971)", "titulo": "E se você voltasse do espaço a bordo da Soyuz 11?"}]',
+    # Canal com texto próprio (config/temas.json) não herda o nicho nem o formato "E se" do E SE...?.
+    proprio = Path(root) / 'config/temas.json'
+    texto = read_json(proprio) if proprio.is_file() else None
+    regras = [
         'Regras: "acontecimento" é o nome curto como aparece em títulos de vídeo, seguido do ano entre parênteses, '
         'sem a palavra "e" solta e sem barra vertical. "titulo" começa com "E se", termina com "?", tem até 90 '
         'caracteres, respeita as vítimas e não apresenta teoria como fato.',
+    ]
+    # Com assunto, ele é a única regra sobre o que propor: a série, o nicho e o exemplo de espaço puxariam de volta.
+    if texto:
+        abertura = [linha.replace('{pedidos}', str(PEDIDOS)).replace('{assunto}', assunto)
+                    for linha in texto['abertura_assunto' if assunto else 'abertura']]
+        exemplo, regras = texto['exemplo'], texto['regras']
+    elif assunto:
+        abertura = [
+            'Você sugere pautas para vídeos curtos do YouTube em português do Brasil, de 90 a 180 segundos, que '
+            'colocam o espectador dentro de um acontecimento real e documentado, com fontes.',
+            f'Assunto pedido pelo usuário: {assunto}.',
+            f'Proponha {PEDIDOS} acontecimentos reais sobre esse assunto que o público brasileiro costuma procurar no '
+            'YouTube. Siga só o assunto, mesmo que ele não tenha relação com as listas abaixo: elas não indicam o que '
+            'propor, servem apenas para não repetir nada, nem como variação.',
+        ]
+        exemplo = '[{"acontecimento": "Nome do acontecimento (ano)", "titulo": "E se você estivesse lá?"}]'
+    else:
+        abertura = [
+            f'Você sugere pautas para a série "{spec["rotulo"]}" de um canal do YouTube em português do Brasil chamado '
+            '"E se...?". São vídeos curtos, de 90 a 180 segundos, que colocam o espectador dentro de um acontecimento '
+            'real e documentado, com fontes.',
+            f'Proponha {PEDIDOS} acontecimentos reais que o público brasileiro costuma procurar no YouTube e que ainda '
+            'não estão nas listas abaixo, nem como variação de um deles.',
+            'Varie entre os assuntos do canal: espaço, ciência, engenharia, desastres, expedições, descobertas e '
+            'história.',
+        ]
+        exemplo = '[{"acontecimento": "Soyuz 11 (1971)", "titulo": "E se você voltasse do espaço a bordo da Soyuz 11?"}]'
+    return '\n'.join(abertura + [
+        'Responda somente com um array JSON, sem texto antes ou depois, neste formato:',
+        exemplo,
+        *regras,
         'Pautas do catálogo: ' + '; '.join(pautas),
         'Vídeos já feitos (título | pasta): ' + '; '.join(f'{t} | {s}' for t, s in videos),
         'Já sugeridos antes: ' + ('; '.join(ja_medidos) or 'nenhum'),
@@ -140,7 +165,8 @@ def medir(root, propostas, assunto='', run_tool=None, skills=None, cliente=None)
                    'Status': 'NOVO'} for p in validas(root, propostas)]
     if not candidatos:
         raise rec.ResearchError('Nenhum tema novo para medir.')
-    buscas, erros = rec.parallel([(c['ID'], c['Acontecimento'] + spec['busca_sufixo']) for c in candidatos],
+    sufixo = '' if assunto else spec['busca_sufixo']  # o sufixo é do catálogo (" história"), não do assunto pedido
+    buscas, erros = rec.parallel([(c['ID'], c['Acontecimento'] + sufixo) for c in candidatos],
                                  cliente.search, 4, 'Pesquisando temas novos')
     if len(erros) == len(candidatos):
         raise rec.ResearchError('Nenhuma busca no YouTube funcionou: ' + next(iter(erros.values())))
@@ -183,9 +209,12 @@ def relatorios_temas(root):
 
 
 def sugestoes(root):
-    """O que a tela mostra: temas com sinal ainda não descartados, com o ID de quem já entrou no catálogo."""
+    """O que a tela mostra: os temas da última busca e, à parte, os das anteriores que ainda não têm catálogo.
+
+    Os da última busca que o usuário acabou de adicionar continuam nela, com o ID, como confirmação do clique.
+    """
     if not disponivel(root):
-        return {'disponivel': False, 'temas': []}
+        return {'disponivel': False, 'temas': [], 'anteriores': []}
     descartados = set(ler(pasta(root) / 'descartados.json', []))
     try:
         _, linhas = momentos_read(root)
@@ -193,13 +222,16 @@ def sugestoes(root):
         linhas = []
     no_catalogo = {chave(r['Acontecimento']): r['ID'] for r in linhas}
     videos = acervo(root, linhas)[1]
+    todos = relatorios(root)
+    da_ultima = {t['id'] for t in todos[-1]['temas']} if todos else set()
     temas = [{**t, 'no_catalogo': no_catalogo.get(t['id'])}
              for t in relatorios_temas(root).values() if t['id'] not in descartados
              and (t['id'] in no_catalogo or not repetido(t['acontecimento'], [], videos))]
     temas.sort(key=lambda t: (not t['forte'], -t['canais'], -t['multiplo'], t['acontecimento']))
-    todos = relatorios(root)
     ultimo = {k: todos[-1].get(k) for k in ('coletado_em', 'assunto', 'medidos', 'sem_dados')} if todos else None
-    return {'disponivel': True, 'temas': temas, 'ultima': ultimo}
+    return {'disponivel': True, 'ultima': ultimo,
+            'temas': [t for t in temas if t['id'] in da_ultima],
+            'anteriores': [t for t in temas if t['id'] not in da_ultima and not t['no_catalogo']]}
 
 
 def sugerido(root, ident):

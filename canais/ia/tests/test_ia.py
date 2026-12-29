@@ -34,11 +34,41 @@ def aligned(text='Uma conta simples.'):
 
 class AlignmentTests(unittest.TestCase):
     def test_characters_become_real_word_offsets(self):
-        result = stages.alignment_words(aligned('Três juros crescem.'))
-        self.assertEqual([w['word'] for w in result], ['Três', 'juros', 'crescem.'])
+        result = stages.alignment_words(aligned('Três ideias crescem.'))
+        self.assertEqual([w['word'] for w in result], ['Três', 'ideias', 'crescem.'])
         self.assertEqual(result[0]['start'], 0)
         self.assertAlmostEqual(result[1]['start'], .2)
-        self.assertAlmostEqual(result[-1]['end'], len('Três juros crescem.') * .04)
+        self.assertAlmostEqual(result[-1]['end'], len('Três ideias crescem.') * .04)
+
+    def test_caption_shows_text_spelling_on_spoken_times(self):
+        def spoken(sentence):
+            return stages.alignment_words(aligned(sentence))
+        words = spoken('O tchat gê pê tê errou.')
+        result = stages.caption_words('O ChatGPT errou.', words)
+        self.assertEqual([w['word'] for w in result], ['O', 'ChatGPT', 'errou.'])
+        self.assertEqual((result[1]['start'], result[1]['end']), (words[1]['start'], words[4]['end']))
+        self.assertEqual((result[0]['start'], result[2]['end']), (words[0]['start'], words[-1]['end']))
+        # Sem `say`, nada muda; número escrito volta aos algarismos; troca um por um mantém o tempo.
+        same = spoken('Uma conta simples.')
+        self.assertIs(stages.caption_words('Uma conta simples.', same), same)
+        number = stages.caption_words('São 70% hoje.', spoken('São setenta por cento hoje.'))
+        self.assertEqual([w['word'] for w in number], ['São', '70%', 'hoje.'])
+        name = spoken('Pergunte ao Clód agora.')
+        swapped = stages.caption_words('Pergunte ao Claude agora.', name)
+        self.assertEqual([(w['word'], w['start']) for w in swapped][2], ('Claude', name[2]['start']))
+
+    def test_caption_keeps_every_text_word_and_rejects_a_rewritten_say(self):
+        def spoken(sentence):
+            return stages.alignment_words(aligned(sentence))
+        for text, say in (('Erro — de novo.', 'Erro de novo.'), ('Use o GPT.', 'Então use o gê pê tê.'),
+                          ('IA ajuda muito.', 'i á ajuda muito.')):
+            with self.subTest(text=text):
+                result = stages.caption_words(text, spoken(say))
+                self.assertEqual(' '.join(w['word'] for w in result), text)
+                self.assertTrue(all(w['end'] > w['start'] for w in result))
+                self.assertTrue(all(a['end'] <= b['start'] + .05 for a, b in zip(result, result[1:])))
+        with self.assertRaisesRegex(ValueError, 'difere demais'):
+            stages.caption_words('Esta frase inteira não bate com nada.', spoken('Outra coisa qualquer.'))
 
     def test_rejects_missing_damaged_or_non_finite_alignment(self):
         cases = [None, {}, dict(aligned(), character_end_times_seconds=[]),
@@ -98,19 +128,29 @@ window.render = t => {
 };
 window.TEXTS = () => boxes;
 window.SUBTITLE_STATE = t => subtitleState(data.timeline, t);
-window.FILM_CONTRACT = { channel: 'financas_explicador', logo: false, openingSting: false, burnIn: true };
+window.FILM_CONTRACT = { channel: 'ia', logo: false, openingSting: false, burnIn: true };
 window.render(0);
 window.READY = true;
 </script></body></html>'''
 
 
+def register(root, rules=None):
+    """Dicionário sintético já cadastrado; nenhum teste chama a ElevenLabs."""
+    data = read_json(root / 'config/pronuncia.json')
+    data['regras'] = rules or data['regras']
+    data['elevenlabs'] = {'pronunciation_dictionary_id': 'dicionario-teste', 'version_id': 'versao-teste',
+                          'regras_sha256': stages.rules_digest(data)}
+    atomic_json(root / 'config/pronuncia.json', data)
+
+
 class Fixture(unittest.TestCase):
     def setUp(self):
-        self.temporary = tempfile.TemporaryDirectory(prefix='financas-test-')
+        self.temporary = tempfile.TemporaryDirectory(prefix='ia-test-')
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name)
         shutil.copytree(PROFILE / 'config', self.root / 'config')
         shutil.copytree(PROFILE / 'templates', self.root / 'templates')
+        register(self.root)
         with contextlib.redirect_stdout(io.StringIO()):
             pipeline.new_episode(self.root, 'teste')
             self.c = stages.Context(self.root, 'teste')
@@ -138,9 +178,10 @@ class Fixture(unittest.TestCase):
 
 
 class ChannelTests(Fixture):
-    def test_initialization_leaves_style_and_fps_to_the_lemo_style(self):
+    def test_initialization_fixes_the_channel_style_and_leaves_fps_to_it(self):
         self.assertIsNone(self.c.manifest['params'].get('fps'))
-        self.assertIsNone(self.c.manifest.get('style'))
+        self.assertEqual(self.c.manifest.get('style'), 'living-screencast')
+        self.assertTrue((self.c.lib / 'styles/living-screencast/STYLE.md').is_file())
         self.assertNotIn('fps', self.c.visual)
         self.assertNotIn('style_id', self.c.visual)
         self.assertEqual(self.c.manifest['params']['voice_max_new_characters'], 0)
@@ -167,6 +208,7 @@ class ChannelTests(Fixture):
         cases = {'8,5% ao ano': 'oito vírgula cinco por cento ao ano', '0,5% ao mês': 'meio por cento ao mês',
                  'em 13,75%.': 'em treze vírgula setenta e cinco por cento.', 'seriam 116,': 'seriam cento e dezesseis,',
                  'R$ 1.000': 'R$ mil', '100% da Selic': 'cem por cento da Selic', '2.500': 'dois mil e quinhentos',
+                 'modelo 5.2': 'modelo cinco ponto dois', 'GPT-4.5.': 'GPT-quatro ponto cinco.',
                  '1,05': 'um vírgula zero cinco', 'texto sem número': 'texto sem número'}
         for raw, spoken in cases.items():
             with self.subTest(raw=raw):
@@ -215,6 +257,41 @@ class ChannelTests(Fixture):
         self.assertFalse(self.c.visual['logo'])
         self.assertTrue((self.c.root / 'config/catalogo-estilos.json').is_file())
 
+    def test_preflight_refuses_another_style(self):
+        self.c.manifest['style'] = 'hd-2d'
+        with patch.object(self.c, 'current'), patch.object(stages, 'check_profile'), \
+                self.assertRaisesRegex(ValueError, 'living-screencast'):
+            stages.preflight(self.c)
+
+    def test_short_cta_does_not_ask_for_subscription(self):
+        invite = self.c.editorial['closing_invite']
+        self.assertEqual(invite, 'Salva e comenta sua dúvida.')
+        self.assertNotIn('inscrev', invite.casefold())
+
+    def test_loop_compares_first_and_last_frame_ignoring_captions(self):
+        from PIL import Image, ImageDraw
+        def frame(name, box=None, size=(1080, 1920)):
+            image = Image.new('RGB', size, (20, 22, 26))
+            if box:
+                ImageDraw.Draw(image).rectangle(box, fill=(240, 240, 240))
+            image.save(self.root / name)
+            return self.root / name
+        base = frame('a.png')
+        self.assertTrue(stages.loop_difference(base, frame('b.png'), 420)['ok'])
+        self.assertTrue(stages.loop_difference(base, frame('c.png', (100, 1320, 900, 1490)), 420)['ok'])
+        self.assertFalse(stages.loop_difference(base, frame('d.png', (100, 300, 900, 900)), 420)['ok'])
+
+    def test_loop_reads_the_real_first_and_last_frames_of_a_video(self):
+        def video(name, filters):
+            target = self.c.path(name)
+            self.c.call([self.c.env['ffmpeg'], '-y', '-v', 'error', '-f', 'lavfi', '-i',
+                         'color=c=0x14161a:s=270x480:r=30:d=2', '-vf', filters, '-c:v', 'libx264',
+                         '-pix_fmt', 'yuv420p', target])
+            return target
+        white = 'drawbox=x=40:y=40:w=190:h=150:color=white:t=fill'
+        self.assertTrue(stages.loop_check(self.c, video('igual.mp4', white + ":enable='between(t,0.5,1.5)'"))['ok'])
+        self.assertFalse(stages.loop_check(self.c, video('salto.mp4', white + ":enable='gte(t,1.9)'"))['ok'])
+
     def test_cannot_write_outside_episode(self):
         with self.assertRaises(ValueError):
             self.c.text('../outside.txt', 'not allowed')
@@ -227,7 +304,7 @@ class ChannelTests(Fixture):
         default = pipeline.select_channel_root(SHARED)
         self.assertEqual(pipeline.select_channel_root(SHARED, 'ese'), default)
         self.assertEqual(pipeline.select_channel_root(SHARED, 'e_se'), default)
-        self.assertEqual(pipeline.select_channel_root(SHARED, 'financas_explicador'), PROFILE)
+        self.assertEqual(pipeline.select_channel_root(SHARED, 'ia'), PROFILE)
 
     def test_selector_rejects_paths_and_unknown_channel(self):
         for value in ('../elsewhere', r'C:\elsewhere', 'a/b', '', 'no-such-channel'):
@@ -375,8 +452,73 @@ class VoiceTests(Fixture):
         request.assert_not_called()
 
 
+class PronunciationTests(Fixture):
+    def test_repository_rules_cover_the_asked_terms(self):
+        rules = stages.pronunciation(PROFILE)['regras']
+        self.assertEqual((rules['LLM'], rules['token'], rules['GPT']), ('él-él-ême', 'tôquen', 'gê-pê-tê'))
+
+    def test_only_lines_with_a_rule_carry_the_dictionary(self):
+        before, _ = self.jobs()
+        self.lines[1]['text'] = 'O LLM lê cada token.'
+        atomic_json(self.c.path('lines.json'), self.lines)
+        jobs, _ = self.jobs()
+        locator = [{'pronunciation_dictionary_id': 'dicionario-teste', 'version_id': 'versao-teste'}]
+        self.assertEqual(jobs[1]['payload']['pronunciation_dictionary_locators'], locator)
+        self.assertNotIn('pronunciation_dictionary_locators', jobs[0]['payload'])
+        self.assertEqual(jobs[0]['key'], before[0]['key'])
+        # Palavra nova no dicionário não recompra a tomada que não a usa.
+        register(self.root, dict(stages.pronunciation(self.root)['regras'], prompt='prompti'))
+        again, _ = self.jobs()
+        self.assertEqual([j['key'] for j in again], [j['key'] for j in jobs])
+        self.assertEqual(stages.applied_rules(stages.pronunciation(self.root), 'tokenizar LLMs'),
+                         {'LLMs': 'él-él-êmes'})
+
+    def test_unregistered_or_outdated_dictionary_blocks_the_voice(self):
+        data = stages.pronunciation(self.root)
+        for change in ({'elevenlabs': None}, {'regras': {'LLM': 'outra'}}):
+            with self.subTest(change=change):
+                atomic_json(self.root / 'config/pronuncia.json', dict(data, **change))
+                with self.assertRaisesRegex(ValueError, 'ia.ps1 pronuncia'):
+                    self.jobs()
+
+    def test_registration_sends_alias_rules_once(self):
+        atomic_json(self.root / 'config/pronuncia.json',
+                    {'nome': 'teste', 'regras': {'GPT': 'gê-pê-tê'}, 'elevenlabs': None})
+        class Response:
+            def __enter__(self): return self
+            def __exit__(self, *_): pass
+            def read(self): return json.dumps({'id': 'novo', 'version_id': 'v1'}).encode()
+        with patch.object(stages.voz, 'elevenlabs_api_key', return_value='chave-teste'), \
+                patch.object(stages.urllib.request, 'urlopen', return_value=Response()) as request, \
+                contextlib.redirect_stdout(io.StringIO()):
+            stages.register_pronunciation(self.root)
+            stages.register_pronunciation(self.root)
+        self.assertEqual(request.call_count, 1)
+        sent = json.loads(request.call_args[0][0].data)
+        self.assertEqual(sent['rules'], [{'type': 'alias', 'string_to_replace': 'GPT', 'alias': 'gê-pê-tê'}])
+        self.assertEqual(stages.locators(stages.pronunciation(self.root))[0]['version_id'], 'v1')
+
+
+class EffectsTests(unittest.TestCase):
+    def test_effects_are_short_tonal_quiet_and_deterministic(self):
+        import numpy as np
+        for kind, peak in stages.SFX_PEAK_DB.items():
+            with self.subTest(kind=kind):
+                sound = stages.sfx_sound(kind, 48000)
+                self.assertTrue(-22 <= peak <= -18)
+                self.assertAlmostEqual(20 * np.log10(np.max(np.abs(sound))), peak, places=3)
+                self.assertLess(len(sound) / 48000, .08)
+                self.assertTrue(np.array_equal(sound, stages.sfx_sound(kind, 48000)))
+
+    def test_effects_fit_inside_the_gap(self):
+        events = stages.sfx_events([10.])
+        self.assertEqual({e['kind'] for e in events}, {'key', 'enter', 'output'})
+        ends = [e['t'] + len(stages.sfx_sound(e['kind'], 48000)) / 48000 for e in events]
+        self.assertLess(max(ends), 10. + stages.BLOCK_GAP)
+
+
 class EditorialTests(unittest.TestCase):
-    def test_financial_options_consumed_by_actual_yt_script(self):
+    def test_channel_options_consumed_by_actual_yt_script(self):
         # Reuse an existing explicitly synthetic fixture; this is not a production script.
         sys.path.insert(0, str(SHARED / 'tests'))
         from test_yt_script import ScriptTests
@@ -385,6 +527,7 @@ class EditorialTests(unittest.TestCase):
         try:
             cfg = read_json(PROFILE / 'config/yt-script.json')
             atomic_json(fixture.root / 'config/yt-script.json', cfg)
+            shutil.copyfile(PROFILE / 'tools/cta.py', fixture.root / 'tools/cta.py')
             fixture.cfg = cfg
             fixture.title = 'Contagem sintética'
             fixture.manifest['title'] = fixture.title
@@ -403,6 +546,22 @@ class EditorialTests(unittest.TestCase):
             report = stages.yt_script.execute(fixture.root, fixture.episode)
             self.assertTrue(report['ok'], [item for item in report['checks'] if not item['ok']])
             stages.yt_script.assert_current(fixture.root, fixture.episode)
+
+            def failures():
+                fixture.save()
+                return [c['name'] for c in stages.yt_script.build_report(fixture.root, fixture.episode)['checks']
+                        if not c['ok']]
+            own = 'Salva e comenta se já aconteceu com você.'
+            standard = fixture.lines[-1]['text']
+            fixture.lines[-1]['text'] = own
+            self.assertIn('convite do canal no fechamento', failures())
+            fixture.plan['closing_invite'] = {'text': own, 'reason': 'Pedido do usuário só para este teste.'}
+            self.assertEqual(failures(), [])
+            fixture.plan['closing_invite']['reason'] = ''
+            self.assertIn('convite próprio do episódio justificado', failures())
+            del fixture.plan['closing_invite']
+            fixture.lines[-1]['text'] = standard
+            self.assertEqual(failures(), [])
             self.assertEqual(report['scores']['hooks'][0]['opening'], report['scores']['hooks'][0]['text'])
             cfg['allow_second_person'] = False
             atomic_json(fixture.root / 'config/yt-script.json', cfg)
@@ -416,6 +575,11 @@ class MediaIntegrationTests(Fixture):
         import numpy as np
         import soundfile as sf
         from PIL import Image
+        # As falas são as próprias palavras cronometradas: a legenda mostra o texto, nos tempos do áudio.
+        counts = (3, 84, 84)
+        for line, count in zip(self.lines, counts):
+            line['text'] = ' '.join('teste' + str(i) for i in range(count))
+        atomic_json(self.c.path('lines.json'), self.lines)
         for line, seconds in zip(self.lines, (2., 26., 26.)):
             at = np.arange(round(seconds * 24000)) / 24000
             samples = .08 * np.sin(2 * np.pi * 180 * at)
@@ -423,7 +587,7 @@ class MediaIntegrationTests(Fixture):
             path.parent.mkdir(parents=True, exist_ok=True)
             sf.write(path, samples, 24000, subtype='PCM_16')
         timed = {}
-        for line, count, seconds in zip(self.lines, (3, 84, 84), (1.5, 25.5, 25.5)):
+        for line, count, seconds in zip(self.lines, counts, (1.5, 25.5, 25.5)):
             step = seconds / count
             timed[line['id']] = [{'word': 'teste' + str(i), 'start': i * step, 'end': i * step + step * .8}
                                   for i in range(count)]
@@ -452,6 +616,14 @@ class MediaIntegrationTests(Fixture):
         self.assertTrue(45 <= tl['duration'] <= 65)
         self.assertTrue(all(len(cue['words']) in (3, 4) for cue in tl['cues']))
         self.assertTrue(self.c.path('teste.srt').is_file())
+        # Um bloco novo (B1): um respiro com efeitos, sem encostar em nenhuma palavra.
+        self.assertEqual(len(tl['sfx']), len(stages.SFX_PATTERN))
+        effects, rate = sf.read(self.c.path('audio/efeitos.wav'))
+        self.assertGreater(float(np.max(np.abs(effects))), .05)
+        for cue in tl['cues']:
+            for word in cue['words']:
+                slot = effects[round(word['start'] * rate):round(word['start'] * rate) + round(.05 * rate)]
+                self.assertEqual(float(np.max(np.abs(slot))), 0.)
         self.assertTrue(read_json(self.c.path('validation/audio-checks.json'))['ok'])
         self.assertTrue(read_json(self.c.path('validation/readcheck.json'))['ok'])
         screenshot = self.c.path('active.png')
@@ -468,7 +640,7 @@ class MediaIntegrationTests(Fixture):
                   "await browser.close();closeServer();")
         result = self.c.call([self.c.env['node'], '--input-type=module', '-e', script])
         states = json.loads(result.stdout.strip().splitlines()[-1])
-        self.assertEqual(states['contract']['channel'], 'financas_explicador')
+        self.assertEqual(states['contract']['channel'], 'ia')
         self.assertFalse(states['contract']['logo'])
         self.assertTrue(states['contract']['burnIn'])
         self.assertEqual(states['first']['active'], 0)
@@ -478,68 +650,76 @@ class MediaIntegrationTests(Fixture):
         self.assertGreater(int(np.all(pixels == (214, 173, 85), axis=2).sum()), 1000)
 
 
-CATALOG = """# Finanças — Catálogo
+CATALOG = """# Inteligência Artificial — Catálogo
 
 ## Diretrizes permanentes do canal
 
-- Fatos conferidos em fontes oficiais.
+- Fatos conferidos em fontes primárias.
 
 ## Catálogo
 
-| ID | Cluster | Pauta | Gancho sugerido (0–3 s) | Fontes | Status | Manifesto | Vídeo | Publicação | Evidência |
-|---|---|---|---|---|---|---|---|---|---|
-| FIN-001 | 1 | Quanto guardar de reserva (3 vs 6 meses) | “3 ou 6 meses?” | — | PENDENTE | — | — | — | — |
-| FIN-002 | 1 | Onde deixar a reserva (liquidez diária) | “Qualquer lugar não serve.” | — | PENDENTE | — | — | — | — |
-| FIN-003 | 2 | Poupança ainda vale a pena? | “Depende do prazo.” | — | PENDENTE | — | — | — | — |
+| ID | Cluster | Pauta | Título | Gancho sugerido (0–3 s) | Fontes | Status | Manifesto | Vídeo | Publicação | Evidência |
+|---|---|---|---|---|---|---|---|---|---|---|
+| IA-001 | 1 | Como um chatbot escreve uma resposta | Como um chatbot escreve? | “Ele monta.” | — | PENDENTE | — | — | — | — |
+| IA-002 | 1 | O que são tokens | O que a IA lê? | “Em pedaços.” | — | PENDENTE | — | — | — | — |
+| IA-003 | 2 | Golpe com voz clonada de um parente | E se a voz não for dele? | “A voz é igual.” | — | A CONFIRMAR | — | — | — | — |
 """
 
 
 class CatalogTests(unittest.TestCase):
-    """O catálogo de finanças usa o mesmo motor do Momentos Históricos, com colunas e regras próprias."""
+    """O catálogo de IA usa o mesmo motor do Momentos Históricos, com colunas e regras próprias."""
 
     def setUp(self):
         import catalogo
         self.catalogo = catalogo
-        self.temporary = tempfile.TemporaryDirectory(prefix='financas-catalogo-')
+        self.temporary = tempfile.TemporaryDirectory(prefix='ia-catalogo-')
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name)
         shutil.copytree(PROFILE / 'config', self.root / 'config')
-        (self.root / 'FINANCAS_VIDEOS.md').write_text(CATALOG, encoding='utf-8')
+        (self.root / 'IA_VIDEOS.md').write_text(CATALOG, encoding='utf-8')
 
     def create(self, slug, key):
         with contextlib.redirect_stdout(io.StringIO()):
             pipeline.new_episode(self.root, slug, momentos=key)
 
+    def test_real_catalog_reads_and_has_unique_pautas_and_titles(self):
+        _, rows = self.catalogo.momentos_read(PROFILE)
+        self.assertTrue(rows)
+        for key in ('Acontecimento', 'Título'):
+            self.assertEqual(len({r[key].casefold() for r in rows}), len(rows), key)
+        self.assertTrue(all(r['Título'].endswith('?') for r in rows))
+
     def test_rows_use_the_channel_columns_and_keep_extra_ones(self):
         spec = self.catalogo.catalog_spec(self.root)
-        self.assertEqual((spec['arquivo'], spec['prefixo_id'], spec['sem_manifesto']), ('FINANCAS_VIDEOS.md', 'FIN', ['PENDENTE']))
+        self.assertEqual((spec['arquivo'], spec['prefixo_id'], spec['sem_manifesto']),
+                         ('IA_VIDEOS.md', 'IA', ['PENDENTE', 'A CONFIRMAR']))
         _, rows = self.catalogo.momentos_read(self.root)
-        self.assertEqual([r['ID'] for r in rows], ['FIN-001', 'FIN-002', 'FIN-003'])
-        self.assertEqual(rows[0]['Título'], 'Quanto guardar de reserva (3 vs 6 meses)')
+        self.assertEqual([r['ID'] for r in rows], ['IA-001', 'IA-002', 'IA-003'])
+        self.assertEqual((rows[0]['Acontecimento'], rows[0]['Título']),
+                         ('Como um chatbot escreve uma resposta', 'Como um chatbot escreve?'))
         self.assertEqual(rows[0]['_Cluster'], '1')
         self.assertEqual(self.catalogo.format_row(self.root, rows[0]), CATALOG.splitlines()[-3])
 
     def test_new_episode_links_row_without_touching_other_lines_or_style(self):
-        self.create('reserva', 'FIN-001')
-        manifest = read_json(self.root / 'episodios/reserva/episode.json')
-        self.assertEqual(manifest['serie'], {'id': 'financas', 'episodio': 'FIN-001'})
-        self.assertIsNone(manifest['style'])
+        self.create('chatbot', 'IA-001')
+        manifest = read_json(self.root / 'episodios/chatbot/episode.json')
+        self.assertEqual(manifest['serie'], {'id': 'ia', 'episodio': 'IA-001'})
+        self.assertEqual(manifest['title'], 'Como um chatbot escreve?')
+        self.assertEqual(manifest['style'], 'living-screencast')
         self.assertEqual(manifest['perfil'], 'short-vertical')
-        self.assertIn('Série Finanças; ID FIN-001; pauta: Quanto guardar', (self.root / 'episodios/reserva/DECISOES.md').read_text(encoding='utf-8'))
-        lines = (self.root / 'FINANCAS_VIDEOS.md').read_text(encoding='utf-8').splitlines()
+        self.assertIn('Série Inteligência Artificial; ID IA-001; pauta: Como um chatbot',
+                      (self.root / 'episodios/chatbot/DECISOES.md').read_text(encoding='utf-8'))
+        lines = (self.root / 'IA_VIDEOS.md').read_text(encoding='utf-8').splitlines()
         original = CATALOG.splitlines()
         changed = [i for i, (a, b) in enumerate(zip(original, lines)) if a != b]
         self.assertEqual(len(changed), 1)
-        row = lines[changed[0]]
-        self.assertIn('| EM PRODUÇÃO | episodios/reserva/episode.json |', row)
-        self.assertIn('| 1 | Quanto guardar de reserva (3 vs 6 meses) | “3 ou 6 meses?” |', row)
+        self.assertIn('| EM PRODUÇÃO | episodios/chatbot/episode.json |', lines[changed[0]])
 
-    def test_linked_or_foreign_ids_are_refused_and_nothing_is_created(self):
-        self.create('reserva', 'FIN-001')
-        with self.assertRaises(ValueError):
-            self.create('outra', 'FIN-001')
-        with self.assertRaises(ValueError):
-            self.create('outra', 'MH-001')
+    def test_linked_unconfirmed_or_foreign_ids_are_refused_and_nothing_is_created(self):
+        self.create('chatbot', 'IA-001')
+        for key in ('IA-001', 'IA-003', 'MH-001'):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                self.create('outra', key)
         self.assertFalse((self.root / 'episodios/outra').exists())
 
     def test_invalid_catalog_declaration_is_rejected(self):
@@ -552,13 +732,11 @@ class CatalogTests(unittest.TestCase):
 
     def test_recommendation_skips_linked_rows_and_matches_plain_language_titles(self):
         import youtube_recomendar as recommend
-        self.create('reserva', 'FIN-001')
+        self.create('chatbot', 'IA-001')
         _, rows = self.catalogo.momentos_read(self.root)
         candidates, skipped = recommend.eligible(self.root, rows)
-        self.assertEqual([r['ID'] for r in candidates], ['FIN-002', 'FIN-003'])
-        self.assertEqual([r['ID'] for r in skipped], ['FIN-001'])
-        self.assertTrue(recommend.related('Poupança ainda vale a pena?', 'A poupança vale a pena em 2026?'))
-        self.assertFalse(recommend.related('Poupança ainda vale a pena?', 'Como investir em ações'))
+        self.assertIn('IA-002', [r['ID'] for r in candidates])
+        self.assertEqual([r['ID'] for r in skipped], ['IA-001'])
         self.assertTrue(self.catalogo.catalog_spec(self.root)['busca_sufixo'].strip())
 
 

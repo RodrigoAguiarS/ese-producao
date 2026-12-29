@@ -1,0 +1,16 @@
+{
+  "abertura": [
+    "Você sugere pautas para um canal do YouTube em português do Brasil que explica inteligência artificial e ensina a usá-la no dia a dia, para quem não é da área. São vídeos curtos, de 45 a 65 segundos.",
+    "Proponha {pedidos} pautas que o público brasileiro costuma procurar no YouTube e que ainda não estão nas listas abaixo, nem como variação de uma delas.",
+    "Só assuntos de validade longa: como a IA funciona, uso no dia a dia, erros e limites, golpes e segurança, trabalho e estudo. Nada de notícia, lançamento ou versão específica de produto."
+  ],
+  "abertura_assunto": [
+    "Você sugere pautas para vídeos curtos do YouTube em português do Brasil, de 45 a 65 segundos, que explicam inteligência artificial a quem não é da área.",
+    "Assunto pedido pelo usuário: {assunto}.",
+    "Proponha {pedidos} pautas sobre esse assunto que o público brasileiro costuma procurar no YouTube. Siga só o assunto; as listas abaixo servem apenas para não repetir nada, nem como variação."
+  ],
+  "exemplo": "[{\"acontecimento\": \"Por que o chatbot inventa fontes\", \"titulo\": \"Por que a IA inventa fontes?\"}]",
+  "regras": [
+    "Regras: \"acontecimento\" é o nome curto do assunto, com até 80 caracteres e sem barra vertical. \"titulo\" é uma pergunta clara que termina com \"?\", tem até 90 caracteres, não promete ganho, não diz qual é \"a melhor\" ferramenta e não apresenta previsão como fato."
+  ]
+}

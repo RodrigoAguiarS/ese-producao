@@ -17,7 +17,7 @@ try {
     $Captions = Read-ProfileJson 'config/legendas.json'
     $Template = Read-ProfileJson 'config/pipeline-template.json'
     $ProfileChecks = [ordered]@{
-        channel_id = $Channel.channel_id -eq 'financas_explicador'
+        channel_id = $Channel.channel_id -eq 'ia'
         vertical = $Channel.perfis.'short-vertical'.width -eq 1080 -and $Channel.perfis.'short-vertical'.height -eq 1920
         duration = $Channel.perfis.'short-vertical'.preferred_duration -eq 60 -and ($Channel.perfis.'short-vertical'.duration_range -join ',') -eq '45,65'
         model = $Channel.elevenlabs.model_id -eq 'eleven_multilingual_v2'
@@ -40,12 +40,12 @@ try {
     $StageScript = Join-Path $ChannelRoot 'tools/stages.py'
 
     if ($Action -eq 'perfil') {
-        if ($PipelineArgs.Count -gt 1) { throw 'Uso: financas.ps1 perfil' }
+        if ($PipelineArgs.Count -gt 1) { throw 'Uso: ia.ps1 perfil' }
         $Channel | ConvertTo-Json -Depth 12
         exit 0
     }
     if ($Action -eq 'check') {
-        if ($PipelineArgs.Count -gt 2 -or ($PipelineArgs.Count -eq 2 -and $PipelineArgs[1] -ne '--production')) { throw 'Uso: financas.ps1 check [--production]' }
+        if ($PipelineArgs.Count -gt 2 -or ($PipelineArgs.Count -eq 2 -and $PipelineArgs[1] -ne '--production')) { throw 'Uso: ia.ps1 check [--production]' }
         $Ready = $Channel.production_ready -eq $true -and $Template.production_ready -eq $true -and $Template.steps.Count -gt 0
         if ($Ready) {
             $StageCheck = & $PythonExe -B -X utf8 $StageScript check --root $ChannelRoot
@@ -55,13 +55,18 @@ try {
         if ($PipelineArgs.Count -eq 2 -and -not $Ready) { throw 'Producao bloqueada: integracao compartilhada, TTS com timestamps e render deste perfil ainda pendentes. Consulte README.md.' }
         exit 0
     }
-    if ($Action -notin @('new', 'run', 'status', 'doctor', 'list', 'contexto', 'approve', 'init', 'plan')) { throw 'Comando desconhecido. Use check, perfil, new, run, status, doctor, list, contexto, approve, init ou plan.' }
+    if ($Action -eq 'pronuncia') {
+        if ($PipelineArgs.Count -ne 1) { throw 'Uso: ia.ps1 pronuncia' }
+        & $PythonExe -B -X utf8 $StageScript pronuncia --root $ChannelRoot
+        exit $LASTEXITCODE
+    }
+    if ($Action -notin @('new', 'run', 'status', 'doctor', 'list', 'contexto', 'approve', 'init', 'plan')) { throw 'Comando desconhecido. Use check, perfil, pronuncia, new, run, status, doctor, list, contexto, approve, init ou plan.' }
     # Bloquear antes de criar episodio, checkpoint, log ou chamar qualquer servico pago.
     if ($Channel.production_ready -ne $true -or $Template.production_ready -ne $true -or $Template.steps.Count -eq 0) {
         throw 'Producao ainda indisponivel. O perfil esta configurado, mas o diff de integracao precisa ser aprovado e implementado. Nenhum episodio foi criado.'
     }
     if ($Action -in @('init', 'plan')) {
-        if ($PipelineArgs.Count -ne 2) { throw ('Uso: financas.ps1 ' + $Action + ' SLUG') }
+        if ($PipelineArgs.Count -ne 2) { throw ('Uso: ia.ps1 ' + $Action + ' SLUG') }
         if ($Action -eq 'init') {
             & $PythonExe -B -X utf8 $StageScript init --root $ChannelRoot --episode $PipelineArgs[1]
         } else {

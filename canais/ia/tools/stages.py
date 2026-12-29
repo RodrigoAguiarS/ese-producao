@@ -1,9 +1,10 @@
-"""Adaptadores do canal financeiro; motor, yt-script, ASR e render compartilhados."""
+"""Adaptadores do canal de IA; motor, yt-script, ASR e render compartilhados."""
 from __future__ import annotations
 
 import argparse
 import base64
 import binascii
+import difflib
 import json
 import math
 import os
@@ -27,8 +28,16 @@ import yt_script
 from cache import atomic_json, digest, digest_file, inside, read_json
 from pipeline import Pipeline
 
-CHANNEL = 'financas_explicador'
+CHANNEL = 'ia'
 KINDS = {'animated_text', 'bar_chart', 'line_chart', 'comparison', 'simple_diagram'}
+MAX_UNIT = 3  # palavras de `text` que um único trecho falado pode cobrir na legenda
+PRONUNCIATION = 'config/pronuncia.json'
+BLOCK_GAP = .45  # respiro entre blocos do roteiro, onde tocam os efeitos (nunca sobre o começo de uma palavra)
+# Efeitos de interface: (instante dentro do respiro, tipo). Digitação, enter e a saída aparecendo.
+SFX_PATTERN = ((.03, 'key'), (.09, 'key'), (.14, 'key'), (.21, 'key'), (.28, 'enter'), (.37, 'output'))
+# Pico de cada efeito em dBFS na mix anterior à masterização.
+SFX_PEAK_DB = {'key': -22., 'enter': -18., 'output': -20.}
+LOOP_LIMITS = {'mean': 3., 'changed': .01}  # primeiro × último quadro, fora da faixa da legenda
 
 
 def number(value):
@@ -68,6 +77,44 @@ def alignment_words(alignment):
     return words
 
 
+def caption_words(text, spoken):
+    """Palavras da legenda: a grafia de `text` nos tempos reais do que foi dito (`say`).
+
+    Palavra igual ou trocada uma por uma mantém o próprio tempo. Quando a contagem difere ("ChatGPT" dito
+    "tchat gê pê tê"), o trecho vira um bloco só, do primeiro ao último som, sem tempo estimado.
+    """
+    shown = text.split()
+    if shown == [w['word'] for w in spoken]:
+        return spoken
+
+    def bare(token):
+        return ''.join(ch for ch in token.casefold() if ch.isalnum()) or token
+
+    matcher = difflib.SequenceMatcher(None, [bare(t) for t in shown], [bare(w['word']) for w in spoken],
+                                      autojunk=False)
+    groups = []
+    for tag, i1, i2, j1, j2 in matcher.get_opcodes():
+        if tag == 'equal' or (tag == 'replace' and i2 - i1 == j2 - j1):
+            groups.extend(([shown[i1 + k]], [spoken[j1 + k]]) for k in range(i2 - i1))
+        else:
+            groups.append((shown[i1:i2], spoken[j1:j2]))
+    merged, loose_text, loose_sound = [], [], []
+    for tokens, sounds in groups:
+        if tokens and sounds:
+            merged.append((loose_text + tokens, loose_sound + sounds))
+            loose_text, loose_sound = [], []
+        elif merged:  # sobra de um lado só: pertence à palavra anterior
+            merged[-1][0].extend(tokens)
+            merged[-1][1].extend(sounds)
+        else:
+            loose_text += tokens
+            loose_sound += sounds
+    if not merged or any(len(tokens) > MAX_UNIT for tokens, _ in merged):
+        raise ValueError('`say` difere demais de `text` para legendar; mudar só o nome ou a sigla: ' + text)
+    return [{'word': ' '.join(tokens), 'start': sounds[0]['start'], 'end': sounds[-1]['end']}
+            for tokens, sounds in merged]
+
+
 def group_words(words):
     """Partition the whole narration into 3/4 words; prefer sentence boundaries."""
     n = len(words)
@@ -93,6 +140,104 @@ def group_words(words):
         result.append(words[cursor:cursor + size])
         cursor += size
     return result
+
+
+def pronunciation(root):
+    """Dicionário de pronúncia do canal: regras no repositório e o registro feito na ElevenLabs."""
+    data = read_json(Path(root) / PRONUNCIATION)
+    rules = data.get('regras')
+    if (not isinstance(data.get('nome'), str) or not isinstance(rules, dict) or not rules
+            or any(not str(k).strip() or not isinstance(v, str) or not v.strip() for k, v in rules.items())):
+        raise ValueError('config/pronuncia.json exige "nome" e "regras" (palavra: pronúncia).')
+    return data
+
+
+def rules_digest(data):
+    return digest(data['regras'])
+
+
+def locators(data):
+    """Referência que vai em cada pedido de voz. Recusa dicionário não cadastrado ou mudado depois do cadastro."""
+    remote = data.get('elevenlabs') or {}
+    if not remote.get('pronunciation_dictionary_id') or remote.get('regras_sha256') != rules_digest(data):
+        raise ValueError('Dicionário de pronúncia não cadastrado ou desatualizado: executar ia.ps1 pronuncia.')
+    return [{'pronunciation_dictionary_id': remote['pronunciation_dictionary_id'], 'version_id': remote['version_id']}]
+
+
+def applied_rules(data, text):
+    """Regras que mudam esta fala (palavra inteira, com a mesma caixa, como no dicionário de alias)."""
+    return {word: spoken for word, spoken in data['regras'].items()
+            if re.search(r'(?<!\w)' + re.escape(word) + r'(?!\w)', text)}
+
+
+def register_pronunciation(root):
+    """Cadastra as regras como dicionário de alias na ElevenLabs (sem gerar voz, sem custo de caracteres)."""
+    data = pronunciation(root)
+    if (data.get('elevenlabs') or {}).get('regras_sha256') == rules_digest(data):
+        print('Dicionário já cadastrado com estas regras; nada a fazer.')
+        return data
+    body = {'name': data['nome'], 'rules': [{'type': 'alias', 'string_to_replace': word, 'alias': spoken}
+                                            for word, spoken in data['regras'].items()]}
+    request = urllib.request.Request(
+        'https://api.elevenlabs.io/v1/pronunciation-dictionaries/add-from-rules',
+        data=json.dumps(body, ensure_ascii=False).encode('utf-8'),
+        headers={'xi-api-key': voz.elevenlabs_api_key(), 'Content-Type': 'application/json'}, method='POST')
+    try:
+        with urllib.request.urlopen(request, timeout=60) as response:
+            result = json.loads(response.read().decode('utf-8'))
+    except urllib.error.HTTPError as exc:
+        detail = exc.read().decode('utf-8', 'replace')[:300]
+        raise ValueError(f'ElevenLabs recusou o dicionário (HTTP {exc.code}): {detail}') from None
+    data['elevenlabs'] = {'pronunciation_dictionary_id': result['id'], 'version_id': result['version_id'],
+                          'regras_sha256': rules_digest(data)}
+    atomic_json(Path(root) / PRONUNCIATION, data)
+    print(f'Dicionário cadastrado: {result["id"]}, {len(data["regras"])} regras.')
+    return data
+
+
+def sfx_events(boundaries):
+    """Instantes dos efeitos para cada respiro entre blocos; a página anima a digitação nos mesmos instantes."""
+    return [{'t': round(start + offset, 4), 'kind': kind} for start in boundaries for offset, kind in SFX_PATTERN]
+
+
+def sfx_sound(kind, sr):
+    """Sons curtos e tonais, sem ruído: tecla, enter e a saída aparecendo. Determinísticos."""
+    import numpy as np
+    length, partials, decay = {'key': (.022, ((1850, 1.), (3100, .45)), .004),
+                               'enter': (.06, ((190, 1.), (920, .5)), .014),
+                               'output': (.07, ((880, 1.), (1320, .8)), .022)}[kind]
+    at = np.arange(round(length * sr)) / sr
+    wave_ = sum(gain * np.sin(2 * np.pi * freq * at) for freq, gain in partials) * np.exp(-at / decay)
+    ramp = max(1, round(.0015 * sr))
+    wave_[:ramp] *= np.linspace(0, 1, ramp)
+    wave_[-ramp:] *= np.linspace(1, 0, ramp)
+    return wave_ / np.max(np.abs(wave_)) * 10 ** (SFX_PEAK_DB[kind] / 20)
+
+
+def loop_difference(first, last, safe_bottom):
+    """Compara o primeiro e o último quadro, ignorando a faixa onde a legenda é desenhada."""
+    import numpy as np
+    from PIL import Image
+    a, b = (np.asarray(Image.open(p).convert('RGB'), dtype=np.int16).copy() for p in (first, last))
+    if a.shape != b.shape:
+        raise ValueError('Quadros do loop com tamanhos diferentes.')
+    bottom = a.shape[0] - safe_bottom
+    for frame in (a, b):
+        frame[max(0, bottom - 240):bottom + 10] = 0
+    delta = np.abs(a - b)
+    mean, changed = float(delta.mean()), float((delta.max(axis=2) > 32).mean())
+    return {'mean': round(mean, 3), 'changed': round(changed, 4),
+            'ok': mean <= LOOP_LIMITS['mean'] and changed <= LOOP_LIMITS['changed']}
+
+
+def loop_check(c, target):
+    """Extrai o primeiro e o último quadro do vídeo e confere se o fim emenda no começo."""
+    with tempfile.TemporaryDirectory(prefix='loop-', dir=c.episode) as folder:
+        first, last = Path(folder) / 'first.png', Path(folder) / 'last.png'
+        c.call([c.env['ffmpeg'], '-y', '-v', 'error', '-i', target, '-frames:v', '1', first])
+        # Sobrescreve a mesma imagem até o fim: sobra o último quadro.
+        c.call([c.env['ffmpeg'], '-y', '-v', 'error', '-sseof', '-0.5', '-i', target, '-update', '1', last])
+        return loop_difference(first, last, c.visual['safe_area']['bottom'])
 
 
 def validate_visual(visual):
@@ -126,16 +271,16 @@ class Context:
         self.root = Path(root).resolve()
         self.cfg = read_json(self.root / 'config/canal.json')
         if self.cfg.get('channel_id') != CHANNEL:
-            raise ValueError('Adaptador exclusivo do financas_explicador; não executar sobre o E SE.')
+            raise ValueError('Adaptador exclusivo do canal ia; não executar sobre o E SE.')
         self.env, _ = ambiente.load(self.root)
         self.shared = Path(self.env.get('shared_root', SHARED)).resolve()
         self.lib = Path(self.env['lemo_root']).resolve()
         if self.root == self.shared or inside(self.root, self.lib):
-            raise ValueError('Raiz financeira não pode ser a pipeline original ou o Lemo.')
+            raise ValueError('A raiz do canal de IA não pode ser a pipeline original ou o Lemo.')
         self.episode = episodios.resolve(self.root, episode)
         self.manifest = read_json(self.episode / 'episode.json')
         if self.manifest.get('channel_id') != CHANNEL:
-            raise ValueError('Manifesto não pertence ao canal financeiro.')
+            raise ValueError('Manifesto não pertence ao canal de IA.')
         self.visual = read_json(self.root / 'config/visual.json')
         self.captions = read_json(self.root / 'config/legendas.json')
         self.editorial = read_json(self.root / 'config/yt-script.json')
@@ -170,8 +315,9 @@ def init(c):
     if (c.episode / 'audio/voice/dur.json').exists():
         raise ValueError('init aceita somente episódio ainda sem voz.')
     params.setdefault('voice_max_new_characters', 0)
-    params.setdefault('asr_prompt', 'Português brasileiro. Finanças pessoais e juros compostos.')
-    # Estilo e FPS não são do canal: o estilo vem do Lemo (escolhido na direção) e o FPS, do STYLE.md dele.
+    params.setdefault('asr_prompt', 'Português brasileiro. Inteligência artificial: ChatGPT, Claude, Gemini, chatbot, prompt, deepfake.')
+    # O estilo é fixo no canal; o FPS continua sendo o do STYLE.md, citado na direção.
+    c.manifest['style'] = c.cfg['estilo_fixo']
     c.write('episode.json', c.manifest)
     reports = {
         'audio-review.md': '# Revisão sonora\n\n## Evidências inspecionadas\n\nNenhuma ainda.\n\n'
@@ -185,7 +331,7 @@ def init(c):
     for name, content in reports.items():
         if not c.path('validation/' + name).exists():
             c.text('validation/' + name, content)
-    print('Episódio financeiro configurado; escolher o estilo do Lemo, preencher a direção e executar yt-script antes da voz.')
+    print(f'Episódio do canal de IA configurado no estilo {c.cfg["estilo_fixo"]}; preencher a direção e executar yt-script antes da voz.')
 
 
 def check_profile(root):
@@ -195,7 +341,7 @@ def check_profile(root):
     if cfg.get('channel_id') != CHANNEL or template.get('channel_id') != CHANNEL:
         raise ValueError('Canal ou template incorreto.')
     expected = ['tools/stages.py', 'templates/legendas.mjs', 'config/catalogo-estilos.json',
-                'config/visual.json', 'config/legendas.json', 'config/voice.md', 'prompts/yt-script.md']
+                'config/visual.json', 'config/legendas.json', 'config/voice.md', 'prompts/yt-script.md', PRONUNCIATION]
     missing = [name for name in expected if not (root / name).is_file()]
     if missing or not template.get('steps'):
         raise ValueError('Integração incompleta: ' + ', '.join(missing))
@@ -204,12 +350,18 @@ def check_profile(root):
         raise ValueError('Grafo incompleto.')
     if not template['steps'][0]['inputs']:
         raise ValueError('Insumos não declarados.')
+    if not cfg.get('estilo_fixo') or cfg.get('catalogo', {}).get('estilo_padrao') != cfg['estilo_fixo']:
+        raise ValueError('Estilo fixo ausente ou diferente do estilo padrão do catálogo.')
+    pronunciation(root)
     print(json.dumps({'ok': True, 'channel': CHANNEL, 'stages': len(ids)}, ensure_ascii=False))
 
 
 def preflight(c):
     c.current()
     check_profile(c.root)
+    if c.manifest.get('style') != c.cfg['estilo_fixo']:
+        raise ValueError(f'O canal usa só o estilo {c.cfg["estilo_fixo"]}; corrigir "style" no episode.json.')
+    locators(pronunciation(c.root))  # o cadastro precisa estar em dia antes de comprar voz
     params = c.manifest['params']
     prof = c.cfg['perfis'][c.manifest['perfil']]
     if (params['width'], params['height']) != (prof['width'], prof['height']):
@@ -230,11 +382,11 @@ def preflight(c):
     if missing:
         raise ValueError('Ambiente inválido: ' + '; '.join(missing))
     # Mesmas verificações do E SE: estilo do Lemo, catálogo, FPS citado do STYLE.md e tratamento (três estruturas,
-    # estudo do demo, plano de planos). Grava validation/preflight.json; o bloco financeiro é acrescentado abaixo.
+    # estudo do demo, plano de planos). Grava validation/preflight.json; o bloco do canal é acrescentado abaixo.
     from preflight import preflight as shared_preflight
     shared_preflight(c.pipeline())
     report = read_json(c.path('validation/preflight.json'))
-    report['financeiro'] = {'channel': CHANNEL, 'profile_sha256': digest_file(c.root / 'config/canal.json'),
+    report['canal'] = {'channel': CHANNEL, 'profile_sha256': digest_file(c.root / 'config/canal.json'),
                             'limits': 'Não comprova qualidade editorial, disponibilidade da API nem audição.'}
     c.write('validation/preflight.json', report)
 
@@ -257,18 +409,26 @@ def voice_jobs(c):
     params = dict(c.manifest['params'])
     if (params.get('voice') != c.cfg['voice'] or params.get('voice_provider') != 'elevenlabs'
             or params.get('elevenlabs') != c.cfg['elevenlabs']):
-        raise ValueError('Voz/modelo do episódio divergem do perfil financeiro.')
+        raise ValueError('Voz/modelo do episódio divergem do perfil do canal de IA.')
     limit = params.get('voice_max_new_characters', 0)
     if type(limit) is not int or limit < 0:
         raise ValueError('voice_max_new_characters deve ser inteiro não negativo.')
     params['elevenlabs'] = dict(c.cfg['elevenlabs'], max_new_characters=limit)
     # Reuse validation/payload construction without touching the legacy download path.
     jobs, _ = voz._elevenlabs_jobs(c.root, params, effective)
+    data = pronunciation(c.root)
+    dictionary = locators(data)
     folder = c.root / 'cache/voice/with-timestamps'
     if not inside(folder, c.root):
         raise ValueError('Cache de voz aponta para fora do canal.')
     for job in jobs:
-        job['key'] = digest({'endpoint': 'with-timestamps', 'request': job['key'], 'version': 1})
+        identity = {'endpoint': 'with-timestamps', 'request': job['key'], 'version': 1}
+        rules = applied_rules(data, job['payload']['text'])
+        if rules:
+            # Só a fala que usa uma regra leva o dicionário: acrescentar palavra não recompra as outras tomadas.
+            job['payload']['pronunciation_dictionary_locators'] = dictionary
+            identity['pronunciation'] = rules
+        job['key'] = digest(identity)
         for field, suffix in (('source', '.mp3'), ('meta', '.json'), ('pending', '.pending.json'),
                               ('alignment', '.alignment.json')):
             job[field] = folder / (job['key'] + suffix)
@@ -407,8 +567,9 @@ def timeline(c):
     plan = read_json(c.path(yt_script.PLAN))
     aligned = read_json(c.path('audio/voice/words-elevenlabs.json'))
     sr = 48000
-    chunks, utterances, all_words = [], [], []
+    chunks, utterances, all_words, boundaries = [], [], [], []
     cursor = 0
+    block_starts = {beat['line_ids'][0] for beat in plan['beats'][1:]}
     for index, line in enumerate(lines):
         samples, rate = sf.read(c.path('audio/voice/' + line['id'] + '.wav'),
                                 dtype='float64', always_2d=True)
@@ -416,7 +577,9 @@ def timeline(c):
         if rate != sr:
             g = math.gcd(rate, sr)
             samples = resample_poly(samples, sr // g, rate // g)
-        gap = round(.08 * sr) if index else 0
+        gap = round((BLOCK_GAP if line['id'] in block_starts else .08) * sr) if index else 0
+        if line['id'] in block_starts and gap:
+            boundaries.append(cursor / sr)
         if gap:
             chunks.append(np.zeros(gap))
             cursor += gap
@@ -424,6 +587,7 @@ def timeline(c):
         words = aligned[line['id']]
         if not words or words[-1]['end'] > len(samples) / sr + .05:
             raise ValueError('Palavras fora da tomada ' + line['id'])
+        words = caption_words(line['text'], words)
         all_words.extend({'word': w['word'], 'start': t0 + w['start'], 'end': t0 + w['end'],
                           'line_id': line['id']} for w in words)
         utterances.append({'id': line['id'], 't0': t0, 'speech_end': t0 + words[-1]['end'],
@@ -463,7 +627,8 @@ def timeline(c):
             'utterances': utterances, 'width': c.manifest['params']['width'],
             'height': c.manifest['params']['height'], 'outro': {'enabled': False, 'duration': 0},
             'hook': {'t0': hook_start, 'speech_end': hook_end},
-            'subtitle_source': 'elevenlabs-with-timestamps', 'channel_id': CHANNEL})
+            'subtitle_source': 'elevenlabs-with-timestamps', 'channel_id': CHANNEL,
+            'sfx': sfx_events(boundaries)})
     c.write('outro.json', {'enabled': False, 'duration': 0})
     print(f'Timeline real: {total:.3f} s, {len(cues)} blocos de legenda.')
 
@@ -474,12 +639,23 @@ def audio(c):
     samples, sr = sf.read(c.path('audio/narracao-raw.wav'), dtype='float64', always_2d=True)
     if not np.isfinite(samples).all() or float(np.max(np.abs(samples))) >= .999:
         raise ValueError('Narração inválida ou clipada.')
-    # Voice-only mix; zero stems explicitly record that no music/SFX was used.
-    for name in ('narracao.wav', 'mix.wav', 'musica.wav', 'efeitos.wav', 'ambiencia.wav'):
-        sf.write(c.path('audio/' + name), samples if name in ('narracao.wav', 'mix.wav')
-                 else np.zeros_like(samples), sr, subtype='PCM_24')
-    c.write('validation/audio-production.json', {'voice_only': True, 'sample_rate': sr,
-            'note': 'Sem trilha, efeitos ou ambiência artificial; revisão sonora humana pendente.'})
+    # Voz e efeitos de interface nos respiros; trilha e ambiência ficam em silêncio, registradas como arquivos.
+    events = read_json(c.path('timeline.json'))['sfx']
+    effects = np.zeros_like(samples)
+    for event in events:
+        sound = sfx_sound(event['kind'], sr)
+        first = round(event['t'] * sr)
+        last = min(len(effects), first + len(sound))
+        effects[first:last] += sound[:last - first, None]
+    stems = {'narracao.wav': samples, 'efeitos.wav': effects, 'mix.wav': samples + effects,
+             'musica.wav': np.zeros_like(samples), 'ambiencia.wav': np.zeros_like(samples)}
+    if float(np.max(np.abs(stems['mix.wav']))) >= .999:
+        raise ValueError('Mix com efeitos clipada.')
+    for name, data in stems.items():
+        sf.write(c.path('audio/' + name), data, sr, subtype='PCM_24')
+    c.write('validation/audio-production.json', {'voice_only': not events, 'sample_rate': sr,
+            'effects': len(events), 'effects_peak_dbfs': SFX_PEAK_DB,
+            'note': 'Efeitos de interface só entre blocos; sem trilha ou ambiência. Revisão sonora humana pendente.'})
 
 
 def subtitles(c):
@@ -587,13 +763,15 @@ def validate_video(c, preview_mode=False):
     }
     c.call([c.env['ffmpeg'], '-v', 'error', '-i', target, '-f', 'null', '-'])
     checks['full_decode'] = True
+    loop = loop_check(c, target)
+    checks['visual_loop'] = loop['ok']
     # This validates the deterministic source binding, not a claimed human visual inspection.
     proof = read_json(c.path('validation/proof-index.json'))
     checks['proof_sources_current'] = all(digest_file(c.path(name)) == sha
                                           for name, sha in proof['sources_sha256'].items())
     report = {'ok': all(checks.values()), 'checks': checks, 'mp4': str(target),
               'mp4_sha256': digest_file(target), 'duration': duration,
-              'audio_stream': sound, 'burn_in_source': 'src/legendas.mjs draws subtitles in Canvas before encoding',
+              'audio_stream': sound, 'loop': loop, 'burn_in_source': 'src/legendas.mjs draws subtitles in Canvas before encoding',
               'limits': 'Inspeção visual em movimento e audição humana são revisões separadas.'}
     c.write('validation/' + ('preview-checks.json' if preview_mode else 'technical-checks.json'), report)
     if not report['ok']:
@@ -636,6 +814,12 @@ def numeros_por_extenso(text):
         if dec:
             out += ' vírgula ' + (' '.join(_UN[int(d)] for d in dec) if dec.startswith('0') else inteiro_pt(int(dec)))
         return out + (' por cento' if pct else '')
+
+    def versao(m):
+        whole, dec, pct = m.groups()
+        return inteiro_pt(int(whole)) + ' ponto ' + inteiro_pt(int(dec)) + (' por cento' if pct else '')
+    # Versões ("5.2") vêm com ponto; milhar tem sempre três dígitos e não entra aqui.
+    text = re.sub(r'(?<![\d,.])(\d{1,6})\.(\d{1,2})(?!\d)\s*(%)?', versao, text)
     return re.sub(r'(?<![\d,.])(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d+))?\s*(%)?', falar, text)
 
 
@@ -696,12 +880,12 @@ def publication_options(manifest):
 def publication_texts(manifest, cfg, facts, opts):
     """youtube.md e CREDITS: texto puro, sem rede; testável sem render."""
     title = manifest['title']
-    descricao = opts['descricao'] or (title + '\nExemplo educativo; conferir hipóteses e fontes do episódio.')
+    descricao = opts['descricao'] or (title + '\nConteúdo educativo; ferramentas de IA mudam, conferir a data das fontes.')
     if opts['fontes']:
         fontes = '\n'.join(f"- {f['nome']}: {f['url']}" for f in opts['fontes'])
     else:
         fontes = '\n'.join(dict.fromkeys(re.findall(r'https?://[^\s)>\]|]+', facts)))
-    tags = ' '.join(opts['hashtags'] or ['#Finanças', '#EducaçãoFinanceira', '#Shorts'])
+    tags = ' '.join(opts['hashtags'] or ['#InteligênciaArtificial', '#IA', '#Shorts'])
     # Seções em blocos ```text: formato lido pelo envio (tools/youtube_api.py) e pelo check_youtube.
     youtube = ('# Materiais de publicação — não publicado\n\n## Título\n\n```text\n' + title + '\n```\n\n'
                + '## Descrição\n\n```text\n' + descricao + '\n```\n\nFONTES\n' + fontes + '\n\n'
@@ -759,7 +943,7 @@ def publication(c):
     youtube, credits = publication_texts(c.manifest, c.cfg, c.path('FACTS.md').read_text(encoding='utf-8'), opts)
     c.text('youtube.md', youtube)
     c.text('CREDITS', credits)
-    c.text('REBUILD.md', '# Reconstrução\n\nExecutar pela pipeline com --canal financas_explicador.\n'
+    c.text('REBUILD.md', '# Reconstrução\n\nExecutar pela pipeline com --canal ia.\n'
            'Fontes de conteúdo em FACTS.md; voz e alinhamento em audio/voice/.\n'
            'TTS remoto pode ser não determinístico; preservar o cache adquirido.\n')
     c.write('validation/publicacao.json', {'thumbnail': digest_file(c.path('thumbnail.jpg')),
@@ -783,13 +967,16 @@ def main(argv=None):
     parser.add_argument('action', choices=['check', 'init', 'preflight', 'voice', 'voice-check',
                         'timeline', 'audio', 'audio-check', 'subtitles', 'film-data', 'readcheck',
                         'proof', 'render', 'preview', 'preview-check', 'publicacao',
-                        'publicacao-check', 'master', 'final-asr', 'validate'])
+                        'publicacao-check', 'master', 'final-asr', 'validate', 'pronuncia'])
     parser.add_argument('--root', type=Path, required=True)
     parser.add_argument('--episode')
     parser.add_argument('--plan', action='store_true')
     args = parser.parse_args(argv)
     if args.action == 'check':
         check_profile(args.root)
+        return 0
+    if args.action == 'pronuncia':
+        register_pronunciation(args.root)
         return 0
     if not args.episode:
         parser.error('--episode é obrigatório nesta ação.')

@@ -22,19 +22,19 @@ ese-producao/
 ├─ AGENTS.md  PRODUCAO.md  README.md
 └─ canais/
    ├─ e_se/                          E SE...? (canal padrão)
-   └─ financas_explicador/           finanças
+   └─ ia/                            inteligência artificial
 ```
 
 | Canal | Pasta | Seleção | Documentos |
 |---|---|---|---|
 | E SE...? (padrão) | `canais/e_se/` | sem `--canal`, `--canal e_se` ou `ese` | [AGENTS](canais/e_se/AGENTS.md), [PRODUCAO.md](PRODUCAO.md) |
-| Finanças | `canais/financas_explicador/` | `--canal financas_explicador` ou `financas.ps1` | [README](canais/financas_explicador/README.md), [catálogo](canais/financas_explicador/FINANCAS_VIDEOS.md) |
+| IA | `canais/ia/` | `--canal ia` ou `ia.ps1` | [README](canais/ia/README.md), [catálogo](canais/ia/IA_VIDEOS.md) |
 
 - **Caminhos deste README** como `config/`, `episodios/`, `cache/`, `desempenho/`, `backups/`, `historico/` e `.youtube/` são relativos à raiz do canal.
-- `--canal` vale para `ese.ps1` (inclusive `youtube`), `yt.ps1` e `tools/contexto.py`. `momentos`, `yt.ps1 fila`/`recomendar`/`auditoria` e `youtube videos sync-momentos` leem o catálogo do canal declarado em `catalogo` no `canal.json`: `MOMENTOS-HISTORICOS.md` (E SE...?, padrão sem a chave) ou `FINANCAS_VIDEOS.md` (finanças). `new --momentos ID` (alias `--pauta`) aceita MH-xxx ou FIN-xxx conforme o canal.
+- `--canal` vale para `ese.ps1` (inclusive `youtube`), `yt.ps1` e `tools/contexto.py`. `momentos`, `yt.ps1 fila`/`recomendar`/`auditoria` e `youtube videos sync-momentos` leem o catálogo do canal declarado em `catalogo` no `canal.json`: `MOMENTOS-HISTORICOS.md` (E SE...?, padrão sem a chave) ou `IA_VIDEOS.md` (IA). `new --momentos ID` (alias `--pauta`) aceita MH-xxx ou IA-xxx conforme o canal.
 - `config/ambiente.local.json` do canal; ausente, herda o da raiz.
 - Manifestos com `{root}/tools/...` continuam válidos: o que não existe na raiz do canal é resolvido na raiz do motor, exceto `episodios/` ([tools/canais.py](tools/canais.py)).
-- Canal novo: `canais/<id>/config/` com `canal.json` (`channel_id` = nome da pasta), `pipeline-template.json`, `voice.md` e `yt-script.json`. Exemplo com etapas próprias: finanças.
+- Canal novo: `canais/<id>/config/` com `canal.json` (`channel_id` = nome da pasta), `pipeline-template.json`, `voice.md` e `yt-script.json`. Exemplo com etapas próprias: IA.
 - [tools/migrar_canais.py](tools/migrar_canais.py) moveu o E SE...? da raiz para `canais/e_se/` em 2026-12-17; só serve para outra cópia local com o acervo na raiz; sem `--aplicar`, apenas simula.
 
 ## Índice
@@ -309,7 +309,7 @@ Login unificado: a Meta não informa a validade da chave, e o motor não a renov
 .\ese.ps1 instagram comments publish ID_DO_RASCUNHO --approval-note "Usuário autorizou este rascunho revisado na conversa."
 ```
 
-Sem `--approval-note`, confirmação interativa do usuário: `RESPONDER <draft_id>`. Finanças: acrescentar `--canal financas_explicador`.
+Sem `--approval-note`, confirmação interativa do usuário: `RESPONDER <draft_id>`. IA: acrescentar `--canal ia`.
 
 - `reply_state` como no YouTube. `partial=true`: faltou percorrer. `not_delivered`: diferença entre o total informado pelo Instagram e o que a API entregou (contas restritas, ocultos). Se nada aparece, conferir se o app está publicado no painel da Meta; a documentação não esclarece esse requisito.
 - Só comentários principais aceitam resposta; ocultos e os do próprio perfil são recusados. Slug não serve de alvo: o episódio não registra a publicação do Instagram.
@@ -532,8 +532,8 @@ Fontes: [tools/pipeline.py](tools/pipeline.py) e [tools/ese.ps1](tools/ese.ps1).
 
 ```powershell
 .\ese.ps1 [--root DIRETORIO] COMANDO [ARGUMENTOS] [--canal ID]
-# Canal de finanças:
-.\ese.ps1 list --canal financas_explicador
+# Canal de IA:
+.\ese.ps1 list --canal ia
 ```
 
 `--canal` é opcional e vem depois do comando; omitido, usa `canais/e_se/`. `--root` é opcional, precede o comando e indica a raiz do motor ou de um canal; por padrão é deduzida da localização de `pipeline.py`. O wrapper continua lendo o Python do checkout que o contém. Não há `--Resume`, `--force`, `reject`, `reset`, `render` ou `deliver` como comandos de primeiro nível: etapas são alvos de `run` ou `approve`.
@@ -823,7 +823,7 @@ Schema 1 e campos editoriais: [contrato em YOUTUBE.md](canais/e_se/YOUTUBE.md#ro
 
 `tools/hookscore_pt.py` executa `score()` da skill com critérios pt-BR, preservando Unicode/acentos e o ritmo de `config/yt-script.json`. Confere IDs das fórmulas em hooks.json; semântica, adequação da fórmula e fidelidade histórica exigem revisão editorial.
 
-`tools/yt_script.py` verifica cinco alternativas distintas, top 2/escolha justificada, correspondência da abertura, duração estimada, progressão, cobertura visual de todas as falas, avaliações documentadas, pergunta final e convite oficial. A etapa gera `validation/yt-script.json` e `.md`, com painéis do top 2, cinco notas, roteiro completo e hashes dos insumos, método e skill. Código 0 significa apto para revisão, sem aprovação automática de mérito. O arquivo Markdown deve ser apresentado na próxima parada já prevista; sua existência não comprova apresentação ao usuário.
+`tools/yt_script.py` verifica cinco alternativas distintas, top 2/escolha justificada, correspondência da abertura, duração estimada, progressão, cobertura visual de todas as falas, avaliações documentadas e o fechamento, pelas regras de CTA do canal (`canais/<id>/tools/cta.py`; no E SE...?, pergunta final e convite oficial). A etapa gera `validation/yt-script.json` e `.md`, com painéis do top 2, cinco notas, roteiro completo e hashes dos insumos, método e skill. Código 0 significa apto para revisão, sem aprovação automática de mérito. O arquivo Markdown deve ser apresentado na próxima parada já prevista; sua existência não comprova apresentação ao usuário.
 
 Escolha fora do top 2: cumprir a [aprovação humana vinculada aos insumos](canais/e_se/YOUTUBE.md#roteiros-obrigatórios-com-yt-script); escolhas dentro do método não criam parada adicional.
 
@@ -1003,7 +1003,7 @@ Recuperação solicitada: preservar backups, [extrair e conferir separadamente](
 ```powershell
 $pythonEse = (Get-Content -Raw .\config\ambiente.local.json | ConvertFrom-Json).python
 & $pythonEse -B -m unittest discover -s tests -p "test_*.py"
-& $pythonEse -B -m unittest discover -s canais\financas_explicador\tests
+& $pythonEse -B -m unittest discover -s canais\ia\tests
 .\ese.ps1 doctor
 & $pythonEse -B .\tools\catalogo.py --check
 ```
@@ -1028,7 +1028,7 @@ Documentação/testes de infraestrutura não comprovam produção completa, film
 
 - [AGENTS.md](AGENTS.md): comportamento dos agentes e escolha do canal.
 - [canais/e_se/AGENTS.md](canais/e_se/AGENTS.md): pasta do E SE...?.
-- [Finanças](canais/financas_explicador/README.md): operação, [catálogo](canais/financas_explicador/FINANCAS_VIDEOS.md) e [entrada do yt-script](canais/financas_explicador/prompts/yt-script.md).
+- [IA](canais/ia/README.md): operação, [catálogo](canais/ia/IA_VIDEOS.md) e [entrada do yt-script](canais/ia/prompts/yt-script.md).
 - [PRODUCAO.md](PRODUCAO.md): protocolo, regras e contratos de produção.
 - [PROMPT-VIDEO.md](canais/e_se/PROMPT-VIDEO.md): criação, retomada e aprovação sonora.
 - [PROMPT-ENVIO.md](canais/e_se/PROMPT-ENVIO.md): envio/agendamento e configurações do YouTube, separado da criação.

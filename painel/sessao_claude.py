@@ -57,7 +57,7 @@ CONTEXTO = (
     'cobre, como "Aprovar voz até 2.150 caracteres" ou "Baixar os 8 arquivos". Exceção: a audição e qualquer outra '
     'aprovação humana nunca viram pergunta. Escreva o comando num bloco de código, inteiro numa linha, exatamente neste '
     'formato: .\\ese.ps1 approve <slug> <etapa> --human --note "o que o usuário vai conferir", em que <slug> é só o '
-    'nome da pasta do episódio, sem caminho (no canal de finanças, acrescente --canal financas_explicador). Depois '
+    'nome da pasta do episódio, sem caminho (no canal de IA, acrescente --canal ia). Depois '
     'encerre o turno: o painel mostra o botão em que o usuário confirma e roda. Se o usuário responder em vez de '
     'aprovar, escreva o comando de novo quando a aprovação voltar a ser necessária. Só o usuário roda: nunca execute approve --human nem chame a API do painel. Ao encerrar o turno esperando o usuário, comece a '
     'resposta com "Parei: preciso de você para ...". Se encerrar com uma etapa do motor ainda rodando, diga isso.')
@@ -303,7 +303,7 @@ def resposta_de(pergunta, escolha):
     return f'{rotulos}: {texto}' if rotulos and texto else rotulos or texto
 
 
-# Só o E SE...? escolhe a voz ao criar; o canal de finanças tem voz fixa.
+# Só o E SE...? escolhe a voz ao criar; o canal de IA tem voz fixa.
 CANAL_COM_ESCOLHA_DE_VOZ = 'e_se'
 VOZES = ('elevenlabs', 'edge')
 VOZ_EDGE = 'pt-BR-AntonioNeural'

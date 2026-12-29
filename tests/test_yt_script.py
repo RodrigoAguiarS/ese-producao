@@ -41,6 +41,7 @@ class ScriptTests(unittest.TestCase):
         (self.root / 'tools').mkdir()
         for name in ('yt_script.py', 'hookscore_pt.py', 'cache.py', 'ambiente.py', 'canais.py'):
             shutil.copyfile(ORIGINAL / 'tools' / name, self.root / 'tools' / name)
+        shutil.copyfile(ORIGINAL / 'canais/e_se/tools/cta.py', self.root / 'tools/cta.py')
         atomic_json(self.root / 'config/ambiente.local.json', {'lemo_root': str(self.root / 'library'), 'python': sys.executable})
         self.cfg = read_json(self.root / 'config/yt-script.json')
         self.title = 'E se 33 mineiros ficassem presos?'
@@ -84,6 +85,25 @@ class ScriptTests(unittest.TestCase):
     def save(self):
         atomic_json(self.episode / script.PLAN, self.plan)
         atomic_json(self.episode / 'lines.json', self.lines)
+
+    def test_cta_rule_comes_from_the_channel_folder(self):
+        engine = (ORIGINAL / 'tools/yt_script.py').read_text(encoding='utf-8')
+        for word in ('closing_invite', 'require_final_question', 'inscreva'):
+            self.assertNotIn(word, engine)
+        def failures():
+            self.save()
+            return [c['name'] for c in script.build_report(self.root, self.episode)['checks'] if not c['ok']]
+        self.assertEqual(failures(), [])
+        self.lines[-1]['text'] = 'Outro convite qualquer.'
+        self.assertIn('pergunta final e convite oficial', failures())
+        # Outro canal, outra regra: o motor só repassa o que o arquivo do canal devolver.
+        (self.root / 'tools/cta.py').write_text(
+            "def checks(lines, plan, cfg):\n    return [('regra deste canal', True, 'ok')]\n", encoding='utf-8')
+        self.assertEqual(failures(), [])
+        (self.root / 'tools/cta.py').unlink()
+        self.save()
+        with self.assertRaisesRegex(ValueError, 'tools/cta.py'):
+            script.build_report(self.root, self.episode)
 
     def test_unicode_and_actual_original_score_execution_without_skill_writes(self):
         before = {p: digest_file(p) for p in (self.base / 'yt-script').iterdir()}

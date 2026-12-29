@@ -180,7 +180,7 @@ function temasNovos(temas) {
   const agir = (rotulo, acao, id, classe) => comEspera(rotulo, async () => { await executar(acao, { id }); await recarregar(); }, classe);
   const cartao = t => h('div', { class: 'cartao tema' },
     h('strong', {}, t.titulo),
-    h('div', { class: 'discreto' }, `${t.acontecimento} · ${t.canais} canal(is) com sinal · ${numero(t.multiplo)}× a mediana`),
+    h('div', { class: 'discreto' }, `${t.acontecimento} · ${t.forte ? '' : 'sinal fraco: '}${t.canais} canal(is) com sinal · ${numero(t.multiplo)}× a mediana`),
     h('ul', { class: 'lista' }, t.videos.map(v => h('li', {},
       h('a', { href: v.url, target: '_blank', rel: 'noopener' }, v.titulo),
       h('span', { class: 'discreto' }, `${numero(v.visualizacoes)} visualizações · ${v.publicado}`)))),
@@ -189,17 +189,17 @@ function temasNovos(temas) {
         agir('Descartar', 'descartar_tema', t.id)));
   const assunto = h('input', { type: 'text', maxlength: '120', placeholder: 'Assunto (opcional). Vazio: o nicho do canal',
     'aria-label': 'Assunto dos temas novos', value: estado.assunto || '', oninput: e => { estado.assunto = e.target.value; } });
-  const fortes = temas.temas.filter(t => t.forte), fracos = temas.temas.filter(t => !t.forte);
+  const anteriores = temas.anteriores || [];
   const u = temas.ultima;
   return h('section', {},
-    h('h2', {}, 'Temas novos do seu nicho'),
+    h('h2', {}, 'Temas novos'),
     h('div', { class: 'busca-tema' }, assunto, pesquisar('Buscar temas novos (usa um pouco do plano do Claude)',
       'temas_novos', () => ({ assunto: estado.assunto || '' }))),
     u ? vazio(`Última busca em ${data(u.coletado_em)}${u.assunto ? `, sobre "${u.assunto}"` : ''}: ${u.medidos} temas medidos, ${u.sem_dados} sem vídeos comparáveis. Vídeos de referência longos mostram interesse no assunto, não o resultado de um vídeo curto.`)
       : vazio('Nenhuma busca de temas novos ainda.'),
-    fortes.map(cartao),
-    u && !fortes.length ? vazio('Nenhum tema com sinal em 2 canais por enquanto.') : null,
-    fracos.length ? h('details', {}, h('summary', {}, `Sinal fraco, em um canal só (${fracos.length})`), fracos.map(cartao)) : null);
+    temas.temas.map(cartao),
+    u && !temas.temas.length ? vazio('Nenhum tema desta busca ficou com sinal para mostrar.') : null,
+    anteriores.length ? h('details', {}, h('summary', {}, `Buscas anteriores (${anteriores.length})`), anteriores.map(cartao)) : null);
 }
 
 // ---- páginas ------------------------------------------------------------------------------------------------------

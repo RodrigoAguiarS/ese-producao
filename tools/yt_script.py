@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import re
+import runpy
 import sys
 
 import canais
@@ -46,6 +47,14 @@ def paths(root, episode):
         if not inside(episode / name, episode):
             raise ValueError('Arquivo editorial aponta para fora do episódio: ' + name)
     return root, episode
+
+
+def channel_cta(root):
+    """A regra do CTA fica na pasta do canal (tools/cta.py); o motor não conhece nenhum convite."""
+    path = root / 'tools/cta.py'
+    if not path.is_file():
+        raise ValueError('Canal sem tools/cta.py: a regra do CTA fica na pasta do canal.')
+    return runpy.run_path(str(path))['checks']
 
 
 def build_report(root, episode):
@@ -125,24 +134,20 @@ def build_report(root, episode):
           and isinstance(payoff.get('line_ids'), list) and bool(payoff['line_ids'])
           and all(i in payoff_ids for i in payoff['line_ids']), str(payoff))
     check('revisão factual documentada', concrete_note(plan.get('facts_review')), str(plan.get('facts_review', '')))
-    if cfg.get('require_final_question', True):
-        check('pergunta final e convite oficial', len(lines) >= 3 and lines[-2]['text'].rstrip().endswith('?')
-              and lines[-1]['text'] == cfg['closing_invite'], 'Pergunta penúltima; convite exato na última fala.')
-    else:
-        check('convite do canal no fechamento', lines[-1]['text'] == cfg['closing_invite'], 'Convite exato na última fala.')
     mid = ' '.join(l['text'] for l in lines[1:-2])
-    early = ' '.join(l['text'] for l in lines[:-1])
     if not cfg.get('allow_second_person', False):
         check('voz documental sem você no desenvolvimento', not re.search(r'\bvoc[eê]\b', mid, re.I), 'Você fica no título e na pergunta final.')
-    check('uma chamada à ação, apenas no fechamento', not re.search(r'\b(inscreva|inscrever|curta|compartilhe)\b|deixe (?:o |um )?like|antes de começar', early, re.I), 'Não antecipar convite nem inserir apresentação do canal.')
+    for name, ok, evidence in channel_cta(root)(lines, plan, cfg):
+        check(name, ok, evidence)
     check('indicações visuais fora da narração', all('[ON SCREEN:' not in l['text'] and '[ON SCREEN:' not in l.get('say', '') for l in lines), 'As marcações ficam no plano editorial, sem serem narradas.')
     for name in ('FACTS.md', 'TREATMENT.md'):
         check(name + ' preenchido', (episode / name).is_file() and bool((episode / name).read_text(encoding='utf-8').strip()), name)
     shared_root = Path(ambiente.read_config(root).get('shared_root') or canais.engine_root(root))
     source_paths = [episode / PLAN, episode / 'lines.json', episode / 'FACTS.md', episode / 'TREATMENT.md',
-                    root / 'config/voice.md', root / 'config/yt-script.json', shared_root / 'tools/hookscore_pt.py', shared_root / 'tools/yt_script.py']
+                    root / 'config/voice.md', root / 'config/yt-script.json', shared_root / 'tools/hookscore_pt.py', shared_root / 'tools/yt_script.py',
+                    root / 'tools/cta.py']
     sources = {str(p.resolve()): digest_file(p) for p in source_paths if p.is_file()}
-    for p in source_paths[-4:]:
+    for p in source_paths[-5:]:
         if not p.is_file():
             raise ValueError('Insumo obrigatório ausente: ' + str(p))
     sources.update(scored['skill_files_sha256'])

@@ -1,4 +1,4 @@
-// Legendas do canal financas_explicador: blocos de 3–4 palavras, palavra ativa destacada.
+// Legendas do canal ia: blocos de 3–4 palavras, palavra ativa destacada.
 // Copiado para src/legendas.mjs do episódio pela etapa film-data. A página do episódio
 // (estilo do Lemo, escrita para cada vídeo) só chama estas funções; cores e limites vêm de
 // config/legendas.json e config/visual.json, via film-data.json.

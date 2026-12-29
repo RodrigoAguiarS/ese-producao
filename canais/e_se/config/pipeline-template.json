@@ -8,7 +8,7 @@
       "inputs": [
         "editorial/yt-script.json", "lines.json", "FACTS.md", "TREATMENT.md",
         "{root}/config/voice.md", "{root}/config/yt-script.json",
-        "{root}/tools/yt_script.py", "{root}/tools/hookscore_pt.py", "{root}/tools/ambiente.py",
+        "{root}/tools/yt_script.py", "{root}/tools/cta.py", "{root}/tools/hookscore_pt.py", "{root}/tools/ambiente.py",
         "{yt_skills}/yt-script/SKILL.md", "{yt_skills}/yt-script/hookscore.py", "{yt_skills}/yt-script/hooks.json"
       ],
       "outputs": ["validation/yt-script.json", "validation/yt-script.md"],
@@ -139,6 +139,7 @@
         "{root}/tools/voz.py",
         "{root}/tools/cache.py",
         "{root}/tools/yt_script.py",
+        "{root}/tools/cta.py",
         "{root}/tools/hookscore_pt.py"
       ],
       "outputs": [

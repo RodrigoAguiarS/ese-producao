@@ -3,7 +3,7 @@
 Motor compartilhado em `tools/`; comandos na raiz do repositório. Definir o canal antes de agir; padrão: **E SE...?**. Caminhos de acervo (`config/`, `episodios/` etc.) são relativos ao canal. Mudanças no motor exigem os [testes dos dois canais](README.md#verificacao).
 
 - **E SE...?** (`canais/e_se/`): antes de agir, ler [PRODUCAO.md](PRODUCAO.md), especialmente regras essenciais, fluxo, autoridade e aprovações; depois usar o mapa abaixo.
-- **Finanças** (`canais/financas_explicador/`): seguir [README](canais/financas_explicador/README.md) e [catálogo](canais/financas_explicador/FINANCAS_VIDEOS.md). Não aplicar identidade, voz, CTA ou estética do E SE...?.
+- **IA** (`canais/ia/`): seguir [README](canais/ia/README.md) e [catálogo](canais/ia/IA_VIDEOS.md). Não aplicar identidade, voz, CTA ou estética do E SE...?.
 
 ## Mapa de leitura
 

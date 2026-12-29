@@ -2,7 +2,7 @@
 
 Protocolo e autoridade das regras. Entrada: [AGENTS.md](AGENTS.md); exemplos: [PROMPT-VIDEO.md](canais/e_se/PROMPT-VIDEO.md). Preservar leituras integrais exigidas.
 
-Canal: E SE...? (`canais/e_se/`), padrão sem `--canal`. Caminhos de acervo são relativos ao canal; `tools/` e execução de comandos, à raiz do repositório. Finanças: [README próprio](canais/financas_explicador/README.md).
+Canal: E SE...? (`canais/e_se/`), padrão sem `--canal`. Caminhos de acervo são relativos ao canal; `tools/` e execução de comandos, à raiz do repositório. IA: [README próprio](canais/ia/README.md).
 
 ## Regras essenciais
 
@@ -44,6 +44,7 @@ Seguir os donos abaixo. Exceções explícitas deste manual prevalecem sobre gui
 | Rigor científico, originalidade e honestidade das afirmações | output/PROMPT-MESTRE-E-SE.md e QUALITY-GUIDELINES-E-SE.md do Lemo | direção |
 | Roteiro, ganchos, progressão narrativa e retenção planejada | yt-script/SKILL.md; aplicação/adaptações do canal em YOUTUBE.md; voz em config/voice.md | script-check + revisão de direção |
 | Parâmetros da pontuação pt-BR e texto do convite final | config/yt-script.json | hookscore_pt.py + yt_script.py; este manual descreve o contrato |
+| Regra do CTA (como o roteiro fecha) | tools/cta.py, na pasta de cada canal | yt_script.py só chama o arquivo do canal; o motor não conhece nenhum convite |
 | Estilos disponíveis | config/catalogo-estilos.json (gerado por tools/catalogo.py) | seleção + preflight |
 | Ordem e dependências das etapas | config/pipeline-template.json | tools/pipeline.py |
 | Exceções pedidas pelo usuário | `exceptions` de episode.json (estruturadas, com arquivo de decisão) | tools/regras.py `perfil` |
