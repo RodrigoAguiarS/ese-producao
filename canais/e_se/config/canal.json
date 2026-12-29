@@ -44,6 +44,7 @@
       "similarity_boost": 0.75,
       "speed": 1.15
     },
+    "context": true,
     "max_new_characters": 0
   },
   "rate": "+0%",

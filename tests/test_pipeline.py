@@ -552,6 +552,29 @@ class VoiceTests(unittest.TestCase):
             self.assertTrue({'voice_provider', 'elevenlabs'}.issubset(step['cache']['params']))
             self.assertIn('validation/voice-usage.json', step['outputs'])
 
+    def test_context_sends_neighbor_lines_without_rebuying_takes(self):
+        import voz
+        with tempfile.TemporaryDirectory(prefix='ese-voice-context-') as tmp:
+            params = {'voice': 'A' * 20, 'elevenlabs': {'model_id': 'eleven_multilingual_v2'}}
+            lines = [{'id': 'a', 'text': 'Primeira fala.'}, {'id': 'b', 'text': 'Meio.', 'say': 'Meio dito.'},
+                     {'id': 'c', 'text': 'Última fala.'}]
+            def jobs(context):
+                cfg = dict(params['elevenlabs'], **({'context': True} if context else {}))
+                return voz._elevenlabs_jobs(Path(tmp), dict(params, elevenlabs=cfg), lines)[0]
+            alone = jobs(False)
+            self.assertNotIn('previous_text', alone[1]['payload'])
+            with_context = jobs(True)
+            self.assertEqual((with_context[1]['payload']['previous_text'], with_context[1]['payload']['next_text']),
+                             ('Primeira fala.', 'Última fala.'))
+            self.assertEqual(with_context[0]['payload']['next_text'], 'Meio dito.')
+            self.assertNotIn('previous_text', with_context[0]['payload'])
+            self.assertNotIn('next_text', with_context[2]['payload'])
+            self.assertNotEqual(with_context[0]['key'], alone[0]['key'])
+            lines[1]['say'] = 'Outro meio.'
+            changed = jobs(True)
+            self.assertEqual(changed[0]['key'], with_context[0]['key'])
+            self.assertNotEqual(changed[1]['key'], with_context[1]['key'])
+
     def test_spending_limit_stays_out_of_voice_identity_in_new_episodes(self):
         original = Path(__file__).resolve().parents[1]
         with tempfile.TemporaryDirectory(prefix='ese-voice-limit-') as tmp:
@@ -566,6 +589,7 @@ class VoiceTests(unittest.TestCase):
             with contextlib.redirect_stdout(io.StringIO()):
                 new_episode(root, 'teto')
             path = root / 'episodios/teto/episode.json'
+            self.assertIs(read_json(path)['params']['elevenlabs']['context'], True)  # episódios novos do E SE
             atomic_json(path.parent / 'lines.json', [{'id': 'a', 'text': 'Fala.'}])
 
             def fingerprint(change=lambda params: None):

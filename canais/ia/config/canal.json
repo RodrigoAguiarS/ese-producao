@@ -18,19 +18,21 @@
     }
   },
   "voice_provider": "elevenlabs",
-  "voice": "oJebhZNaPllxk6W0LSBA",
-  "voice_selection": "Carla; metadados ElevenLabs confirmam pt e accent brazilian. ID fixo; revisao sonora obrigatoria por episodio.",
+  "voice": "jkiD8IhCU1i2V7VvmNwi",
+  "voice_selection": "Randel - Deep Epic, escolhida pelo usuario; metadados ElevenLabs confirmam pt, accent brazilian e multilingual_v2. ID fixo; revisao sonora obrigatoria por episodio.",
   "elevenlabs": {
     "model_id": "eleven_multilingual_v2",
     "voice_settings": {
       "stability": 0.5,
       "similarity_boost": 0.75,
+      "style": 0.15,
+      "use_speaker_boost": true,
       "speed": 1.0
     },
     "max_new_characters": 0
   },
   "hook_voice_settings": {
-    "stability": 0.38
+    "stability": 0.4
   },
   "tts_endpoint": "with-timestamps",
   "voice_max_new_characters": 0,

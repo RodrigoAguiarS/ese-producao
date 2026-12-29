@@ -69,7 +69,7 @@ Revisão não é automática: conferir os materiais antes de approve. Sem --cana
 
 plan só consulta dados e cache (não escreve estado nem faz TTS) e mostra caracteres novos e requisições únicas. Após a autorização do lote, definir somente params.voice_max_new_characters no episode.json do canal. O teto inicia em zero e volta a zero ao terminar ou falhar a execução de voz; fica fora da identidade da etapa (alterá-lo não invalida a voz). params.elevenlabs.max_new_characters fica em zero; não modificar.
 
-Endpoint `/v1/text-to-speech/{voice_id}/with-timestamps`; parâmetros/voz fixa: [config/voice.md](config/voice.md). Carla (ID em canal.json): pt/sotaque brasileiro confirmados pela API. Sem troca/fallback automático.
+Endpoint `/v1/text-to-speech/{voice_id}/with-timestamps`; parâmetros/voz fixa: [config/voice.md](config/voice.md). Randel - Deep Epic (ID em canal.json): pt/sotaque brasileiro confirmados pela API. Sem troca/fallback automático.
 
 Cache exclusivo: cache/voice/with-timestamps. Áudio e alinhamento têm hashes separados; nenhum trim altera a origem dos tempos. Cache incompleto, timeout ou requisição pendente bloqueiam repetição até diagnóstico do consumo; o marcador de requisição é exclusivo, contra compras concorrentes. A chave é lida pelo helper existente; nunca copiá-la para este perfil.
 

@@ -341,13 +341,32 @@ class ChannelTests(Fixture):
 class VoiceTests(Fixture):
     def test_hook_override_fixed_voice_speed_and_unique_budget(self):
         jobs, plan = self.jobs()
-        self.assertEqual(jobs[0]['payload']['voice_settings']['stability'], .38)
+        self.assertEqual(jobs[0]['payload']['voice_settings']['stability'], .4)
+        self.assertEqual(self.c.cfg['voice'], 'jkiD8IhCU1i2V7VvmNwi')
+        for job in jobs:
+            settings = job['payload']['voice_settings']
+            self.assertEqual((settings['similarity_boost'], settings['style'], settings['use_speaker_boost']),
+                             (.75, .15, True))
         self.assertEqual(jobs[1]['payload']['voice_settings']['stability'], .5)
         self.assertTrue(all(j['payload']['voice_settings']['speed'] == 1 for j in jobs))
         self.assertTrue(all(j['voice'] == self.c.cfg['voice'] for j in jobs))
         self.assertEqual(plan['new_requests'], 2)
         self.assertEqual(plan['new_characters'], len(self.lines[0]['text']) + len(self.lines[1]['text']))
         self.assertTrue(all(stages.inside(j['source'], self.root) for j in jobs))
+
+    def test_neighbor_lines_give_context_without_changing_the_take(self):
+        jobs, _ = self.jobs()
+        first, last = jobs[0]['payload'], jobs[-1]['payload']
+        self.assertNotIn('previous_text', first)
+        self.assertNotIn('next_text', last)
+        self.assertEqual(first['next_text'], self.lines[1].get('say', self.lines[1]['text']))
+        self.assertEqual(jobs[1]['payload']['previous_text'], self.lines[0].get('say', self.lines[0]['text']))
+        self.lines[1]['text'] = 'Outra fala no meio do roteiro.'
+        atomic_json(self.c.path('lines.json'), self.lines)
+        changed, _ = self.jobs()
+        self.assertEqual(changed[0]['key'], jobs[0]['key'])
+        self.assertNotEqual(changed[1]['key'], jobs[1]['key'])
+        self.assertEqual(changed[0]['payload']['next_text'], 'Outra fala no meio do roteiro.')
 
     def test_plan_has_no_writes_or_remote_calls(self):
         before = {str(p.relative_to(self.root)): digest_file(p) for p in self.root.rglob('*') if p.is_file()}

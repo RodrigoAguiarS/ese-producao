@@ -421,13 +421,18 @@ def voice_jobs(c):
     folder = c.root / 'cache/voice/with-timestamps'
     if not inside(folder, c.root):
         raise ValueError('Cache de voz aponta para fora do canal.')
-    for job in jobs:
+    for n, job in enumerate(jobs):
         identity = {'endpoint': 'with-timestamps', 'request': job['key'], 'version': 1}
         rules = applied_rules(data, job['payload']['text'])
         if rules:
             # Só a fala que usa uma regra leva o dicionário: acrescentar palavra não recompra as outras tomadas.
             job['payload']['pronunciation_dictionary_locators'] = dictionary
             identity['pronunciation'] = rules
+        # Falas vizinhas dão continuidade de entonação. Ficam fora da identidade da tomada: refazer uma
+        # fala não recompra as duas ao lado.
+        for field, near in (('previous_text', n - 1), ('next_text', n + 1)):
+            if 0 <= near < len(lines):
+                job['payload'][field] = lines[near].get('say', lines[near]['text'])
         job['key'] = digest(identity)
         for field, suffix in (('source', '.mp3'), ('meta', '.json'), ('pending', '.pending.json'),
                               ('alignment', '.alignment.json')):

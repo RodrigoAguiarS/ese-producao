@@ -55,8 +55,11 @@ def _cached_file(path, meta):
 
 def _elevenlabs_jobs(root, params, lines):
     cfg = params.get('elevenlabs') or {}
-    if not isinstance(cfg, dict) or set(cfg) - {'model_id', 'voice_settings', 'max_new_characters'}:
-        raise ValueError('params.elevenlabs aceita model_id, voice_settings e max_new_characters.')
+    if not isinstance(cfg, dict) or set(cfg) - {'model_id', 'voice_settings', 'max_new_characters', 'context'}:
+        raise ValueError('params.elevenlabs aceita model_id, voice_settings, max_new_characters e context.')
+    context = cfg.get('context', False)
+    if type(context) is not bool:
+        raise ValueError('params.elevenlabs.context deve ser true ou false.')
     model = cfg.get('model_id', 'eleven_multilingual_v2')
     if not isinstance(model, str) or not re.fullmatch(r'[a-z0-9_]+', model):
         raise ValueError('model_id da ElevenLabs inválido.')
@@ -64,7 +67,7 @@ def _elevenlabs_jobs(root, params, lines):
     if type(limit) is not int or limit < 0:
         raise ValueError('max_new_characters deve ser inteiro não negativo.')
     jobs = []
-    for line in lines:
+    for n, line in enumerate(lines):
         voice = line.get('voice', params.get('voice'))
         if not isinstance(voice, str) or not re.fullmatch(r'[a-zA-Z0-9]{20,64}', voice):
             raise ValueError('ElevenLabs exige voice ID em params.voice ou na fala ' + line['id'])
@@ -89,8 +92,17 @@ def _elevenlabs_jobs(root, params, lines):
             raise ValueError('say inválido em ' + line['id'])
         payload = {'text': say, 'model_id': model, 'voice_settings': settings}
         # Stable remote identity: changes to orchestration code must not buy the same speech again.
-        key = digest({'provider': 'elevenlabs', 'voice': voice, 'payload': payload,
-                      'output_format': 'mp3_44100_128'})
+        identity = {'provider': 'elevenlabs', 'voice': voice, 'payload': payload,
+                    'output_format': 'mp3_44100_128'}
+        if context:
+            identity['context'] = True  # tomada com contexto não se confunde com a gravada sem ele
+        key = digest(identity)
+        if context:
+            # As falas vizinhas dão continuidade de entonação. Entram depois da chave: refazer uma fala
+            # não recompra as duas ao lado.
+            for field, near in (('previous_text', n - 1), ('next_text', n + 1)):
+                if 0 <= near < len(lines):
+                    payload[field] = lines[near].get('say', lines[near]['text'])
         folder = root / 'cache/voice/elevenlabs'
         source = folder / (key + '.mp3')
         source_meta = folder / (key + '.json')

@@ -28,7 +28,7 @@ O último quadro emenda no primeiro: mesma janela, mesma posição de câmera, m
 
 Digitação, enter e saída aparecendo, só na passagem de um bloco do roteiro para o outro, num respiro de 0,45 s: nunca sobre o começo de uma palavra. Picos entre -22 e -18 dBFS antes da masterização. Sem ruído, chiado ou whoosh. A página anima a digitação nos instantes de `timeline.sfx`.
 
-Voz fixa ElevenLabs de canal.json: Multilingual v2, speed 1.0, stability 0.50; somente falas do gancho escolhido usam stability 0.38. Sem troca automática.
+Voz fixa ElevenLabs de canal.json: Randel - Deep Epic (pt-BR), Multilingual v2, stability 0.50, similarity 0.75, style 0.15, speaker boost ligado, speed 1.0; somente falas do gancho escolhido usam stability 0.40. Cada pedido leva a fala anterior e a seguinte (`previous_text`/`next_text`) para manter a entonação; elas não entram na identidade da tomada. Sem troca automática.
 
 CTA exclusivamente no fechamento, curto: "Salva e comenta sua dúvida." (texto de
 yt-script.json). Outro texto só por pedido do usuário para o episódio, em `closing_invite` de

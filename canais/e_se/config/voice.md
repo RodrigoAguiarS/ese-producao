@@ -12,7 +12,7 @@ Base: sete `episodios/*/lines.json` entregues (Titanic, 14-Bis, Challenger, Huds
 ## Formato
 
 - `short-vertical`: 1080×1920, 90–180 s incluindo encerramento/vinheta. `documentario-vertical` e `horizontal` só por pedido (config/canal.json).
-- Planejamento medido nos sete roteiros (duração total ÷ palavras): 2,0–2,6 palavras/s, ElevenLabs `speed` 1,15. Com vinheta/convite: 90 s ≈190–235 palavras; 180 s ≈360–470. Tempo real: timeline.json. Uma ideia por fala, 4–24 palavras (média 8–14), 24–44 falas/filme.
+- Planejamento medido nos sete roteiros (duração total ÷ palavras): 2,0–2,6 palavras/s, ElevenLabs `speed` 1,15. Essas medidas são de falas gravadas sem contexto; com `elevenlabs.context` a fala saiu cerca de 10% mais lenta numa amostra de seis falas (2026-12-29): planejar na parte baixa da faixa de palavras e conferir a duração real. Com vinheta/convite: 90 s ≈190–235 palavras; 180 s ≈360–470. Tempo real: timeline.json. Uma ideia por fala, 4–24 palavras (média 8–14), 24–44 falas/filme.
 - Padrão HD-2D cinematográfico; materiais: MOMENTOS-HISTORICOS.md, “Diretrizes permanentes da série”. Usuário pode escolher outro estilo do Lemo-Opuscar.
 
 ## Progressão do roteiro

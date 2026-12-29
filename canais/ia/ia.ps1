@@ -22,7 +22,7 @@ try {
         duration = $Channel.perfis.'short-vertical'.preferred_duration -eq 60 -and ($Channel.perfis.'short-vertical'.duration_range -join ',') -eq '45,65'
         model = $Channel.elevenlabs.model_id -eq 'eleven_multilingual_v2'
         fixed_voice = $Channel.voice -match '^[A-Za-z0-9]{20,64}$'
-        voice_settings = $Channel.elevenlabs.voice_settings.stability -eq 0.50 -and $Channel.elevenlabs.voice_settings.speed -eq 1.0 -and $Channel.hook_voice_settings.stability -eq 0.38
+        voice_settings = $Channel.elevenlabs.voice_settings.stability -eq 0.50 -and $Channel.elevenlabs.voice_settings.speed -eq 1.0 -and $Channel.hook_voice_settings.stability -eq 0.40 -and $Channel.elevenlabs.voice_settings.style -eq 0.15 -and $Channel.elevenlabs.voice_settings.use_speaker_boost -eq $true
         timestamps = $Channel.tts_endpoint -eq 'with-timestamps' -and $Captions.source -eq 'elevenlabs-with-timestamps'
         captions = $Captions.burn_in -eq $true -and $Captions.highlight_active_word -eq $true -and $Captions.words_per_block.min -eq 3 -and $Captions.words_per_block.max -eq 4
         branding = $Channel.official_outro -eq $false -and $Channel.branding.logo -eq $false -and $Channel.branding.opening_sting -eq $false -and $Visual.logo -eq $false -and $Visual.opening_sting -eq $false
