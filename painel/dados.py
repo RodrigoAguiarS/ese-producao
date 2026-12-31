@@ -60,6 +60,14 @@ def salvar_inventario(root, dados):
     atomic_json(pasta_painel(root) / 'inventario.json', dados)
 
 
+def video_do_canal(root, video_id):
+    """Vídeo disponível na última leitura do canal: é o que pode ser refeito."""
+    for video in (inventario(root) or {}).get('videos', []):
+        if video.get('video_id') == video_id and video.get('availability') == 'available':
+            return video
+    raise ValueError('Vídeo fora da lista do canal. Use “Atualizar do YouTube” e tente de novo.')
+
+
 def esquecer_video(root, video_id):
     """Depois de um envio, o registro local é mais novo que o inventário salvo."""
     dados = inventario(root)
@@ -223,7 +231,8 @@ def episodio(root, pasta, row, remoto, por_titulo, agora, fora, lido_em):
     else:
         item.update(situacao='producao', data=None)
     if video_id:
-        item.update(video_id=video_id, url='https://www.youtube.com/watch?v=' + video_id, origem=origem)
+        item.update(video_id=video_id, url='https://www.youtube.com/watch?v=' + video_id, origem=origem,
+                    visualizacoes=(visto or {}).get('views'))
     if publicacao:
         assets = publicacao.get('assets') or {}
         item['envio'] = {'enviado_em': publicacao.get('uploaded_at'),
@@ -298,6 +307,7 @@ def carregar(root, agora=None):
             continue
         situacao, data = situacao_youtube(video.get('privacy'), video.get('publish_at'), agora, lido_em)
         externos.append({'video_id': ident, 'url': video.get('url'), 'titulo': video.get('title') or ident,
+                         'visualizacoes': video.get('views'),
                          'situacao': situacao if video.get('availability') == 'available' else 'desconhecido',
                          'data': video.get('publish_at') or video.get('published_at') if situacao != 'privado' else None,
                          'confirmado': situacao != 'previsto', 'externo': True, 'avisos': []})

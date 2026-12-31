@@ -212,7 +212,7 @@ const td = (...c) => h('td', {}, c);
 const num = (...c) => h('td', { class: 'num' }, c);
 const capa = e => td(e.arquivos?.capa ? h('img', { class: 'mini', src: midia(e.slug, 'capa'), alt: '', loading: 'lazy' }) : h('span', { class: 'mini' }));
 
-function comBusca(chave, placeholder, opcoes, desenhar) {
+function comBusca(chave, placeholder, opcoes, desenhar, ordens) {
   const filtro = estado.filtros[chave] ||= { texto: '', opcao: '' };
   const alvo = h('div', {});
   const refazer = () => alvo.replaceChildren(
@@ -222,8 +222,11 @@ function comBusca(chave, placeholder, opcoes, desenhar) {
   const select = opcoes && h('select', { 'aria-label': 'Filtro',
     onchange: ev => { Object.assign(filtro, { opcao: ev.target.value, pagina: 0 }); refazer(); } },
     opcoes.map(([v, r]) => h('option', { value: v, selected: v === filtro.opcao }, r)));
+  const ordem = ordens && h('select', { 'aria-label': 'Ordem',
+    onchange: ev => { Object.assign(filtro, { ordem: ev.target.value, pagina: 0 }); refazer(); } },
+    ordens.map(([v, r]) => h('option', { value: v, selected: v === filtro.ordem }, r)));
   refazer();
-  return [h('div', { class: 'barra' }, busca, select), alvo];
+  return [h('div', { class: 'barra' }, busca, select, ordem), alvo];
 }
 const POR_PAGINA = 20;
 
@@ -1404,7 +1407,29 @@ const FORMATOS = { 'short-vertical': 'Curto vertical', 'documentario-vertical': 
   horizontal: 'Horizontal' };
 
 // Formulário de um vídeo novo: o elemento é guardado para não apagar o que foi digitado.
-const novo = { canal: null, forma: null };
+const novo = { canal: null, forma: null, refazer: null };
+
+// Versão nova de um vídeo publicado: abre o formulário com o tema e o texto do original.
+function refazerVideo(e) {
+  Object.assign(novo, { forma: null, refazer: { canal: estado.canal, video_id: e.video_id, titulo: e.titulo,
+    url: e.url, visualizacoes: e.visualizacoes, original: null } });
+  location.hash = '#novovideo';
+}
+
+// Busca a legenda do original uma vez; o que o usuário já digitou não é substituído.
+async function preencherOriginal(refazer, campo, nota) {
+  try {
+    refazer.original ||= await executar('original', { video_id: refazer.video_id }, refazer.canal);
+    const { texto, automatica, aviso } = refazer.original;
+    if (!campo.value) campo.value = texto;
+    nota.textContent = aviso || (automatica ? 'Legenda automática do YouTube: pode ter erros.' : 'Legenda do vídeo.');
+  } catch (erro) {
+    nota.textContent = `Não deu para ler o original: ${erro.message} Se quiser, cole o texto aqui.`;
+  }
+}
+
+const temaDoTitulo = texto => texto.replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}]|#\S+/gu, '')
+  .replace(/\s+/g, ' ').trim().slice(0, 300);
 
 async function montarNovo() {
   const alvo = $('#novo');
@@ -1420,7 +1445,10 @@ async function montarNovo() {
         '. Para criar outra, encerre essa sessão primeiro.'));
       return;
     }
-    if (novo.canal !== canal || !novo.forma) Object.assign(novo, { canal, forma: formularioNovo(opcoes) });
+    if (novo.canal !== canal || !novo.forma) {
+      const refazer = novo.refazer?.canal === canal ? novo.refazer : null;
+      Object.assign(novo, { canal, forma: formularioNovo(opcoes, refazer) });
+    }
     alvo.replaceChildren(novo.forma);
     mostrarSaldoVoz();
   } catch (erro) { alvo.replaceChildren(h('div', { class: 'aviso erro' }, erro.message)); }
@@ -1446,17 +1474,30 @@ async function mostrarSaldoVoz() {
 }
 const CUSTO_VIDEO_CURTO = 2000;
 
-function formularioNovo(o) {
+function formularioNovo(o, refazer) {
   const campo = (rotulo, controle) => h('label', { class: 'campo' }, rotulo, controle);
   const lista = (nome, pares, escolhido) => h('select', { name: nome },
     pares.map(([valor, texto]) => h('option', { value: valor, selected: valor === escolhido }, texto)));
   const erro = h('div', { role: 'status' });
   const criar = h('button', { type: 'submit', class: 'botao primario' }, 'Criar vídeo');
+  const tema = h('input', { name: 'tema', maxlength: 300, placeholder: 'E se você atravessasse o Saara a pé?' });
+  const textoOriginal = h('textarea', { name: 'texto_original', maxlength: 4000, rows: 6 });
+  const notaOriginal = h('span', { class: 'discreto', role: 'status' });
+  if (refazer) tema.value = temaDoTitulo(refazer.titulo);
   const forma = h('form', { class: 'form-novo' },
-    o.pautas.length ? campo('Pauta do catálogo (opcional)', lista('pauta',
+    refazer ? h('div', { class: 'aviso' }, `Refazendo: ${refazer.titulo} · ${numero(refazer.visualizacoes)} visualizações · `,
+      h('a', { href: refazer.url, target: '_blank', rel: 'noopener' }, 'abrir no YouTube'), '. O antigo continua no ar. ',
+      botao('Começar um vídeo em branco', () => {
+        Object.assign(novo, { forma: null, refazer: null });
+        montarNovo();
+      }, 'pequeno'), h('input', { type: 'hidden', name: 'refazer', value: refazer.video_id })) : null,
+    !refazer && o.pautas.length ? campo('Pauta do catálogo (opcional)', lista('pauta',
       [['', 'Nenhuma, usar o tema abaixo'], ...o.pautas.map(p => [p.id,
         `${p.id}: ${p.titulo}${p.status === 'A CONFIRMAR' ? ' (a confirmar)' : ''}`])], '')) : null,
-    campo('Tema', h('input', { name: 'tema', maxlength: 300, placeholder: 'E se você atravessasse o Saara a pé?' })),
+    campo('Tema', tema),
+    refazer ? campo('O que mudar', h('textarea', { name: 'mudar', maxlength: 1000,
+      placeholder: 'Ex.: como seria no Brasil. Em branco, o Claude propõe três contextos e você escolhe.' })) : null,
+    refazer ? h('div', {}, campo('Narração do original (referência)', textoOriginal), notaOriginal) : null,
     h('div', { class: 'linha' },
       campo('Formato', lista('perfil', Object.entries(o.perfis).map(([nome, faixa]) => [nome, (FORMATOS[nome] || nome)
         + (faixa ? `, de ${faixa[0]} a ${faixa[1]} s` : '')]), o.perfil_padrao)),
@@ -1485,7 +1526,7 @@ function formularioNovo(o) {
     delete corpo.elevenlabs;
     try {
       await comCarregando('Conferindo o login e abrindo a sessão', () => api('/api/sessao/criar', corpo));
-      novo.forma = null;
+      Object.assign(novo, { forma: null, refazer: null });
       aoVivo.slug = null;
       location.hash = '#aovivo';
     } catch (falha) {
@@ -1493,6 +1534,7 @@ function formularioNovo(o) {
       criar.disabled = false;
     }
   });
+  if (refazer) preencherOriginal(refazer, textoOriginal, notaOriginal);
   return forma;
 }
 
@@ -1833,17 +1875,23 @@ const PAGINAS = {
     return [
       h('h1', {}, 'No YouTube'),
       comBusca('videos', 'Buscar vídeo', opcoes, (texto, opcao, filtro, refazer) => {
-        const [daPagina, controles] = paginar(todos().filter(e => NO_YOUTUBE.includes(e.situacao)
-          && (!opcao || e.situacao === opcao) && bate(texto, e.titulo, e.slug || '', e.video_id || ''))
-          .sort((a, b) => porData(b, a)), filtro, refazer);
-        return [tabela(['', 'Título', 'Data', 'Situação', 'Legenda / capa', 'Link'], daPagina.map(e => [
+        const itens = todos().filter(e => NO_YOUTUBE.includes(e.situacao)
+          && (!opcao || e.situacao === opcao) && bate(texto, e.titulo, e.slug || '', e.video_id || ''));
+        const [daPagina, controles] = paginar(itens.sort((a, b) => (filtro.ordem === 'vistas'
+          ? (b.visualizacoes ?? -1) - (a.visualizacoes ?? -1) : 0) || porData(b, a)), filtro, refazer);
+        const semContagem = itens.length && itens.every(e => e.visualizacoes === null || e.visualizacoes === undefined);
+        return [semContagem ? vazio('Use “Atualizar do YouTube” para ver as visualizações.') : null,
+          tabela(['', 'Título', 'Data', 'Situação', 'Visualizações', 'Legenda / capa', 'Link'], daPagina.map(e => [
             e.externo ? td(h('span', { class: 'mini' })) : capa(e),
             td(titulo(e), h('div', { class: 'discreto' }, e.externo ? 'sem episódio local correspondente' : [e.slug, e.origem ? ' · por ' + e.origem : ''])),
-            num(data(e.data)), td(selo(e.situacao)),
+            num(data(e.data)), td(selo(e.situacao)), num(numero(e.visualizacoes)),
             td(e.envio ? [e.envio.legenda === 'sent' ? '✓ legenda' : '▲ legenda', ' · ', e.envio.capa === 'sent' ? '✓ capa' : '▲ capa'] : '—'),
-            td(e.url ? h('a', { href: e.url, target: '_blank', rel: 'noopener' }, 'abrir') : '—'),
+            td(h('div', { class: 'acoes-video' },
+              e.url ? h('a', { href: e.url, target: '_blank', rel: 'noopener', class: 'botao pequeno' }, 'Abrir') : '—',
+              ['publicado', 'nao_listado'].includes(e.situacao) && e.video_id
+                ? botao('Refazer', () => refazerVideo(e), 'pequeno') : null)),
           ])), controles];
-      }),
+      }, [['', 'Mais recentes'], ['vistas', 'Mais visualizados']]),
     ];
   },
 

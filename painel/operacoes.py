@@ -8,11 +8,12 @@ import dados
 import instagram_api
 from cache import atomic_json, digest
 from youtube_analytics import AnalyticsClient, period
-from youtube_api import Client, UserError, Vault, lock, now
+from youtube_api import API, Client, UserError, Vault, lock, now
 from youtube_videos import apply_catalog, catalog_plan, explicit_links, inventory, revalidate_public
 
 
 CONEXOES = {'youtube': Client, 'analytics': AnalyticsClient}
+MAX_ORIGINAL = 4000  # o mesmo limite dos textos do formulário de vídeo novo
 ENDERECOS_GOOGLE = {'auth_uri': 'https://accounts.google.com/o/oauth2/auth',
                     'token_uri': 'https://oauth2.googleapis.com/token'}
 
@@ -181,6 +182,37 @@ def argumentos_retomada(plano):
         raise UserError('O MP4 original não pôde ser identificado no plano de envio.')
     args.append('--video=' + videos[0])
     return args, bool(quando or privacidade == 'public'), quando
+
+
+def texto_da_legenda(srt):
+    """Só as falas de um SRT, sem numeração nem tempos."""
+    falas = []
+    for bloco in srt.replace('\r', '').split('\n\n'):
+        linhas = bloco.strip().split('\n')
+        inicio = next((i for i, linha in enumerate(linhas) if '-->' in linha), None)
+        if inicio is not None:
+            falas.extend(x.strip() for x in linhas[inicio + 1:] if x.strip())
+    return ' '.join(falas)
+
+
+def original(root, video_id):
+    """Texto narrado de um vídeo do próprio canal, pela legenda do YouTube. Só leitura."""
+    dados.video_do_canal(root, video_id)
+    vault = Vault(root)
+    with lock(vault.folder):
+        client = Client(vault)
+        faixas = client.get('captions', part='snippet', videoId=video_id).get('items', [])
+        faixas = [f for f in faixas if f['snippet'].get('language', '').lower().startswith('pt')]
+        if not faixas:
+            return {'texto': '', 'automatica': False, 'aviso': 'Este vídeo não tem legenda em português no YouTube.'}
+        # A legenda enviada vale mais que a automática.
+        faixa = min(faixas, key=lambda f: f['snippet'].get('trackKind', '').lower() == 'asr')
+        resposta = client.request('GET', API + 'captions/' + faixa['id'], params={'tfmt': 'srt'})
+    if resposta.status_code != 200:
+        return {'texto': '', 'automatica': False, 'aviso': 'O YouTube não entregou a legenda deste vídeo.'}
+    texto = texto_da_legenda(resposta.content.decode('utf-8-sig', 'replace'))
+    return {'texto': texto[:MAX_ORIGINAL], 'automatica': faixa['snippet'].get('trackKind', '').lower() == 'asr',
+            'aviso': 'O texto foi cortado no limite do formulário.' if len(texto) > MAX_ORIGINAL else ''}
 
 
 def vinculo(root, pauta, referencia, revisado=None):

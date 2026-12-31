@@ -914,6 +914,42 @@ class Material(ComSessaoFalsa):
         with self.assertRaisesRegex(ValueError, 'voz'):
             pedir(voz='edge')
 
+    def test_refazer_leva_o_original_da_lista_do_canal(self):
+        dados.salvar_inventario(self.root, {'videos': [
+            {'video_id': 'abcdefghijk', 'url': 'https://www.youtube.com/watch?v=abcdefghijk', 'title': 'E se antigo?',
+             'availability': 'available', 'views': 584}]})
+
+        def pedir(**extra):
+            return sessao_claude.pedido_inicial(self.engine, {'canal': 'e_se', 'tema': 'E se antigo?', **extra})[1]
+        texto = pedir(refazer='abcdefghijk', mudar='no Brasil', texto_original='Fala antiga.')
+        for trecho in ('E se antigo? (https://www.youtube.com/watch?v=abcdefghijk, 584 visualizações)',
+                       'O que mudar: no Brasil', '<original>Fala antiga.</original>'):
+            self.assertIn(trecho, texto)
+        self.assertTrue(texto.endswith('Não gaste voz paga sem a minha aprovação.'))
+        self.assertIn('três contextos', pedir(refazer='abcdefghijk'))
+        self.assertNotIn('versão nova', pedir(mudar='ignorado sem vídeo'))
+        with self.assertRaisesRegex(ValueError, 'fora da lista'):
+            pedir(refazer='zzzzzzzzzzz')
+
+    def test_legenda_vira_texto_corrido(self):
+        srt = '1\r\n00:00:00,5 --> 00:00:02,0\r\nEm\r\n1918\r\n\r\n2\r\n00:00:02,0 --> 00:00:03,0\r\nfim.\r\n'
+        self.assertEqual(operacoes.texto_da_legenda(srt), 'Em 1918 fim.')
+
+    def test_original_prefere_a_legenda_enviada_e_so_le(self):
+        dados.salvar_inventario(self.root, {'videos': [{'video_id': 'abcdefghijk', 'availability': 'available'}]})
+        cliente = mock.MagicMock()
+        cliente.get.return_value = {'items': [
+            {'id': 'auto', 'snippet': {'language': 'pt', 'trackKind': 'asr'}},
+            {'id': 'enviada', 'snippet': {'language': 'pt-BR', 'trackKind': 'standard'}}]}
+        cliente.request.return_value = mock.Mock(status_code=200,
+                                                 content=b'1\n00:00:00,0 --> 00:00:01,0\nOi.\n')
+        with mock.patch.object(operacoes, 'Vault'), mock.patch.object(operacoes, 'lock'), \
+                mock.patch.object(operacoes, 'Client', return_value=cliente):
+            lido = operacoes.original(self.root, 'abcdefghijk')
+        self.assertEqual(lido, {'texto': 'Oi.', 'automatica': False, 'aviso': ''})
+        self.assertEqual(cliente.request.call_args.args[0], 'GET')
+        self.assertTrue(cliente.request.call_args.args[1].endswith('captions/enviada'))
+
     def test_pedido_so_cita_storyboard_quando_marcado(self):
         pedir = lambda **extra: sessao_claude.pedido_inicial(self.engine, {'canal': 'e_se', 'tema': 'a', **extra})[1]
         self.assertNotIn('storyboard', pedir())

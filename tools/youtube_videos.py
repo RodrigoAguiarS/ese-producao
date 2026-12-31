@@ -109,7 +109,8 @@ def inventory(client, limit=100, shorts=False):
                 seen_ids.add(ident)
         for start in range(0, len(ids), 50):
             batch = ids[start:start + 50]
-            data = client.get('videos', part='snippet,contentDetails,status,fileDetails,processingDetails', id=','.join(batch))
+            data = client.get('videos', part='snippet,contentDetails,status,fileDetails,processingDetails,statistics',
+                              id=','.join(batch))
             videos = {v['id']: v for v in data.get('items', [])}
             if not set(videos) <= set(batch):
                 raise UserError('API retornou vídeos fora do lote solicitado.')
@@ -130,6 +131,9 @@ def inventory(client, limit=100, shorts=False):
                                processing_status=remote.get('processingDetails', {}).get('processingStatus'),
                                duration=remote.get('contentDetails', {}).get('duration'),
                                shorts=shorts_estimate(remote))
+                    contagem = remote.get('statistics', {}).get('viewCount')
+                    if str(contagem).isdigit():
+                        row['views'] = int(contagem)
                 rows.append(row)
         token = page.get('nextPageToken')
         if not token or (limit and scanned >= limit):

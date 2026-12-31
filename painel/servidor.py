@@ -391,6 +391,10 @@ class Painel:
                 log(f'{len(inv.get("videos", []))} vídeos lidos do canal {inv.get("channel", {}).get("title")}.')
                 return {'videos': len(inv.get('videos', []))}
             return tarefa('youtube', 'Atualizar do YouTube', fazer)
+        if nome == 'original':
+            ident = str(pedido.get('video_id') or '')
+            dados.video_do_canal(root, ident)
+            return tarefa('youtube', 'Ler o vídeo original', lambda log: operacoes.original(root, ident))
         if nome in ('status_remoto', 'recursos', 'retencao', 'conferir'):
             slug = pedido.get('slug')
             dados.pasta_episodio(root, slug)

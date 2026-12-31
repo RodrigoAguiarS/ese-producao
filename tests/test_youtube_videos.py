@@ -72,6 +72,14 @@ class VideoInventoryTests(unittest.TestCase):
         self.assertEqual([len(c.kwargs['id'].split(',')) for c in detail_calls], [50, 2])
         client.request.assert_not_called()
 
+    def test_visualizacoes_entram_so_quando_a_api_informa(self):
+        ids = ['abcdefghijk', '12345678901']
+        client = self.client([[{'contentDetails': {'videoId': i}} for i in ids]],
+                             [self.video(ids[0], statistics={'viewCount': '584'}), self.video(ids[1])])
+        primeiro, segundo = videos.inventory(client, 0)['videos']
+        self.assertEqual(primeiro['views'], 584)
+        self.assertNotIn('views', segundo)
+
     def test_limit_reports_partial_and_missing_details_are_explicit(self):
         client = self.client([[{'contentDetails': {'videoId': 'abcdefghijk'}}], [{'contentDetails': {'videoId': '12345678901'}}]], remote=[])
         result = videos.inventory(client, 1)
