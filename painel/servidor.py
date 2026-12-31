@@ -556,15 +556,18 @@ class Manipulador(http.server.BaseHTTPRequestHandler):
     def responder(self, codigo, corpo, tipo='application/json; charset=utf-8'):
         if not isinstance(corpo, bytes):
             corpo = json.dumps(corpo, ensure_ascii=False).encode('utf-8')
-        self.send_response(codigo)
-        self.send_header('Content-Type', tipo)
-        self.send_header('Content-Length', str(len(corpo)))
-        self.send_header('Cache-Control', 'no-store')
-        self.send_header('X-Content-Type-Options', 'nosniff')
-        self.send_header('X-Frame-Options', 'DENY')
-        self.end_headers()
-        if self.command != 'HEAD':
-            self.wfile.write(corpo)
+        try:
+            self.send_response(codigo)
+            self.send_header('Content-Type', tipo)
+            self.send_header('Content-Length', str(len(corpo)))
+            self.send_header('Cache-Control', 'no-store')
+            self.send_header('X-Content-Type-Options', 'nosniff')
+            self.send_header('X-Frame-Options', 'DENY')
+            self.end_headers()
+            if self.command != 'HEAD':
+                self.wfile.write(corpo)
+        except ConnectionError:
+            self.close_connection = True  # o navegador desistiu da resposta
 
     def midia(self, caminho, tipo):
         tamanho = caminho.stat().st_size

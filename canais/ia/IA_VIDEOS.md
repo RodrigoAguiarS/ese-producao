@@ -95,7 +95,7 @@ Regras:
 | IA-033 | 5 | Ata e tarefas a partir de anotações de reunião | Como transformar anotação de reunião em tarefas? | “Saiu da reunião sem saber quem faz o quê?” | — | PENDENTE | — | — | — | — |
 | IA-034 | 5 | Usar IA na escola sem deixar de aprender | Usar IA no dever de casa é cola? | “Depende de quem fez o raciocínio.” | — | PENDENTE | — | — | — | — |
 | IA-035 | 5 | Que tarefas a IA muda no trabalho | A IA vai fazer o seu trabalho? | “A pergunta melhor é: qual parte dele?” | — | PENDENTE | — | — | — | — |
-| IA-036 | 5 | Automatizar uma tarefa repetitiva pela primeira vez | Qual tarefa chata você pode passar para a IA? | “Você faz isso toda semana, do mesmo jeito.” | — | PENDENTE | — | — | — | — |
+| IA-036 | 5 | Automatizar uma tarefa repetitiva pela primeira vez | Qual tarefa chata você pode passar para a IA? | “Você faz isso toda semana, do mesmo jeito.” | — | EM PRODUÇÃO | episodios/tarefa-chata-para-ia/episode.json | — | — | validação/entrega pendente |
 
 ## Ganchos com afirmação a conferir
 
